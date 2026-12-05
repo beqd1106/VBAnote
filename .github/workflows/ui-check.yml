@@ -4,6 +4,9 @@ name: ui-check
 #   gh workflow run ui-check.yml -R beqd1106/VBAnote --ref <branch>
 
 on:
+  push:
+    branches-ignore: [main]
+    paths: ['UITests/SmokeTests.swift', '.github/workflows/ui-check.yml', 'Views/**', 'DesignSystem/**']
   workflow_dispatch:
     inputs:
       only_testing:
@@ -41,7 +44,7 @@ jobs:
             -project "VBAnote.xcodeproj" \
             -scheme "VBAnote" \
             -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
-            -only-testing:${{ inputs.only_testing }} \
+            -only-testing:${{ inputs.only_testing || 'VBAnoteUITests/SmokeTests' }} \
             -resultBundlePath "$RUNNER_TEMP/ui.xcresult" \
             CODE_SIGNING_ALLOWED=NO \
             test 2>&1 | tail -150
