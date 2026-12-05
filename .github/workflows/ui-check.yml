@@ -47,7 +47,7 @@ jobs:
             -only-testing:${{ inputs.only_testing || 'VBAnoteUITests/SmokeTests' }} \
             -resultBundlePath "$RUNNER_TEMP/ui.xcresult" \
             CODE_SIGNING_ALLOWED=NO \
-            test 2>&1 | tail -150
+            test 2>&1 | grep -vE "IDELaunchParametersSnapshot" | tail -1500
       - name: Export attachments
         if: always()
         run: |
