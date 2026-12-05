@@ -52,6 +52,7 @@ final class SmokeTests: XCTestCase {
 
     /// 1. 資格選択（先頭）→ オンボーディング → ホーム → 各タブ
     func test1_FirstRunFlow() {
+        continueAfterFailure = true
         launchFresh()
         let itp = app.buttons["exam_itp"]
         expect(itp, "資格選択画面")
@@ -76,9 +77,9 @@ final class SmokeTests: XCTestCase {
         }
 
         // ホーム：続きから学習 → レッスン → カード教材（サクッと）
-        let cont = app.buttons.matching(NSPredicate(format: "label CONTAINS '続きから学習'")).firstMatch
-        tapWhenReady(cont, "続きから学習カード")
-        expect(app.buttons["lessonMode-card"], "続きから学習→レッスン画面")
+        let cont = app.buttons.matching(NSPredicate(format: "label CONTAINS 'レッスンを読む' OR label CONTAINS '続きから学習'")).firstMatch
+        tapWhenReady(cont, "次のレッスンカード")
+        expect(app.buttons["lessonMode-card"], "次のレッスン→レッスン画面")
         shot("05_lesson")
         app.buttons["lessonMode-card"].tap()
         tapWhenReady(app.buttons["cardStart"], "カード教材を始める")
@@ -151,7 +152,10 @@ final class SmokeTests: XCTestCase {
             var tries = 0
             while !(card.exists && card.isHittable) && tries < 6 { app.swipeUp(); tries += 1 }
             card.tap()
-            expect(app.buttons["はじめる"], "資格カードのタップ（\(key)）")
+            // 初回は「はじめる」、前のテストで初回設定済みの資格はホームに直接入る
+            let ok = app.buttons["はじめる"].waitForExistence(timeout: 10) || app.tabBars.firstMatch.exists
+            if !ok { shot("noresponse_\(key)") }
+            XCTAssertTrue(ok, "反応しない（次の画面が出ない）: 資格カードのタップ（\(key)）")
             app.terminate()
         }
     }
