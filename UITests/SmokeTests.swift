@@ -77,7 +77,7 @@ final class SmokeTests: XCTestCase {
         }
 
         // ホーム：続きから学習 → レッスン → カード教材（サクッと）
-        let cont = app.buttons.matching(NSPredicate(format: "label CONTAINS 'レッスンを読む' OR label CONTAINS '続きから学習'")).firstMatch
+        let cont = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '次の' OR label CONTAINS 'レッスンを読む' OR label CONTAINS '続きから学習'")).firstMatch
         tapWhenReady(cont, "次のレッスンカード")
         expect(app.buttons["lessonMode-card"], "次のレッスン→レッスン画面")
         shot("05_lesson")
