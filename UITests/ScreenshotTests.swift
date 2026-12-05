@@ -127,4 +127,57 @@ final class ScreenshotTests: XCTestCase {
         app.swipeUp()
         shot("32_settings_reminder")
     }
+    /// 1.0.1 掲載用（7枚）：資格一覧・ホーム・カード教材・問題・解説・聞き流し・分析
+    func testCaptureStoreV2() {
+        launch(exam: "none")
+        XCTAssertTrue(app.buttons["exam_itp"].waitForExistence(timeout: 20))
+        shot("01_exams")
+        app.terminate()
+
+        launch(exam: "itp")
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 20))
+        tab("ホーム"); shot("02_home")
+
+        // カード教材（サクッと）
+        let cont = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '次の' OR label CONTAINS '続きから学習'")).firstMatch
+        if cont.waitForExistence(timeout: 10) {
+            cont.tap()
+            let mode = app.buttons["lessonMode-card"]
+            if mode.waitForExistence(timeout: 10) {
+                mode.tap()
+                let start = app.buttons["cardStart"]
+                if start.waitForExistence(timeout: 10) {
+                    start.tap()
+                    let next = app.buttons["cardNext"]
+                    if next.waitForExistence(timeout: 10) { next.tap(); sleep(1); shot("03_card") }
+                }
+            }
+            app.terminate()
+            launch(exam: "itp")
+            XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 20))
+        }
+
+        tab("演習")
+        let domain = app.staticTexts["企業活動と法務"]
+        if domain.waitForExistence(timeout: 10) { domain.tap() }
+        let choice = app.buttons["choice_1"]
+        if choice.waitForExistence(timeout: 10) {
+            shot("04_question")
+            choice.tap()
+            let check = app.buttons["答え合わせ"]
+            if check.waitForExistence(timeout: 5) { check.tap() }
+            shot("05_explanation")
+        }
+        app.navigationBars.buttons.firstMatch.tap()
+
+        tab("ホーム")
+        let entry = app.staticTexts["聞き流し"].firstMatch
+        if !entry.waitForExistence(timeout: 5) { app.swipeUp() }
+        if entry.waitForExistence(timeout: 10) {
+            entry.tap()
+            if app.navigationBars["聞き流し"].waitForExistence(timeout: 10) { shot("06_listening") }
+            app.navigationBars.buttons.firstMatch.tap()
+        }
+        tab("分析"); shot("07_analysis")
+    }
 }
