@@ -253,10 +253,12 @@ struct PressableCardStyle: ButtonStyle {
                 .scaleEffect(configuration.isPressed && !reduceMotion ? 0.97 : 1)
                 .opacity(isEnabled ? (configuration.isPressed ? 0.88 : 1) : 0.5)
                 .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
-                // 触覚はタップが確定した時だけ（スクロールで押下が取り消された時は鳴らさない）
-                .simultaneousGesture(TapGesture().onEnded {
-                    if isEnabled { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
-                })
+                // 触覚は指を離した時に軽く。
+                // ※ラベルに TapGesture を足すと iOS 26 SDK ではボタン本来のタップが奪われ
+                //   「押しても反応しない」になる（2026-12-05 TestFlight で発生）。ジェスチャは足さないこと。
+                .sensoryFeedback(.impact(weight: .light), trigger: configuration.isPressed) { old, new in
+                    isEnabled && old && !new
+                }
         }
     }
 }

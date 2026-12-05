@@ -75,8 +75,42 @@ final class SmokeTests: XCTestCase {
             if close.waitForExistence(timeout: 5) { close.tap() } else { app.swipeDown() }
         }
 
-        // 学ぶ：先頭のレッスンを開く
-        tab("学ぶ"); sleep(1); shot("05_learn")
+        // ホーム：続きから学習 → レッスン → カード教材（サクッと）
+        let cont = app.buttons.matching(NSPredicate(format: "label CONTAINS '続きから学習'")).firstMatch
+        tapWhenReady(cont, "続きから学習カード")
+        expect(app.buttons["lessonMode-card"], "続きから学習→レッスン画面")
+        shot("05_lesson")
+        app.buttons["lessonMode-card"].tap()
+        tapWhenReady(app.buttons["cardStart"], "カード教材を始める")
+        expect(app.buttons["cardNext"], "カード教材→1枚目")
+        app.buttons["cardNext"].tap(); sleep(1)
+        shot("05b_card")
+        tapWhenReady(app.buttons["cardBook"], "カード中の教材ボタン")
+        sleep(1); shot("05c_book")
+        // 戻れるところまで戻る
+        for _ in 0..<4 {
+            let close = app.buttons["カードに戻る"]
+            if close.exists { close.tap(); continue }
+            if app.navigationBars.buttons.firstMatch.exists { app.navigationBars.buttons.firstMatch.tap() } else { app.swipeDown() }
+            sleep(1)
+        }
+        tab("ホーム"); sleep(1)
+
+        // ホーム：学習の記録カード → 学習カレンダー
+        let rec = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '学習の記録'")).firstMatch
+        tapWhenReady(rec, "学習の記録カード")
+        expect(app.navigationBars["学習カレンダー"], "学習の記録カード→カレンダー")
+        app.navigationBars.buttons.firstMatch.tap(); sleep(1)
+
+        // ホーム：聞き流し
+        let listen = app.staticTexts["聞き流し"].firstMatch
+        tapWhenReady(listen, "聞き流し")
+        expect(app.navigationBars["聞き流し"], "聞き流し→一覧")
+        shot("05d_listening")
+        app.navigationBars.buttons.firstMatch.tap(); sleep(1)
+
+        // 学ぶ
+        tab("学ぶ"); sleep(1); shot("05e_learn")
         // 演習：分野を開いて1問答える
         tab("演習"); sleep(1); shot("06_practice")
         let domain = app.staticTexts["企業活動と法務"]
