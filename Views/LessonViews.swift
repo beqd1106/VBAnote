@@ -136,13 +136,22 @@ private struct PracticeSet: Hashable {
     let kind: Kind
     let index: Int
     let ids: [String]
+    /// 「読む → 基礎問題 → 次のレッスン」の流れで開いたか
+    var flow = false
     /// A, B, C …
     var letter: String { String(UnicodeScalar(UInt8(65 + index))) }
 }
 
 struct LessonDetailView: View {
-    let lesson: Lesson
+    /// 表示中のレッスン。「次のレッスンへ」で画面を積まずに入れ替える（戻るが深くならない）
+    @State private var lesson: Lesson
     @EnvironmentObject var store: StudyStore
+    /// 次のレッスンに入ったとき、カード教材をすぐ開く
+    @State private var showCards = false
+
+    init(lesson: Lesson) {
+        _lesson = State(initialValue: lesson)
+    }
     /// 基礎・確認のうち選ばれたパターン（A/B/C）
     @State private var activeSet: PracticeSet?
     @State private var showChallenge = false
@@ -177,6 +186,7 @@ struct LessonDetailView: View {
     var body: some View {
         ZStack {
             AppBackground()
+            ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Space.l) {
                     HStack {
@@ -207,12 +217,18 @@ struct LessonDetailView: View {
 
                     // 本文：カードのモードなら区切りの一覧＋長文（たたんで置く）、じっくりなら今までの長文
                     if let cards, mode != .long {
-                        CardUnitsSection(lesson: lesson, cards: cards, mode: mode)
+                        CardUnitsSection(lesson: lesson, cards: cards, mode: mode, finish: finishStep)
+                            .id(lesson.id)
                         longTextToggle
                         if showLongText { LessonSectionsView(lesson: lesson) }
                     } else {
                         // 本文の節＋出題ポイント（言葉と意味のカード）
                         LessonSectionsView(lesson: lesson)
+                        // 読み終えたら、そのまま基礎問題へ
+                        if let finishStep {
+                            PrimaryButton(title: finishStep.title, icon: "arrow.right") { finishStep.action() }
+                                .accessibilityIdentifier("lessonFinishNext")
+                        }
                     }
 
                     // 基礎問題 → 確認問題 の順に解いてもらう。どちらも5問ずつのパターンA/B/Cから選ぶ
@@ -227,10 +243,10 @@ struct LessonDetailView: View {
                     // 履修済みマークの手動トグル
                     completionButton
 
-                    // 次のレッスンへ（カリキュラム順）。どの画面から開いても動くよう宛先を直接渡す
+                    // 次のレッスンへ（カリキュラム順）。画面を積まずに、この画面の中身を入れ替える
                     if let next = nextLesson {
-                        NavigationLink {
-                            LessonDetailView(lesson: next)
+                        Button {
+                            goNextLesson(autoStart: false)
                         } label: {
                             HStack(spacing: Theme.Space.s) {
                                 VStack(alignment: .leading, spacing: 2) {
@@ -250,12 +266,31 @@ struct LessonDetailView: View {
                     }
                 }
                 .padding(Theme.Space.l)
+                .id("top")
+            }
+            .onChange(of: lesson.id) {
+                withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo("top", anchor: .top) }
+            }
             }
         }
         .navigationTitle("レッスン")
         .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(isPresented: $showCards) {
+            if let cards {
+                CardUnitView(lesson: lesson, cards: cards,
+                             unitIndex: resumeUnit(cards), mode: mode, finish: finishStep)
+            }
+        }
         .navigationDestination(item: $activeSet) { set in
             let questions = set.ids.compactMap { ContentRepository.shared.question(id: $0) }
+            let lessonId = lesson.id
+            if set.flow {
+                // 流れの基礎問題：解き終えたら履修済みにして、そのまま次のレッスンへ
+                QuizPlayerView(title: "\(set.kind == .basic ? "基礎問題" : "確認問題")\(set.letter)・\(lesson.title)",
+                               questions: questions, showLessonLink: false,
+                               nextStep: flowNextStep,
+                               onComplete: { store.markLessonCompleted(lessonId) })
+            } else {
             switch set.kind {
             case .basic:
                 QuizPlayerView(title: "基礎問題\(set.letter)・\(lesson.title)",
@@ -267,9 +302,10 @@ struct LessonDetailView: View {
                                onComplete: {
                                    let answered = store.answeredQuestionIds()
                                    if lesson.quizIds.allSatisfy(answered.contains) {
-                                       store.markLessonCompleted(lesson.id)
+                                       store.markLessonCompleted(lessonId)
                                    }
                                })
+            }
             }
         }
         .navigationDestination(isPresented: $showChallenge) {
@@ -282,6 +318,65 @@ struct LessonDetailView: View {
                            questions: drillQuestions,
                            showLessonLink: false)
         }
+    }
+
+    // MARK: 読む → 基礎問題 → 次のレッスン の流れ
+
+    /// 読み終えたあとに解く1セット：まだ解いていない基礎問題 → なければ確認問題。全部解いていれば nil
+    private var flowSet: PracticeSet? {
+        let answered = store.answeredQuestionIds()
+        for (kind, ids) in [(PracticeSet.Kind.basic, basicIds), (.confirm, lesson.quizIds)] {
+            for (i, chunk) in patterns(ids).enumerated() where !chunk.allSatisfy(answered.contains) {
+                return PracticeSet(kind: kind, index: i, ids: chunk, flow: true)
+            }
+        }
+        return nil
+    }
+
+    /// 読み終えたときの一番大きいボタン
+    private var finishStep: LessonFinishStep? {
+        if let set = flowSet {
+            let name = set.kind == .basic ? "基礎問題" : "確認問題"
+            let minutes = max(1, Int((Double(set.ids.count) * 40 / 60).rounded(.up)))
+            return LessonFinishStep(title: "\(name)へ（\(set.ids.count)問・約\(minutes)分）") {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { activeSet = set }
+            }
+        }
+        // 問題を全部解いてあるレッスンは、そのまま次へ
+        let id = lesson.id
+        if let next = nextLesson {
+            return LessonFinishStep(title: "次のレッスンへ：\(next.title)") {
+                store.markLessonCompleted(id)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { goNextLesson(autoStart: true) }
+            }
+        }
+        return LessonFinishStep(title: "このレッスンを終える") { store.markLessonCompleted(id) }
+    }
+
+    /// 流れの問題を解き終えたあとの一番大きいボタン
+    private var flowNextStep: QuizPlayerView.NextStep? {
+        guard let next = nextLesson else { return nil }
+        return QuizPlayerView.NextStep(title: "次のレッスンへ：\(next.title)") {
+            activeSet = nil
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { goNextLesson(autoStart: true) }
+        }
+    }
+
+    /// この画面の中身を次のレッスンに入れ替える。autoStart なら、カード教材をすぐ開く
+    private func goNextLesson(autoStart: Bool) {
+        guard let next = nextLesson else { return }
+        showLongText = false
+        lesson = next
+        let hasCards = ContentRepository.shared.cards[next.id].map { !$0.units.isEmpty } ?? false
+        if autoStart && hasCards && mode != .long {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { showCards = true }
+        }
+    }
+
+    /// カード教材の続きの区切り（全部読んだら最初から）
+    private func resumeUnit(_ cards: LessonCards) -> Int {
+        let done = min(CardProgress.doneUnits(lesson.id), cards.units.count)
+        return done > 0 && done < cards.units.count ? done : 0
     }
 
     /// カードのモードでも長文はいつでも読める（たたんだ状態で置く）
@@ -316,14 +411,14 @@ struct LessonDetailView: View {
 
                 if !basicIds.isEmpty {
                     VStack(alignment: .leading, spacing: Theme.Space.m) {
-                        stepLabel(1, "基礎問題", "レッスンを読んだら、まずここから。用語と役割を確認します。")
+                        stepLabel(1, "基礎問題", "レッスンを読んだら、まずここから。解き終えると履修済みになり、そのまま次のレッスンへ進めます。")
                         patternRow(.basic, ids: basicIds, answered: answered)
                     }
                 }
 
                 if !lesson.quizIds.isEmpty {
                     VStack(alignment: .leading, spacing: Theme.Space.m) {
-                        stepLabel(hasBoth ? 2 : 1, "確認問題", "本試験に近い形で、用語や手法の使い分けまで問います。全パターンを解くと履修済みになります。")
+                        stepLabel(hasBoth ? 2 : 1, "確認問題", hasBoth ? "本試験に近い形で、用語や手法の使い分けまで問います。力試しや復習に。" : "本試験に近い形で、用語や手法の使い分けまで問います。解き終えると履修済みになります。")
                         patternRow(.confirm, ids: lesson.quizIds, answered: answered)
                     }
                 }
@@ -337,7 +432,8 @@ struct LessonDetailView: View {
         let soft = kind == .basic ? Theme.orangeSoft : Theme.blueSoft
         return HStack(spacing: Theme.Space.s) {
             ForEach(Array(patterns(ids).enumerated()), id: \.offset) { index, chunk in
-                let set = PracticeSet(kind: kind, index: index, ids: chunk)
+                // 基礎問題は流れの問題として開く（解き終えたら「次のレッスンへ」が出る）
+                let set = PracticeSet(kind: kind, index: index, ids: chunk, flow: kind == .basic || basicIds.isEmpty)
                 let done = chunk.allSatisfy(answered.contains)
                 Button {
                     activeSet = set

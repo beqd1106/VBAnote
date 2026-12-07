@@ -24,7 +24,7 @@ struct NextAction: Equatable {
             let total = ContentRepository.shared.lessons.count
             return NextAction(kind: .lesson, eyebrow: "次のレッスン（\(store.completedLessonCount + 1)/\(total)本目）",
                               title: lesson.title,
-                              detail: "\(lesson.domain.shortTitle)・約\(lesson.estimatedMinutes)分 → 確認問題",
+                              detail: "\(lesson.domain.shortTitle)・約\(lesson.estimatedMinutes)分 → 基礎問題",
                               buttonTitle: "レッスンを読む", route: .lesson(lesson.id))
         }
         let due = store.dueReviewCount

@@ -89,10 +89,17 @@ struct LessonModeSwitch: View {
 
 // MARK: - レッスン画面に出す「区切り」の一覧
 
+/// レッスンを読み終えたあとの次の一歩（例：基礎問題へ）。最後の区切りの終わりで一番大きいボタンになる
+struct LessonFinishStep {
+    let title: String
+    let action: () -> Void
+}
+
 struct CardUnitsSection: View {
     let lesson: Lesson
     let cards: LessonCards
     let mode: LessonMode
+    var finish: LessonFinishStep? = nil
     /// 区切りから戻ったときに「終えた数」を読み直すための合図
     @State private var tick = 0
 
@@ -104,7 +111,7 @@ struct CardUnitsSection: View {
 
         VStack(alignment: .leading, spacing: Theme.Space.m) {
             NavigationLink {
-                CardUnitView(lesson: lesson, cards: cards, unitIndex: resume, mode: mode)
+                CardUnitView(lesson: lesson, cards: cards, unitIndex: resume, mode: mode, finish: finish)
             } label: {
                 HStack(spacing: Theme.Space.s) {
                     Image(systemName: mode == .card ? "rectangle.stack.fill" : "list.bullet.rectangle.fill")
@@ -136,7 +143,7 @@ struct CardUnitsSection: View {
                     .padding(.bottom, Theme.Space.s)
                     ForEach(Array(cards.units.enumerated()), id: \.offset) { i, unit in
                         NavigationLink {
-                            CardUnitView(lesson: lesson, cards: cards, unitIndex: i, mode: mode)
+                            CardUnitView(lesson: lesson, cards: cards, unitIndex: i, mode: mode, finish: finish)
                         } label: {
                             unitRow(i, unit, isDone: i < done)
                         }
@@ -189,6 +196,7 @@ struct CardUnitView: View {
     let lesson: Lesson
     let cards: LessonCards
     let mode: LessonMode
+    let finish: LessonFinishStep?
 
     @EnvironmentObject var store: StudyStore
     @Environment(\.dismiss) private var dismiss
@@ -202,10 +210,11 @@ struct CardUnitView: View {
     @State private var reader: LessonReaderItem?
     @State private var toast: String?
 
-    init(lesson: Lesson, cards: LessonCards, unitIndex: Int, mode: LessonMode) {
+    init(lesson: Lesson, cards: LessonCards, unitIndex: Int, mode: LessonMode, finish: LessonFinishStep? = nil) {
         self.lesson = lesson
         self.cards = cards
         self.mode = mode
+        self.finish = finish
         _unitIndex = State(initialValue: min(max(unitIndex, 0), max(cards.units.count - 1, 0)))
     }
 
@@ -510,8 +519,16 @@ struct CardUnitView: View {
                         PrimaryButton(title: "次の区切りへ：\(nextUnit.title)（約\(nextUnit.minutes)分）") { goUnit(unitIndex + 1) }
                             .accessibilityIdentifier("nextUnit")
                         SecondaryButton(title: "今日はここまで") { dismiss() }
+                    } else if let finish {
+                        // 読み終えたら、そのまま基礎問題へ（レッスン画面に戻って探さなくてよい）
+                        PrimaryButton(title: finish.title, icon: "arrow.right") {
+                            dismiss()
+                            finish.action()
+                        }
+                        .accessibilityIdentifier("lessonFinishNext")
+                        SecondaryButton(title: "今日はここまで") { dismiss() }
                     } else {
-                        PrimaryButton(title: "レッスンに戻って確認問題へ") { dismiss() }
+                        PrimaryButton(title: "レッスンに戻る") { dismiss() }
                     }
                 }
             }

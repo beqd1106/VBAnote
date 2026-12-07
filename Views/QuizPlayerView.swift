@@ -19,12 +19,21 @@ struct QuizPlayerView: View {
 
     /// 途中で閉じても続きから再開できるようにするか（レッスン完了処理のあるセッションは保存しない）
     private let resumable: Bool
+    /// レッスンの流れで開いたときの「次にやること」（例：次のレッスンへ）。終了画面の一番大きいボタンになる
+    private let nextStep: NextStep?
 
-    init(title: String, questions: [QuizQuestion], showLessonLink: Bool = true, onComplete: (() -> Void)? = nil) {
+    struct NextStep {
+        let title: String
+        let action: () -> Void
+    }
+
+    init(title: String, questions: [QuizQuestion], showLessonLink: Bool = true,
+         nextStep: NextStep? = nil, onComplete: (() -> Void)? = nil) {
         self.title = title
         _questions = State(initialValue: questions)
         self.onComplete = onComplete
         self.showLessonLink = showLessonLink
+        self.nextStep = nextStep
         self.resumable = onComplete == nil
     }
 
@@ -34,6 +43,7 @@ struct QuizPlayerView: View {
         _questions = State(initialValue: questions)
         self.onComplete = nil
         self.showLessonLink = true
+        self.nextStep = nil
         self.resumable = true
         _index = State(initialValue: min(session.index, max(0, questions.count - 1)))
         _selectedByIndex = State(initialValue: session.selectedByIndex)
@@ -595,7 +605,18 @@ struct QuizPlayerView: View {
                 }
 
                 VStack(spacing: Theme.Space.m) {
-                    if !missedQuestions.isEmpty {
+                    if let nextStep {
+                        // レッスンの流れ：止まらずに次へ。間違えた問題は復習リストに入っているので、やり直しは任意
+                        PrimaryButton(title: nextStep.title, icon: "arrow.right") { nextStep.action() }
+                            .accessibilityIdentifier("flowNext")
+                        if !missedQuestions.isEmpty {
+                            SecondaryButton(title: "間違えた\(missedQuestions.count)問をもう一度",
+                                            icon: "arrow.clockwise") { retryMissed() }
+                        }
+                        Button("今日はここまで") { dismiss() }
+                            .font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.inkSoft)
+                            .padding(.vertical, 6)
+                    } else if !missedQuestions.isEmpty {
                         PrimaryButton(title: "間違えた\(missedQuestions.count)問をもう一度",
                                       icon: "arrow.clockwise") { retryMissed() }
                         SecondaryButton(title: "今日はここまで", icon: "checkmark") { dismiss() }
