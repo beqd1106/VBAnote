@@ -63,6 +63,27 @@ struct StudyCalendarView: View {
         }
         .navigationTitle("学習カレンダー")
         .navigationBarTitleDisplayMode(.inline)
+        // 書き出しは画面の一番下にもあるが、見つけやすいよう右上にも置く
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Button {
+                        exportImage(month: month, records: records, monthRecords: monthRecords, streak: streak)
+                    } label: {
+                        Label("画像で書き出す（\(CalendarFormat.monthTitle(month))）", systemImage: "photo")
+                    }
+                    Button {
+                        exportCSV(records: records)
+                    } label: {
+                        Label("CSVで書き出す（全期間）", systemImage: "tablecells")
+                    }
+                } label: {
+                    Image(systemName: "square.and.arrow.up")
+                }
+                .accessibilityLabel("記録を書き出す")
+                .accessibilityIdentifier("calendarExport")
+            }
+        }
         .sheet(item: $shareItems) { items in
             ActivityView(items: items.items)
         }

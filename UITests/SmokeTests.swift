@@ -101,6 +101,17 @@ final class SmokeTests: XCTestCase {
         let rec = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '学習の記録'")).firstMatch
         tapWhenReady(rec, "学習の記録カード")
         expect(app.navigationBars["学習カレンダー"], "学習の記録カード→カレンダー")
+        // 右上の書き出しメニュー（画像・CSV）が出るか
+        let export = app.buttons["calendarExport"]
+        if export.waitForExistence(timeout: 5) {
+            export.tap()
+            expect(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'CSVで書き出す'")).firstMatch, "書き出しメニュー")
+            shot("05c2_export_menu")
+            app.swipeDown(); sleep(1)
+            if app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'CSVで書き出す'")).firstMatch.exists { app.tap() }
+        } else {
+            XCTFail("カレンダーに書き出しボタンがない")
+        }
         app.navigationBars.buttons.firstMatch.tap(); sleep(1)
 
         // ホーム：聞き流し
