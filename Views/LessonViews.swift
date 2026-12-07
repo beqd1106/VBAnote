@@ -217,7 +217,7 @@ struct LessonDetailView: View {
 
                     // 本文：カードのモードなら区切りの一覧＋長文（たたんで置く）、じっくりなら今までの長文
                     if let cards, mode != .long {
-                        CardUnitsSection(lesson: lesson, cards: cards, mode: mode, finish: finishStep)
+                        CardUnitsSection(lesson: lesson, cards: cards, mode: mode, finishStep: finishStep)
                             .id(lesson.id)
                         longTextToggle
                         if showLongText { LessonSectionsView(lesson: lesson) }
@@ -278,7 +278,7 @@ struct LessonDetailView: View {
         .navigationDestination(isPresented: $showCards) {
             if let cards {
                 CardUnitView(lesson: lesson, cards: cards,
-                             unitIndex: resumeUnit(cards), mode: mode, finish: finishStep)
+                             unitIndex: resumeUnit(cards), mode: mode, finishStep: finishStep)
             }
         }
         .navigationDestination(item: $activeSet) { set in
