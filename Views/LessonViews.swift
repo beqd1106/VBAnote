@@ -284,28 +284,29 @@ struct LessonDetailView: View {
         .navigationDestination(item: $activeSet) { set in
             let questions = set.ids.compactMap { ContentRepository.shared.question(id: $0) }
             let lessonId = lesson.id
-            if set.flow {
+            if set.kind == .confirm {
+                // 確認問題：解き終えたら「次のレッスン」か「別の確認問題」を選べる。
+                // 全パターン解き終えたら「次のレッスン」か「ランダム問題」。
+                // 流れで開いた（基礎問題の無いレッスン）か、全パターン解き終えたら履修済みにする
+                QuizPlayerView(title: "確認問題\(set.letter)・\(lesson.title)",
+                               questions: questions, showLessonLink: false,
+                               nextStep: flowNextStep,
+                               moreSteps: { confirmMoreSteps(after: set) },
+                               onComplete: {
+                                   let answered = store.answeredQuestionIds()
+                                   if set.flow || lesson.quizIds.allSatisfy(answered.contains) {
+                                       store.markLessonCompleted(lessonId)
+                                   }
+                               })
+            } else if set.flow {
                 // 流れの基礎問題：解き終えたら履修済みにして、そのまま次のレッスンへ
-                QuizPlayerView(title: "\(set.kind == .basic ? "基礎問題" : "確認問題")\(set.letter)・\(lesson.title)",
+                QuizPlayerView(title: "基礎問題\(set.letter)・\(lesson.title)",
                                questions: questions, showLessonLink: false,
                                nextStep: flowNextStep,
                                onComplete: { store.markLessonCompleted(lessonId) })
             } else {
-            switch set.kind {
-            case .basic:
                 QuizPlayerView(title: "基礎問題\(set.letter)・\(lesson.title)",
                                questions: questions, showLessonLink: false)
-            case .confirm:
-                // 確認問題のパターンをすべて解き終えたら履修済みにする
-                QuizPlayerView(title: "確認問題\(set.letter)・\(lesson.title)",
-                               questions: questions, showLessonLink: false,
-                               onComplete: {
-                                   let answered = store.answeredQuestionIds()
-                                   if lesson.quizIds.allSatisfy(answered.contains) {
-                                       store.markLessonCompleted(lessonId)
-                                   }
-                               })
-            }
             }
         }
         .navigationDestination(isPresented: $showChallenge) {
@@ -360,6 +361,25 @@ struct LessonDetailView: View {
             activeSet = nil
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { goNextLesson(autoStart: true) }
         }
+    }
+
+    /// 確認問題を解き終えたときの別の候補：まだ解いていない確認問題 → 全部解いたらランダム問題
+    private func confirmMoreSteps(after done: PracticeSet) -> [QuizPlayerView.NextStep] {
+        let answered = store.answeredQuestionIds()
+        for (i, chunk) in patterns(lesson.quizIds).enumerated()
+        where i != done.index && !chunk.allSatisfy(answered.contains) {
+            let next = PracticeSet(kind: .confirm, index: i, ids: chunk, flow: done.flow)
+            return [QuizPlayerView.NextStep(title: "別の確認問題\(next.letter)へ（\(chunk.count)問）") {
+                activeSet = nil
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { activeSet = next }
+            }]
+        }
+        guard !drillIds.isEmpty else { return [] }
+        let n = min(drillIds.count, drillSessionSize)
+        return [QuizPlayerView.NextStep(title: "ランダム問題へ（\(n)問）") {
+            activeSet = nil
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { startDrill() }
+        }]
     }
 
     /// この画面の中身を次のレッスンに入れ替える。autoStart なら、カード教材をすぐ開く

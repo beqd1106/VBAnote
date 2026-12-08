@@ -14,7 +14,9 @@
 - 「読んだらすぐ解ける」ことを守る：正解の選択肢の文字の ANS_COVER 以上が、
   それまでに読んだカードに出てくる問題だけを使う（計算問題などは自然に外れる）
 
+  python -I design/rebalance_quiz.py fe/l-te1   # 指定したレッスンだけ（作り直したときはこれ）
   python -I design/rebalance_quiz.py            # 全資格を直して cards_v1 に書き戻す
+  注意：同じカードに2回かけない（2回目でさらに問題が増える）。2026-12-08 に全資格へ1回かけ済み
   python -I design/rebalance_quiz.py --dry      # 数だけ見る
 """
 import json
@@ -96,7 +98,7 @@ def move_earlier(cards, read, Q):
     return out, moved
 
 
-def rebalance(exam, dry):
+def rebalance(exam, dry, only=None):
     ls = json.loads((RES / f"{exam}_lessons.json").read_text(encoding="utf-8"))
     qs = json.loads((RES / f"{exam}_questions.json").read_text(encoding="utf-8"))
     qs = qs if isinstance(qs, list) else qs["questions"]
@@ -104,6 +106,8 @@ def rebalance(exam, dry):
     added = 0
     for l in ls:
         p = CARDS / exam / f"{l['id']}.json"
+        if only is not None and l["id"] not in only:
+            continue
         if not p.exists():
             continue
         raw = p.read_text(encoding="utf-8")
@@ -163,10 +167,17 @@ def rebalance(exam, dry):
 
 if __name__ == "__main__":
     dry = "--dry" in sys.argv
+    targets = [a for a in sys.argv[1:] if "/" in a]
     total = 0
     for d in sorted(CARDS.iterdir()):
+        if targets:
+            only = {t.split("/")[1] for t in targets if t.split("/")[0] == d.name}
+            if not only:
+                continue
+        else:
+            only = None
         if d.is_dir():
-            n = rebalance(d.name, dry)
+            n = rebalance(d.name, dry, only)
             total += n
             print(d.name, "はさんだ問題", n)
     print("合計 はさんだ", total, "前へ動かした", MOVED[0], "(dry)" if dry else "")

@@ -21,6 +21,8 @@ struct QuizPlayerView: View {
     private let resumable: Bool
     /// レッスンの流れで開いたときの「次にやること」（例：次のレッスンへ）。終了画面の一番大きいボタンになる
     private let nextStep: NextStep?
+    /// 終了画面で「次にやること」の別の候補（例：別の確認問題・ランダム問題）。解き終えた時点の状態で作る
+    private let moreSteps: (() -> [NextStep])?
 
     struct NextStep {
         let title: String
@@ -28,8 +30,10 @@ struct QuizPlayerView: View {
     }
 
     init(title: String, questions: [QuizQuestion], showLessonLink: Bool = true,
-         nextStep: NextStep? = nil, onComplete: (() -> Void)? = nil) {
+         nextStep: NextStep? = nil, moreSteps: (() -> [NextStep])? = nil,
+         onComplete: (() -> Void)? = nil) {
         self.title = title
+        self.moreSteps = moreSteps
         _questions = State(initialValue: questions)
         self.onComplete = onComplete
         self.showLessonLink = showLessonLink
@@ -44,6 +48,7 @@ struct QuizPlayerView: View {
         self.onComplete = nil
         self.showLessonLink = true
         self.nextStep = nil
+        self.moreSteps = nil
         self.resumable = true
         _index = State(initialValue: min(session.index, max(0, questions.count - 1)))
         _selectedByIndex = State(initialValue: session.selectedByIndex)
@@ -605,10 +610,23 @@ struct QuizPlayerView: View {
                 }
 
                 VStack(spacing: Theme.Space.m) {
-                    if let nextStep {
-                        // レッスンの流れ：止まらずに次へ。間違えた問題は復習リストに入っているので、やり直しは任意
-                        PrimaryButton(title: nextStep.title, icon: "arrow.right") { nextStep.action() }
-                            .accessibilityIdentifier("flowNext")
+                    let extras = moreSteps?() ?? []
+                    if nextStep != nil || !extras.isEmpty {
+                        // 次のレッスン（一番大きいボタン）と、別の候補（別の確認問題・ランダム問題）から選べる
+                        if nextStep != nil { overallProgress }
+                        if let nextStep {
+                            PrimaryButton(title: nextStep.title, icon: "arrow.right") { nextStep.action() }
+                                .accessibilityIdentifier("flowNext")
+                        }
+                        ForEach(extras.indices, id: \.self) { i in
+                            if nextStep == nil && i == 0 {
+                                PrimaryButton(title: extras[i].title, icon: "arrow.right") { extras[i].action() }
+                                    .accessibilityIdentifier("flowMore\(i)")
+                            } else {
+                                SecondaryButton(title: extras[i].title, icon: "list.bullet") { extras[i].action() }
+                                    .accessibilityIdentifier("flowMore\(i)")
+                            }
+                        }
                         if !missedQuestions.isEmpty {
                             SecondaryButton(title: "間違えた\(missedQuestions.count)問をもう一度",
                                             icon: "arrow.clockwise") { retryMissed() }
@@ -706,6 +724,27 @@ struct QuizPlayerView: View {
         resultByIndex[index] = correct
         // 採点・履歴記録は各問1回だけ
         store.recordAnswer(question: current, correct: correct, usedHint: usedHint)
+    }
+
+    /// 次のレッスンへ進むか選ぶところに出す、この資格全体の進み具合（達成感のため）
+    private var overallProgress: some View {
+        let total = max(1, ContentRepository.shared.lessons.count)
+        let done = min(store.completedLessonCount, total)
+        let pct = Int((Double(done) / Double(total) * 100).rounded(.down))
+        return VStack(alignment: .leading, spacing: Theme.Space.s) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("全体の進み具合").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.inkSoft)
+                Spacer()
+                Text("\(pct)%").font(.system(size: 22, weight: .bold)).foregroundStyle(Theme.green).monospacedDigit()
+            }
+            ProgressBar(value: Double(done) / Double(total), color: Theme.green, height: 8)
+            Text(done >= total ? "全\(total)レッスンを履修しました" : "レッスン \(done)/\(total)本・あと\(total - done)本")
+                .font(.system(size: 12, weight: .medium)).foregroundStyle(Theme.inkSoft).monospacedDigit()
+        }
+        .padding(Theme.Space.m)
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Theme.green.opacity(0.08)))
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("overallProgress")
     }
 
     private func goPrevious() {
