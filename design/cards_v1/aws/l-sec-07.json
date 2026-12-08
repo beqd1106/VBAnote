@@ -53,9 +53,11 @@
         {"t":"point","head":"WAFは不正入力を遮断","body":"AWS WAFはルールに基づき、SQLインジェクションやクロスサイトスクリプティングなどの悪意あるWebリクエストを遮断します。CloudFrontやALBと組み合わせます。"},
         {"t":"point","head":"防御する層の違い","body":"ネットワーク・トランスポート層のDDoSにはShield、アプリケーション層の不正リクエストにはWAFを使います。IAMは権限管理です。"},
         {"t":"point","head":"Web ACL","body":"Web ACLはWAFの許可・ブロック条件をまとめたルール集合です。CloudFrontやALBに関連付けて使い、マネージドルールも利用できます。"},
+        {"t":"quiz","q":"q4-sec-11"},
         {"t":"point","head":"似たルールとの違い","body":"セキュリティグループはVPCの通信制御、ライフサイクルルールはS3のデータ移動や保存期間の管理です。リードレプリカはRDSの読み取り用複製です。"},
         {"t":"point","head":"VPCの防御","body":"AWS Network Firewallは、VPC向けにステートフルな検査やフィルタリングを行うマネージドなファイアウォールです。"},
         {"t":"point","head":"複数アカウントの管理","body":"AWS Firewall Managerは、Organizations配下の複数アカウント・リソースに、WAFやセキュリティグループのルールを一元的に適用・管理します。"},
+        {"t":"quiz","q":"q11-sec-02"},
         {"t":"point","head":"検知後の原因調査","body":"Amazon Detectiveは、検知された脅威の原因や影響範囲の分析・調査を支援します。GuardDutyが脅威を検知し、Detectiveが調査します。"},
         {"t":"point","head":"検出結果を集約","body":"AWS Security Hubは、GuardDutyやInspector、Macieなどの検出結果を集約し、標準化して可視化・優先度付けします。自社やサードパーティの結果も扱えます。"},
         {"t":"point","head":"侵害に気づいたら","body":"AWSアカウントの侵害が疑われる場合、侵害されたアクセスキーなどの認証情報を直ちに無効化・ローテーションし、必要に応じてAWSサポートに連絡します。"}

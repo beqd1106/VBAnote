@@ -69,9 +69,11 @@
         {"t":"point","head":"上限と費用は別","body":"上限への接近はTrusted Advisorの上限の観点です。費用の増加はCost ExplorerやBudgetsで見ます。過大なインスタンスの判定はCompute Optimizerが得意です。"},
         {"t":"point","head":"信頼性の点検","body":"信頼性（耐障害性）の観点では障害への備えを点検します。Trusted Advisorは複数の観点をまとめて扱います。"},
         {"t":"point","head":"名前も確認","body":"サービス名はTrusted Advisorです。Security Advisorという名前のサービスではありません。"},
+        {"t":"quiz","q":"qd-bil04-e10"},
         {"t":"point","head":"一括請求","body":"AWS Organizationsの一括請求は、複数アカウントの請求を一つにまとめます。使用量も合算するため、使うほど単価が下がるボリュームディスカウントを受けやすくなります。"},
         {"t":"point","head":"割引と権限の管理","body":"一括請求にはリザーブドインスタンスやSavings Plansの共有という利点もあります。OrganizationsのSCPは、権限の越えてはいけない範囲を定めるガードレールです。"},
         {"t":"point","head":"請求以外の機能","body":"一括請求はセキュリティ侵害や障害を自動で防がず、性能向上やサーバーの自動追加もしません。アカウントごとの個別精算では合算割引や一元管理の利点を得られません。"},
+        {"t":"quiz","q":"qd-bil04-e6"},
         {"t":"point","head":"統制の方法","body":"複数部門の請求一元化・割引・権限統制にはOrganizationsの一括請求とSCPを使います。ルートユーザーの共有や各アカウントの手作業による個別運用では統制が困難です。"},
         {"t":"point","head":"転送費用の条件","body":"同じAZ内などAWS内部の転送は、インターネット送信より安いか無料の場合があります。ただし常に無料ではなく、リージョン間の転送は課金される場合があります。詳細は最新料金を確認します。"}
       ]
@@ -85,6 +87,7 @@
         {"t":"point","head":"履歴と監査","body":"CloudTrailは誰がいつ何を操作したかを記録します。Configは設定の評価や変更履歴の記録、Artifactは監査資料の入手に使います。"},
         {"t":"point","head":"安全を守るサービス","body":"MacieはS3の機微データ検出、Inspectorは脆弱性診断、GuardDutyは脅威検知、WAFはWeb攻撃の遮断を行います。ShieldはDDoS攻撃から保護します。"},
         {"t":"point","head":"鍵と証明書","body":"KMSは暗号鍵の作成と管理、ACMはTLS証明書の発行と自動更新を行います。IAMは権限を管理します。"},
+        {"t":"quiz","q":"qd-bil04-6"},
         {"t":"point","head":"配信などの役割","body":"SNSは通知配信、CloudFrontはコンテンツ配信、Route 53はDNS、SQSはキューを担います。Pollyは音声合成、Rekognitionは画像・動画の分析を行います。"},
         {"t":"point","head":"監視・保存・実行","body":"CloudWatchは監視、S3はストレージ、Lambdaはコード実行、EC2は仮想サーバーの提供を担います。いずれも複数アカウントの請求をまとめる役割ではありません。"},
         {"t":"point","head":"続ける習慣","body":"未使用資源を止め、適正サイズを見直し、Budgetsで予算アラートを設定します。Cost ExplorerやTrusted Advisorなども使い、監視と最適化を続けます。"}

@@ -109,7 +109,8 @@ def check(target):
                 qid = k.get("q")
                 if first_quiz_at is None:
                     first_quiz_at = ci
-                if qid not in basic:
+                # ランダム問題(drill)は、説明が長く続く所に「読んだらすぐ解く」ためにはさんでよい（rebalance_quiz.py）
+                if qid not in basic and qid not in (l.get("drillQuizIds") or []):
                     errs.append(f"{qid} ははさめる問題でない（使えるのは {basic}）")
                 if qid in seen:
                     errs.append(f"{qid} が重複")

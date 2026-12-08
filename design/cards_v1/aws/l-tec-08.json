@@ -8,14 +8,14 @@
         {"t":"point","head":"CDNとは","body":"CDNはContent Delivery Networkの略で、コンテンツ配信ネットワークのことです。世界中の拠点から利用者の近くに配信し、表示を速くします。"},
         {"t":"quiz","q":"b-tec-08-08"},
         {"t":"point","head":"CloudFront","body":"Amazon CloudFrontはCDNを提供するAWSサービスです。世界中のエッジロケーションからコンテンツを届けます。"},
+        {"t":"quiz","q":"b-tec-08-02"},
         {"t":"point","head":"配信と通信の違い","body":"Route 53はドメイン名を解決するDNSです。Direct Connectは専用線接続、Global AcceleratorはAWSの高速網を使う通信の高速化です。"},
         {"t":"quiz","q":"b-tec-08-01"},
         {"t":"point","head":"エッジロケーション","body":"エッジロケーションは、利用者の近くに配信データを一時保存して届ける拠点です。配信データのコピーをキャッシュと呼びます。"},
+        {"t":"quiz","q":"b-tec-08-15"},
         {"t":"point","head":"拠点の言葉の違い","body":"リージョンはAWSの独立した地域、アベイラビリティーゾーンはその中の独立した施設群です。データセンターは一般的な設備の総称です。"},
-        {"t":"quiz","q":"b-tec-08-02"},
         {"t":"point","head":"キャッシュと保管","body":"エッジに置くのは配信データのコピーです。DBバックアップはRDSの自動バックアップやAWS Backup、起動イメージはAMIで管理します。"},
-        {"t":"point","head":"認証情報","body":"Cognitoはアプリ認証、IAMは権限管理に使います。認証情報を扱うサービスであり、配信データのキャッシュとは別です。"},
-        {"t":"quiz","q":"b-tec-08-15"}
+        {"t":"point","head":"認証情報","body":"Cognitoはアプリ認証、IAMは権限管理に使います。認証情報を扱うサービスであり、配信データのキャッシュとは別です。"}
       ]
     },
     {
@@ -30,6 +30,7 @@
         {"t":"quiz","q":"b-tec-08-11"},
         {"t":"point","head":"キャッシュの効果","body":"近くのエッジから返すため低遅延になります。同じリクエストにオリジンへ問い合わせず応答でき、元のサーバーへの負荷も減ります。"},
         {"t":"point","head":"配信以外の役割","body":"CloudFrontは通信料金の無料化、データの自動暗号化、オリジンのCPU増強を行う機能ではありません。"},
+        {"t":"quiz","q":"qd-tec08-e9"},
         {"t":"point","head":"配信方法の選択","body":"1台のEC2からの世界配信は遅延と負荷が問題です。アーカイブ用のS3 Glacierは即時配信に向かず、Route 53だけでは配信できません。"},
         {"t":"point","head":"Web構成の役割","body":"Route 53は名前解決、CloudFrontは配信高速化、EC2 Auto Scalingは台数の自動調整を担います。S3単体はCDNによる世界規模の低遅延配信とは異なります。"}
       ]
@@ -59,10 +60,10 @@
       "goal": "高速化と接続集約の役割を区別できる",
       "cards": [
         {"t":"point","head":"広域通信の高速化","body":"AWS Global Acceleratorは、遠距離の利用者の通信を近くの入口からAWSのグローバルネットワークに載せ、安定・高速化します。"},
+        {"t":"quiz","q":"b-tec-08-14"},
         {"t":"point","head":"通信経路と配信","body":"Global Acceleratorは通信経路を改善し、CloudFrontはキャッシュを配信します。Elastic Load Balancingは複数のサーバーへ通信を振り分けます。"},
         {"t":"quiz","q":"b-tec-08-06"},
         {"t":"point","head":"利用するネットワーク","body":"Global Acceleratorが使うのはAWSの高速なグローバルネットワークです。混雑しやすいプロバイダーの共通回線や、社内・他社クラウドの専用網ではありません。"},
-        {"t":"quiz","q":"b-tec-08-14"},
         {"t":"point","head":"接続をハブに集約","body":"AWS Transit Gatewayは、多数のVPCやオンプレミス拠点を1つの接続点にまとめます。VPCは仮想ネットワークです。"},
         {"t":"quiz","q":"b-tec-08-07"},
         {"t":"point","head":"高速化の対象","body":"Global Acceleratorが改善するのは遠距離通信の安定性と速度です。保存データの暗号化、DBの集計、請求書の管理が目的ではありません。"}
@@ -78,12 +79,15 @@
         {"t":"point","head":"仮想デスクトップ","body":"Amazon WorkSpacesはクラウド上の仮想デスクトップを提供します。在宅勤務者などが安全に業務環境へアクセスできます。"},
         {"t":"point","head":"イベントをきっかけに","body":"Amazon EventBridgeはイベントをルールで振り分け、Lambdaなどの処理を自動起動するイベントバスです。Lambdaはサーバーレス実行を担います。"},
         {"t":"point","head":"分析前のデータ整形","body":"AWS Glueはデータの抽出・変換・ロードをサーバーレスで実行し、データカタログも管理します。"},
+        {"t":"quiz","q":"qd-tec08-e7"},
         {"t":"point","head":"将来の需要予測","body":"Amazon Forecastは過去の売上や需要などの時系列データから、将来の需要・在庫・売上を予測する機械学習サービスです。"},
         {"t":"point","head":"DynamoDBの高速化","body":"DynamoDB Accelerator（DAX）はDynamoDB専用のメモリ上のキャッシュです。読み取りをマイクロ秒級に高速化します。"},
         {"t":"point","head":"高速化の対象に注意","body":"S3 Transfer AccelerationはS3のアップロード高速化、CloudFrontはCDNです。どちらもDynamoDB用キャッシュではありません。"},
+        {"t":"quiz","q":"qd-tec08-e16"},
         {"t":"point","head":"DynamoDBの用途","body":"DynamoDBはミリ秒応答、サーバーレス、自動スケールに対応するNoSQLです。キー検索中心のアプリに適します。"},
         {"t":"point","head":"保存先の違い","body":"S3はストレージ、RDSはリレーショナルDB、Redshiftは分析用データウェアハウスです。S3 Glacierはアーカイブ用です。"},
         {"t":"point","head":"ほかのサービス","body":"EC2は仮想サーバー、EBSはEC2用の仮想ディスク、SQSはメッセージをためるキューです。KMSは暗号鍵を作成・管理します。"},
+        {"t":"quiz","q":"qd-tec08-e3"},
         {"t":"point","head":"用途で名前を区別","body":"Pollyは音声合成、Rekognitionは画像認識、Budgetsは予算超過の通知を担います。CloudTrailはAWS上の操作履歴を記録します。"}
       ]
     }

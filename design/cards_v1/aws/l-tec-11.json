@@ -68,15 +68,19 @@
         {"t": "point", "head": "Storage Gateway", "body": "AWS Storage Gatewayは、自社設備とAWSストレージを橋渡しします。アプリからローカルのように使いながら、裏側のS3などに保存できます。"},
         {"t": "point", "head": "Outposts", "body": "AWS Outpostsは、AWSのハードウェアやサービスを自社データセンターに設置して動かします。低遅延やデータ所在の要件に応える構成です。"},
         {"t": "point", "head": "DataSync", "body": "AWS DataSyncは、自社設備とS3やEFSなどのAWSストレージの間でデータを高速かつ自動的に転送・同期します。大量データの移行や定期同期に使います。"},
+        {"t": "quiz", "q": "qd-tec11-e3"},
         {"t": "point", "head": "3つの使い分け", "body": "ストレージをローカル感覚で使う橋渡しはStorage Gateway、AWSの設備を自社に置くのはOutposts、データの高速転送と同期はDataSyncです。"},
         {"t": "point", "head": "MGNでサーバー移行", "body": "AWS Application Migration Service（MGN）は、物理・仮想サーバーをブロック単位で継続複製し、停止時間を最小限にしてAWSへ移行します。サーバー丸ごとのリホストに使います。"},
         {"t": "point", "head": "移行の進捗管理", "body": "AWS Migration Hubは、複数の移行ツールの状況を一か所で可視化し、移行プロジェクトの進捗を一元管理します。"},
+        {"t": "quiz", "q": "qd-tec11-6"},
         {"t": "point", "head": "DRSで災害復旧", "body": "AWS Elastic Disaster Recovery（DRS）は、自社設備や他クラウドのサーバーを継続複製します。災害時にAWS上で素早く起動して復旧する、低コストのサービスです。"},
         {"t": "point", "head": "移行と復旧の違い", "body": "MGNはサーバーをAWSへ移行するために使います。DRSは災害に備え、障害時にAWS上で復旧するために使います。Migration Hubは移行の進捗を管理します。"},
         {"t": "point", "head": "保存と計算", "body": "EBSはEC2用の仮想ディスク、S3はオブジェクトストレージです。EC2は仮想サーバー、RDSはデータベースです。これらは通知やAPIの窓口ではありません。"},
+        {"t": "quiz", "q": "qd-tec11-e14"},
         {"t": "point", "head": "ネットワークと権限", "body": "IAMは権限管理、VPCは仮想ネットワーク、Route 53はDNS、ELBは負荷分散です。これらはメッセージをためるキューではありません。"},
         {"t": "point", "head": "保護と配信", "body": "KMSは暗号鍵の生成・管理、ShieldはDDoS攻撃の防御、Macieは機密データの検出を担います。CloudFrontは世界の拠点からコンテンツを配信するCDNです。"},
         {"t": "point", "head": "管理と分析", "body": "Budgetsは予算を設定して超過を通知し、Artifactはコンプライアンス文書を提供します。Cognitoはアプリの認証、Redshiftは分析用データウェアハウスです。"},
+        {"t": "quiz", "q": "qd-tec11-e10"},
         {"t": "point", "head": "S3の分析", "body": "Amazon AthenaはS3上のデータをSQLで分析するサービスです。データを高速転送・同期するDataSyncとは役割が異なります。"}
       ]
     }

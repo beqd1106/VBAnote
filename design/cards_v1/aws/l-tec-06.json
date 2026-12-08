@@ -70,6 +70,7 @@
         {"t":"quiz","q":"b-tec-06-15"},
         {"t":"point","head":"読み取りを高速化","body":"ElastiCacheはよく使うデータをDBの手前に置き、問い合わせを減らします。読み取りが集中してDBが遅いとき、負荷を下げて応答を速くできます。"},
         {"t":"point","head":"保存場所の違い","body":"ElastiCacheの一時記憶はメモリ上です。RDSなどのDBはディスクに保存し、S3はオブジェクトを保存するストレージです。"},
+        {"t":"quiz","q":"qd-tec06-e2"},
         {"t":"point","head":"MemoryDB","body":"Amazon MemoryDBはRedis互換で耐久性も備えたインメモリDBです。マイクロ秒級の超高速な読み書きに使います。"},
         {"t":"point","head":"似た対策との違い","body":"Glacierはアーカイブ、Athenaは分析用です。VPCをサブネットに分けることも、読み取り負荷を下げるキャッシュの代わりにはなりません。"}
       ]
@@ -106,9 +107,11 @@
         {"t":"point","head":"データを移行する","body":"AWS DMSは、稼働中のDBを止めずに、または最小限の停止時間でAWSへ移行します。同種・異種DB間に対応し、SCTと併用されることもあります。"},
         {"t":"point","head":"検索とバッチ処理","body":"Kendraは機械学習を活用し、社内文書などを自然言語で検索します。AWS Batchは計算資源を自動確保し、大量のバッチジョブを実行します。"},
         {"t":"point","head":"ログを検索・分析","body":"Amazon OpenSearch Serviceは、ログやテキストの全文検索・分析と、ダッシュボードでの可視化に使うマネージドサービスです。"},
+        {"t":"quiz","q":"q9-tech-07"},
         {"t":"point","head":"周辺サービス①","body":"・SQS：メッセージキュー\n・Budgets：予算アラート\n・EBS：EC2用のブロックストレージ\n・Route 53：DNSと名前解決"},
         {"t":"point","head":"周辺サービス②","body":"・CloudWatch：監視とログ収集\n・Athena：S3への分析クエリ\n・Kinesis：リアルタイムデータ処理\n・Macie：機密データの検出"},
         {"t":"point","head":"周辺サービス③","body":"・Cognito：アプリ認証\n・KMS：暗号鍵の管理\n・Artifact：コンプライアンス文書\n・IAM：権限管理"},
+        {"t":"quiz","q":"qd-tec06-4"},
         {"t":"point","head":"周辺サービス④","body":"・WAF：Webアプリ防御\n・CloudFront：コンテンツ配信\n・SNS：通知\n・Lambda：コード実行"},
         {"t":"point","head":"VPCとS3","body":"VPCは仮想ネットワークを構築するサービスです。S3はファイルなどのオブジェクト保存に使い、S3 Glacierはアーカイブに使います。"}
       ]

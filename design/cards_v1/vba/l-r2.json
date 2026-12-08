@@ -66,10 +66,10 @@
       "goal": "Endの移動方向と空白の手前での動きを知る",
       "cards": [
         {"t":"point","head":"Endとキー操作","body":"EndはCtrlと矢印キーを使った移動と同じ動きをするプロパティです。定数で方向を指定します。"},
+        {"t":"quiz","q":"b-r2-12"},
         {"t":"point","head":"方向の定数","body":"・xlUp：上、Ctrl+↑\n・xlDown：下、Ctrl+↓\n・xlToRight：右、Ctrl+→\n・xlToLeft：左"},
         {"t":"quiz","q":"b-r2-10"},
         {"t":"point","head":"連続データの端","body":"データのあるセルから下や右へEndで進むと、連続したデータの端で止まります。途中に空白があれば、その空白の手前です。","ex":"A1:A5とA7:A9に値がありA6が空なら、A1からxlDownでA5に止まります。"},
-        {"t":"quiz","q":"b-r2-12"},
         {"t":"point","head":"右方向の例","body":"End(xlToRight)は必ずシートの最終列まで進むわけではありません。Ctrl+HomeはA1に戻る操作で、Endとは対応しません。","ex":"A1:D1に値がありE1が空なら、A1からxlToRightでD1に止まります。"}
       ]
     },
@@ -82,6 +82,7 @@
         {"t":"quiz","q":"b-r2-11"},
         {"t":"point","head":"最終列との違い","body":"この式は最初の空白行やシート全体の使用行数を求めるものではありません。最終列は右端から左へ探します。","ex":"Cells(1, Columns.Count).End(xlToLeft).Column"},
         {"t":"point","head":"上から探す場合","body":"A1からのxlDownやCurrentRegionは空白行で区切られ、最終行に届かないことがあります。A1から右へ進んでも行番号は1のままです。"},
+        {"t":"quiz","q":"d-r2-06"},
         {"t":"point","head":"次の行へ追加","body":"最下行からEnd(xlUp)で最終セルを探し、Offset(1, 0)で1行下に移動して入力します。","ex":"Cells(Rows.Count, 1).End(xlUp).Offset(1, 0).Value = \"新\""},
         {"t":"point","head":"追加時の注意","body":"Offsetを省くと最終セルを上書きします。A1から上へ探すとA1のままで、1行下はA2です。最下行からxlDownでは追加位置を求められません。"}
       ]

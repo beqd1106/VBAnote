@@ -61,9 +61,10 @@
       "cards": [
         {"t":"point","head":"Glueで整える","body":"AWS Glueは、分析前にデータを抽出・変換・統合するETLを行い、分析しやすい形に整えます。"},
         {"t":"quiz","q":"b-tec-12-04"},
+        {"t":"quiz","q":"b-tec-12-09"},
         {"t":"point","head":"ETLの中身","body":"ETLは、データを取り出し（抽出）、使いやすい形に変え（変換）、まとめる（統合）処理です。異なる形式のデータを分析基盤へ渡します。"},
         {"t":"point","head":"整えるから見せるへ","body":"Glueで整えた後、QuickSightで見せます。QuickSightはETLを行わず、Glueは可視化を担当しません。"},
-        {"t":"quiz","q":"b-tec-12-09"},
+        {"t":"quiz","q":"qd-tec12-e5"},
         {"t":"point","head":"分析の工程と担当","body":"・集める：Kinesis\n・ためる：S3\n・整える：Glue\n・調べる：Athena、Redshift、EMR"},
         {"t":"point","head":"最後は見せる","body":"分析結果を見せる役はQuickSightです。Kinesisはリアルタイム取込、AthenaはS3のSQL分析を担います。"}
       ]
@@ -84,11 +85,12 @@
       "goal": "分析以外のDBやストレージの用途を区別できる",
       "cards": [
         {"t":"point","head":"複数地域のDB","body":"Amazon Aurora Global Databaseは、複数リージョンへ低遅延で複製するリレーショナルDBです。地理的な災害対策と各地での高速な読み取りに使います。"},
+        {"t":"quiz","q":"b-tec-12-14"},
         {"t":"point","head":"容量が変動するDB","body":"Amazon Aurora Serverlessは、需要に応じて容量を自動増減し、使った分だけ課金します。使用量が読みにくい変動的・断続的な用途に向きます。"},
         {"t":"point","head":"固定容量との違い","body":"容量固定のインスタンス構成では、容量を手動で決めます。Aurora Serverlessのように需要に応じて自動増減しません。"},
+        {"t":"quiz","q":"qd-tec12-e15"},
         {"t":"point","head":"DBとキャッシュ","body":"DynamoDBはキーと値で扱う高速なNoSQLです。RDSは業務処理向けのリレーショナルDB、ElastiCacheはDBを高速化するインメモリキャッシュです。"},
-        {"t":"point","head":"保存先の違い","body":"EBSはEC2に接続する仮想ディスクです。S3 Glacierは長期アーカイブ向けで、リアルタイム処理には使いません。"},
-        {"t":"quiz","q":"b-tec-12-14"}
+        {"t":"point","head":"保存先の違い","body":"EBSはEC2に接続する仮想ディスクです。S3 Glacierは長期アーカイブ向けで、リアルタイム処理には使いません。"}
       ]
     },
     {
@@ -96,14 +98,16 @@
       "goal": "分析以外の選択肢を役割から見分けられる",
       "cards": [
         {"t":"point","head":"ライセンス管理","body":"AWS License Managerは、ソフトウェアライセンスの割り当て、利用状況の追跡、上限管理を行い、違反やコスト超過を防ぎます。"},
+        {"t":"quiz","q":"b-tec-12-12"},
         {"t":"point","head":"認証と通知","body":"Amazon Cognitoはアプリ利用者の認証を行います。SNSはメッセージの発行と一斉通知、SQSはメッセージキューです。"},
         {"t":"point","head":"攻撃への防御","body":"AWS WAFはWebアプリへの攻撃を防ぎ、AWS ShieldはDDoS攻撃を防ぎます。"},
         {"t":"point","head":"鍵と権限","body":"AWS KMSは暗号鍵を管理し、AWS IAMはアクセス権限を管理します。"},
+        {"t":"quiz","q":"qd-tec12-e14"},
         {"t":"point","head":"費用と監査資料","body":"AWS Budgetsは予算アラートなどのコスト管理、AWS Artifactは監査資料の入手に使います。"},
         {"t":"point","head":"配信と名前解決","body":"Amazon CloudFrontはコンテンツ配信（CDN）、Amazon Route 53はDNSのサービスです。エッジロケーションは利用者の近くから配信する拠点です。"},
         {"t":"point","head":"その他の役割","body":"Amazon Rekognitionは画像認識、EC2は仮想サーバーです。Auto Scalingはサーバー台数を増減します。"},
-        {"t":"point","head":"運用と接続","body":"Systems ManagerはOSの更新配布などのパッチ管理に使います。VPNは暗号化トンネルによる接続です。リードレプリカはDBの読み取りを分散する複製です。"},
-        {"t":"quiz","q":"b-tec-12-12"}
+        {"t":"quiz","q":"qd-tec12-e13"},
+        {"t":"point","head":"運用と接続","body":"Systems ManagerはOSの更新配布などのパッチ管理に使います。VPNは暗号化トンネルによる接続です。リードレプリカはDBの読み取りを分散する複製です。"}
       ]
     }
   ]

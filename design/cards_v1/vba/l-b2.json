@@ -39,6 +39,7 @@
         {"t":"quiz","q":"b-b2-14"},
         {"t":"point","head":"追加の引数","body":"BeforeとAfterは一方だけ指定します。両方同時なら実行時エラーで追加されません。AddのCount引数は追加枚数で、ブック内の枚数を返すWorksheets.Countとは別です。"},
         {"t":"point","head":"追加後の並び","body":"追加のたびに番号は変わります。位置を追うときは、1回ごとに並びを書き換えます。","ex":"Sheet1、Sheet2、Sheet3に1番の後、次に1番の前へ追加すると、B、Sheet1、A、Sheet2、Sheet3です。"},
+        {"t":"quiz","q":"d-b2-07"},
         {"t":"point","head":"追加したシート","body":"Addの戻り値は追加されたWorksheetオブジェクトです。名前の文字列、位置の整数、成功を表すBoolean値ではありません。"},
         {"t":"point","head":"戻り値の受け取り","body":"戻り値を変数に受け取るときはSetを使い、引数を括弧で囲みます。名前付き引数は:=で結びます。受け取った後はws.Nameなどを使えます。","ex":"Set ws = Worksheets.Add(After:=Worksheets(1))"}
       ]
@@ -53,6 +54,7 @@
         {"t":"quiz","q":"b-b2-05"},
         {"t":"point","head":"削除後に戻す","body":"削除後はDisplayAlertsをTrueに戻します。戻さないと後続の警告も出ません。削除は元に戻せないので、実行前にシート名を確認します。"},
         {"t":"point","head":"設定値の違い","body":"DisplayAlertsにはブール値のFalseを使います。Trueは確認を表示します。vbNoはMsgBoxのボタンを表し、Nullはデータがないことを表す値です。"},
+        {"t":"quiz","q":"d-b2-02"},
         {"t":"point","head":"ほかの設定","body":"・ScreenUpdating：画面の再描画\n・EnableEvents：イベントの実行\n・Calculation：再計算の方法\nいずれも削除確認を抑止する設定ではありません。"},
         {"t":"point","head":"最後の1枚","body":"ブックには少なくとも1枚のシートが必要です。最後の1枚のDeleteはDisplayAlertsがFalseでもエラーになり、削除されません。"}
       ]
@@ -62,14 +64,15 @@
       "goal": "複製と移動、行き先の指定を区別する",
       "cards": [
         {"t":"point","head":"CopyとMove","body":"Copyは複製を作り、元を残します。Moveは位置を変え、元の位置には残りません。空のシートも残らず、シートは1枚のままです。"},
+        {"t":"quiz","q":"b-b2-15"},
         {"t":"point","head":"動くシート","body":"メソッドを呼び出した側が複製・移動の対象です。BeforeやAfterで指定したシートは位置の基準で、動きません。","ex":"Sheet1をMove After:=Sheet3とすると、Sheet1がSheet3の後ろに移ります。"},
         {"t":"quiz","q":"b-b2-13"},
         {"t":"point","head":"前に複製する","body":"Sheet2のCopyにBefore:=Sheet3を指定すると、Sheet2の複製がSheet3の前に入ります。Afterなら後ろです。呼び出す側と基準を逆にしないようにします。"},
-        {"t":"quiz","q":"b-b2-15"},
         {"t":"point","head":"行き先を省略","body":"CopyでBeforeとAfterを両方省略すると、新しいブックにコピーだけが入り、元も残ります。エラーにはなりません。"},
         {"t":"quiz","q":"b-b2-06"},
         {"t":"point","head":"Moveの省略","body":"Moveで行き先を省略すると新しいブックへ移り、元のブックからはなくなります。同じブック内でCopyやMoveをするにはBeforeかAfterを指定します。"},
         {"t":"point","head":"引数名の省略","body":"CopyやAddで引数名を書かずに1つ渡すと、先頭のBeforeとして扱われます。後ろを指定するにはAfter:=と書きます。"},
+        {"t":"quiz","q":"d-b2-03"},
         {"t":"point","head":"複製後の操作","body":"Copyで作られたシートは直後にアクティブになります。右端への複製はCopy After:=Worksheets(Worksheets.Count)です。続くActiveSheet.Nameは複製の名前を変えます。"},
         {"t":"point","head":"テンプレートの複製","body":"内容や書式を残して右端に複製するならCopyを使います。Moveは元を動かし、Addは空のシートを作ります。Before:=Worksheets(1)は左端です。"}
       ]
@@ -82,6 +85,7 @@
         {"t":"quiz","q":"b-b2-07"},
         {"t":"point","head":"使えない文字","body":"シート名にはコロン、円記号、スラッシュ、疑問符、アスタリスク、大括弧を使えません。含むと実行時エラーです。"},
         {"t":"point","head":"使える名前","body":"丸括弧や空白を含む名前、数字から始まる名前は使えます。空の名前と31文字を超える名前は使えません。","ex":"集計(月次)、集計 月次、2024集計は使えます。"},
+        {"t":"quiz","q":"d-b2-09"},
         {"t":"point","head":"名前の重複","body":"同じブックにある名前をNameに代入すると実行時エラーになり、名前は変わりません。既存シートも変わらず、内容も統合されません。"},
         {"t":"point","head":"コピー時の名前","body":"同じブックへのCopyでは、重複を避けるため名前の末尾に空白と括弧付き連番が自動で付きます。Nameへの代入時には付きません。","ex":"Sheet1のコピーはSheet1 (2)のようになります。"}
       ]

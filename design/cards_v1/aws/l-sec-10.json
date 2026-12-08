@@ -32,13 +32,15 @@
       "goal": "AWS側の資料と自社側の記録を区別できる",
       "cards": [
         {"t":"point","head":"自社側の情報","body":"Artifactの対象はAWSが取得した監査レポートです。自社の操作履歴、脆弱性診断結果、設定変更履歴は含まれません。"},
+        {"t":"quiz","q":"b-sec-10-02"},
         {"t":"point","head":"記録と診断","body":"AWS CloudTrailは自社のAPI操作履歴を記録します。Amazon Inspectorは自社アプリやEC2の脆弱性を診断します。"},
         {"t":"point","head":"設定と監査準備","body":"AWS Configは設定変更を追跡し、ルールへの準拠を継続評価します。AWS Audit Managerは自社の監査証拠の収集を自動化し、監査準備を支援します。","ex":"Configで暗号化必須のルールに合うか評価します。"},
-        {"t":"quiz","q":"b-sec-10-02"},
         {"t":"point","head":"ほかの保護機能","body":"Amazon MacieはS3の機微データを検出します。AWS WAFはWeb攻撃を遮断し、AWS ShieldはDDoS攻撃を緩和します。"},
+        {"t":"quiz","q":"qd-sec10-e19"},
         {"t":"point","head":"鍵と認証","body":"AWS KMSは暗号鍵を管理し、Amazon Cognitoは利用者を認証します。ACMは証明書を発行します。"},
         {"t":"point","head":"料金と稼働状況","body":"費用や請求はAWS BillingやCost Explorerで確認します。Amazon CloudWatchは稼働状況を記録します。AWS Budgetsは予算管理に使います。"},
         {"t":"point","head":"その他のサービス","body":"Amazon Athenaはクエリ分析、Amazon SNSは通知配信、Amazon Rekognitionは画像認識のサービスです。"},
+        {"t":"quiz","q":"qd-sec10-e3"},
         {"t":"point","head":"実行と配信","body":"Amazon EC2は仮想サーバー、AWS Lambdaはサーバーレスでコードを実行するサービスです。CloudFrontはコンテンツ配信、Route 53はDNSを担います。"}
       ]
     },

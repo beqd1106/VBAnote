@@ -6,10 +6,10 @@
       "goal": "構成を使う前に費用を見積もる方法が分かる",
       "cards": [
         {"t": "point", "head": "利用前に見積もる", "body": "AWS Pricing Calculatorは、使い始める前に構成の費用を見積もるツールです。契約前に月額や年額の概算を出し、導入前の予算組みに使います。"},
+        {"t": "quiz", "q": "b-bil-03-01"},
         {"t": "point", "head": "見積りに入れるもの", "body": "使う予定のサービスと使用量を入力します。過去の請求額、IAMユーザー名、アカウントの登録情報を入力するものではありません。", "ex": "予定するEC2やS3の構成と使用量を入力します。"},
         {"t": "quiz", "q": "b-bil-03-11"},
         {"t": "point", "head": "事前と事後の違い", "body": "Pricing Calculatorは事前の見積りです。Cost Explorerは過去のコスト分析、Cost and Usage Reportは利用後の詳細な明細、Budgetsは予算の通知を担当します。"},
-        {"t": "quiz", "q": "b-bil-03-01"},
         {"t": "point", "head": "継続して管理する", "body": "コスト管理は、見積り、予算設定、通知、分析の順に繰り返します。一度の見積りや最大構成での試用だけで終えたり、請求を放置したりしません。"}
       ]
     },
@@ -78,6 +78,7 @@
         {"t": "point", "head": "自動対応との違い", "body": "CloudTrailは操作履歴の記録、Cost Explorerはグラフ分析、Trusted Advisorは点検と助言です。いずれも予算超過時に操作を自動実行する機能ではありません。"},
         {"t": "point", "head": "他サービスの役割", "body": "GuardDutyは脅威検知、Inspectorは脆弱性スキャン、WAFはWebアプリ防御、Route 53はDNSを担当します。"},
         {"t": "point", "head": "管理と配信の役割", "body": "CloudWatchは監視、Configは設定追跡、Organizationsは複数アカウントの統制です。CloudFrontはコンテンツ配信を担当します。"},
+        {"t": "quiz", "q": "qd-bil03-e1"},
         {"t": "point", "head": "安全と認証の役割", "body": "KMSは暗号鍵の管理、Cognitoはアプリ利用者の認証、ShieldはDDoS防御、Artifactは監査資料の入手に使います。"},
         {"t": "point", "head": "基本のサービス", "body": "EC2は仮想サーバー、S3はオブジェクトストレージ、IAMは権限の管理に使います。セキュリティグループは通信の許可を設定します。"}
       ]

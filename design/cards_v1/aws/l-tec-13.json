@@ -43,11 +43,11 @@
       "title": "文章と書類を扱う",
       "goal": "文章解析・翻訳・書類の読み取りを区別する",
       "cards": [
-        {"t":"point","head":"文章の内容を解析","body":"Amazon Comprehendは、文章の感情やキーフレーズ、エンティティを取り出す自然言語処理サービスです。", "ex":"商品レビューが肯定的か否定的かを判定します。"},
-        {"t":"point","head":"書類から情報を抽出","body":"Amazon Textractは文書の画像やPDFから文字・表・項目の値を取り出します。Transcribeは画像ではなく音声を文字にします。", "ex":"請求書のスキャンから日付や金額を読み取ります。"},
+        {"t":"point","head":"文章の内容を解析","body":"Amazon Comprehendは、文章の感情やキーフレーズ、エンティティを取り出す自然言語処理サービスです。","ex":"商品レビューが肯定的か否定的かを判定します。"},
+        {"t":"point","head":"書類から情報を抽出","body":"Amazon Textractは文書の画像やPDFから文字・表・項目の値を取り出します。Transcribeは画像ではなく音声を文字にします。","ex":"請求書のスキャンから日付や金額を読み取ります。"},
         {"t":"quiz","q":"b-tec-13-04"},
         {"t":"quiz","q":"b-tec-13-05"},
-        {"t":"point","head":"文章を翻訳","body":"Amazon Translateは文章を別の言語に訳します。Comprehendは文章の感情などを解析し、Rekognitionは画像の物体などを認識します。", "ex":"英語の文章を日本語に翻訳します。"},
+        {"t":"point","head":"文章を翻訳","body":"Amazon Translateは文章を別の言語に訳します。Comprehendは文章の感情などを解析し、Rekognitionは画像の物体などを認識します。","ex":"英語の文章を日本語に翻訳します。"},
         {"t":"quiz","q":"b-tec-13-13"}
       ]
     },
@@ -84,6 +84,7 @@
         {"t":"quiz","q":"b-tec-13-08"},
         {"t":"point","head":"リソースの管理","body":"AWS Resource Groupsとタグエディタは、タグでリソースをまとめて管理・操作しやすくします。"},
         {"t":"point","head":"料金と台数","body":"リザーブドインスタンスは長期利用で料金が割引される購入方式です。Auto Scalingは需要に応じて台数を自動で増減します。"},
+        {"t":"quiz","q":"qd-tec13-e4"},
         {"t":"point","head":"APIとファイル転送","body":"Amazon API GatewayはLambdaなどへのREST/HTTP APIの受け口を管理します。AWS Transfer FamilyはSFTP/FTPSなどでS3やEFSへファイルを転送します。"},
         {"t":"point","head":"高速化と配信","body":"Amazon ElastiCacheは読み取り負荷を減らすインメモリキャッシュです。Kinesis Data FirehoseはストリーミングデータをS3やRedshiftへほぼリアルタイムに配信します。"}
       ]

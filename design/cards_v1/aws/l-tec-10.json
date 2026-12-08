@@ -6,10 +6,10 @@
       "goal": "監視とメトリクスの意味を説明できる",
       "cards": [
         {"t":"point","head":"状態を監視する","body":"Amazon CloudWatchは、AWSリソースやアプリのメトリクスとログを集めて監視します。しきい値を超えるとアラームで通知できます。"},
+        {"t":"quiz","q":"b-tec-10-06"},
         {"t":"point","head":"似たサービスとの違い","body":"CloudTrailはAPIなどの操作履歴を記録します。Configは構成変更を記録・評価し、Trusted Advisorはコストやセキュリティの改善点を助言します。"},
         {"t":"quiz","q":"b-tec-10-01"},
         {"t":"point","head":"メトリクスとは","body":"メトリクスは、時間とともに収集する数値の測定データです。EC2のCPU使用率や通信量が例です。"},
-        {"t":"quiz","q":"b-tec-10-06"},
         {"t":"point","head":"監視する数値","body":"EC2のCPU使用率はCloudWatchのメトリクスです。Webページの文字数、コードのコミット数、従業員の勤務時間はAWSリソースの稼働状況ではありません。"},
         {"t":"quiz","q":"b-tec-10-14"}
       ]
@@ -22,6 +22,7 @@
         {"t":"quiz","q":"b-tec-10-09"},
         {"t":"point","head":"メール通知","body":"CPU使用率の上昇をメールで知らせるには、CloudWatchアラームで検知し、通知サービスのSNSと連携します。S3へのログ保存やIAMの権限付与だけでは通知されません。"},
         {"t":"point","head":"ログを扱う","body":"CloudWatch LogsはアプリやEC2のログを収集・保存・検索します。ロググループはログを整理して保存する単位です。メトリクスフィルタやアラームとも連携できます。"},
+        {"t":"quiz","q":"qd-tec10-e6"},
         {"t":"point","head":"画面にまとめる","body":"CloudWatchダッシュボードは、複数のメトリクス、アラーム、ログを1画面にまとめて表示します。"},
         {"t":"point","head":"状態と操作の違い","body":"CloudWatchは状態の監視と通知、CloudTrailは誰がいつ何を操作したかの記録に使います。両者は同じ機能でも、配信を高速化するものでもありません。"}
       ]
@@ -33,10 +34,10 @@
         {"t":"point","head":"IaCとは","body":"IaCはInfrastructure as Codeの略です。インフラ構成をコードで記述し、自動的に構築・管理する考え方です。"},
         {"t":"quiz","q":"b-tec-10-05"},
         {"t":"point","head":"構成を自動構築","body":"AWS CloudFormationは、構成を記述したテンプレートからインフラを自動で構築・更新するIaCのサービスです。同じ環境を繰り返し正確に作れます。"},
+        {"t":"quiz","q":"b-tec-10-10"},
         {"t":"point","head":"関連サービスの違い","body":"X-Rayは処理の追跡、Systems Managerは多数のサーバーの運用操作です。Service Catalogは組織の承認済み構成をカタログ化し、標準構成の展開を助けます。"},
         {"t":"quiz","q":"b-tec-10-02"},
-        {"t":"point","head":"テンプレート","body":"CloudFormationのテンプレートは、構築したいインフラの構成を記述したコードのファイルです。インフラの設計図にあたります。"},
-        {"t":"quiz","q":"b-tec-10-10"}
+        {"t":"point","head":"テンプレート","body":"CloudFormationのテンプレートは、構築したいインフラの構成を記述したコードのファイルです。インフラの設計図にあたります。"}
       ]
     },
     {
@@ -86,9 +87,11 @@
         {"t":"point","head":"障害と監査の情報","body":"AWS Health Dashboardは、利用中のサービスやアカウント固有のリソースに影響する障害・メンテナンス・予定変更を知らせます。Artifactは監査資料を入手するサービスです。"},
         {"t":"point","head":"処理の流れを組む","body":"AWS Step Functionsは、複数サービスの処理をワークフローとして組み立て、順序・分岐・リトライを管理して自動実行します。"},
         {"t":"point","head":"既存のメッセージ連携","body":"Amazon MQはActiveMQやRabbitMQ互換のマネージドメッセージブローカーです。既存アプリを互換性を保ってクラウドへ移すときに向きます。"},
+        {"t":"quiz","q":"qd-tec10-e12"},
         {"t":"point","head":"IoT機器をつなぐ","body":"AWS IoT Coreは、多数のIoTデバイスを安全に接続・認証し、メッセージの送受信や他サービスとの連携を可能にします。"},
         {"t":"point","head":"アプリと実行環境","body":"Elastic Beanstalkはコードを上げると環境を自動構成するPaaSです。Lambdaはサーバー管理なしでコードを実行します。CloudFormationはインフラ構成そのものを管理します。"},
         {"t":"point","head":"運用上の優秀性","body":"Well-Architectedの運用上の優秀性は、監視・自動化・継続的な改善を通じて運用の質を高める柱です。コスト最適化、持続可能性、セキュリティとは焦点が異なります。"},
+        {"t":"quiz","q":"qd-tec10-e16"},
         {"t":"point","head":"そのほかの役割","body":"Cost Explorerは請求額の内訳、Pricing Calculatorは利用前の料金見積りに使います。QuickSightはデータを可視化するBIサービスです。"},
         {"t":"point","head":"目的別のサービス","body":"KMSは暗号鍵、IAMは権限を管理します。WAFはWebアプリへの攻撃を防ぎ、Route 53は名前を解決します。SESはメール送信、CloudFrontはコンテンツ配信に使います。"}
       ]

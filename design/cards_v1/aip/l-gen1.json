@@ -66,6 +66,7 @@
         {"t":"point","head":"GANの仕組み","body":"GANは敵対的生成ネットワークです。生成器と識別器を競わせて学習し、本物に近いデータを作ります。敵対的とは、この2つが競い合うことです。"},
         {"t":"point","head":"VAEの仕組み","body":"VAEは変分自己符号化器という生成モデルです。エンコーダ・デコーダと潜在ベクトルを使い、GANのような敵対的な競争は行いません。"},
         {"t":"point","head":"RNNとCNN","body":"RNNは時系列や系列データを扱う回帰型ニューラルネットワークです。CNNは畳み込みを行い、主に画像認識に使われるモデルです。"},
+        {"t":"quiz","q":"q-gen-301"},
         {"t":"point","head":"発展を支えた3要因","body":"生成AIの発展を支えたのは、2017年のTransformerによる並列学習、GPUなどの計算資源の向上、インターネット上の大規模データの蓄積です。Transformerは現在の大規模言語モデルの基盤です。"},
         {"t":"point","head":"発展要因ではないもの","body":"法規制の強化、データ公開の禁止、研究者の減少、通信料金の値上げなどは、生成AIの発展を支えた要因ではありません。"}
       ]
@@ -75,19 +76,21 @@
       "goal": "主要サービスと企業の組み合わせを覚える",
       "cards": [
         {"t":"point","head":"4つの対応","body":"・ChatGPT：OpenAI\n・Claude：Anthropic\n・Gemini：Google\n・Copilot：Microsoft"},
+        {"t":"quiz","q":"b-gen1-06"},
+        {"t":"quiz","q":"b-gen1-07"},
+        {"t":"quiz","q":"b-gen1-09"},
+        {"t":"quiz","q":"b-gen1-11"},
         {"t":"point","head":"対話と文章","body":"ChatGPTはOpenAIの対話型生成AIサービスです。ClaudeはAnthropicの文章中心の生成AIです。"},
         {"t":"quiz","q":"b-gen1-04"},
         {"t":"quiz","q":"b-gen1-05"},
         {"t":"point","head":"Gemini","body":"GeminiはGoogleの生成AIです。文章・画像・音声など複数の形式を扱うマルチモーダル対応で、クラウド上で動作します。定型文だけを返すサービスではありません。"},
-        {"t":"quiz","q":"b-gen1-06"},
         {"t":"point","head":"Copilot","body":"CopilotはMicrosoftのAIアシスタントです。Officeなど同社の製品と連携し、文書作成やデータ整理に使えます。GitHub Copilotはコードの生成・提案が主目的です。"},
-        {"t":"quiz","q":"b-gen1-07"},
         {"t":"point","head":"提供元と連携先","body":"Copilotの基盤にはOpenAIのモデルとの連携が活用されています。Copilotのサービス提供元はMicrosoftで、モデルの提供元と区別します。"},
-        {"t":"quiz","q":"b-gen1-09"},
+        {"t":"quiz","q":"qd-gen-18"},
         {"t":"point","head":"動画生成のサービス","body":"SoraはOpenAIの動画生成AIで、文章などの指示から動画を作ります。ChatGPTと同じ企業のサービスです。Googleの動画生成モデルにはVeoがあります。"},
-        {"t":"quiz","q":"b-gen1-11"},
         {"t":"point","head":"サービスの違い","body":"Gemini・Claude・Copilotにはそれぞれ異なる企業が関わり、まったく同じ基盤モデルを共通で使うものではありません。"},
         {"t":"point","head":"業務での選び方","body":"得意分野、料金、入力データが学習に使われるかなどの方針を比較し、用途と情報の機密性に応じて選びます。業務利用では規約の確認が必要です。"},
+        {"t":"quiz","q":"qd-gen-10"},
         {"t":"point","head":"選ぶ際の注意","body":"回答が長いことは性能の指標になりません。無料かどうかや知名度だけで選ぶと、用途に合わない場合があります。"}
       ]
     }

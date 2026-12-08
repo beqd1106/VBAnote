@@ -9,11 +9,11 @@
         {"t":"point","head":"ほかの集まり","body":"WorksheetsやSheetsはブック内のシートの集まりです。Windowsはウィンドウの集まりです。"},
         {"t":"quiz","q":"b-b1-14"},
         {"t":"point","head":"OpenとAdd","body":"Workbooks.Openは保存済みの既存ファイルを開きます。Workbooks.Addは空の新しいブックを作ります。"},
+        {"t":"quiz","q":"b-b1-02"},
         {"t":"point","head":"似た操作との違い","body":"Workbooks.Itemは開いているブックを取り出します。Closeは閉じる操作です。どちらもファイルを開きません。"},
         {"t":"quiz","q":"b-b1-01"},
         {"t":"point","head":"新規ブックの名前","body":"Addで作ったブックには、保存までBook2のような仮の連番名が付きます。Sheet1のような名前はシートの名前です。"},
-        {"t":"point","head":"シートの追加","body":"Worksheets.Addはシートを1枚追加します。ブック自体は作りません。"},
-        {"t":"quiz","q":"b-b1-02"}
+        {"t":"point","head":"シートの追加","body":"Worksheets.Addはシートを1枚追加します。ブック自体は作りません。"}
       ]
     },
     {
@@ -49,11 +49,11 @@
       "goal": "変更を保存するか指定してブックを閉じる",
       "cards": [
         {"t":"point","head":"Closeの引数","body":"Closeはブックを閉じます。SaveChangesにTrueを指定すると確認なしで保存して閉じ、Falseなら変更を破棄して閉じます。"},
+        {"t":"quiz","q":"b-b1-07"},
         {"t":"point","head":"保存せず閉じる","body":"SaveにはSaveChanges引数がありません。DisplayAlertsは確認表示の設定で、ブックを閉じる命令ではありません。","ex":"ActiveWorkbook.Close SaveChanges:=False"},
         {"t":"quiz","q":"b-b1-06"},
         {"t":"point","head":"引数を省略すると","body":"SaveChangesを省略して変更が残っていると、保存の確認が表示され、利用者が答えるまでマクロは止まります。省略は構文エラーではありません。"},
         {"t":"point","head":"保存して閉じる","body":"確認なしで保存して閉じるには、Close SaveChanges:=Trueと明示するのが最も確実です。別名で保存するにはSaveAsを使います。"},
-        {"t":"quiz","q":"b-b1-07"},
         {"t":"point","head":"Excel本体は残る","body":"Closeはブックだけを閉じ、Excel本体は動いたままです。Application.QuitはExcel本体を終了します。SaveとActivateは閉じません。"}
       ]
     },
@@ -77,6 +77,7 @@
         {"t":"quiz","q":"b-b1-08"},
         {"t":"point","head":"開くと前面に","body":"Openで開いたブックやAddで作ったブックは自動的にアクティブになります。アクティブなブックは同時に1つです。"},
         {"t":"point","head":"指す先の例","body":"マクロのブックAからBを開くと、ThisWorkbookはAのまま、ActiveWorkbookはBになります。Addの後にOpenすると最後に開いたほうが前面です。"},
+        {"t":"quiz","q":"d-b1-02"},
         {"t":"point","head":"使い分け","body":"自身の場所や保存にはThisWorkbook、利用者が前面に出したブックの操作にはActiveWorkbookを使います。保存済みか新規かによる違いではありません。"},
         {"t":"point","head":"閉じた後の前面","body":"開いたブックを閉じると残ったブックが前面に戻ります。マクロのブックだけが残れば、ActiveWorkbook.Nameはそのブックの名前です。"}
       ]
@@ -117,6 +118,7 @@
         {"t":"point","head":"番号で指定","body":"Workbooks(1)の番号は開いた順です。閉じると残りの番号は前に詰まるため、状況によって指すブックが変わります。"},
         {"t":"point","head":"番号が詰まる例","body":"A、B、Cの順に開いてAを閉じると、Bが1番、Cが2番です。3番や4番を指定すると範囲外のエラーになります。"},
         {"t":"point","head":"ブックの数","body":"Workbooks.Countは、保存やマクロの有無に関係なく、今開いているブックの数を返します。シートの数はWorksheets.Countです。"},
+        {"t":"quiz","q":"d-b1-10"},
         {"t":"point","head":"対象を明示する","body":"複数ブックの操作はWorkbooks(\"名前\")から明示すると、前面の変化に左右されません。省略するとアクティブなブックが対象です。"},
         {"t":"point","head":"コピー元とコピー先","body":"Copyの前がコピー元、Destinationがコピー先です。ブック名から明示すれば前面に左右されません。Copyでは元が残り、元を空にするのはCutです。"}
       ]

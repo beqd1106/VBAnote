@@ -7,6 +7,7 @@
       "cards": [
         {"t":"point","head":"画面で操作する","body":"マネジメントコンソールは、ブラウザのGUI（画面）でAWSを操作する手段です。クリックして少しの設定を試したり、動作を確認したりするのに向きます。"},
         {"t":"point","head":"繰り返しはCLI","body":"AWS CLIはコマンドでAWSを操作するツールです。スクリプトにして、同じ操作を何度も自動実行できます。"},
+        {"t":"quiz","q":"qd-tec14-e5"},
         {"t":"point","head":"コードからはSDK","body":"AWS SDKは、PythonやJavaなど複数の言語向けのソフトウェア部品群です。アプリのコードからAWSのサービスを呼び出せます。","ex":"アプリのプログラムからS3にファイルを保存します。"},
         {"t":"point","head":"公開サービスとの違い","body":"Elastic Beanstalkはアプリの実行環境を用意して公開します。Amplify Consoleは画面側の公開などを行う画面です。どちらもコードからS3を操作する手段ではありません。"},
         {"t":"quiz","q":"b-tec-14-01"},
@@ -64,9 +65,9 @@
       "goal": "ビルド・配布・全体の流れの役割を区別する",
       "cards": [
         {"t":"point","head":"ビルドとテスト","body":"AWS CodeBuildはソースコードをビルドし、テストを実行します。AWS CodeDeployは完成したアプリをEC2やLambdaなどへ自動で配布・反映します。"},
+        {"t":"quiz","q":"b-tec-14-04"},
         {"t":"point","head":"全体をつなぐ","body":"AWS CodePipelineはソースの変更をきっかけに、CodeBuildによるビルド、テスト、CodeDeployによる配布をつなぎ、公開までの流れを自動化します。"},
         {"t":"point","head":"画面側を開発・公開","body":"AWS AmplifyはWebやモバイルアプリの画面側の開発と公開を支援します。認証・API・ストレージ・ホスティングなどを統合し、開発を支えます。"},
-        {"t":"quiz","q":"b-tec-14-04"},
         {"t":"quiz","q":"b-tec-14-11"},
         {"t":"point","head":"サービス群の区別","body":"CodeCommit、CodeBuild、CodeDeploy、CodePipelineはCI/CDを支えるCodeシリーズです。S3などのストレージ、VPCなどのネットワーク、IAMなどのセキュリティのサービス群とは役割が異なります。"}
       ]
@@ -80,6 +81,7 @@
         {"t":"point","head":"バックアップを統合","body":"AWS BackupはEBS、RDS、DynamoDBなど複数サービスのバックアップを、1つのポリシーで自動化・一元管理し、復元も統合します。S3 Glacierは長期保管先です。"},
         {"t":"point","head":"障害時に切り替え","body":"RDSのマルチAZ配置は、別AZの同期スタンバイへ自動で切り替えます。1つのAZに障害が起きても稼働を続けるため、可用性を高めます。"},
         {"t":"point","head":"読み取りを分散","body":"RDSのリードレプリカは読み取り用の複製で、読み取り負荷の分散が目的です。自動切替が主目的ではありません。スナップショットは定期バックアップです。"},
+        {"t":"quiz","q":"qd-tec14-e9"},
         {"t":"point","head":"ファイルシステム","body":"Amazon FSxはWindows向けのSMBなど、特定の高性能ファイルシステムを提供します。FSx for Lustreは機械学習やHPC向けの高速並列ファイルシステムです。汎用EBSとは異なります。"},
         {"t":"point","head":"物理デバイスで移送","body":"AWS Snowballは頑丈な物理デバイスで大容量データをオフライン移送します。回線が細いなど、ネットワーク転送が難しい場合に有効です。"}
       ]
@@ -93,9 +95,11 @@
         {"t":"point","head":"処理を追跡する","body":"AWS X-Rayは分散アプリのリクエストを追跡し、各処理にかかった時間やエラーを分析します。処理の遅い箇所を見つける分散トレーシングに使います。"},
         {"t":"point","head":"処理を組み立てる","body":"AWS Step Functionsは複数のLambdaやサービスを、順序・分岐・リトライを備えたワークフローとして組み立てて実行します。"},
         {"t":"point","head":"認証と権限","body":"Amazon Cognitoはアプリ利用者の認証、AWS IAMは権限管理、AWS KMSは暗号鍵の作成・管理を担います。セキュリティグループは通信を許可するルールです。"},
+        {"t":"quiz","q":"qd-tec14-13"},
         {"t":"point","head":"保存と分析","body":"Amazon S3はオブジェクトストレージです。AthenaはS3のデータをSQLで分析し、Redshiftはデータウェアハウスです。"},
         {"t":"point","head":"通信と配信","body":"Route 53はDNS、Direct Connectは専用線接続、VPCは仮想ネットワークです。CloudFrontはコンテンツ配信、EBSはEC2用の仮想ディスクです。"},
         {"t":"point","head":"保護と管理","body":"WAFはWebの不正リクエストを遮断し、Macieは機密データを検出します。Artifactはコンプライアンス文書の入手、Budgetsは予算設定と超過通知を担います。"},
+        {"t":"quiz","q":"qd-tec14-e10"},
         {"t":"point","head":"実行と連絡","body":"Lambdaはコード実行、SNSは通知、SQSはキューを担います。Amazon Connectはコンタクトセンターのサービスです。"}
       ]
     }
