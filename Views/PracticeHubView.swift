@@ -23,7 +23,7 @@ struct PracticeHubView: View {
                                 HStack(spacing: Theme.Space.m) {
                                     Image(systemName: "graduationcap.fill").font(.system(size: 24))
                                         .foregroundStyle(.white).frame(width: 52, height: 52)
-                                        .background(Theme.navy).clipShape(RoundedRectangle(cornerRadius: 14))
+                                        .background(Theme.navyFill).clipShape(RoundedRectangle(cornerRadius: 14))
                                     VStack(alignment: .leading, spacing: 3) {
                                         Text("模擬試験").font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.navy)
                                         Text("本番形式・分野別スコアで実力チェック").captionStyle()

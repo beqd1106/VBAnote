@@ -84,7 +84,7 @@ struct ListeningHubView: View {
                     Image(systemName: "chevron.right").foregroundStyle(.white.opacity(0.7))
                 }
                 .padding(Theme.Space.l)
-                .background(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous).fill(Theme.navy))
+                .background(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous).fill(Theme.navyFill))
             }
             .buttonStyle(.pressable)
         }
@@ -231,7 +231,7 @@ struct ListeningPlayerView: View {
 
     var body: some View {
         ZStack {
-            Theme.navy.ignoresSafeArea()
+            Theme.deepNavy.ignoresSafeArea()
             pages
             VStack(spacing: 0) {
                 topBar
@@ -431,7 +431,7 @@ struct ListeningPlayerView: View {
             }.accessibilityLabel("前の問題")
             Button { player.togglePlay() } label: {
                 Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
-                    .font(.system(size: 26, weight: .bold)).foregroundStyle(Theme.navy)
+                    .font(.system(size: 26, weight: .bold)).foregroundStyle(Theme.deepNavy)
                     .frame(width: 68, height: 68).background(Circle().fill(Theme.orange))
             }
             .buttonStyle(.pressable)
@@ -444,7 +444,7 @@ struct ListeningPlayerView: View {
         .padding(.bottom, Theme.Space.xl)
         .frame(maxWidth: .infinity)
         .background(
-            LinearGradient(colors: [Theme.navy.opacity(0), Theme.navy], startPoint: .top, endPoint: .bottom)
+            LinearGradient(colors: [Theme.deepNavy.opacity(0), Theme.deepNavy], startPoint: .top, endPoint: .bottom)
                 .frame(height: 160).allowsHitTesting(false), alignment: .bottom
         )
     }
@@ -468,7 +468,7 @@ struct ListeningPlayerView: View {
             }
         }
         .padding(Theme.Space.xl)
-        .background(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous).fill(Theme.navy.opacity(0.96)))
+        .background(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous).fill(Theme.navyFill.opacity(0.96)))
         .padding(Theme.Space.l)
     }
 

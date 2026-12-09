@@ -5,6 +5,7 @@ import SwiftData
 struct VBAnoteApp: App {
     @StateObject private var catalog = ExamCatalog.shared
     @Environment(\.scenePhase) private var scenePhase
+    @AppStorage(AppAppearance.key) private var appearance = AppAppearance.system.rawValue
 
     var body: some Scene {
         WindowGroup {
@@ -20,6 +21,7 @@ struct VBAnoteApp: App {
             }
             .environmentObject(catalog)
             .tint(Theme.orange)
+            .preferredColorScheme(AppAppearance(rawValue: appearance)?.colorScheme)
             // アプリを開くたびに、この先7日分の学習リマインドを予約し直す
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active { Task { await StudyReminder.reschedule() } }

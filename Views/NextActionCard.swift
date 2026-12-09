@@ -86,7 +86,7 @@ struct NextActionCard: View {
         .padding(Theme.Space.l)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
-            RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous).fill(Theme.navy)
+            RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous).fill(Theme.navyFill)
         )
         .shadow(color: Theme.navy.opacity(0.18), radius: 12, x: 0, y: 6)
         .accessibilityElement(children: .combine)

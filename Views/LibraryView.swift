@@ -25,7 +25,7 @@ struct LibraryView: View {
                         hubRow(ExamInfo.servicesTitle, ExamInfo.servicesSubtitle,
                                "square.grid.2x2.fill", Theme.orange, .services)
                         hubRow("学習ロードマップ", "全\(store.profile?.plan.durationWeeks ?? 8)週の道のり",
-                               "map.fill", Theme.navy, .roadmap)
+                               "map.fill", Theme.navyFill, .roadmap)
                     }
                     .padding(Theme.Space.l)
                 }

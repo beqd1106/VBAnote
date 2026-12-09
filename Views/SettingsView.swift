@@ -4,6 +4,7 @@ import SwiftData
 struct SettingsView: View {
     @EnvironmentObject var store: StudyStore
     @EnvironmentObject var catalog: ExamCatalog
+    @AppStorage(AppAppearance.key) private var appearance = AppAppearance.system.rawValue
     @AppStorage("aiAssistEnabled") private var aiAssistEnabled = false
     @AppStorage(StudyReminder.enabledKey) private var reminderOn = false
     @AppStorage(StudyReminder.hourKey) private var reminderHour = 20
@@ -24,6 +25,7 @@ struct SettingsView: View {
                 ScrollView {
                     VStack(spacing: Theme.Space.l) {
                         examCard
+                        appearanceCard
                         profileCard
                         planCard
                         aiCard
@@ -40,6 +42,22 @@ struct SettingsView: View {
             .onAppear {
                 staleCount = store.staleRecordCount()
                 flaggedIds = QuestionFlags.ids(examKey: ExamContext.current.key)
+            }
+        }
+    }
+
+    // MARK: - 表示（自動・ライト・ダーク）
+
+    private var appearanceCard: some View {
+        Card {
+            VStack(alignment: .leading, spacing: Theme.Space.m) {
+                Text("表示").font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.navy)
+                Picker("表示", selection: $appearance) {
+                    ForEach(AppAppearance.allCases) { a in Text(a.label).tag(a.rawValue) }
+                }
+                .pickerStyle(.segmented)
+                .accessibilityIdentifier("appearancePicker")
+                Text("「自動」は端末の設定（ライト／ダーク）に合わせます。").captionStyle()
             }
         }
     }

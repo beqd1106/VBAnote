@@ -72,7 +72,7 @@ struct LessonModeSwitch: View {
                     .foregroundStyle(on ? Color.white : Theme.navy)
                     .frame(maxWidth: .infinity, minHeight: 50)
                     .background(RoundedRectangle(cornerRadius: 11, style: .continuous)
-                        .fill(on ? Theme.navy : Color.clear))
+                        .fill(on ? Theme.navyFill : Color.clear))
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -241,7 +241,7 @@ struct CardUnitView: View {
                 Text(toast)
                     .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
                     .padding(.horizontal, 14).padding(.vertical, 10)
-                    .background(Capsule().fill(Theme.navy.opacity(0.92)))
+                    .background(Capsule().fill(Theme.navyFill.opacity(0.92)))
                     .padding(.top, 8)
                     .transition(.move(edge: .top).combined(with: .opacity))
             }

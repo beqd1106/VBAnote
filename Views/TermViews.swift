@@ -84,7 +84,7 @@ struct TermListView: View {
             Text(title).font(.system(size: 13, weight: .semibold))
                 .padding(.horizontal, 14).padding(.vertical, 7)
                 .foregroundStyle(active ? .white : Theme.inkSoft)
-                .background(active ? Theme.navy : Theme.card)
+                .background(active ? Theme.navyFill : Theme.card)
                 .clipShape(Capsule())
                 .overlay(Capsule().stroke(Theme.line, lineWidth: active ? 0 : 1))
         }
