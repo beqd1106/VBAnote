@@ -91,7 +91,8 @@ final class SmokeTests: XCTestCase {
         // 戻れるところまで戻る
         for _ in 0..<4 {
             let close = app.buttons["カードに戻る"]
-            if close.exists { close.tap(); continue }
+            // 画面が切り替わる途中だと exists のあとに消えることがある（12/9 CIで発生）→押せる状態か確かめてから
+            if close.waitForExistence(timeout: 1) && close.isHittable { close.tap(); sleep(1); continue }
             if app.navigationBars.buttons.firstMatch.exists { app.navigationBars.buttons.firstMatch.tap() } else { app.swipeDown() }
             sleep(1)
         }
