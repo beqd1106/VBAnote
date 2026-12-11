@@ -198,6 +198,24 @@ final class LogicTests: XCTestCase {
         }
     }
 
+    /// 選択肢の書き方だけで答えが分かる問題を入れない（2026-12-11：誤答に「（誤った説明）」「（CAFの観点の一つ）」が付いていた）
+    func testChoicesDoNotRevealAnswer() {
+        let original = ExamContext.current
+        defer { ExamContext.activate(original) }
+        let giveaways = ["誤った説明", "正しい説明", "誤った考え方", "正しい特徴", "観点の一つ）", "柱の一つ）", "の一つ）"]
+        for exam in ExamContext.all {
+            ExamContext.activate(exam)
+            for q in ContentRepository.shared.questions {
+                for choice in q.choices {
+                    for word in giveaways {
+                        XCTAssertFalse(choice.contains(word), "\(exam.key) \(q.id): 選択肢に正誤の手がかり「\(word)」: \(choice)")
+                    }
+                    XCTAssertFalse(choice.contains("◎"), "\(exam.key) \(q.id): 選択肢に正解の目印◎")
+                }
+            }
+        }
+    }
+
     /// 他の資格の分野名は、いまの資格の分野として扱わない（進捗が混ざらない）
     func testDomainFromAnotherExamIsRejected() {
         let original = ExamContext.current
