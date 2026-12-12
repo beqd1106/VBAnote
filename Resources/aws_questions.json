@@ -29113,7 +29113,7 @@
   "correctAnswers": [
    3
   ],
-  "explanation": "正解は選択肢4です。Compute Optimizerは実際の使用状況からインスタンスサイズ等の最適化を提案する専用ツールで、Trusted Advisorはコスト・性能・セキュリティなど多観点でアカウントを総合的に点検し助言する総合サービスです。「最適なサイズだけを提案する」という説明はCompute Optimizerの役割であり、Trusted Advisorの説明としては誤りです。",
+  "explanation": "正解は「AWS Trusted Advisor＝最適なサイズだけを提案する専用ツール」です。Compute Optimizerは実際の使用状況からインスタンスサイズ等の最適化を提案する専用ツールで、Trusted Advisorはコスト・性能・セキュリティなど多観点でアカウントを総合的に点検し助言する総合サービスです。「最適なサイズだけを提案する」という説明はCompute Optimizerの役割であり、Trusted Advisorの説明としては誤りです。",
   "wrongChoiceExplanations": {
    "0": "Trusted Advisor＝総合点検は正しい組合せです。",
    "1": "Compute Optimizer＝サイズ提案は正しい組合せです。",
