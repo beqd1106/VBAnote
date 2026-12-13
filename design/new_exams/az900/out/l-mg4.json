@@ -41,7 +41,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "Azure portal はブラウザーのグラフィカルな画面でリソースを管理できます。操作する画面、コマンドの環境、管理対象を広げる仕組みの役割を区別して判断します。",
+      "explanation": "Azure portal はブラウザーのグラフィカルな画面でリソースを管理できます。",
       "wrongChoiceExplanations": {
         "1": "CLI は文字による管理ツールです。",
         "2": "PowerShell はコマンドによる管理ツールです。",
@@ -68,7 +68,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "Azure Cloud Shell はブラウザーからアクセスできる認証済みターミナル環境です。操作する画面、コマンドの環境、管理対象を広げる仕組みの役割を区別して判断します。",
+      "explanation": "Azure Cloud Shell はブラウザーからアクセスできる認証済みターミナル環境です。",
       "wrongChoiceExplanations": {
         "0": "CLI は管理コマンドのツールです。",
         "1": "portal はグラフィカルな管理画面です。",
@@ -95,7 +95,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "Cloud Shell では Bash または PowerShell を選べます。操作する画面、コマンドの環境、管理対象を広げる仕組みの役割を区別して判断します。",
+      "explanation": "Cloud Shell では Bash または PowerShell を選べます。",
       "wrongChoiceExplanations": {
         "0": "PowerShell も選べます。",
         "1": "Bash も選べます。",
@@ -149,7 +149,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "Azure PowerShell は PowerShell から Azure を管理するためのモジュールです。操作する画面、コマンドの環境、管理対象を広げる仕組みの役割を区別して判断します。",
+      "explanation": "Azure PowerShell は PowerShell から Azure を管理するためのモジュールです。",
       "wrongChoiceExplanations": {
         "1": "ブラウザー画面はリソースを視覚的に操作する入口です。",
         "2": "ターミナル環境はコマンドを実行する場所です。",
@@ -176,7 +176,7 @@
       "correctAnswers": [
         1
       ],
-      "explanation": "Azure Arc は Azure の管理やガバナンスを外部の対応リソースにも広げます。操作する画面、コマンドの環境、管理対象を広げる仕組みの役割を区別して判断します。",
+      "explanation": "Azure Arc は Azure の管理やガバナンスを外部の対応リソースにも広げます。",
       "wrongChoiceExplanations": {
         "0": "管理対象にすることと実体の移行は別です。",
         "2": "ブラウザーの更新は管理範囲を広げる目的と異なります。",
@@ -230,7 +230,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "Cloud Shell には管理ツールが用意され、端末へのインストールなしに利用できます。操作する画面、コマンドの環境、管理対象を広げる仕組みの役割を区別して判断します。",
+      "explanation": "Cloud Shell には管理ツールが用意され、端末へのインストールなしに利用できます。",
       "wrongChoiceExplanations": {
         "0": "認証後の操作範囲は利用者の権限に従います。",
         "1": "セッションは一時的なため、保存先の構成を確認します。",
@@ -257,7 +257,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "Azure PowerShell は PowerShell の作業と Azure 管理を組み合わせる場面に向きます。操作する画面、コマンドの環境、管理対象を広げる仕組みの役割を区別して判断します。",
+      "explanation": "Azure PowerShell は PowerShell の作業と Azure 管理を組み合わせる場面に向きます。",
       "wrongChoiceExplanations": {
         "1": "画面で設定項目を確認するにはグラフィカルな管理画面を利用できます。",
         "2": "ブラウザーから使えるターミナル環境には管理ツールが用意されています。",
@@ -311,7 +311,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "Azure Arc は社内にある対応 Linux サーバーを管理対象にできます。操作する画面、コマンドの環境、管理対象を広げる仕組みの役割を区別して判断します。",
+      "explanation": "Azure Arc は社内にある対応 Linux サーバーを管理対象にできます。",
       "wrongChoiceExplanations": {
         "0": "サーバーは対象と機能の対応条件を確認する必要があります。",
         "1": "クラスターは対象と機能の対応条件を確認する必要があります。",
@@ -338,7 +338,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "Cloud Shell は実行環境で、Azure CLI はそこで利用できる管理ツールです。操作する画面、コマンドの環境、管理対象を広げる仕組みの役割を区別して判断します。",
+      "explanation": "Cloud Shell は実行環境で、Azure CLI はそこで利用できる管理ツールです。",
       "wrongChoiceExplanations": {
         "0": "それぞれ実行する場所と管理用の道具です。",
         "1": "シェルには Bash や PowerShell があります。",
@@ -392,7 +392,7 @@
       "correctAnswers": [
         1
       ],
-      "explanation": "対応サーバーの接続には Azure Connected Machine agent を対象へインストールします。操作する画面、コマンドの環境、管理対象を広げる仕組みの役割を区別して判断します。",
+      "explanation": "対応サーバーの接続には Azure Connected Machine agent を対象へインストールします。",
       "wrongChoiceExplanations": {
         "0": "Azure リソースをコマンドで管理するツールです。",
         "2": "Azure を管理するためのモジュールです。",
@@ -635,7 +635,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "portal はグラフィカルな画面、Cloud Shell は文字を入力する環境です。操作する画面、コマンドの環境、管理対象を広げる仕組みの役割を区別して判断します。",
+      "explanation": "portal はグラフィカルな画面、Cloud Shell は文字を入力する環境です。",
       "wrongChoiceExplanations": {
         "0": "物理設置や権限の付与はそれぞれの操作画面の役割ではありません。",
         "1": "シェルとクラスターは異なる概念です。",
@@ -689,7 +689,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "Arc は Azure 外にある対応 Kubernetes クラスターを接続して管理できます。操作する画面、コマンドの環境、管理対象を広げる仕組みの役割を区別して判断します。",
+      "explanation": "Arc は Azure 外にある対応 Kubernetes クラスターを接続して管理できます。",
       "wrongChoiceExplanations": {
         "1": "接続は管理を広げるもので実体の移動ではありません。",
         "2": "対応するクラスターも接続対象です。",
@@ -770,7 +770,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "Cloud Shell の Bash 環境でも Azure の管理ツールを利用できます。操作する画面、コマンドの環境、管理対象を広げる仕組みの役割を区別して判断します。",
+      "explanation": "Cloud Shell の Bash 環境でも Azure の管理ツールを利用できます。",
       "wrongChoiceExplanations": {
         "0": "もう一方の管理ツールも利用できます。",
         "1": "もう一方の管理ツールも利用できます。",
@@ -878,7 +878,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "Azure CLI は Bash に親しみやすい一方、Bash だけに限定されません。操作する画面、コマンドの環境、管理対象を広げる仕組みの役割を区別して判断します。",
+      "explanation": "Azure CLI は Bash に親しみやすい一方、Bash だけに限定されません。",
       "wrongChoiceExplanations": {
         "0": "Bash 以外でも利用できる管理ツールです。",
         "1": "PowerShell 環境でも利用できます。",
@@ -905,7 +905,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "外部の対応サーバーを Azure から管理するには、Arc への接続が必要です。操作する画面、コマンドの環境、管理対象を広げる仕組みの役割を区別して判断します。",
+      "explanation": "外部の対応サーバーを Azure から管理するには、Arc への接続が必要です。",
       "wrongChoiceExplanations": {
         "1": "画面を開くだけで外部サーバーは自動登録されません。",
         "2": "ブラウザー自体が機器に権限を与えるわけではありません。",
@@ -959,7 +959,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "Cloud Shell はブラウザーで文字を入力して作業するターミナル環境です。操作する画面、コマンドの環境、管理対象を広げる仕組みの役割を区別して判断します。",
+      "explanation": "Cloud Shell はブラウザーで文字を入力して作業するターミナル環境です。",
       "wrongChoiceExplanations": {
         "0": "Azure をコマンドで管理するツールです。",
         "1": "Azure を管理するためのモジュールです。",
@@ -1013,7 +1013,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "Cloud Shell の実行環境は一時的なので、ファイルの保存先を確認します。操作する画面、コマンドの環境、管理対象を広げる仕組みの役割を区別して判断します。",
+      "explanation": "Cloud Shell の実行環境は一時的なので、ファイルの保存先を確認します。",
       "wrongChoiceExplanations": {
         "1": "セッションは一時的なため、保存先の構成を確認します。",
         "2": "一時的な実行環境のファイルが次回も残るとは限りません。",
@@ -1040,7 +1040,7 @@
       "correctAnswers": [
         1
       ],
-      "explanation": "Azure CLI は Cloud Shell のほか、対応する環境にインストールして使えます。操作する画面、コマンドの環境、管理対象を広げる仕組みの役割を区別して判断します。",
+      "explanation": "Azure CLI は Cloud Shell のほか、対応する環境にインストールして使えます。",
       "wrongChoiceExplanations": {
         "0": "対応する端末へ導入して使う方法もあります。",
         "2": "ブラウザーから使える実行環境でも利用できます。",
@@ -1067,7 +1067,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "Azure PowerShell は PowerShell の処理やオブジェクトと組み合わせて使えます。操作する画面、コマンドの環境、管理対象を広げる仕組みの役割を区別して判断します。",
+      "explanation": "Azure PowerShell は PowerShell の処理やオブジェクトと組み合わせて使えます。",
       "wrongChoiceExplanations": {
         "0": "既存の作業環境との親和性を考えて選びます。",
         "1": "コマンドによって Azure を管理するツールです。",
@@ -1094,7 +1094,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "Azure Arc で利用できる対象や機能には対応条件があるため確認が必要です。操作する画面、コマンドの環境、管理対象を広げる仕組みの役割を区別して判断します。",
+      "explanation": "Azure Arc で利用できる対象や機能には対応条件があるため確認が必要です。",
       "wrongChoiceExplanations": {
         "0": "対象の種類に加え、利用する機能の条件も確認します。",
         "1": "対象の場所だけでなく、機能ごとの条件も確認します。",

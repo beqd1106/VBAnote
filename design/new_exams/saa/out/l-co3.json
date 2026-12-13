@@ -130,7 +130,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "Compute Savings Plans は EC2 のファミリーやリージョンをまたぐ柔軟性があります。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "Compute Savings Plans は EC2 のファミリーやリージョンをまたぐ柔軟性があります。",
       "wrongChoiceExplanations": {
         "0": "特定のリージョンとファミリーに対象が限定されます。",
         "1": "対象のゾーンと属性がある割引と容量予約です。",
@@ -157,7 +157,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "EC2 Instance Savings Plans はリージョンとファミリーを指定します。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "EC2 Instance Savings Plans はリージョンとファミリーを指定します。",
       "wrongChoiceExplanations": {
         "1": "より広い計算サービスや構成に適用できるプランです。",
         "2": "容量を確保する仕組みです。",
@@ -265,7 +265,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "Graviton は Arm アーキテクチャのため、アプリやライブラリの互換性と性能を確認します。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "Graviton は Arm アーキテクチャのため、アプリやライブラリの互換性と性能を確認します。",
       "wrongChoiceExplanations": {
         "1": "購入方式の検討事項であり、命令セットの互換性を確認できません。",
         "2": "容量予約の検討事項であり、ソフトウェア互換性を確認できません。",
@@ -373,7 +373,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "Application Load Balancer は HTTP のパスやホスト名で振り分けられます。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "Application Load Balancer は HTTP のパスやホスト名で振り分けられます。",
       "wrongChoiceExplanations": {
         "1": "トランスポート層の通信を扱い、HTTP パスの振り分けには使いません。",
         "2": "仮想ネットワークアプライアンスへの通信を扱います。",
@@ -400,7 +400,7 @@
       "correctAnswers": [
         1
       ],
-      "explanation": "Network Load Balancer は TCP などを扱い、固定 IP を使用できます。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "Network Load Balancer は TCP などを扱い、固定 IP を使用できます。",
       "wrongChoiceExplanations": {
         "0": "HTTP や HTTPS のアプリケーション層を扱います。",
         "2": "仮想ネットワークアプライアンスへの通信を扱います。",
@@ -427,7 +427,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "Gateway Load Balancer は仮想ネットワークアプライアンスを経由させる用途に向きます。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "Gateway Load Balancer は仮想ネットワークアプライアンスを経由させる用途に向きます。",
       "wrongChoiceExplanations": {
         "0": "Web リクエストの内容による振り分けが主な用途です。",
         "1": "TCP などの通信を分散しますが、仮想アプライアンスを経由させる専用の仕組みではありません。",
@@ -508,7 +508,7 @@
       "correctAnswers": [
         1
       ],
-      "explanation": "Compute Savings Plans は対象 EC2 と Fargate の両方に柔軟に適用できます。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "Compute Savings Plans は対象 EC2 と Fargate の両方に柔軟に適用できます。",
       "wrongChoiceExplanations": {
         "0": "特定リージョンとファミリーの EC2 に対象が限定されます。",
         "2": "対象ゾーンとインスタンス属性が限定されます。",
@@ -535,7 +535,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "特定リージョンとファミリーの利用なら、EC2 Instance Savings Plans は範囲内の変更に対応し、通常より広いプランより高い割引を期待できます。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "特定リージョンとファミリーの利用なら、EC2 Instance Savings Plans は範囲内の変更に対応し、通常より広いプランより高い割引を期待できます。",
       "wrongChoiceExplanations": {
         "0": "より柔軟ですが、通常は限定されたプランより割引が小さくなります。",
         "1": "長期利用に対するコミット割引がありません。",
@@ -562,7 +562,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "利用がコミットを下回っても支払いは残るため、次の契約では安定した利用量に合わせます。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "利用がコミットを下回っても支払いは残るため、次の契約では安定した利用量に合わせます。",
       "wrongChoiceExplanations": {
         "0": "過去の最大値に合わせると未使用分の支払いが増えやすくなります。",
         "1": "利用が下回る状態が続くと未使用分の支払いも残ります。",
@@ -589,7 +589,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "中断できない受付を通常容量に置き、再試行可能な集計にスポットを使えば要件を分けられます。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "中断できない受付を通常容量に置き、再試行可能な集計にスポットを使えば要件を分けられます。",
       "wrongChoiceExplanations": {
         "1": "受付まで中断の影響を受けます。",
         "2": "容量確保だけでは再試行可能な処理に未使用容量の割引を使えません。",
@@ -643,7 +643,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "Auto Scaling は必要な最低台数を維持しながら需要に応じて台数を変えられます。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "Auto Scaling は必要な最低台数を維持しながら需要に応じて台数を変えられます。",
       "wrongChoiceExplanations": {
         "0": "閑散時も最大負荷分の費用が続きます。",
         "1": "夜間にも残るアクセスへの対応ができません。",
@@ -670,7 +670,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "Arm 向けの互換性と実際の性能を確認することで、移行の成否と費用対効果を判断できます。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "Arm 向けの互換性と実際の性能を確認することで、移行の成否と費用対効果を判断できます。",
       "wrongChoiceExplanations": {
         "0": "依存するライブラリが移行先で動作しない可能性を見落とします。",
         "1": "移行前に性能を比較できず、費用対効果を判断しにくくなります。",
@@ -697,7 +697,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "ハイバネーションを起動時に有効化すれば、対応条件の下でメモリ内容を保存して再開できます。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "ハイバネーションを起動時に有効化すれば、対応条件の下でメモリ内容を保存して再開できます。",
       "wrongChoiceExplanations": {
         "1": "通常の停止ではメモリ状態は保存されません。",
         "2": "終了後に作り直しても以前のメモリ状態は復元されません。",
@@ -724,7 +724,7 @@
       "correctAnswers": [
         1
       ],
-      "explanation": "Lambda はイベント時にコードを実行し、断続的な短い処理で常時稼働の無駄を減らせます。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "Lambda はイベント時にコードを実行し、断続的な短い処理で常時稼働の無駄を減らせます。",
       "wrongChoiceExplanations": {
         "0": "仮想マシンの管理と待機中の稼働が必要です。",
         "2": "常時稼働のタスクは処理がない時間にも資源を確保します。",
@@ -805,7 +805,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "Application Load Balancer は HTTP のパスを見て処理先を選べます。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "Application Load Balancer は HTTP のパスを見て処理先を選べます。",
       "wrongChoiceExplanations": {
         "1": "HTTP のパスを基にした振り分けには使いません。",
         "2": "仮想ネットワークアプライアンスを経由させる用途です。",
@@ -832,7 +832,7 @@
       "correctAnswers": [
         1
       ],
-      "explanation": "Network Load Balancer は TCP 通信を扱い固定 IP を利用できます。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "Network Load Balancer は TCP 通信を扱い固定 IP を利用できます。",
       "wrongChoiceExplanations": {
         "0": "HTTP と HTTPS の内容に基づく振り分けが用途です。",
         "2": "仮想アプライアンスへの通信を扱う用途です。",
@@ -859,7 +859,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "安定部分だけにコミットし、変動部分をオンデマンドにすれば使わない約束を抑えられます。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "安定部分だけにコミットし、変動部分をオンデマンドにすれば使わない約束を抑えられます。",
       "wrongChoiceExplanations": {
         "0": "変動する追加分に長期のコミットが残り、安定した基礎分には割引が付きません。",
         "1": "容量予約自体は利用料金の割引を提供しません。",
@@ -913,7 +913,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "Savings Plans は割引、容量予約は指定ゾーンでの容量確保を担い、異なる要件を満たします。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "Savings Plans は割引、容量予約は指定ゾーンでの容量確保を担い、異なる要件を満たします。",
       "wrongChoiceExplanations": {
         "1": "割引は容量そのものを予約しません。",
         "2": "リージョン指定の RI はゾーンの容量を予約しません。",
@@ -967,7 +967,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "停止中のインスタンス使用料はかかりませんが、メモリ内容を含む EBS の保存料金は残ります。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "停止中のインスタンス使用料はかかりませんが、メモリ内容を含む EBS の保存料金は残ります。",
       "wrongChoiceExplanations": {
         "0": "保存された EBS ボリュームには料金が残ります。",
         "1": "停止中の実行料金ではなく、保存先の費用が残ります。",
@@ -994,7 +994,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "ハイバネーションには対応環境に加え、暗号化され十分な空き容量を持つ EBS ルートが必要です。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "ハイバネーションには対応環境に加え、暗号化され十分な空き容量を持つ EBS ルートが必要です。",
       "wrongChoiceExplanations": {
         "0": "ルートボリュームの暗号化が必要です。",
         "1": "ルートには EBS が必要です。",
@@ -1021,7 +1021,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "最低台数と実際の需要を踏まえた台数調整により、必要なサービスを維持しながら無駄を減らします。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "最低台数と実際の需要を踏まえた台数調整により、必要なサービスを維持しながら無駄を減らします。",
       "wrongChoiceExplanations": {
         "1": "夜間の需要に比べて過大な稼働費用が残ります。",
         "2": "再開までの間、残るアクセスに対応できません。",
@@ -1048,7 +1048,7 @@
       "correctAnswers": [
         1
       ],
-      "explanation": "適正サイズは CPU だけでなくメモリなども確認し、性能試験を踏まえて決めます。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "適正サイズは CPU だけでなくメモリなども確認し、性能試験を踏まえて決めます。",
       "wrongChoiceExplanations": {
         "0": "メモリの使用状況を踏まえない小型化では、資源不足を見落とす可能性があります。",
         "2": "費用の比較だけでは候補構成が必要な性能を満たすか確認できません。",
@@ -1075,7 +1075,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "Web のパスによる振り分けは Application Load Balancer、仮想装置への転送は Gateway Load Balancer が担います。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "Web のパスによる振り分けは Application Load Balancer、仮想装置への転送は Gateway Load Balancer が担います。",
       "wrongChoiceExplanations": {
         "0": "前者は HTTP パスの判断、後者は仮想装置の転送という役割に合いません。",
         "1": "前者は Web のパスによる振り分けに合いません。",
@@ -1102,7 +1102,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "実行頻度と時間、CPU やメモリ、待機時間と運用の手間をそろえると実態に合う比較ができます。 要件とそれぞれの仕組みの対象を比べて選びます。",
+      "explanation": "実行頻度と時間、CPU やメモリ、待機時間と運用の手間をそろえると実態に合う比較ができます。",
       "wrongChoiceExplanations": {
         "0": "継続稼働に必要な資源や運用負担を十分に比較できません。",
         "1": "必要資源や運用負担による差を見落とす可能性があります。",

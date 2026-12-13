@@ -45,7 +45,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "Kinesis Data Streamsは連続するレコードを保持し、複数のアプリケーションが独立して読み取れます。保持期間内の再処理も可能です。Kafka クラスターを使わないという条件に合います。",
+      "explanation": "Kinesis Data Streamsは連続するレコードを保持し、複数のアプリケーションが独立して読み取れます。",
       "wrongChoiceExplanations": {
         "1": "Amazon Data Firehoseは、主に運用を抑えて受信データを保存先へ届けるためのもので、この要件の中心とは異なります。",
         "2": "Amazon MSKでも複数の読み手による処理が可能ですが、Kafka クラスターを使わない条件に合いません。",
@@ -72,7 +72,7 @@
       "correctAnswers": [
         1
       ],
-      "explanation": "Amazon Data Firehoseは受信データを一定量または一定時間バッファし、対応する保存先に配信します。変換や形式変換も設定できます。 この要件では運用を抑えて受信データを保存先へ届けることが決め手です。",
+      "explanation": "Amazon Data Firehoseは受信データを一定量または一定時間バッファし、対応する保存先に配信します。",
       "wrongChoiceExplanations": {
         "0": "Kinesis Data Streamsは、主に複数の処理で同じイベントを読み直すためのもので、この要件の中心とは異なります。",
         "2": "Amazon MSKは、主にKafka の既存クライアントを生かすためのもので、この要件の中心とは異なります。",
@@ -99,7 +99,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "Kinesis Video Streamsは接続された機器からの動画ストリームを取り込み、保存や処理に利用できます。 この要件では機器から連続する映像を取り込むことが決め手です。",
+      "explanation": "Kinesis Video Streamsは接続された機器からの動画ストリームを取り込み、保存や処理に利用できます。この要件では機器から連続する映像を取り込むことが決め手です。",
       "wrongChoiceExplanations": {
         "0": "Kinesis Data Streamsは、主に複数の処理で同じイベントを読み直すためのもので、この要件の中心とは異なります。",
         "1": "Amazon Data Firehoseは、主に運用を抑えて受信データを保存先へ届けるためのもので、この要件の中心とは異なります。",
@@ -126,7 +126,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "Amazon MSKはApache Kafka と互換性のあるマネージドストリーミング基盤です。既存の Kafka アプリを生かしたい場合に選べます。 この要件ではKafka の既存クライアントを生かすことが決め手です。",
+      "explanation": "Amazon MSKはApache Kafka と互換性のあるマネージドストリーミング基盤です。既存の Kafka アプリを生かしたい場合に選べます。この要件ではKafka の既存クライアントを生かすことが決め手です。",
       "wrongChoiceExplanations": {
         "0": "Kinesis Data Streamsは、主に複数の処理で同じイベントを読み直すためのもので、この要件の中心とは異なります。",
         "1": "Amazon Data Firehoseは、主に運用を抑えて受信データを保存先へ届けるためのもので、この要件の中心とは異なります。",
@@ -153,7 +153,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "AWS Glueはデータを抽出し、変換して、別の場所へ書き出す ETL を管理するサービスです。 この要件では分析前のデータを抽出・変換・書き出すことが決め手です。",
+      "explanation": "AWS Glueはデータを抽出し、変換して、別の場所へ書き出す ETL を管理するサービスです。この要件では分析前のデータを抽出・変換・書き出すことが決め手です。",
       "wrongChoiceExplanations": {
         "1": "Amazon Athenaは、主にS3 上のファイルを SQL で随時調べるためのもので、この要件の中心とは異なります。",
         "2": "Amazon Quickは、主に分析結果をダッシュボードで共有するためのもので、この要件の中心とは異なります。",
@@ -180,7 +180,7 @@
       "correctAnswers": [
         1
       ],
-      "explanation": "AWS Glue Data Catalogはデータの保存場所や列名、型などのメタデータを管理します。元のデータ自体を格納する場所ではありません。 この要件ではデータの列や保存場所を共有することが決め手です。",
+      "explanation": "AWS Glue Data Catalogはデータの保存場所や列名、型などのメタデータを管理します。元のデータ自体を格納する場所ではありません。この要件ではデータの列や保存場所を共有することが決め手です。",
       "wrongChoiceExplanations": {
         "0": "AWS Glueは、主に分析前のデータを抽出・変換・書き出すためのもので、この要件の中心とは異なります。",
         "2": "AWS Lake Formationは、主にデータレイクの列ごとの閲覧権限を管理するためのもので、この要件の中心とは異なります。",
@@ -207,7 +207,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "AWS Glue クローラーはデータソースを調べてスキーマを推定し、カタログにテーブル定義を作成または更新します。 この要件では保存済みデータの構造を調べて定義を登録することが決め手です。",
+      "explanation": "AWS Glue クローラーはデータソースを調べてスキーマを推定し、カタログにテーブル定義を作成または更新します。この要件では保存済みデータの構造を調べて定義を登録することが決め手です。",
       "wrongChoiceExplanations": {
         "0": "AWS Glue Data Catalogは、主にデータの列や保存場所を共有するためのもので、この要件の中心とは異なります。",
         "1": "Amazon Athenaは、主にS3 上のファイルを SQL で随時調べるためのもので、この要件の中心とは異なります。",
@@ -234,7 +234,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "Amazon AthenaはAmazon S3 のデータに SQL を実行するサーバーレスのクエリサービスです。分析用サーバーを用意せずに調べられます。 この要件ではS3 上のファイルを SQL で随時調べることが決め手です。",
+      "explanation": "Amazon AthenaはAmazon S3 のデータに SQL を実行するサーバーレスのクエリサービスです。",
       "wrongChoiceExplanations": {
         "0": "Amazon EMRは、主にSpark を用いて大規模データを分散処理するためのもので、この要件の中心とは異なります。",
         "1": "Amazon OpenSearch Serviceは、主にログを索引付けして検索・分析するためのもので、この要件の中心とは異なります。",
@@ -261,7 +261,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "AWS Lake Formationはデータレイクを構築し、対応サービスからのデータベース・テーブル・列などへのアクセス権限を管理します。 この要件ではデータレイクの列ごとの閲覧権限を管理することが決め手です。",
+      "explanation": "AWS Lake Formationはデータレイクを構築し、対応サービスからのデータベース・テーブル・列などへのアクセス権限を管理します。",
       "wrongChoiceExplanations": {
         "1": "AWS Glue Data Catalogは、主にデータの列や保存場所を共有するためのもので、この要件の中心とは異なります。",
         "2": "AWS Glueは、主に分析前のデータを抽出・変換・書き出すためのもので、この要件の中心とは異なります。",
@@ -288,7 +288,7 @@
       "correctAnswers": [
         1
       ],
-      "explanation": "Amazon EMRはApache Spark や Hadoop などを使う分散データ処理のマネージド基盤です。既存の処理フレームワークを活用できます。 この要件ではSpark を用いて大規模データを分散処理することが決め手です。",
+      "explanation": "Amazon EMRはApache Spark や Hadoop などを使う分散データ処理のマネージド基盤です。既存の処理フレームワークを活用できます。この要件ではSpark を用いて大規模データを分散処理することが決め手です。",
       "wrongChoiceExplanations": {
         "0": "Amazon Athenaは、主にS3 上のファイルを SQL で随時調べるためのもので、この要件の中心とは異なります。",
         "2": "Amazon Quickは、主に分析結果をダッシュボードで共有するためのもので、この要件の中心とは異なります。",
@@ -315,7 +315,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "Amazon Quickはデータを分析し、グラフやダッシュボードとして共有する BI サービスです。 この要件では分析結果をダッシュボードで共有することが決め手です。",
+      "explanation": "Amazon Quickはデータを分析し、グラフやダッシュボードとして共有する BI サービスです。この要件では分析結果をダッシュボードで共有することが決め手です。",
       "wrongChoiceExplanations": {
         "0": "Amazon Athenaは、主にS3 上のファイルを SQL で随時調べるためのもので、この要件の中心とは異なります。",
         "1": "AWS Glueは、主に分析前のデータを抽出・変換・書き出すためのもので、この要件の中心とは異なります。",
@@ -342,7 +342,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "Amazon OpenSearch Serviceは検索と分析のためのマネージドサービスです。大量のログを索引付けして検索する用途に使えます。 この要件ではログを索引付けして検索・分析することが決め手です。",
+      "explanation": "Amazon OpenSearch Serviceは検索と分析のためのマネージドサービスです。大量のログを索引付けして検索する用途に使えます。この要件ではログを索引付けして検索・分析することが決め手です。",
       "wrongChoiceExplanations": {
         "0": "Amazon Quickは、主に分析結果をダッシュボードで共有するためのもので、この要件の中心とは異なります。",
         "1": "Amazon Athenaは、主にS3 上のファイルを SQL で随時調べるためのもので、この要件の中心とは異なります。",
@@ -396,7 +396,7 @@
       "correctAnswers": [
         1
       ],
-      "explanation": "AWS DataSyncはオンプレミスと AWS のストレージ間などで、ネットワークを利用したデータ転送を自動化するサービスです。 この要件では既存ファイル群のオンライン転送を自動化することが決め手です。",
+      "explanation": "AWS DataSyncはオンプレミスと AWS のストレージ間などで、ネットワークを利用したデータ転送を自動化するサービスです。",
       "wrongChoiceExplanations": {
         "0": "AWS Transfer Familyは、主に取引先の既存 SFTP クライアントを使うためのもので、この要件の中心とは異なります。",
         "2": "AWS Snow Familyは、主に回線が不足する拠点から大量データを運ぶためのもので、この要件の中心とは異なります。",
@@ -423,7 +423,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "AWS Transfer FamilyはSFTP などのファイル転送プロトコルを使い、対応する AWS ストレージへファイルを送受信する仕組みを提供します。 この要件では取引先の既存 SFTP クライアントを使うことが決め手です。",
+      "explanation": "AWS Transfer FamilyはSFTP などのファイル転送プロトコルを使い、対応する AWS ストレージへファイルを送受信する仕組みを提供します。",
       "wrongChoiceExplanations": {
         "0": "AWS DataSyncは、主に既存ファイル群のオンライン転送を自動化するためのもので、この要件の中心とは異なります。",
         "1": "AWS Snow Familyは、主に回線が不足する拠点から大量データを運ぶためのもので、この要件の中心とは異なります。",
@@ -450,7 +450,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "AWS Snow Familyはネットワーク転送が難しい大量データを、物理デバイスを用いて AWS に移送する選択肢です。 この要件では回線が不足する拠点から大量データを運ぶことが決め手です。",
+      "explanation": "AWS Snow Familyはネットワーク転送が難しい大量データを、物理デバイスを用いて AWS に移送する選択肢です。",
       "wrongChoiceExplanations": {
         "0": "AWS DataSyncは、主に既存ファイル群のオンライン転送を自動化するためのもので、この要件の中心とは異なります。",
         "1": "AWS Transfer Familyは、主に取引先の既存 SFTP クライアントを使うためのもので、この要件の中心とは異なります。",
@@ -477,7 +477,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "Kinesis Data Streamsは連続するレコードを保持し、複数のアプリケーションが独立して読み取れます。保持期間内の再処理も可能です。Kafka クラスターを使わないという条件に合います。",
+      "explanation": "Kinesis Data Streamsは連続するレコードを保持し、複数のアプリケーションが独立して読み取れます。",
       "wrongChoiceExplanations": {
         "1": "Amazon Data Firehoseは、主に運用を抑えて受信データを保存先へ届けるためのもので、この要件の中心とは異なります。",
         "2": "Kinesis Video Streamsは、主に機器から連続する映像を取り込むためのもので、この要件の中心とは異なります。",
@@ -504,7 +504,7 @@
       "correctAnswers": [
         1
       ],
-      "explanation": "Amazon Data Firehoseは受信データを一定量または一定時間バッファし、対応する保存先に配信します。変換や形式変換も設定できます。 この要件では運用を抑えて受信データを保存先へ届けることが決め手です。",
+      "explanation": "Amazon Data Firehoseは受信データを一定量または一定時間バッファし、対応する保存先に配信します。",
       "wrongChoiceExplanations": {
         "0": "Kinesis Data Streamsは、主に複数の処理で同じイベントを読み直すためのもので、この要件の中心とは異なります。",
         "2": "Amazon MSKは、主にKafka の既存クライアントを生かすためのもので、この要件の中心とは異なります。",
@@ -531,7 +531,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "Kinesis Video Streamsは接続された機器からの動画ストリームを取り込み、保存や処理に利用できます。 この要件では機器から連続する映像を取り込むことが決め手です。",
+      "explanation": "Kinesis Video Streamsは接続された機器からの動画ストリームを取り込み、保存や処理に利用できます。この要件では機器から連続する映像を取り込むことが決め手です。",
       "wrongChoiceExplanations": {
         "0": "Amazon Data Firehoseは、主に運用を抑えて受信データを保存先へ届けるためのもので、この要件の中心とは異なります。",
         "1": "Kinesis Data Streamsは、主に複数の処理で同じイベントを読み直すためのもので、この要件の中心とは異なります。",
@@ -558,7 +558,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "Amazon MSKはApache Kafka と互換性のあるマネージドストリーミング基盤です。既存の Kafka アプリを生かしたい場合に選べます。 この要件ではKafka の既存クライアントを生かすことが決め手です。",
+      "explanation": "Amazon MSKはApache Kafka と互換性のあるマネージドストリーミング基盤です。既存の Kafka アプリを生かしたい場合に選べます。この要件ではKafka の既存クライアントを生かすことが決め手です。",
       "wrongChoiceExplanations": {
         "0": "Amazon Data Firehoseは、主に運用を抑えて受信データを保存先へ届けるためのもので、この要件の中心とは異なります。",
         "1": "Kinesis Data Streamsは、主に複数の処理で同じイベントを読み直すためのもので、この要件の中心とは異なります。",
@@ -585,7 +585,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "AWS Glueはデータを抽出し、変換して、別の場所へ書き出す ETL を管理するサービスです。 この要件では分析前のデータを抽出・変換・書き出すことが決め手です。",
+      "explanation": "AWS Glueはデータを抽出し、変換して、別の場所へ書き出す ETL を管理するサービスです。この要件では分析前のデータを抽出・変換・書き出すことが決め手です。",
       "wrongChoiceExplanations": {
         "1": "AWS Glue クローラーは、主に保存済みデータの構造を調べて定義を登録するためのもので、この要件の中心とは異なります。",
         "2": "AWS Glue Data Catalogは、主にデータの列や保存場所を共有するためのもので、この要件の中心とは異なります。",
@@ -612,7 +612,7 @@
       "correctAnswers": [
         1
       ],
-      "explanation": "AWS Glue Data Catalogはデータの保存場所や列名、型などのメタデータを管理します。元のデータ自体を格納する場所ではありません。 この要件ではデータの列や保存場所を共有することが決め手です。",
+      "explanation": "AWS Glue Data Catalogはデータの保存場所や列名、型などのメタデータを管理します。元のデータ自体を格納する場所ではありません。この要件ではデータの列や保存場所を共有することが決め手です。",
       "wrongChoiceExplanations": {
         "0": "AWS Lake Formationは、主にデータレイクの列ごとの閲覧権限を管理するためのもので、この要件の中心とは異なります。",
         "2": "Amazon Athenaは、主にS3 上のファイルを SQL で随時調べるためのもので、この要件の中心とは異なります。",
@@ -639,7 +639,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "AWS Glue クローラーはデータソースを調べてスキーマを推定し、カタログにテーブル定義を作成または更新します。 この要件では保存済みデータの構造を調べて定義を登録することが決め手です。",
+      "explanation": "AWS Glue クローラーはデータソースを調べてスキーマを推定し、カタログにテーブル定義を作成または更新します。この要件では保存済みデータの構造を調べて定義を登録することが決め手です。",
       "wrongChoiceExplanations": {
         "0": "Amazon Athenaは、主にS3 上のファイルを SQL で随時調べるためのもので、この要件の中心とは異なります。",
         "1": "AWS Lake Formationは、主にデータレイクの列ごとの閲覧権限を管理するためのもので、この要件の中心とは異なります。",
@@ -666,7 +666,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "Amazon AthenaはAmazon S3 のデータに SQL を実行するサーバーレスのクエリサービスです。分析用サーバーを用意せずに調べられます。 この要件ではS3 上のファイルを SQL で随時調べることが決め手です。",
+      "explanation": "Amazon AthenaはAmazon S3 のデータに SQL を実行するサーバーレスのクエリサービスです。",
       "wrongChoiceExplanations": {
         "0": "Amazon EMRは、主にSpark を用いて大規模データを分散処理するためのもので、この要件の中心とは異なります。",
         "1": "Amazon Quickは、主に分析結果をダッシュボードで共有するためのもので、この要件の中心とは異なります。",
@@ -693,7 +693,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "AWS Lake Formationはデータレイクを構築し、対応サービスからのデータベース・テーブル・列などへのアクセス権限を管理します。 この要件ではデータレイクの列ごとの閲覧権限を管理することが決め手です。",
+      "explanation": "AWS Lake Formationはデータレイクを構築し、対応サービスからのデータベース・テーブル・列などへのアクセス権限を管理します。",
       "wrongChoiceExplanations": {
         "1": "AWS Glue Data Catalogは、主にデータの列や保存場所を共有するためのもので、この要件の中心とは異なります。",
         "2": "AWS Glue クローラーは、主に保存済みデータの構造を調べて定義を登録するためのもので、この要件の中心とは異なります。",
@@ -720,7 +720,7 @@
       "correctAnswers": [
         1
       ],
-      "explanation": "Amazon EMRはApache Spark や Hadoop などを使う分散データ処理のマネージド基盤です。既存の処理フレームワークを活用できます。 この要件ではHadoop を用いて大規模データを分散処理することが決め手です。",
+      "explanation": "Amazon EMRはApache Spark や Hadoop などを使う分散データ処理のマネージド基盤です。既存の処理フレームワークを活用できます。この要件ではHadoop を用いて大規模データを分散処理することが決め手です。",
       "wrongChoiceExplanations": {
         "0": "Amazon Athenaは、主にS3 上のファイルを SQL で随時調べるためのもので、この要件の中心とは異なります。",
         "2": "Amazon Quickは、主に分析結果をダッシュボードで共有するためのもので、この要件の中心とは異なります。",
@@ -747,7 +747,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "Amazon Quickはデータを分析し、グラフやダッシュボードとして共有する BI サービスです。 この要件では分析結果をダッシュボードで共有することが決め手です。",
+      "explanation": "Amazon Quickはデータを分析し、グラフやダッシュボードとして共有する BI サービスです。この要件では分析結果をダッシュボードで共有することが決め手です。",
       "wrongChoiceExplanations": {
         "0": "AWS Glueは、主に分析前のデータを抽出・変換・書き出すためのもので、この要件の中心とは異なります。",
         "1": "AWS Glue クローラーは、主に保存済みデータの構造を調べて定義を登録するためのもので、この要件の中心とは異なります。",
@@ -774,7 +774,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "Amazon OpenSearch Serviceは検索と分析のためのマネージドサービスです。大量のログを索引付けして検索する用途に使えます。 この要件ではログを索引付けして検索・分析することが決め手です。",
+      "explanation": "Amazon OpenSearch Serviceは検索と分析のためのマネージドサービスです。大量のログを索引付けして検索する用途に使えます。この要件ではログを索引付けして検索・分析することが決め手です。",
       "wrongChoiceExplanations": {
         "0": "Amazon Athenaは、主にS3 上のファイルを SQL で随時調べるためのもので、この要件の中心とは異なります。",
         "1": "Amazon Quickは、主に分析結果をダッシュボードで共有するためのもので、この要件の中心とは異なります。",
@@ -828,7 +828,7 @@
       "correctAnswers": [
         1
       ],
-      "explanation": "AWS DataSyncはオンプレミスと AWS のストレージ間などで、ネットワークを利用したデータ転送を自動化するサービスです。 この要件では既存ファイル群のオンライン転送を自動化することが決め手です。",
+      "explanation": "AWS DataSyncはオンプレミスと AWS のストレージ間などで、ネットワークを利用したデータ転送を自動化するサービスです。",
       "wrongChoiceExplanations": {
         "0": "AWS Transfer Familyは、主に取引先の既存 SFTP クライアントを使うためのもので、この要件の中心とは異なります。",
         "2": "AWS Snow Familyは、主に回線が不足する拠点から大量データを運ぶためのもので、この要件の中心とは異なります。",
@@ -855,7 +855,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "AWS Transfer FamilyはSFTP などのファイル転送プロトコルを使い、対応する AWS ストレージへファイルを送受信する仕組みを提供します。 この要件では取引先の既存 SFTP クライアントを使うことが決め手です。",
+      "explanation": "AWS Transfer FamilyはSFTP などのファイル転送プロトコルを使い、対応する AWS ストレージへファイルを送受信する仕組みを提供します。",
       "wrongChoiceExplanations": {
         "0": "AWS DataSyncは、主に既存ファイル群のオンライン転送を自動化するためのもので、この要件の中心とは異なります。",
         "1": "AWS Snow Familyは、主に回線が不足する拠点から大量データを運ぶためのもので、この要件の中心とは異なります。",
@@ -882,7 +882,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "AWS Snow Familyはネットワーク転送が難しい大量データを、物理デバイスを用いて AWS に移送する選択肢です。 この要件では回線が不足する拠点から大量データを運ぶことが決め手です。",
+      "explanation": "AWS Snow Familyはネットワーク転送が難しい大量データを、物理デバイスを用いて AWS に移送する選択肢です。",
       "wrongChoiceExplanations": {
         "0": "AWS DataSyncは、主に既存ファイル群のオンライン転送を自動化するためのもので、この要件の中心とは異なります。",
         "1": "AWS Transfer Familyは、主に取引先の既存 SFTP クライアントを使うためのもので、この要件の中心とは異なります。",
@@ -909,7 +909,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "Kinesis Data Streamsは連続するレコードを保持し、複数のアプリケーションが独立して読み取れます。保持期間内の再処理も可能です。Kafka クラスターを使わないという条件に合います。",
+      "explanation": "Kinesis Data Streamsは連続するレコードを保持し、複数のアプリケーションが独立して読み取れます。",
       "wrongChoiceExplanations": {
         "1": "Amazon Data Firehoseは、主に運用を抑えて受信データを保存先へ届けるためのもので、この要件の中心とは異なります。",
         "2": "Amazon MSKでも複数の読み手による処理が可能ですが、Kafka クラスターを使わない条件に合いません。",
@@ -936,7 +936,7 @@
       "correctAnswers": [
         1
       ],
-      "explanation": "Amazon Data Firehoseは受信データを一定量または一定時間バッファし、対応する保存先に配信します。変換や形式変換も設定できます。 この要件では運用を抑えて受信データを保存先へ届けることが決め手です。",
+      "explanation": "Amazon Data Firehoseは受信データを一定量または一定時間バッファし、対応する保存先に配信します。",
       "wrongChoiceExplanations": {
         "0": "Kinesis Data Streamsは、主に複数の処理で同じイベントを読み直すためのもので、この要件の中心とは異なります。",
         "2": "Amazon MSKは、主にKafka の既存クライアントを生かすためのもので、この要件の中心とは異なります。",
@@ -963,7 +963,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "AWS Lake Formationはデータレイクを構築し、対応サービスからのデータベース・テーブル・列などへのアクセス権限を管理します。 この要件ではデータレイクの列ごとの閲覧権限を管理することが決め手です。",
+      "explanation": "AWS Lake Formationはデータレイクを構築し、対応サービスからのデータベース・テーブル・列などへのアクセス権限を管理します。",
       "wrongChoiceExplanations": {
         "0": "AWS Glue Data Catalogは、主にデータの列や保存場所を共有するためのもので、この要件の中心とは異なります。",
         "1": "AWS Glue クローラーは、主に保存済みデータの構造を調べて定義を登録するためのもので、この要件の中心とは異なります。",
@@ -990,7 +990,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "Amazon AthenaはAmazon S3 のデータに SQL を実行するサーバーレスのクエリサービスです。分析用サーバーを用意せずに調べられます。 この要件ではS3 上のファイルを SQL で随時調べることが決め手です。",
+      "explanation": "Amazon AthenaはAmazon S3 のデータに SQL を実行するサーバーレスのクエリサービスです。",
       "wrongChoiceExplanations": {
         "0": "Amazon Quickは、主に分析結果をダッシュボードで共有するためのもので、この要件の中心とは異なります。",
         "1": "AWS Glueは、主に分析前のデータを抽出・変換・書き出すためのもので、この要件の中心とは異なります。",
@@ -1044,7 +1044,7 @@
       "correctAnswers": [
         1
       ],
-      "explanation": "AWS DataSyncはオンプレミスと AWS のストレージ間などで、ネットワークを利用したデータ転送を自動化するサービスです。 この要件では既存ファイル群のオンライン転送を自動化することが決め手です。",
+      "explanation": "AWS DataSyncはオンプレミスと AWS のストレージ間などで、ネットワークを利用したデータ転送を自動化するサービスです。",
       "wrongChoiceExplanations": {
         "0": "AWS Transfer Familyは、主に取引先の既存 SFTP クライアントを使うためのもので、この要件の中心とは異なります。",
         "2": "AWS Snow Familyは、主に回線が不足する拠点から大量データを運ぶためのもので、この要件の中心とは異なります。",
@@ -1071,7 +1071,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "AWS Transfer FamilyはSFTP などのファイル転送プロトコルを使い、対応する AWS ストレージへファイルを送受信する仕組みを提供します。 この要件では取引先の既存 SFTP クライアントを使うことが決め手です。",
+      "explanation": "AWS Transfer FamilyはSFTP などのファイル転送プロトコルを使い、対応する AWS ストレージへファイルを送受信する仕組みを提供します。",
       "wrongChoiceExplanations": {
         "0": "AWS DataSyncは、主に既存ファイル群のオンライン転送を自動化するためのもので、この要件の中心とは異なります。",
         "1": "AWS Snow Familyは、主に回線が不足する拠点から大量データを運ぶためのもので、この要件の中心とは異なります。",
@@ -1098,7 +1098,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "AWS Snow Familyはネットワーク転送が難しい大量データを、物理デバイスを用いて AWS に移送する選択肢です。 この要件では回線が不足する拠点から大量データを運ぶことが決め手です。",
+      "explanation": "AWS Snow Familyはネットワーク転送が難しい大量データを、物理デバイスを用いて AWS に移送する選択肢です。",
       "wrongChoiceExplanations": {
         "0": "AWS DataSyncは、主に既存ファイル群のオンライン転送を自動化するためのもので、この要件の中心とは異なります。",
         "1": "AWS Transfer Familyは、主に取引先の既存 SFTP クライアントを使うためのもので、この要件の中心とは異なります。",

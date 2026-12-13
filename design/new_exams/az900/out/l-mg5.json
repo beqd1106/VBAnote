@@ -126,7 +126,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "Azure Resource ManagerはAzureのデプロイと管理を担い、要求をリソースプロバイダーへ渡します。定義ファイルとは別の役割です。",
+      "explanation": "Azure Resource ManagerはAzureのデプロイと管理を担い、要求をリソースプロバイダーへ渡します。",
       "wrongChoiceExplanations": {
         "0": "Azure portalはAzureを操作するための画面です。",
         "1": "リソースプロバイダーは対応する種類の操作を提供します。",
@@ -207,7 +207,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "パラメーターで異なる名前などを渡すと、共通の定義を環境ごとに利用しやすくなります。入力値は確認が必要です。",
+      "explanation": "パラメーターで異なる名前などを渡すと、共通の定義を環境ごとに利用しやすくなります。",
       "wrongChoiceExplanations": {
         "0": "出力はデプロイの結果として必要な情報を取り出します。",
         "1": "モジュールは関連する定義をまとめて再利用しやすくします。",
@@ -477,7 +477,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "パラメーターで異なる名前などを渡すと、共通の定義を環境ごとに利用しやすくなります。入力値は確認が必要です。",
+      "explanation": "パラメーターで異なる名前などを渡すと、共通の定義を環境ごとに利用しやすくなります。",
       "wrongChoiceExplanations": {
         "1": "出力はデプロイの結果として必要な情報を取り出します。",
         "2": "変更差分のレビューは設定の誤りを見つける助けになります。",
@@ -531,7 +531,7 @@
       "correctAnswers": [
         2
       ],
-      "explanation": "Azure Resource ManagerはAzureのデプロイと管理を担い、要求をリソースプロバイダーへ渡します。定義ファイルとは別の役割です。",
+      "explanation": "Azure Resource ManagerはAzureのデプロイと管理を担い、要求をリソースプロバイダーへ渡します。",
       "wrongChoiceExplanations": {
         "0": "BicepはAzureの構成を簡潔に表す宣言型の言語です。",
         "1": "ARMテンプレートはJSON形式で構成を宣言するファイルです。",
@@ -909,7 +909,7 @@
       "correctAnswers": [
         0
       ],
-      "explanation": "Azure Resource ManagerはAzureのデプロイと管理を担い、要求をリソースプロバイダーへ渡します。定義ファイルとは別の役割です。",
+      "explanation": "Azure Resource ManagerはAzureのデプロイと管理を担い、要求をリソースプロバイダーへ渡します。",
       "wrongChoiceExplanations": {
         "1": "構成ファイルと管理層は異なる役割です。",
         "2": "構成ファイルは望むリソースと設定を表します。",
@@ -936,7 +936,7 @@
       "correctAnswers": [
         1
       ],
-      "explanation": "パラメーターで異なる名前などを渡すと、共通の定義を環境ごとに利用しやすくなります。入力値は確認が必要です。",
+      "explanation": "パラメーターで異なる名前などを渡すと、共通の定義を環境ごとに利用しやすくなります。",
       "wrongChoiceExplanations": {
         "0": "定義を使っても変更履歴を記録できます。",
         "2": "環境ごとの入力値は設定される内容に影響し得ます。",

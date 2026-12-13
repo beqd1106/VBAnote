@@ -129,6 +129,17 @@ def check(path):
         if h and ch[ca[0]] and len(ch[ca[0]]) >= 4 and ch[ca[0]] in h: e.append(f'{qi} ヒントに正解の文言')
     if n_code < 20: e.append(f'コードを含む問題が {n_code} 問（20問以上）')
     if n_run < 10: e.append(f'出力を確かめる問題（run）が {n_run} 問（10問以上）')
+    # 使い回しの定型文（×の理由・解説で同じ文が3問以上に出る）
+    sent = collections.Counter()
+    for q in Q:
+        seen = set()
+        for t in list((q.get('wrongChoiceExplanations') or {}).values()) + [q.get('explanation', '')]:
+            for x in re.split(r'(?<=。)', t):
+                x = x.strip()
+                if len(x) >= 12 and x not in seen: seen.add(x); sent[x] += 1
+    for x, n in sent.most_common():
+        if n < 3: break
+        e.append(f'同じ文が{n}問の解説・×の理由に使い回されている: {x[:40]}')
     if pos and (max(pos.values()) > 14 or min(pos[i] for i in range(4)) < 6): e.append(f'正解位置の偏り {dict(sorted(pos.items()))}')
     # cards
     quiz_in_cards = []

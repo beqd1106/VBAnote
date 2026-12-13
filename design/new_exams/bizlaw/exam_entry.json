@@ -1,0 +1,164 @@
+{
+ "key": "bizlaw",
+ "brandPrefix": "ビジ法",
+ "examShortName": "ビジネス実務法務検定 3級",
+ "examFullName": "ビジネス実務法務検定試験® 3級（東京商工会議所）",
+ "group": "ビジネス基礎",
+ "blurb": "契約・取引・労務の「これって大丈夫？」に気づける法律の基礎",
+ "icon": "building.columns",
+ "officialSite": "東京商工会議所 検定試験（kentei.tokyo-cci.or.jp）",
+ "organizerNotice": "「ビジネス実務法務検定試験」は東京商工会議所の登録商標です。本アプリは非公式の学習支援アプリで、東京商工会議所および公式テキストの出版元とは関係ありません。問題は公開されている出題範囲（公式テキストの章立て）をもとにしたオリジナルで、2026年12月1日現在成立している法律に基づいています。",
+ "mockCount": 40,
+ "mockMinutes": 90,
+ "passScore": 750,
+ "mockNote": "本番は90分・多肢選択式で、100点満点のうち70点以上で合格です（IBT・CBT方式）。問題数は公表されていません。このアプリの模試は余裕を持って75％を目標にしています。法律は毎年の改正で変わることがあるため、受験する回が基づく法令の基準日と、試験日程・受験料を公式ページでご確認ください。",
+ "servicesTitle": "主な法律一覧",
+ "servicesSubtitle": "ビジネスでよく関わる法律を分野別に確認",
+ "servicesSearchPlaceholder": "法律を検索",
+ "nextCerts": [
+  {
+   "title": "ビジネス実務法務検定 2級",
+   "subtitle": "実務でトラブルに対応できる法律知識",
+   "examKey": null
+  },
+  {
+   "title": "FP技能検定3級",
+   "subtitle": "税・保険・年金・相続のお金の基礎",
+   "examKey": null
+  },
+  {
+   "title": "ITパスポート",
+   "subtitle": "ITと法務・経営の基礎をまとめて",
+   "examKey": "itp"
+  }
+ ],
+ "finalChecklist": [
+  "公法と私法、一般法と特別法、強行規定と任意規定の違いを言える",
+  "心裡留保・通謀虚偽表示・錯誤・詐欺・強迫が無効か取消しか、第三者に対抗できるかを言える",
+  "無権代理と表見代理で、本人・相手方がとれる手段を言える",
+  "債務不履行の3類型と、損害賠償・解除（催告・無催告）の要件を言える",
+  "契約不適合責任で買主ができる4つの請求を言える",
+  "請負と委任、賃貸借と使用貸借の違いを言える",
+  "不法行為・使用者責任・製造物責任の要件と違いを言える",
+  "特許権・商標権・著作権の違いと、営業秘密の3要件を言える",
+  "独占禁止法・取適法（旧下請法）・景品表示法で禁止される行為の例を言える",
+  "クーリング・オフができる取引とできない取引（通信販売）を言える",
+  "保証と連帯保証の違い、抵当権の仕組みを言える",
+  "消滅時効の原則（5年・10年）と、時効の更新・完成猶予を言える",
+  "株式会社の機関（株主総会・取締役会・監査役）の役割を言える",
+  "36協定・割増賃金・年次有給休暇・解雇予告の基本を言える",
+  "法定相続人と法定相続分、相続放棄の期間、遺留分を言える"
+ ],
+ "keyTermIds": [],
+ "domains": [
+  {
+   "id": "basics",
+   "title": "法の基礎と家族法",
+   "shortTitle": "法の基礎",
+   "weight": 0.11,
+   "color": "slate",
+   "icon": "building.columns.fill"
+  },
+  {
+   "id": "trade",
+   "title": "企業取引の法務",
+   "shortTitle": "企業取引",
+   "weight": 0.31,
+   "color": "blue",
+   "icon": "doc.text.fill"
+  },
+  {
+   "id": "property",
+   "title": "企業財産の管理と法律",
+   "shortTitle": "企業財産",
+   "weight": 0.11,
+   "color": "green",
+   "icon": "shield.lefthalf.filled"
+  },
+  {
+   "id": "regulation",
+   "title": "企業活動に関する法規制",
+   "shortTitle": "法規制",
+   "weight": 0.16,
+   "color": "orange",
+   "icon": "exclamationmark.shield.fill"
+  },
+  {
+   "id": "credit",
+   "title": "債権の管理と回収",
+   "shortTitle": "債権回収",
+   "weight": 0.11,
+   "color": "purple",
+   "icon": "yensign.circle.fill"
+  },
+  {
+   "id": "company",
+   "title": "企業と会社のしくみ・従業員との関係",
+   "shortTitle": "会社・労働",
+   "weight": 0.2,
+   "color": "rose",
+   "icon": "person.2.fill"
+  }
+ ],
+ "roadmap": [
+  {
+   "week": 1,
+   "title": "法の基礎",
+   "detail": "ビジネスと法・法の体系／紛争の解決と家族法",
+   "domains": [
+    "basics"
+   ]
+  },
+  {
+   "week": 2,
+   "title": "契約の基本",
+   "detail": "契約の成立と意思表示／代理／契約の効力と債務不履行",
+   "domains": [
+    "trade"
+   ]
+  },
+  {
+   "week": 3,
+   "title": "取引の実務",
+   "detail": "いろいろな契約／不法行為と企業の責任／決済の手段",
+   "domains": [
+    "trade"
+   ]
+  },
+  {
+   "week": 4,
+   "title": "財産と規制",
+   "detail": "不動産と動産／知的財産権／取引の公正・消費者・情報の規制",
+   "domains": [
+    "property",
+    "regulation"
+   ]
+  },
+  {
+   "week": 5,
+   "title": "債権と会社",
+   "detail": "担保と保証／債権の回収と消滅／会社のしくみ／商取引と会社の運営",
+   "domains": [
+    "credit",
+    "company"
+   ]
+  },
+  {
+   "week": 6,
+   "title": "従業員との関係と総まとめ",
+   "detail": "労働契約と労働基準法／職場の法律問題／場面で判断する総合問題・模試",
+   "domains": [
+    "company",
+    "basics",
+    "trade",
+    "property",
+    "regulation",
+    "credit"
+   ]
+  }
+ ],
+ "questionCount": 0,
+ "lessonCount": 0,
+ "applyUrl": "https://kentei.tokyo-cci.or.jp/houmu/",
+ "applyLabel": "東京商工会議所の公式ページで試験日程と申込方法を確認する"
+}
