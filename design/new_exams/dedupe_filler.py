@@ -49,4 +49,4 @@ for p in sorted(glob.glob(os.path.join(D, ex, 'out', 'l-*.json'))):
         json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2); open(p, 'a', encoding='utf-8').write('\n')
 print(f'合計 {tot_rm} 文を削除。消すと短すぎるため残した箇所 {len(kept)}。解説が60字未満の問題 {len(short)}')
 for x in kept[:15]: print('  残した:', x)
-json.dump({'kept': kept, 'short': short}, open(os.path.join(D, ex, f'_dedupe_{ex}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump({'kept': kept, 'short': short}, open(os.path.join(D, ex, f'_dedupe_{os.path.basename(ex)}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
