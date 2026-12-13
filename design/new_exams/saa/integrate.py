@@ -9,7 +9,7 @@ R = os.path.join(ROOT, 'Resources')
 WEB = 'C:/Users/user/Desktop/beqd1106-web-/shikakunote/app/data'
 WRITE = '--write' in sys.argv
 KEY = 'saa'
-ORDER = ['l-sc1', 'l-sc2', 'l-sc3', 'l-sc4', 'l-sc5', 'l-rs1', 'l-rs2', 'l-rs3', 'l-rs4', 'l-rs5', 'l-rs6', 'l-rs7',
+ORDER = ['l-sc1', 'l-sc2', 'l-sc3', 'l-sc4', 'l-sc5', 'l-sc6', 'l-sc7', 'l-rs1', 'l-rs2', 'l-rs3', 'l-rs4', 'l-rs5', 'l-rs6', 'l-rs7',
          'l-pf1', 'l-pf2', 'l-pf3', 'l-pf4', 'l-pf5', 'l-pf6', 'l-co1', 'l-co2', 'l-co3', 'l-co4', 'l-cs1']
 
 def load(p): return json.load(open(p, encoding='utf-8'))
