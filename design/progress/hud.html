@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHIKAKU NOTE // OPS HUD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@property --a{syntax:'<angle>';inherits:true;initial-value:0deg}
+:root{--bg:#02060c;--cy:#5ef0ff;--cy2:#2bb8d9;--cyd:rgba(94,240,255,.14);--line:rgba(94,240,255,.24);--ink:#d8f6ff;--sub:#77a3b5;
+--gold:#ffc65c;--red:#ff5c6c;--green:#5effa8;--R:min(17vw,25vh);--panel:rgba(6,22,36,.55)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:13px/1.5 "Noto Sans JP",system-ui,sans-serif}
+body{background:radial-gradient(90vw 60vh at 50% 45%,rgba(43,184,217,.16),transparent 70%),
+ linear-gradient(rgba(94,240,255,.03) 1px,transparent 1px) 0 0/100% 28px,linear-gradient(90deg,rgba(94,240,255,.03) 1px,transparent 1px) 0 0/28px 100%,var(--bg)}
+.en,h1,.big,time,.cid,.pp{font-family:Rajdhani,"Noto Sans JP",sans-serif}
+/* ホログラムの質感：走査線・流れる光の帯・かすかなちらつき */
+.scan{position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(150,240,255,.035) 0 1px,transparent 1px 3px)}
+.sweep{position:fixed;left:0;right:0;height:18vh;pointer-events:none;z-index:51;background:linear-gradient(180deg,transparent,rgba(94,240,255,.06),transparent);animation:sweep 7s linear infinite}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:49;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65))}
+@keyframes sweep{from{top:-20vh}to{top:100vh}}
+@keyframes flick{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.82}94%{opacity:1}97%{opacity:.9}}
+.holo{animation:flick 6s infinite;text-shadow:-.6px 0 rgba(255,60,120,.35),.6px 0 rgba(60,220,255,.45)}
+
+.app{height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) minmax(0,30vh);gap:1.2vh;padding:1.4vh 1.4vw 2.2vh;perspective:1400px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:.8vh}
+h1{font-size:clamp(18px,1.7vw,28px);letter-spacing:.22em;color:var(--cy);text-shadow:0 0 14px rgba(94,240,255,.7)}
+h1 small{font:12px "Noto Sans JP";letter-spacing:.1em;color:var(--sub);margin-left:14px}
+.hr{display:flex;gap:22px;align-items:center}
+.live{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);letter-spacing:.08em}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 1s infinite}
+.live.stale i{background:var(--red);box-shadow:0 0 8px var(--red)}
+.clock{font:700 clamp(20px,1.9vw,30px) Rajdhani;color:var(--cy);text-shadow:0 0 10px rgba(94,240,255,.6);line-height:1}
+
+.mid{display:grid;grid-template-columns:20vw 1fr 25vw;gap:1.2vw;min-height:0;transform-style:preserve-3d}
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);padding:1.4vh 1vw;min-height:0;overflow:hidden;
+ box-shadow:inset 0 0 40px rgba(94,240,255,.06),0 0 24px rgba(43,184,217,.08);backdrop-filter:blur(4px);
+ clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.panel:before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.panel:after{content:"";position:absolute;right:0;bottom:0;width:44px;height:2px;background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.tiltL{transform:rotateY(14deg);transform-origin:left center}
+.tiltR{transform:rotateY(-14deg);transform-origin:right center}
+.lbl{font:600 11px Rajdhani,sans-serif;letter-spacing:.3em;color:var(--sub);margin-bottom:.8vh}
+.lbl b{color:var(--cy);font-weight:600}
+
+/* 左：全体リング */
+.left{display:flex;flex-direction:column}
+.reactor{width:100%;max-height:22vh;display:block}
+.lims{margin:.8vh 0;display:flex;flex-direction:column;gap:.7vh}.lims .lt{font:600 10px Rajdhani;letter-spacing:.3em;color:var(--sub)}
+.lim{cursor:help}.lim .top{display:flex;justify-content:space-between;font-size:11px;gap:6px}.lim .top b{font:700 12px Rajdhani,'Noto Sans JP';color:var(--ink)}.lim .top span{color:var(--sub);white-space:nowrap}
+.lim .bar{height:6px;background:rgba(94,240,255,.1);margin-top:2px;position:relative;overflow:hidden}.lim .bar i{display:block;height:100%;background:var(--cy);box-shadow:0 0 8px var(--cy);transition:width .8s}
+.lim.mid .bar i{background:var(--gold);box-shadow:0 0 8px var(--gold)}.lim.hi .bar i{background:var(--red);box-shadow:0 0 8px var(--red)}.lim.hi .top b{color:var(--red)}
+.lim .bar:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(2,6,12,.8) 9px 10px)}
+.reactor .r1{fill:none;stroke:var(--cy2);stroke-width:1;stroke-dasharray:3 6;transform-origin:100px 100px;animation:rot 30s linear infinite}
+.reactor .r2{fill:none;stroke:rgba(94,240,255,.13);stroke-width:11}
+.reactor .r3{fill:none;stroke:var(--cy);stroke-width:11;stroke-linecap:round;filter:drop-shadow(0 0 7px var(--cy));transition:stroke-dasharray .8s ease}
+.reactor .r4{fill:rgba(94,240,255,.05);stroke:var(--cy2);stroke-dasharray:20 8;transform-origin:100px 100px;animation:rot 12s linear infinite reverse}
+.reactor .tk line{stroke:rgba(94,240,255,.35);stroke-width:1.2}
+.reactor .pv{fill:var(--ink);font:700 46px Rajdhani;text-anchor:middle}.reactor .pu{font-size:18px;fill:var(--cy)}
+.reactor .pl{fill:var(--sub);font-size:10px;text-anchor:middle;letter-spacing:.2em}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:.8vh .6vw;margin-top:auto}
+.stat{border:1px solid var(--line);padding:.6vh .6vw;background:rgba(2,10,18,.5)}
+.stat b{display:block;font:700 clamp(18px,1.6vw,26px) Rajdhani;color:var(--cy);line-height:1.1}
+.stat span{font-size:11px;color:var(--sub)}
+
+/* 中央：3Dホログラム */
+.stage{position:relative;min-height:0;perspective:1000px;perspective-origin:50% 35%}
+.stage .lbl{position:absolute;left:0;top:0}
+.world{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transform:rotateX(-16deg) rotateY(var(--a));animation:spin 48s linear infinite}
+@keyframes spin{to{--a:360deg}}
+.world *{transform-style:preserve-3d}
+.floor{position:absolute;left:0;top:0;transform:translateY(calc(var(--R)*.55)) rotateX(90deg)}
+.floor i{position:absolute;left:0;top:0;border-radius:50%;border:1px solid rgba(94,240,255,.35);transform:translate(-50%,-50%)}
+.floor i:nth-child(1){width:calc(var(--R)*2.5);height:calc(var(--R)*2.5);border-style:dashed;animation:rot2 60s linear infinite}
+.floor i:nth-child(2){width:calc(var(--R)*2.1);height:calc(var(--R)*2.1);border-width:2px;border-color:rgba(94,240,255,.5);box-shadow:0 0 30px rgba(94,240,255,.25),inset 0 0 30px rgba(94,240,255,.2)}
+.floor i:nth-child(3){width:calc(var(--R)*1.2);height:calc(var(--R)*1.2);border-style:dotted;animation:rot2 20s linear infinite reverse}
+.floor i:nth-child(4){width:calc(var(--R)*.7);height:calc(var(--R)*.7);background:radial-gradient(rgba(94,240,255,.45),transparent 70%);border:0}
+@keyframes rot2{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.pillar{position:absolute;left:0;top:0;transform-origin:0 0;width:calc(var(--R)*.5);height:calc(var(--R)*.6);transform:rotateY(calc(-1*var(--a))) translate(-50%,0);
+ background:linear-gradient(0deg,rgba(94,240,255,.28),transparent);filter:blur(6px);pointer-events:none}
+.beam{position:absolute;left:0;top:0;width:var(--R);height:2px;transform-origin:0 50%;
+ transform:rotateY(calc(var(--i)*72deg)) rotateY(-90deg)}
+.beam s{position:absolute;inset:0;background:rgba(94,240,255,.18)}
+.beam s+s{transform:rotateX(90deg)}
+.beam.on s{background:linear-gradient(90deg,rgba(94,240,255,.9),rgba(94,240,255,.4));box-shadow:0 0 8px var(--cy)}
+.beam.warn s{background:rgba(255,198,92,.6);box-shadow:0 0 8px var(--gold)}
+.beam u{position:absolute;top:-2px;left:0;width:14px;height:6px;border-radius:3px;background:#fff;box-shadow:0 0 10px var(--cy),0 0 20px var(--cy);opacity:0}
+.beam.on u{animation:pkt 1.4s linear infinite;opacity:1}
+.beam.on u:nth-of-type(2){animation-delay:.47s}.beam.on u:nth-of-type(3){animation-delay:.94s}
+@keyframes pkt{from{left:100%}to{left:0}}
+.node{position:absolute;left:0;top:0;transform-origin:0 0;--s:calc(var(--R)*.42);width:var(--s);height:var(--s);
+ transform:rotateY(calc(var(--i)*72deg)) translateZ(var(--R)) rotateY(calc(var(--i)*-72deg - var(--a))) rotateX(16deg) translate(-50%,-50%)}
+.node.core{--s:calc(var(--R)*.62);transform:rotateY(calc(-1*var(--a))) rotateX(16deg) translate(-50%,-50%)}
+.disc{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(94,240,255,.35);background:radial-gradient(circle,rgba(10,40,60,.85),rgba(4,14,24,.8));
+ display:flex;flex-direction:column;align-items:center;justify-content:center;transition:box-shadow .4s,border-color .4s}
+.disc:before{content:"";position:absolute;inset:6%;border-radius:50%;border:1px dashed rgba(94,240,255,.25)}
+.node.on .disc{border-color:var(--cy);box-shadow:0 0 22px rgba(94,240,255,.55),inset 0 0 22px rgba(94,240,255,.25)}
+.node.on .disc:before{border-color:var(--cy);animation:rot 6s linear infinite}
+.node.warn .disc{border-color:var(--gold);box-shadow:0 0 20px rgba(255,198,92,.45)}
+.node .nm{font:700 clamp(13px,1.05vw,17px) Rajdhani,"Noto Sans JP";color:var(--ink);letter-spacing:.05em}
+.node .sb{font-size:10.5px;color:var(--sub)}.node.on .sb{color:var(--cy)}.node.warn .sb{color:var(--gold)}
+.node.core .nm{font-size:clamp(16px,1.4vw,22px)}
+.node .halo{position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(circle,rgba(94,240,255,.28),transparent 65%);opacity:0;transition:opacity .4s}
+.node.on .halo,.node.core .halo{opacity:1;animation:pulse 2.2s ease-in-out infinite}
+.node .cnt{position:absolute;top:-6%;right:-6%;min-width:22px;height:22px;border-radius:11px;background:var(--cy);color:#02141e;font:700 13px Rajdhani;display:none;align-items:center;justify-content:center;padding:0 6px;box-shadow:0 0 10px var(--cy)}
+.node.on .cnt{display:flex}
+
+/* 右：ログ */
+.right{display:flex;flex-direction:column}
+.feed{list-style:none;overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0;padding-right:4px}
+.feed li{display:grid;grid-template-columns:42px 58px 1fr;gap:6px;padding:.5vh 0;border-bottom:1px dashed rgba(94,240,255,.14);font-size:12px;align-items:baseline}
+.feed li.new{animation:in .6s ease}
+.feed time{color:var(--cy);font-size:14px}
+.who{font:700 11px Rajdhani,"Noto Sans JP";text-align:center;border:1px solid;padding:0 4px}
+.who.Codex{color:#ffb547}.who.Claude{color:var(--cy)}.who.GitHub{color:#b78cff}.who.Web{color:var(--green)}.who.Sonnet{color:#ff8ad1}.who.Gemini{color:#8ab4ff}
+.ticker{border-top:1px solid var(--line);margin-top:.8vh;padding-top:.8vh;max-height:13vh;overflow:hidden}
+.ticker div{font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:1px 0}
+.ticker div b{color:var(--cy);font:600 12px Rajdhani;margin-right:6px}
+.ticker div em{font-style:normal;color:#ffb547;margin-right:6px}
+
+/* 下：資格ごとのレッスン */
+.bottom{display:flex;gap:1.2vw;min-height:0;min-width:0;max-width:100%;transform:rotateX(12deg);transform-origin:center top}
+.proj{flex:1 1 0;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.proj:nth-child(1){flex:23}.proj:nth-child(2){flex:20}.proj:nth-child(3){flex:9}.proj:nth-child(4){flex:9}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.ph h2{font:700 clamp(16px,1.4vw,22px) Rajdhani,"Noto Sans JP";letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ph>div:first-child{min-width:0}
+.ph h2 small{font:11px "Noto Sans JP";color:var(--sub);margin-left:8px;letter-spacing:0}
+.ph .meta{font-size:11px;color:var(--sub);white-space:nowrap}.ph .meta em{color:var(--red);font-style:normal}
+.pp{font-size:clamp(22px,2vw,32px);font-weight:700;color:var(--cy);line-height:1;text-shadow:0 0 10px rgba(94,240,255,.5)}.pp small{font-size:13px}
+.pbar{height:3px;background:rgba(94,240,255,.12);margin:.7vh 0}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy2),var(--cy));box-shadow:0 0 8px var(--cy);transition:width .8s}
+.cells{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));grid-auto-rows:clamp(40px,6.2vh,54px);gap:4px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scroll-behavior:smooth;mask-image:linear-gradient(180deg,#000 calc(100% - 14px),transparent)}
+.cells::-webkit-scrollbar,.feed::-webkit-scrollbar{width:5px}.cells::-webkit-scrollbar-thumb,.feed::-webkit-scrollbar-thumb{background:rgba(94,240,255,.45);border-radius:3px;box-shadow:0 0 6px var(--cy)}.cells::-webkit-scrollbar-track,.feed::-webkit-scrollbar-track{background:rgba(94,240,255,.06)}
+.cell{cursor:help;transition:border-color .15s,transform .15s,box-shadow .15s}.cell:hover{border-color:var(--cy);transform:translateY(-2px);box-shadow:0 0 12px rgba(94,240,255,.45)}
+.feed li{cursor:help}.feed li:hover{background:rgba(94,240,255,.07)}.node{cursor:help}.node:hover .disc{border-color:#fff}
+/* カーソルを当てたときの詳細 */
+.tip{position:fixed;z-index:60;max-width:min(380px,90vw);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;background:rgba(3,16,28,.94);border:1px solid var(--cy);box-shadow:0 0 24px rgba(94,240,255,.3),inset 0 0 20px rgba(94,240,255,.08);padding:10px 12px;font-size:12px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.tip.show{opacity:1;transform:none}.tip h3{font:700 15px Rajdhani,'Noto Sans JP';color:var(--cy);margin-bottom:2px;letter-spacing:.04em}.tip .sm{color:var(--sub);font-size:11px;margin-bottom:6px}
+.tip dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0}.tip dt{color:var(--sub)}.tip dd{color:var(--ink)}
+.tip .is{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}.tip .is div{color:#ffd28a;padding:2px 0}.tip .lv{color:var(--cy);font-family:Consolas,monospace;font-size:11px;word-break:break-all}
+.tip .tl{display:flex;gap:3px;margin:6px 0 2px}.tip .tl span{flex:1;text-align:center;font-size:10px;padding:2px 0;border:1px solid var(--line);color:var(--sub)}.tip .tl span.f{border-color:var(--cy2);color:var(--ink);background:rgba(43,184,217,.25)}.tip .tl span.c{border-color:var(--cy);color:var(--cy);box-shadow:0 0 6px var(--cy)}
+.cell{position:relative;border:1px solid rgba(94,240,255,.2);background:rgba(2,10,18,.55);padding:3px 5px;display:flex;flex-direction:column;justify-content:space-between;min-height:0;overflow:hidden}
+.cid{font-size:clamp(10px,1.6vh,13px);font-weight:600;line-height:1.1}
+.cst{font-size:clamp(8px,1.25vh,10px);line-height:1.2;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}.seg i{height:3px;background:rgba(94,240,255,.12)}.seg i.f{background:var(--cy2)}
+.cell.run{border-color:var(--cy);box-shadow:inset 0 0 12px rgba(94,240,255,.3),0 0 8px rgba(94,240,255,.3)}.cell.run .cst{color:var(--cy)}
+.cell.run:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(94,240,255,.18),transparent);animation:shine 1.6s linear infinite}
+.cell.done{border-color:rgba(94,255,168,.45)}.cell.done .seg i.f{background:var(--green);box-shadow:0 0 4px var(--green)}.cell.done .cst{color:var(--green)}
+.cell.stop{border-color:var(--red)}.cell.stop .cst{color:var(--red)}.cell.stop .seg i.f{background:var(--red)}
+.cell.flash{animation:flash 1.2s ease}
+@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes flash{0%{background:rgba(94,240,255,.6)}100%{background:rgba(2,10,18,.55)}}
+.chip{font-size:10px;border:1px solid var(--green);color:var(--green);padding:0 5px;margin-left:6px}
+.alert{position:fixed;left:50%;top:9vh;transform:translateX(-50%);z-index:40;border:1px solid var(--gold);color:var(--gold);background:rgba(40,28,4,.8);padding:6px 16px;letter-spacing:.06em;display:none}
+.alert.show{display:block;animation:blink 1.6s infinite}
+@keyframes rot{to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.4}}@keyframes blink{50%{opacity:.45}}@keyframes in{from{opacity:0;transform:translateX(-10px);background:rgba(94,240,255,.15)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+</style></head>
+<body>
+<div class="scan"></div><div class="sweep"></div><div class="vig"></div>
+<div class="alert" id="alert">WARNING ・ Codex の利用枠が切れて止まっている作業があります（枠が戻りしだい再開）</div>
+<div class="app">
+ <header><h1 class="holo">SHIKAKU NOTE // OPS<small>資格note 作業HUD</small></h1>
+  <div class="hr"><span class="live" id="live"><i></i><span id="ago">接続中…</span></span><span class="clock" id="clock">--:--:--</span></div></header>
+ <div class="mid">
+  <section class="panel left tiltL"><p class="lbl"><b>CORE</b> // 全体</p>
+   <svg viewBox="0 0 200 200" class="reactor" aria-label="全体の進み具合"><circle cx="100" cy="100" r="92" fill="none" stroke="rgba(94,240,255,.22)"/>
+    <circle cx="100" cy="100" r="84" class="r1"/><circle cx="100" cy="100" r="70" class="r2"/>
+    <circle cx="100" cy="100" r="70" class="r3" id="ring" stroke-dasharray="0 440" transform="rotate(-90 100 100)"/>
+    <circle cx="100" cy="100" r="56" class="r4"/><g class="tk" id="tk"></g>
+    <text x="100" y="106" class="pv holo"><tspan id="pv">0</tspan><tspan class="pu">%</tspan></text><text x="100" y="128" class="pl">全体の進み具合</text></svg>
+   <div class="lims" id="lims"><p class="lt">LIMITS // AIの利用枠</p></div>
+   <div class="stats"><div class="stat"><b id="sDone">-</b><span>レッスン完了</span></div><div class="stat"><b id="sCodex">-</b><span>Codex 稼働</span></div>
+    <div class="stat"><b id="sTrain">-</b><span>操作トレーニング</span></div><div class="stat"><b id="sQ">-</b><span>問題（完了分）</span></div></div>
+  </section>
+  <section class="stage"><p class="lbl"><b>LINK</b> // AIの連携（3D）</p>
+   <div class="world" id="world">
+    <div class="floor"><i></i><i></i><i></i><i></i></div>
+    <div class="pillar"></div>
+    <div class="node core on" data-tip="N|claude"><div class="halo"></div><div class="disc"><span class="nm">Claude</span><span class="sb">司令塔</span></div></div>
+   </div>
+  </section>
+  <section class="panel right tiltR"><p class="lbl"><b>LOG</b> // 直近の出来事</p><ul class="feed" id="feed"></ul>
+   <div class="ticker" id="ticker"><p class="lbl"><b>LIVE</b> // いま Codex が書いている所</p></div></section>
+ </div>
+ <div class="bottom" id="bottom"></div>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STG = ['待機','執筆中','執筆済','採点済','修正済','確認OK'];
+// 目盛り
+$('tk').innerHTML = Array.from({length:36},(_,i)=>`<line x1="100" y1="12" x2="100" y2="${i%3?18:22}" transform="rotate(${i*10} 100 100)"/>`).join('');
+// 衛星ノードと光の線（3D）
+const world = $('world');
+const NODES = ['codex','gemini','sonnet','github','web'];
+NODES.forEach((k,i)=>{
+  world.insertAdjacentHTML('beforeend',
+   `<div class="beam" id="b-${k}" style="--i:${i}"><s></s><s></s><u></u><u></u><u></u></div>
+    <div class="node" id="n-${k}" data-tip="N|${k}" style="--i:${i}"><div class="halo"></div><div class="disc"><span class="nm">${k}</span><span class="sb">-</span></div><span class="cnt">0</span></div>`);
+});
+setInterval(()=>{ $('clock').textContent = new Date().toLocaleTimeString('ja-JP',{hour12:false}); },250);
+
+let last = null, prevSt = {}, seenEv = new Set(), shownPct = 0, lastTs = 0;
+function tween(el, to, fmt=v=>Math.round(v)){ const from = parseFloat(el.dataset.v||0); el.dataset.v = to; const t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/700); el.textContent=fmt(from+(to-from)*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step)}; requestAnimationFrame(step); }
+function render(s){
+  const keep = {}; document.querySelectorAll('.cells').forEach(c=>keep[c.dataset.k]=c.scrollTop); const feedTop = $('feed').scrollTop;
+  // 全体
+  const C = 2*Math.PI*70; $('ring').setAttribute('stroke-dasharray', `${C*s.total/100} ${C}`);
+  tween($('pv'), s.total); $('sDone').textContent = `${s.done}/${s.n}`; tween($('sCodex'), s.codex_active); tween($('sTrain'), s.train_n); tween($('sQ'), s.done*40);
+  // ノード
+  s.nodes.forEach(n=>{ const el=$('n-'+n.k), b=$('b-'+n.k); if(!el) return;
+    el.querySelector('.nm').textContent = n.label; el.querySelector('.sb').textContent = n.sub; el.querySelector('.cnt').textContent = n.n;
+    el.classList.toggle('on', !!n.on); el.classList.toggle('warn', !!n.warn); b.classList.toggle('on', !!n.on); b.classList.toggle('warn', !!n.warn); });
+  $('alert').classList.toggle('show', !!s.limit);
+  renderLims(s);
+  // ログ
+  $('feed').innerHTML = s.events.map(([t,w,m])=>{ const key=t+w+m, isNew = last && !seenEv.has(key); seenEv.add(key);
+    const d=new Date(t*1000); return `<li class="${isNew?'new':''}" data-tip="E|${esc(key)}"><time>${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</time><span class="who ${esc(w)}">${esc(w)}</span><span>${esc(m)}</span></li>`}).join('');
+  $('feed').scrollTop = feedTop;
+  $('ticker').innerHTML = '<p class="lbl"><b>LIVE</b> // いま Codex が書いている所</p>' + (s.live.length ? s.live.map(l=>`<div><b>${esc(l.p)} ${esc(l.id)}</b><em>${esc(l.doing)}</em>${esc(l.line)}</div>`).join('') : '<div>いま動いている作業はありません</div>');
+  // 資格ごと（中のスクロール位置を保つ）
+  $('bottom').innerHTML = s.projs.map(p=>{ const rs=p.rows, n=rs.length, done=rs.filter(r=>r.st===5).length, run=rs.filter(r=>r.doing).length,
+    stop=rs.filter(r=>r.limited||r.stalled).length, pct=rs.reduce((a,r)=>a+r.st,0)/(5*n)*100;
+    const cells = rs.map(r=>{ const key=p.key+r.id, fl = last && prevSt[key]!==undefined && prevSt[key]!==r.st; prevSt[key]=r.st;
+      const cls = r.st===5?'done':(r.limited||r.stalled)?'stop':r.doing?'run':'';
+      const lab = r.limited?'利用枠切れ':r.stalled?'停止':r.doing?r.doing+'中':(r.st===5&&r.nissue?'OK・指摘'+r.nissue:STG[r.st]);
+      return `<div class="cell ${cls}${fl?' flash':''}" data-tip="L|${esc(p.key)}|${esc(r.id)}"><span class="cid">${esc(r.id.replace('l-',''))}</span><span class="cst">${esc(lab)}</span><div class="seg">${[0,1,2,3,4].map(i=>`<i class="${i<r.st?'f':''}"></i>`).join('')}</div></div>`}).join('');
+    return `<section class="panel proj"><div class="ph" data-tip="P|${esc(p.key)}" style="cursor:help"><div><h2 class="holo">${esc(p.short)}<small>${esc(p.title)}</small>${p.integrated&&p.key!=='fe'?'<span class="chip">組込済</span>':''}</h2>
+      <p class="meta">${done}/${n} 完了 ・ 稼働 ${run}${stop?` ・ <em>停止 ${stop}</em>`:''}</p></div><div class="pp">${pct.toFixed(0)}<small>%</small></div></div>
+      <div class="pbar"><i style="width:${pct}%"></i></div><div class="cells" data-k="${esc(p.key)}">${cells}</div></section>`}).join('');
+  document.querySelectorAll('.cells').forEach(c=>{ if(keep[c.dataset.k]) { c.style.scrollBehavior='auto'; c.scrollTop = keep[c.dataset.k]; c.style.scrollBehavior=''; } });
+  last = s; lastTs = s.ts; if(tipKey) showTip(tipKey);
+}
+
+// ---- AIの利用枠 ----
+function untilTxt(t){ const d = Math.round(t - Date.now()/1000); if(!t) return '戻る時刻 不明'; if(d<=0) return 'もう戻っています';
+  const h=Math.floor(d/3600), m=Math.floor(d%3600/60); return h>=24 ? `${Math.floor(h/24)}日${h%24}時間後に戻る` : h ? `${h}時間${m}分後に戻る` : `${m}分後に戻る`; }
+function renderLims(s){ const L = s.limits||[];
+  $('lims').innerHTML = '<p class="lt">LIMITS // AIの利用枠</p>' + (L.length ? L.map((l,i)=>{ const u=Math.round(l.used), cls=u>=80?'hi':u>=50?'mid':'';
+    return `<div class="lim ${cls}" data-tip="M|${i}"><div class="top"><b>${esc(l.sys)} ${esc(l.win)}</b><span>${l.est?'約':''}残り ${100-u}% ・ <span class="cd" data-r="${l.reset}">${untilTxt(l.reset)}</span></span></div><div class="bar"><i style="width:${u}%"></i></div></div>`}).join('')
+    : '<div class="lim"><div class="top"><span>取得中…</span></div></div>'); }
+setInterval(()=>document.querySelectorAll('.cd').forEach(e=>e.textContent=untilTxt(+e.dataset.r)), 1000);
+// ---- カーソルを当てたときの詳細 ----
+const tip = $('tip'); let tipKey = '', mx = 0, my = 0;
+const NODE_DESC = {claude:'司令塔。設計・指示・最終チェック・組み込み・公開を担当', codex:'レッスンの執筆・採点・修正・最終確認を担当', gemini:'別の目での相談・調べもの',
+  sonnet:'裏で動くエージェント（操作トレーニング作成・調査など）', github:'アプリのテスト（build-check）と TestFlight 配信', web:'beqd1106.com への Web 版の公開'};
+const WHO_OF = {github:'GitHub', web:'Web', sonnet:'Sonnet', claude:'Claude', codex:'Codex', gemini:'Gemini'};
+function tipHTML(key){
+  const s = last; if(!s) return ''; const [t,a,b] = key.split('|');
+  if(t==='L'){ const p = s.projs.find(x=>x.key===a), r = p && p.rows.find(x=>x.id===b); if(!r) return '';
+    const stage = r.limited?'利用枠切れで停止':r.stalled?'止まっている（書き終わらずに終了）':r.doing?r.doing+'中':STG[r.st];
+    const tl = ['執筆','採点','修正','確認'].map((x,i)=>`<span class="${r.st>i+1||(i===3&&r.st===5)?'f':''}${r.doing&&r.doing.startsWith(x.slice(0,2))?' c':''}">${x}</span>`).join('');
+    const dl = Object.entries(r.tm||{}).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+    return `<h3>${esc(p.short)} ${esc(r.id)}</h3><div class="sm">${esc(r.name)}</div><div class="tl">${tl}</div>
+      <dl><dt>状態</dt><dd>${esc(stage)}</dd>${r.js?`<dt>採点</dt><dd>本文だけで ${esc(r.js)} 問解けた</dd>`:''}${r.fs?`<dt>最終確認</dt><dd>本文だけで ${esc(r.fs)}・${r.nissue?'指摘 '+r.nissue+' 件':'重大な指摘なし'}</dd>`:''}${dl}</dl>
+      ${r.doing&&r.live?`<div class="is"><div class="sm">いま Codex が書いている所</div><div class="lv">${esc(r.live)}</div></div>`:''}
+      ${r.iss&&r.iss.length?`<div class="is"><div class="sm">最終確認の指摘（先頭）</div>${r.iss.map(x=>`<div>${esc(x)}</div>`).join('')}</div>`:''}`; }
+  if(t==='N'){ const n = s.nodes.find(x=>x.k===a) || {label:'Claude', sub:'司令塔'}; const who = WHO_OF[a];
+    const evs = s.events.filter(e=>e[1]===who).slice(0,5).map(e=>{const d=new Date(e[0]*1000);return `<div>${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}　${esc(e[2])}</div>`}).join('');
+    const lv = a==='codex' && s.live.length ? `<div class="is"><div class="sm">いま動いている作業</div>${s.live.map(l=>`<div>${esc(l.p)} ${esc(l.id)}（${esc(l.doing)}）</div>`).join('')}</div>` : '';
+    const sum = a==='claude' ? `<dl><dt>全体</dt><dd>${s.total.toFixed(0)}%（${s.done}/${s.n} レッスン完了）</dd><dt>Codex</dt><dd>${s.codex_active} 本 稼働中</dd><dt>操作トレーニング</dt><dd>お題 ${s.train_n} 本</dd></dl>` : `<dl><dt>状態</dt><dd>${esc(n.sub)}</dd></dl>`;
+    return `<h3>${esc(n.label)}</h3><div class="sm">${esc(NODE_DESC[a]||'')}</div>${sum}${lv}${evs?`<div class="is"><div class="sm">最近の出来事</div>${evs}</div>`:''}`; }
+  if(t==='M'){ const l=(s.limits||[])[+a]; if(!l) return ''; const u=Math.round(l.used);
+    return `<h3>${esc(l.sys)} ${esc(l.win)}</h3><div class="sm">使った割合と、枠が戻る時刻</div><dl><dt>使用</dt><dd>${u}%（残り ${100-u}%）</dd>
+      <dt>戻る時刻</dt><dd>${l.reset?new Date(l.reset*1000).toLocaleString('ja-JP'):'不明'}</dd><dt>あと</dt><dd>${untilTxt(l.reset)}</dd>
+      <dt>データの時刻</dt><dd>${l.at?new Date(l.at*1000).toLocaleTimeString('ja-JP'):'-'}</dd></dl>
+      <div class="sm">${l.sys==='Codex'?'Codex の最新の実行記録から読んでいます。Codex が動くたびに更新。':l.est?'PC に残っている Claude の会話記録から数えた推定です（'+esc(l.note||'')+'）。公式の数字とはずれることがあります。':'Claude Code のステータスラインから読んでいます。会話が進むたびに更新。'}${u>=80?' 残りが少ないので、使い切ると作業が止まります（戻れば自動で再開）。':''}</div>`; }
+  if(t==='E'){ const e = s.events.find(x=>(x[0]+x[1]+x[2])===key.slice(2)); if(!e) return ''; const d=new Date(e[0]*1000);
+    return `<h3>${esc(e[1])}</h3><div class="sm">${d.toLocaleString('ja-JP')}</div><div>${esc(e[2])}</div>`; }
+  if(t==='P'){ const p = s.projs.find(x=>x.key===a); if(!p) return ''; const cnt=[0,0,0,0,0,0]; p.rows.forEach(r=>cnt[r.st]++);
+    return `<h3>${esc(p.short)}</h3><div class="sm">${esc(p.title)}・${p.rows.length} レッスン</div><dl>${STG.map((x,i)=>`<dt>${x}</dt><dd>${cnt[i]} 本</dd>`).join('')}</dl>
+      <div class="sm">${p.integrated?'アプリ・Web に組み込み済み':'まだアプリには入っていません（全部が確認OKになったら組み込み）'}</div>`; }
+  return '';
+}
+function placeTip(){ const w = tip.offsetWidth, h = tip.offsetHeight; let x = mx + 16, y = my + 16;
+  if(x + w > innerWidth - 8) x = mx - w - 16; if(y + h > innerHeight - 8) y = my - h - 16; tip.style.left = Math.max(8,x)+'px'; tip.style.top = Math.max(8,y)+'px'; }
+function showTip(k){ const h = tipHTML(k); if(!h){ hideTip(); return; } tip.innerHTML = h; tip.classList.add('show'); placeTip(); }
+function hideTip(){ tipKey=''; tip.classList.remove('show'); }
+document.addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; const el = e.target.closest && e.target.closest('[data-tip]');
+  if(!el){ if(tipKey) hideTip(); return; } if(el.dataset.tip!==tipKey){ tipKey = el.dataset.tip; showTip(tipKey); } else placeTip(); });
+document.addEventListener('mouseleave', hideTip);
+
+async function poll(){
+  try{ const r = await fetch('status.json?'+Date.now(),{cache:'no-store'}); if(r.ok){ const s = await r.json(); if(s.ts!==lastTs) render(s); } }catch(e){}
+  setTimeout(poll, 1500);
+}
+setInterval(()=>{ if(!lastTs) return; const a = Math.max(0, Math.round(Date.now()/1000 - lastTs));
+  $('ago').textContent = a<=5 ? 'LIVE ・ リアルタイム' : `${a}秒前のデータ`; $('live').classList.toggle('stale', a>15); }, 500);
+poll();
+</script>
+</body></html>

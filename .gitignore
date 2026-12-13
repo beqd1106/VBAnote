@@ -11,3 +11,12 @@ xcuserdata/
 design/_source_questions.json
 
 design/src/_*
+design/progress/status.json
+design/progress/*.log
+design/progress/__pycache__/
+design/progress/.playwright-mcp/
+design/new_exams/*/out/_run_*
+design/new_exams/*/out/_log_*
+design/new_exams/*/judge/log_*
+design/new_exams/*/judge/_*
+design/new_exams/*/*.log
