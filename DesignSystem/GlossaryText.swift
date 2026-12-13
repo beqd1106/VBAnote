@@ -17,7 +17,41 @@ struct GlossaryText: View {
     @State private var selected: GlossaryEntry?
 
     var body: some View {
-        Text(attributed)
+        let parts = Self.splitCode(text)
+        if parts.count == 1, !parts[0].isCode {
+            prose(parts[0].text)
+        } else {
+            VStack(alignment: .leading, spacing: 10) {
+                ForEach(Array(parts.enumerated()), id: \.offset) { _, part in
+                    if part.isCode { CodeBlock(code: part.text, size: max(12, size - 3)) }
+                    else { prose(part.text) }
+                }
+            }
+        }
+    }
+
+    /// 「```」の行で囲んだ部分をコードとして分ける（Python などのコードを等幅・字下げそのままで見せる）
+    static func splitCode(_ text: String) -> [(text: String, isCode: Bool)] {
+        guard text.contains("```") else { return [(text, false)] }
+        var out: [(text: String, isCode: Bool)] = []
+        var buf: [Substring] = []
+        var inCode = false
+        func flush() {
+            let t = buf.joined(separator: "\n")
+            let trimmed = inCode ? t : t.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !trimmed.isEmpty { out.append((trimmed, inCode)) }
+            buf = []
+        }
+        for line in text.split(separator: "\n", omittingEmptySubsequences: false) {
+            if line.trimmingCharacters(in: .whitespaces).hasPrefix("```") { flush(); inCode.toggle() }
+            else { buf.append(line) }
+        }
+        flush()
+        return out
+    }
+
+    private func prose(_ t: String) -> some View {
+        Text(attributed(t))
             .font(.system(size: size, weight: weight))
             .foregroundStyle(color)
             .lineSpacing(lineSpacing)
@@ -39,7 +73,7 @@ struct GlossaryText: View {
 
     /// 用語を初回出現のみリンク化した AttributedString を組み立てる。
     /// Web版 glossify と同じ走査ロジック（境界判定つき・1語1回）。
-    private var attributed: AttributedString {
+    private func attributed(_ text: String) -> AttributedString {
         let chars = Array(text)
         let n = chars.count
         var result = AttributedString("")
@@ -75,6 +109,28 @@ struct GlossaryText: View {
             }
         }
         return result
+    }
+}
+
+/// コードの表示：等幅・字下げそのまま・長い行は横にスクロール
+struct CodeBlock: View {
+    let code: String
+    var size: CGFloat = 14
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            Text(code)
+                .font(.system(size: size, weight: .regular, design: .monospaced))
+                .foregroundStyle(Theme.ink)
+                .lineSpacing(3)
+                .fixedSize(horizontal: true, vertical: true)
+                .textSelection(.enabled)
+                .padding(12)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.ink.opacity(0.05), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.ink.opacity(0.10), lineWidth: 1))
+        .accessibilityLabel("コード")
+        .accessibilityValue(code)
     }
 }
 

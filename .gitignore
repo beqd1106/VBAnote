@@ -22,3 +22,4 @@ design/new_exams/*/judge/_*
 design/new_exams/*/*.log
 design/new_exams/itil/syllabus_v5.txt
 design/new_exams/*.log
+design/new_exams/*/out/_repair*
