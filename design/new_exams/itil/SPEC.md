@@ -5,6 +5,7 @@
 
 ## 必ず読むもの
 - `design/new_exams/itil/LESSONS.md`：全19レッスンの担当範囲。**自分の「扱う」だけで問題を作る。「扱わない」に書かれたことは問題にしない。**
+- `design/new_exams/itil/syllabus_v5.txt`：公式シラバス v5.0 の文字起こし（評価項目の原文。手元だけにある）
 - `design/new_exams/itil/OUTLINE.md`：出題範囲・試験・**注意（正確さ）**。必ず守る。
 - `design/CARD_SPEC.md`（カード）、`design/HINT_SPEC.md`（ヒント・第2版ルール8〜13まで全部）、`design/leak_audit/prompt_head.md`（「選択肢だけで答えが分かる」の型A〜D。**これを作らない**）
 - 形式の見本：`design/new_exams/az900/out/l-cc1.json`（合格したレッスン。中身ではなく形を真似る）
