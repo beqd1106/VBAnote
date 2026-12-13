@@ -335,7 +335,7 @@
    {
     "week": 1,
     "title": "基礎理論とアルゴリズム",
-    "detail": "基数変換・2の補数／論理演算／確率統計／データ構造（スタック・キュー・木）／探索と整列",
+    "detail": "基数変換・2の補数／論理演算／確率統計／データ構造（スタック・キュー・木）／探索と整列／AI・機械学習／統計と文字コード／グラフ探索・ダイクストラ法",
     "domains": [
      "theory"
     ]
@@ -351,7 +351,7 @@
    {
     "week": 3,
     "title": "データベース・ネットワーク",
-    "detail": "正規化とSQL／トランザクション／TCP/IPとサブネット計算／画像・音声のデータ量",
+    "detail": "正規化とSQL／トランザクション／TCP/IPとサブネット計算／画像・音声のデータ量／XML・JSON・Web API・NoSQL／LAN機器・無線LAN・VLAN",
     "domains": [
      "techElem"
     ]
@@ -359,7 +359,7 @@
    {
     "week": 4,
     "title": "情報セキュリティ",
-    "detail": "攻撃手法と対策／暗号・署名・PKI／ISMSとリスク対応",
+    "detail": "攻撃手法と対策／暗号・署名・PKI／ISMSとリスク対応／送信ドメイン認証・ゼロトラスト・SBOM",
     "domains": [
      "security"
     ]
@@ -376,7 +376,7 @@
    {
     "week": 6,
     "title": "ストラテジ系",
-    "detail": "財務・損益分岐点／知的財産・労働法／SWOT・PPM・4P／EA・RFP",
+    "detail": "財務・損益分岐点／知的財産・労働法／SWOT・PPM・4P／EA・RFP／中小受託取引適正化法・KPI・RTO/RPO",
     "domains": [
      "strategy"
     ]
@@ -384,7 +384,7 @@
    {
     "week": 7,
     "title": "科目B アルゴリズム",
-    "detail": "擬似言語を紙でトレース／探索・整列・再帰／セキュリティ事例",
+    "detail": "擬似言語を紙でトレース／探索・整列・再帰／セキュリティ事例／木・グラフ・再帰のトレースとデバッグ",
     "domains": [
      "algoB"
     ]
@@ -405,8 +405,8 @@
     ]
    }
   ],
-  "questionCount": 960,
-  "lessonCount": 24,
+  "questionCount": 1280,
+  "lessonCount": 32,
   "applyUrl": "https://www.ipa.go.jp/shiken/mousikomi/index.html",
   "applyLabel": "IPA「受験申込み」ページを開く"
  },
