@@ -1,0 +1,148 @@
+{
+ "key": "itil",
+ "brandPrefix": "ITIL",
+ "examShortName": "ITIL ファンデーション（Version 5）",
+ "examFullName": "ITIL® ファンデーション（Version 5）認定試験（PeopleCert）",
+ "group": "IT・クラウド",
+ "blurb": "ITサービスで価値を生み出す共通の考え方と言葉",
+ "icon": "arrow.triangle.2.circlepath",
+ "officialSite": "PeopleCert 公式サイト（peoplecert.org）",
+ "organizerNotice": "ITIL® は PeopleCert グループの登録商標です。本アプリは非公式の学習支援アプリで、PeopleCert および認定研修機関とは関係ありません。問題は公開されている出題範囲をもとにしたオリジナルで、公式書籍・シラバスの文章は含みません。用語の日本語訳は公式日本語版と異なる場合があるため、英語の名前も添えています。",
+ "mockCount": 40,
+ "mockMinutes": 60,
+ "passScore": 750,
+ "mockNote": "本番は40問・60分・多肢選択式（クローズドブック）で、26問（65%）以上の正解で合格です。日本語版は2026年5月に始まり、ITIL 4 の試験は2027年12月31日に終了予定です。このアプリの模試は余裕を持って75%を目標にしています。受験料・申込方法は PeopleCert または認定研修機関でご確認ください。",
+ "servicesTitle": "用語とプラクティス一覧",
+ "servicesSubtitle": "ITIL の用語・指導原則・プラクティスを分野別に確認",
+ "servicesSearchPlaceholder": "用語を検索",
+ "nextCerts": [
+  {
+   "title": "ITIL の上位資格（Version 5）",
+   "subtitle": "分野別にサービスマネジメントを深める",
+   "examKey": null
+  },
+  {
+   "title": "AWS 認定ソリューションアーキテクト – アソシエイト",
+   "subtitle": "クラウドでサービスを設計する",
+   "examKey": "saa"
+  },
+  {
+   "title": "プロジェクトマネジメント・アソシエイト",
+   "subtitle": "変革をプロジェクトとして進める基礎",
+   "examKey": "pma"
+  }
+ ],
+ "finalChecklist": [
+  "価値・成果・アウトプット・コスト・リスクの違いを言える",
+  "ユーティリティ（目的に合う）と保証（使用に耐える）の違いを例で言える",
+  "サービス・オファリングを作る要素（グッズ・リソースへのアクセス・サービスとしての活動）を言える",
+  "スポンサー・顧客・ユーザーの違いを言える",
+  "価値の共創とサービス関係の意味を言える",
+  "4つの側面（組織と人材／情報と技術／パートナーとサプライヤー／バリューストリームとプロセス）を言える",
+  "ライフサイクルの8つの活動の目的を言え、順番どおりに一度ずつではないことを説明できる",
+  "ITIL バリューシステムの構成要素を言える",
+  "指導原則7つの名前と、それぞれが何を勧めているかを言える",
+  "ガバナンスの役割（評価・指示・監視など）を言える",
+  "インシデント・問題・既知のエラーの違いを言える",
+  "サービス要求とインシデントの違いを言える",
+  "マネジメントプラクティスが34あり、2つの群に分かれることを言える",
+  "継続的改善モデルの流れ（ビジョン→現状→目標→計画→実行→確認→継続）を言える",
+  "バリューストリームとプロセスの違い、マッピングで見つかる無駄を言える",
+  "AI を責任をもって使うためのガバナンス、DevOps・PRINCE2 との関係を一言で言える"
+ ],
+ "keyTermIds": [],
+ "domains": [
+  {
+   "id": "terms",
+   "title": "主要な用語と定義",
+   "shortTitle": "用語",
+   "weight": 0.3,
+   "color": "indigo",
+   "icon": "text.book.closed.fill"
+  },
+  {
+   "id": "dims",
+   "title": "4つの側面とライフサイクル",
+   "shortTitle": "側面・ライフサイクル",
+   "weight": 0.2,
+   "color": "teal",
+   "icon": "square.stack.3d.up.fill"
+  },
+  {
+   "id": "vs",
+   "title": "ITIL バリューシステム",
+   "shortTitle": "バリューシステム",
+   "weight": 0.4,
+   "color": "blue",
+   "icon": "gearshape.2.fill"
+  },
+  {
+   "id": "flow",
+   "title": "バリューストリーム・AI・ほかのフレームワーク",
+   "shortTitle": "流れ・AI",
+   "weight": 0.1,
+   "color": "amber",
+   "icon": "point.topleft.down.to.point.bottomright.curvepath.fill"
+  }
+ ],
+ "roadmap": [
+  {
+   "week": 1,
+   "title": "言葉をそろえる",
+   "detail": "プロダクトとサービスのマネジメント／サービス・オファリング／価値の共創・成果・コスト・リスク",
+   "domains": [
+    "terms"
+   ]
+  },
+  {
+   "week": 2,
+   "title": "関係と品質",
+   "detail": "サービス関係と役割／ユーティリティと保証・体験／4つの側面",
+   "domains": [
+    "terms",
+    "dims"
+   ]
+  },
+  {
+   "week": 3,
+   "title": "ライフサイクルと全体像",
+   "detail": "ライフサイクル8活動／バリューシステムの全体像／指導原則（1）",
+   "domains": [
+    "dims",
+    "vs"
+   ]
+  },
+  {
+   "week": 4,
+   "title": "原則と仕組み",
+   "detail": "指導原則（2）／ガバナンス／バリューチェーンの用語",
+   "domains": [
+    "vs"
+   ]
+  },
+  {
+   "week": 5,
+   "title": "改善と流れ",
+   "detail": "プラクティス／継続的改善モデル／バリューストリーム／AI・DevOps・PRINCE2",
+   "domains": [
+    "vs",
+    "flow"
+   ]
+  },
+  {
+   "week": 6,
+   "title": "仕上げ",
+   "detail": "総まとめ（本番形式）と模試、苦手な用語の見直し",
+   "domains": [
+    "terms",
+    "dims",
+    "vs",
+    "flow"
+   ]
+  }
+ ],
+ "questionCount": 0,
+ "lessonCount": 0,
+ "applyUrl": "https://www.peoplecert.org/",
+ "applyLabel": "PeopleCert の公式サイトを開く"
+}
