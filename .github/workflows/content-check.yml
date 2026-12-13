@@ -1,0 +1,37 @@
+name: content-check
+
+# 資格データ（Resources/*.json）の点検。Linux ランナーで数十秒、公開リポジトリなので無料。
+# 壊れたデータ（JSONが読めない・正解番号が範囲外・ヒント抜け・存在しない問題ID など）なら失敗にする。
+# 「答えばれ」の機械スキャンは誤検出があるので、件数を実行結果のまとめに載せるだけ。
+on:
+  push:
+    paths: ["Resources/**", "tools/content_check.py", ".github/workflows/content-check.yml"]
+  pull_request:
+    paths: ["Resources/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: content-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 資格データの整合チェック
+        run: python -I tools/content_check.py
+      - name: 答えばれの機械スキャン（件数の報告のみ）
+        if: always()
+        run: |
+          {
+            echo "## 答えばれの機械スキャン（誤検出を含む・参考）"
+            echo '```'
+            echo "選択肢から答えが分かる候補:"; python -I design/leak_audit/scan.py 2>&1 | tail -3 || true
+            echo "ヒント・×の理由に答えの語:"; python -I design/hint_leak/scan.py 2>&1 | tail -3 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
