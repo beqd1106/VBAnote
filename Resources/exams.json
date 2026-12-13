@@ -578,6 +578,159 @@
   "applyLabel": "AWS公式ページで試験を予約する"
  },
  {
+  "key": "az900",
+  "brandPrefix": "AZ900",
+  "examShortName": "AZ-900（Azure Fundamentals）",
+  "examFullName": "Microsoft Certified: Azure Fundamentals（AZ-900）",
+  "group": "IT・クラウド",
+  "blurb": "Azureのクラウドの基本・主要サービス・管理とガバナンス",
+  "icon": "cloud.fill",
+  "officialSite": "Microsoft Learn（learn.microsoft.com）",
+  "organizerNotice": "Microsoft、Azure、Microsoft Entra は Microsoft グループの商標です。本アプリは非公式の学習支援アプリで、Microsoft の公式教材の内容は含みません。問題は Microsoft Learn で公開されている出題範囲（2026年7月20日現在のスキル）をもとにしたオリジナルです。",
+  "mockCount": 50,
+  "mockMinutes": 45,
+  "passScore": 800,
+  "mockNote": "本番は45分・合格700点（1000点満点の換算スコア）で、問題数は公表されていません。700点は正答率70％と同じではないため、このアプリの模試は80％を目標にしています。本番には、はい/いいえ・選択肢の組合せなど択一以外の形式もあります。受験前に Microsoft Learn の公式ページと無料の練習評価（Practice Assessment）・試験サンドボックスもご確認ください。",
+  "servicesTitle": "Azureサービス一覧",
+  "servicesSubtitle": "主要サービスと用語をカテゴリ別に確認",
+  "servicesSearchPlaceholder": "サービスを検索",
+  "nextCerts": [
+   {
+    "title": "AZ-104 Azure Administrator",
+    "subtitle": "Azureの運用・管理者向け",
+    "examKey": null
+   },
+   {
+    "title": "AI-900 Azure AI Fundamentals",
+    "subtitle": "AzureのAIサービスの基礎",
+    "examKey": null
+   },
+   {
+    "title": "AWS クラウドプラクティショナー",
+    "subtitle": "もう一つの主要クラウドの基礎",
+    "examKey": "aws"
+   }
+  ],
+  "finalChecklist": [
+   "共同責任モデルで、IaaS・PaaS・SaaSごとに顧客に残る責任を言える",
+   "パブリック・プライベート・ハイブリッド・マルチクラウドの違いと使い分けを言える",
+   "高可用性・スケーラビリティ・弾力性・信頼性・予測可能性の違いを説明できる",
+   "リージョン・可用性ゾーン・リージョンペア・可用性セットの違いを区別できる",
+   "管理グループ・サブスクリプション・リソースグループ・リソースの階層を説明できる",
+   "VM・コンテナー・App Service・Functions を要件で選び分けられる",
+   "VPN Gateway と ExpressRoute、パブリック/プライベートエンドポイントの違いを言える",
+   "ストレージの冗長性（LRS〜RA-GZRS）とアクセス層（ホット〜アーカイブ）を区別できる",
+   "Microsoft Entra ID・MFA・条件付きアクセス・RBAC の役割の違いを言える",
+   "Azure Policy・リソースロック・タグ・Cost Management の使い分けを言える",
+   "Advisor・Service Health・Monitor の違いを言える",
+   "公式の練習評価と試験サンドボックスで本番の画面と形式を確かめた"
+  ],
+  "keyTermIds": [
+   "t-key1",
+   "t-key2",
+   "t-key3",
+   "t-key4",
+   "t-key5",
+   "t-key6"
+  ],
+  "domains": [
+   {
+    "id": "cloud",
+    "title": "クラウドの概念",
+    "shortTitle": "概念",
+    "weight": 0.275,
+    "color": "blue",
+    "icon": "cloud.fill"
+   },
+   {
+    "id": "arch",
+    "title": "Azureのアーキテクチャとサービス",
+    "shortTitle": "サービス",
+    "weight": 0.375,
+    "color": "navy",
+    "icon": "square.stack.3d.up.fill"
+   },
+   {
+    "id": "mgmt",
+    "title": "Azureの管理とガバナンス",
+    "shortTitle": "管理",
+    "weight": 0.35,
+    "color": "teal",
+    "icon": "slider.horizontal.3"
+   }
+  ],
+  "roadmap": [
+   {
+    "week": 1,
+    "title": "クラウドの基本",
+    "detail": "クラウドとは・共同責任モデル・CapExとOpEx／クラウドモデルと料金の考え方",
+    "domains": [
+     "cloud"
+    ]
+   },
+   {
+    "week": 2,
+    "title": "クラウドの利点とサービスモデル",
+    "detail": "高可用性・スケーラビリティ・弾力性など／IaaS・PaaS・SaaSとサーバーレス",
+    "domains": [
+     "cloud"
+    ]
+   },
+   {
+    "week": 3,
+    "title": "Azureの土台",
+    "detail": "リージョン・可用性ゾーン・リージョンペア／管理グループ・サブスクリプション・リソースグループ",
+    "domains": [
+     "arch"
+    ]
+   },
+   {
+    "week": 4,
+    "title": "コンピューティング",
+    "detail": "仮想マシン・Scale Sets・可用性セット・Azure Virtual Desktop／コンテナー・App Service・Functions",
+    "domains": [
+     "arch"
+    ]
+   },
+   {
+    "week": 5,
+    "title": "ネットワークとストレージ",
+    "detail": "仮想ネットワーク・VPN Gateway・ExpressRoute／ストレージの種類・冗長性・アクセス層・移行ツール",
+    "domains": [
+     "arch"
+    ]
+   },
+   {
+    "week": 6,
+    "title": "IDとセキュリティ",
+    "detail": "Microsoft Entra ID・MFA・条件付きアクセス／RBAC・ゼロトラスト・Defender for Cloud",
+    "domains": [
+     "arch"
+    ]
+   },
+   {
+    "week": 7,
+    "title": "コストとガバナンス",
+    "detail": "コストの要因と料金計算ツール・Cost Management・タグ／Purview・Azure Policy・リソースロック",
+    "domains": [
+     "mgmt"
+    ]
+   },
+   {
+    "week": 8,
+    "title": "管理ツールと監視・総まとめ",
+    "detail": "portal・Cloud Shell・CLI・Arc・ARMとBicep／Advisor・Service Health・Monitor／要件から選ぶ総合問題と模試",
+    "domains": [
+     "mgmt"
+    ]
+   }
+  ],
+  "questionCount": 800,
+  "lessonCount": 20,
+  "applyUrl": "https://learn.microsoft.com/ja-jp/credentials/certifications/azure-fundamentals/",
+  "applyLabel": "Microsoft Learn の公式ページで試験を予約する"
+ },
+ {
   "key": "aip",
   "brandPrefix": "AIP",
   "examShortName": "生成AIパスポート",
