@@ -14,6 +14,7 @@ PROJECTS = [  # 組み込み済みの SAA・AZ-900 は外した（2026-12-14）
     ('pma', 'PMA', 'プロジェクトマネジメント・アソシエイト', 'design/new_exams/pma'),
     ('itil', 'ITIL', 'ファンデーション（Version 5）', 'design/new_exams/itil'),
     ('python', 'Python', 'Python 3 エンジニア認定基礎', 'design/new_exams/python'),
+    ('bizlaw', 'ビジ法', 'ビジネス実務法務検定 3級', 'design/new_exams/bizlaw'),
 ]
 ANSI = re.compile(r'\x1b\[[0-9;]*[A-Za-z]')
 
