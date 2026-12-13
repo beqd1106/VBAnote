@@ -25,3 +25,4 @@ design/new_exams/*.log
 design/new_exams/*/out/_repair*
 design/**/_rewrite/
 design/**/_dedupe_*.json
+design/new_exams/_rewrite_res/
