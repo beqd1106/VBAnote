@@ -10,11 +10,10 @@ ROOT = os.path.abspath(os.path.join(D, '..', '..'))
 WEB = 'C:/Users/user/Desktop/beqd1106-web-'
 TASKS = glob.glob('C:/Users/user/AppData/Local/Temp/claude/*/*/tasks')
 ACTIVE_SEC = 600  # Codex は調べもの中に数分ログが止まるので長めに
-PROJECTS = [
-    ('saa', 'AWS SAA', 'ソリューションアーキテクト', 'design/new_exams/saa'),
-    ('az900', 'AZ-900', 'Azure Fundamentals', 'design/new_exams/az900'),
+PROJECTS = [  # 組み込み済みの SAA・AZ-900 は外した（2026-12-14）
     ('pma', 'PMA', 'プロジェクトマネジメント・アソシエイト', 'design/new_exams/pma'),
     ('itil', 'ITIL', 'ファンデーション（Version 5）', 'design/new_exams/itil'),
+    ('python', 'Python', 'Python 3 エンジニア認定基礎', 'design/new_exams/python'),
 ]
 ANSI = re.compile(r'\x1b\[[0-9;]*[A-Za-z]')
 
