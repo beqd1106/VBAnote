@@ -731,6 +731,170 @@
   "applyLabel": "Microsoft Learn の公式ページで試験を予約する"
  },
  {
+  "key": "saa",
+  "brandPrefix": "SAA",
+  "examShortName": "AWS ソリューションアーキテクト – アソシエイト",
+  "examFullName": "AWS Certified Solutions Architect – Associate（SAA-C03）",
+  "group": "IT・クラウド",
+  "blurb": "要件から、安全・止まらない・速い・安いAWSの設計を選ぶ力",
+  "icon": "server.rack",
+  "officialSite": "AWS 認定（aws.amazon.com/certification）",
+  "organizerNotice": "AWS、Amazon Web Services および関連するサービス名は Amazon.com, Inc. またはその関連会社の商標です。本アプリは非公式の学習支援アプリで、AWS の公式教材の内容は含みません。問題は AWS が公開している試験ガイド（SAA-C03）の出題範囲をもとにしたオリジナルです。",
+  "mockCount": 65,
+  "mockMinutes": 130,
+  "passScore": 780,
+  "mockNote": "本番は65問（うち15問は採点されない）で、合格は720点（100〜1000点の換算スコア）。720点は正答率72％と同じではないため、このアプリの模試は78％を目標にしています。本番には「5つ以上から2つ以上を選ぶ」複数選択の問題もあります。試験時間・料金・受験方法は AWS 認定の公式ページで最新をご確認ください。",
+  "servicesTitle": "AWSサービス一覧",
+  "servicesSubtitle": "設計でよく比べるサービスをカテゴリ別に確認",
+  "servicesSearchPlaceholder": "サービスを検索",
+  "nextCerts": [
+   {
+    "title": "AWS ソリューションアーキテクト – プロフェッショナル",
+    "subtitle": "複数アカウント・大規模移行の設計",
+    "examKey": null
+   },
+   {
+    "title": "AWS デベロッパー – アソシエイト",
+    "subtitle": "AWSでのアプリ開発とデプロイ",
+    "examKey": null
+   },
+   {
+    "title": "AZ-900 Azure Fundamentals",
+    "subtitle": "もう一つの主要クラウドの基礎",
+    "examKey": "az900"
+   }
+  ],
+  "finalChecklist": [
+   "IAMのユーザー・グループ・ロール・ポリシーと、SCP・IAM Identity Center の役割の違いを言える",
+   "セキュリティグループとネットワークACLの違い（ステートフル/ステートレス・拒否の可否）を言える",
+   "NATゲートウェイ・VPCエンドポイント・PrivateLink・Transit Gateway の使い分けを言える",
+   "KMS・CloudHSM・ACM と、S3・EBS・RDS の暗号化の方法を区別できる",
+   "SQS・SNS・EventBridge・Kinesis を要件で選び分けられる",
+   "ALB・NLB・GWLB と Auto Scaling のスケーリング方法を選べる",
+   "DR戦略4つを RPO/RTO と費用の関係で並べられる",
+   "RDS マルチAZとリードレプリカ、Aurora、DynamoDB、ElastiCache の使い分けを言える",
+   "S3・EBS・EFS・FSx・Storage Gateway を要件で選べる",
+   "CloudFront と Global Accelerator の違いを言える",
+   "S3ストレージクラスとライフサイクル、EC2の購入オプション（スポット・RI・Savings Plans）を選べる",
+   "「運用負荷が最も少ない」「最も費用対効果が高い」などの決め手の言葉で設計を選び分けられる"
+  ],
+  "keyTermIds": [
+   "t-key1",
+   "t-key2",
+   "t-key3",
+   "t-key4",
+   "t-key5",
+   "t-key6"
+  ],
+  "domains": [
+   {
+    "id": "secure",
+    "title": "セキュアなアーキテクチャの設計",
+    "shortTitle": "セキュア",
+    "weight": 0.3,
+    "color": "rose",
+    "icon": "lock.shield.fill"
+   },
+   {
+    "id": "resilient",
+    "title": "弾力性に優れたアーキテクチャの設計",
+    "shortTitle": "弾力性",
+    "weight": 0.26,
+    "color": "green",
+    "icon": "arrow.triangle.branch"
+   },
+   {
+    "id": "performance",
+    "title": "高性能なアーキテクチャの設計",
+    "shortTitle": "高性能",
+    "weight": 0.24,
+    "color": "blue",
+    "icon": "speedometer"
+   },
+   {
+    "id": "cost",
+    "title": "コストを最適化したアーキテクチャの設計",
+    "shortTitle": "コスト",
+    "weight": 0.2,
+    "color": "orange",
+    "icon": "yensign.circle.fill"
+   }
+  ],
+  "roadmap": [
+   {
+    "week": 1,
+    "title": "アクセス管理",
+    "detail": "IAMの設計／複数アカウントとフェデレーション",
+    "domains": [
+     "secure"
+    ]
+   },
+   {
+    "week": 2,
+    "title": "ネットワークとデータの守り",
+    "detail": "VPCのセキュリティ設計／アプリを守るサービス／暗号化とデータ保護",
+    "domains": [
+     "secure"
+    ]
+   },
+   {
+    "week": 3,
+    "title": "疎結合とスケール",
+    "detail": "SQS・SNS・EventBridge／Lambda・API Gateway・Step Functions／コンテナ／ELBとAuto Scaling",
+    "domains": [
+     "resilient"
+    ]
+   },
+   {
+    "week": 4,
+    "title": "止まらない設計",
+    "detail": "マルチAZ・DR戦略・Route 53／DBとデータの耐久性／自動化と運用の見える化",
+    "domains": [
+     "resilient"
+    ]
+   },
+   {
+    "week": 5,
+    "title": "性能の設計1",
+    "detail": "ストレージの選択／コンピューティングの性能／データベースの選択",
+    "domains": [
+     "performance"
+    ]
+   },
+   {
+    "week": 6,
+    "title": "性能の設計2",
+    "detail": "CloudFront・Global Accelerator／ネットワークの構成と接続／データの取り込みと分析",
+    "domains": [
+     "performance"
+    ]
+   },
+   {
+    "week": 7,
+    "title": "コストの最適化",
+    "detail": "コストの見える化／ストレージ・コンピューティング・DB・ネットワークの節約",
+    "domains": [
+     "cost"
+    ]
+   },
+   {
+    "week": 8,
+    "title": "総まとめと模試",
+    "detail": "要件から設計を選ぶ総合問題／模試→間違えた問題の復習／操作トレーニングで手を動かす",
+    "domains": [
+     "secure",
+     "resilient",
+     "performance",
+     "cost"
+    ]
+   }
+  ],
+  "questionCount": 920,
+  "lessonCount": 23,
+  "applyUrl": "https://aws.amazon.com/jp/certification/certified-solutions-architect-associate/",
+  "applyLabel": "AWS 認定の公式ページで試験を予約する"
+ },
+ {
   "key": "aip",
   "brandPrefix": "AIP",
   "examShortName": "生成AIパスポート",

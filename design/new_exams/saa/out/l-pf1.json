@@ -1,0 +1,1415 @@
+{
+  "lesson": {
+    "id": "l-pf1",
+    "title": "ストレージの選択",
+    "domain": "performance",
+    "estimatedMinutes": 15,
+    "summary": "保存方式、性能、共有方法、既存環境との互換性を手がかりに、AWSのストレージと転送方法を選びます。",
+    "sections": [
+      {
+        "heading": "保存方法を選ぶ",
+        "body": "ストレージを選ぶ最初の手順は、どのようにデータにアクセスするかを確認することです。オブジェクト、ファイル、ブロックは、同じデータを保存する場合でもアプリからの見え方が異なります。必要な操作を先に決めると、サービス名だけを暗記するより判断しやすくなります。\nオブジェクトストレージは、データをメタデータとともにまとまりとして保存し、キーで識別します。Amazon S3はオブジェクトストレージです。写真や動画をアプリのAPIから保存し、キーで取得するような用途に適しています。ディスクとしてOSに接続して一部分を直接更新する使い方とは異なります。\nファイルストレージではディレクトリとファイル名からなる階層を使います。複数のサーバーが同じ共有ディレクトリにアクセスする業務アプリに便利です。LinuxのNFSやWindowsのSMBのように、既存アプリがどのプロトコルでアクセスするかも確認します。\nブロックストレージはディスクとしてOSに認識され、ブロック単位で読み書きします。OSやデータベースがファイルシステムなどを管理する用途に向きます。Amazon EBSはEC2に接続する永続的なブロックストレージです。ストリームは連続するデータの処理を表し、この三つの保存方式と同じ判断軸ではありません。\nたとえば社内システムで同じ資料を複数台から開くなら、各EC2に独立したディスクを置くだけでは同じファイル共有にはなりません。一方、OSのシステムディスクが必要なら、オブジェクトをAPIで取り出す方法は要求に合いません。保存するデータだけでなく、既存アプリの操作方法を確認しましょう。\nアクセス方式の違いは運用の責任にも影響します。ブロックデバイスはOSに接続してから、その上のファイルシステムを扱います。共有ファイルシステムは複数の利用者が同じファイルを見られるように提供されます。オブジェクトはバケット内のキーで指定します。アプリが期待するインターフェイスに合わせることで、移行に必要な変更を見積もれます。"
+      },
+      {
+        "heading": "S3の転送を改善する",
+        "body": "Amazon S3ではデータをオブジェクトとして保存します。大きな動画を送るとき、通信が途中で途切れれば転送のやり直しが問題になります。マルチパートアップロードはオブジェクトを複数の部分に分けて送信し、完了後にまとめる仕組みです。部分を並列に送信でき、失敗した部分だけを再送できます。\nこの仕組みは、通信が不安定な環境で大きなファイルを送る場合や、並列転送を活用したい場合に役立ちます。単一のリクエストで全体を送る方法とは、失敗した場合の再試行の単位が違います。途中で完了しなかったアップロードの部分は、不要になれば適切に中止して管理します。\n一方、Amazon S3 Transfer Accelerationは遠隔地からS3バケットへの転送経路の改善を狙う機能です。離れた拠点から対象リージョンに送る場合、エッジロケーションを経由しAWSのネットワークを活用します。利用には対象バケットでの有効化と対応エンドポイントが必要です。実際の効果は距離やネットワーク状況に左右されます。\nマルチパートはデータをどう分けて送るか、Transfer Accelerationは主にどの経路で送るかという違いです。両方は組み合わせられます。手元の別ディスクへのローカルコピーはS3への転送そのものではありません。拠点の通信状況と、再送時にどの範囲を送り直せる必要があるかを分けて考えましょう。\n大容量ファイルの転送を設計するときは、転送中の障害にどう対処するかも重要です。分割した部分を並列に送れる方式では、失敗した部分の再送を行えます。単一リクエストでは同じように部分ごとの再送はできません。遠い拠点との経路を改善する設定とは役割が異なるため、必要なら両方を組み合わせます。\nS3バケット間のレプリケーションはバケット間でオブジェクトを複製する機能です。拠点からのアップロード時に経路や再送単位を選ぶ機能とは役割が異なります。"
+      },
+      {
+        "heading": "EC2のディスクを選ぶ",
+        "body": "Amazon EBSのボリュームはEC2に接続するブロックデバイスです。インスタンスを停止しても通常ボリュームのデータは保持されます。ただし終了時の削除設定により、インスタンス終了とともに削除される場合があります。使用するgp3、io2、st1、sc1の通常のボリュームは単一のアベイラビリティーゾーンに置かれ、接続先のEC2も同じゾーンに置きます。\ngp3は幅広い用途に使える汎用SSDです。容量とIOPS、スループットをそれぞれ設定でき、汎用のシステムディスクや業務アプリに適します。IOPSは一定時間に実行できる入出力回数、スループットは一定時間に転送できるデータ量です。実際の性能はインスタンス側の能力などにも左右されます。\nio2は高いIOPSや低遅延が求められるデータベースなどに向くプロビジョンドIOPS SSDです。小さなランダム入出力が多いトランザクション処理では、連続処理向けHDDとの違いが重要です。必要な性能を見積もり、インスタンス側も対応させます。\nst1は頻繁にアクセスする大きなデータを連続的に読み書きするスループット重視のHDDです。ログの連続走査などに向きます。sc1は利用頻度が低い大きなデータの連続処理に向くHDDです。どちらも起動ボリュームには使えません。ランダム入出力やシステムディスクならSSDを検討します。\nインスタンスストアはEC2のホストに付随する一時的なブロックストレージです。停止、終了や基盤の障害などでデータが失われ得るため、再生成できる中間データやキャッシュに使います。再生成できない業務データの唯一の保存先にはしません。EBSと混同せず、データの寿命を先に確認します。\nディスク選びでは容量の大きさだけで性能を判断しないことが大切です。小さいデータを多数回更新するDBでは入出力回数と遅延が重要になり、大きなログを順に読む分析では転送量が重要になります。インスタンスストアは一時データに適しますが、停止をまたいで保存する要件には向きません。必要なデータは適切な永続領域に置きます。\nEBSの性能はボリューム側の設定だけで保証されるわけではありません。接続するEC2が必要な性能を扱えるか、実際のアプリのアクセスがランダム中心か連続中心かを合わせて確かめます。汎用SSDで十分か、より高いIOPSを重視するかは要件に応じて判断します。\nio2 Block Expressはgp3より高いIOPSを設定できます。単一ボリュームでgp3の上限を超えるIOPSが必要な場合、対応するEC2と組み合わせて検討します。"
+      },
+      {
+        "heading": "LinuxとWindowsの共有",
+        "body": "Amazon EFSは複数のLinux EC2からNFSで利用できるマネージドな共有ファイルシステムです。複数のアプリサーバーが同じディレクトリの資料を読み書きする場合に適します。サーバーごとに独立したEBSボリュームを作る方法とは、同じ名前空間を共有できる点が違います。\nAmazon FSx for Windows File ServerはWindowsのファイル共有をマネージドで提供します。既存のWindowsアプリがSMBを使う場合、共有の接続方法を維持する選択肢になります。Windowsのアクセス制御やActive Directoryとの統合を必要とする移行でも検討します。EFSのLinux向けNFSとは、利用するOSとプロトコルを比べます。\n共有ファイルシステムを選ぶときは、接続するOS、必要なプロトコル、既存アプリが依存する機能を確認します。単に複数台から読み書きするという共通点だけでは決められません。たとえばWindowsアプリがSMB共有を前提にしているなら、その前提を変える作業が必要かどうかが重要です。\n一方、NFSを使うLinuxの複数サーバーで同じフォルダーを利用し、ファイルサーバーの管理負担を減らしたい場合はEFSが候補になります。利用環境のネットワーク接続やアクセス権も設定したうえで利用します。アプリが必要とする操作を満たすか確認し、製品名だけで決めないようにします。\n複数台から共有するという要件は、同じストレージを使うだけでは十分に具体的ではありません。既存のLinuxアプリがNFSでファイルを開くのか、WindowsアプリがSMB共有を前提にしているのかで移行先が変わります。共有を使う権限やネットワークも設定して、実際のアプリの動作を確認します。\nAmazon EFSはサーバーレスでファイルの増減に合わせて容量が自動的に増減します。Amazon FSx for NetApp ONTAPもNFSやSMBを利用できますが、容量を設定して管理します。Microsoft製のネイティブなNTFSが必要ならAmazon FSx for Windows File Serverを検討します。"
+      },
+      {
+        "heading": "特殊なファイルシステム",
+        "body": "Amazon FSxには特定のファイルシステムをマネージドで利用する選択肢があります。Amazon FSx for Lustreは、高速な並列処理を必要とする計算ワークロード向けです。研究チームが多数の計算ノードから同じデータを同時に読み書きする場合に検討します。一般的なWindows共有を移行する場合とは、重視する条件が違います。\nAmazon FSx for NetApp ONTAPはONTAPの機能を利用できるマネージドなファイルシステムです。既存のONTAP環境に依存する機能を維持したい移行で候補になります。アプリの互換性だけでなく、利用するプロトコルや運用上の機能も確認して選びます。\nAmazon FSx for OpenZFSはOpenZFSを基盤とするマネージドなファイルシステムです。OpenZFSの機能を前提にしたLinux系のファイルワークロードを移行するときに検討します。OpenZFSとONTAPはどちらもファイルシステムですが、既存環境が依存する機能が同じとは限りません。\nたとえば社内の既存システムがONTAPの機能を使っていれば、単にファイルを共有できるだけでは移行要件を満たせないことがあります。逆に、並列計算のために多数のノードから高速に処理することが主目的なら、既存製品の互換性だけでなく性能上の適性が判断の中心です。ファイル共有という共通点の先にある具体的な要件を読み取ります。\nファイルシステムの移行では、見かけ上ファイルをコピーできるかだけで判断しません。既存環境の機能をアプリや運用が使っている場合、その機能を利用できることが必要です。並列処理が中心の環境では、多数のノードが同時に利用する性能特性を優先します。\n既存システムの名前が要件に出てきたときは、その名前自体を暗記の目印にするだけでなく、どの機能への依存があるかを確認します。移行後の運用で必要な機能を洗い出し、対象サービスとの対応を調べます。共有プロトコルが使えることと、既存環境の機能を使えることは別々の確認事項です。\nNetApp SnapMirrorを利用すると既存のNetApp ONTAPからAmazon FSx for NetApp ONTAPへデータを移行できます。Amazon FSx for OpenZFSはZFSの機能に依存するLinuxワークロードの候補です。"
+      },
+      {
+        "heading": "オンプレミスとの接続",
+        "body": "AWS Storage Gatewayは、オンプレミス環境とAWSのストレージをつなぐハイブリッドサービスです。既存のアプリが使うアクセス方法を保ちながらクラウドを利用したい場合に、ファイル、ボリューム、テープのどれが必要かを整理します。ゲートウェイはローカルキャッシュを活用する構成をとれます。\nAmazon S3 File Gatewayは、拠点側にファイル共有を提供し、ファイルをS3にオブジェクトとして保存します。既存アプリがファイル操作を続けながらクラウド上のデータを活用したい場合に向きます。ファイル共有の見え方と、S3上のオブジェクトとしての保存方法は同じではないため、更新や連携の要件を確認します。\nVolume Gatewayは、iSCSIを使ってブロックボリュームをオンプレミスのアプリに提供します。キャッシュ型と保管型の選択肢があり、ローカルに保持するデータとクラウドの使い方が異なります。ファイルパスではなく、ディスクとして利用したいシステムで検討します。\nTape Gatewayは、仮想テープを既存のバックアップアプリに提供します。物理テープを使う運用をクラウドへ移したい場合、対応する既存ソフトを活用できます。ファイル共有やiSCSIディスクとは、アプリから見える媒体が異なります。\nたとえば支店の業務アプリが共有フォルダーを必要とする場合と、既存のバックアップソフトがテープ装置を必要とする場合では、同じクラウド接続でも適切な仕組みが変わります。利用中のソフトが要求するインターフェイスを確認することが、移行時の変更を抑える第一歩です。\nオンプレミス側のアプリを大きく変えずに移行するには、今どのような装置として認識しているかを確認します。共有フォルダー、iSCSIディスク、バックアップ用テープでは必要なインターフェイスが異なります。ゲートウェイのキャッシュは利用するデータへのアクセスを助けますが、各アプリに適した接続方法を選ぶ必要があります。\nファイルゲートウェイでは、クラウド側ではオブジェクトとして保存されることを意識します。ボリュームゲートウェイでは、アプリはブロックデバイスとして利用します。仮想テープでは、対応したバックアップソフトからテープとして扱います。アクセスの形が異なるため、使いたいアプリに合わせて選びます。"
+      },
+      {
+        "heading": "要件と設計の対応",
+        "body": "要件から設計を選ぶときは、アクセス形態、必要な性能、データの寿命、互換性の順に整理します。次の対応を判断の出発点にし、ネットワークやアプリの制約も合わせて確認します。\n・キーで画像などを扱う → Amazon S3\n・停止後も残すEC2のディスク → Amazon EBS\n・再生成できる一時データ → インスタンスストア\n・Linuxの複数台からNFS共有し容量を自動調整 → Amazon EFS\n・SMB共有とMicrosoft製ネイティブNTFS → Amazon FSx for Windows File Server\n・計算ノードの高速並列処理 → Amazon FSx for Lustre\n・ONTAP互換機能を維持 → Amazon FSx for NetApp ONTAP\n・OpenZFSの機能を利用 → Amazon FSx for OpenZFS\n・汎用SSDで容量と性能を調整 → gp3\n・gp3の上限を超えるIOPSを単一ボリュームで使用 → io2\n・頻繁な大容量の連続処理 → st1\n・低頻度の大容量の連続処理 → sc1\n・大きなオブジェクトの分割と部分再送 → マルチパートアップロード\n・遠隔地からの転送経路の改善 → Amazon S3 Transfer Acceleration\n・拠点のファイル共有とS3 → S3 File Gateway\n・拠点からiSCSIでディスク接続 → Volume Gateway\n・既存バックアップソフトの仮想テープ → Tape Gateway\nこの対応は、似た選択肢を比べるための整理です。EBSのボリュームを選ぶ場合は、ランダムアクセスか連続処理か、利用頻度、起動ディスクかどうかを合わせて見ます。ファイルシステムを選ぶ場合は、複数台で使うという条件だけでなく、OS、プロトコル、既存機能への依存を確認します。\n例えば画像サイトなら、アプリが画像をAPIで保存して取得するという操作に着目します。業務データベースなら、インスタンス停止後の保持と入出力性能を考えます。支店のバックアップなら、既存ソフトがどの媒体を扱うかを確認します。複数のサービスが保存できても、求める使い方に最も合う設計を選ぶことが大切です。"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "b-pf1-01",
+      "question": "データにキーとメタデータを付けて保存する方式はどれですか。",
+      "choices": [
+        "オブジェクト",
+        "ファイル",
+        "ブロック",
+        "ストリーム"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "オブジェクトはデータとメタデータをまとめ、キーで扱います。ファイルは階層と共有、ブロックはディスクとしての読み書きに向きます。",
+      "wrongChoiceExplanations": {
+        "1": "階層のパスでデータを扱う方式です この要件で優先する使い方には合いません。",
+        "2": "ディスク上の領域として扱う方式です この要件で優先する使い方には合いません。",
+        "3": "連続するデータを処理する方式で、保存方式の要件に合いません この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "保存方式",
+      "difficulty": 1,
+      "tags": [
+        "保存方式",
+        "ストレージ"
+      ],
+      "beginnerNote": "保存方法と利用条件を合わせましょう。"
+    },
+    {
+      "id": "b-pf1-02",
+      "question": "ディレクトリ階層で名前を管理し、複数の利用者で共有しやすい方式はどれですか。",
+      "choices": [
+        "オブジェクト",
+        "ファイル",
+        "ブロック",
+        "ストリーム"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "オブジェクトはデータとメタデータをまとめ、キーで扱います。ファイルは階層と共有、ブロックはディスクとしての読み書きに向きます。",
+      "wrongChoiceExplanations": {
+        "0": "キーでまとまりを扱う方式です この要件で優先する使い方には合いません。",
+        "2": "ディスク上の領域として扱う方式です この要件で優先する使い方には合いません。",
+        "3": "連続するデータを処理する方式で、保存方式の要件に合いません この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "保存方式",
+      "difficulty": 1,
+      "tags": [
+        "保存方式",
+        "ストレージ"
+      ],
+      "beginnerNote": "保存方法と利用条件を合わせましょう。"
+    },
+    {
+      "id": "b-pf1-03",
+      "question": "OSがディスクとして扱い、データの一部を読み書きする方式はどれですか。",
+      "choices": [
+        "オブジェクト",
+        "ファイル",
+        "ブロック",
+        "ストリーム"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "オブジェクトはデータとメタデータをまとめ、キーで扱います。ファイルは階層と共有、ブロックはディスクとしての読み書きに向きます。",
+      "wrongChoiceExplanations": {
+        "0": "キーでまとまりを扱う方式です この要件で優先する使い方には合いません。",
+        "1": "階層のパスでデータを扱う方式です この要件で優先する使い方には合いません。",
+        "3": "連続するデータを処理する方式で、保存方式の要件に合いません この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "保存方式",
+      "difficulty": 1,
+      "tags": [
+        "保存方式",
+        "ストレージ"
+      ],
+      "beginnerNote": "保存方法と利用条件を合わせましょう。"
+    },
+    {
+      "id": "b-pf1-04",
+      "question": "EC2に接続する永続的なブロックストレージはどれですか。",
+      "choices": [
+        "Amazon S3",
+        "インスタンスストア",
+        "Amazon EFS",
+        "Amazon EBS"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon S3はオブジェクト、Amazon EBSはEC2に接続する永続ブロック、インスタンスストアはホストに付随する一時ブロック、Amazon EFSはLinuxの共有ファイルシステムです。",
+      "wrongChoiceExplanations": {
+        "0": "オブジェクトを扱うストレージです この要件で優先する使い方には合いません。",
+        "1": "ホストに付随する一時領域です この要件で優先する使い方には合いません。",
+        "2": "Linux向けの共有ファイルシステムです この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "保存先",
+      "difficulty": 1,
+      "tags": [
+        "保存先",
+        "ストレージ"
+      ],
+      "beginnerNote": "保存方法と利用条件を合わせましょう。"
+    },
+    {
+      "id": "b-pf1-05",
+      "question": "EC2を停止すると保存データが失われる一時領域はどれですか。",
+      "choices": [
+        "インスタンスストア",
+        "Amazon S3",
+        "Amazon EBS",
+        "Amazon EFS"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "Amazon S3はオブジェクト、Amazon EBSはEC2に接続する永続ブロック、インスタンスストアはホストに付随する一時ブロック、Amazon EFSはLinuxの共有ファイルシステムです。",
+      "wrongChoiceExplanations": {
+        "1": "オブジェクトを扱うストレージです この要件で優先する使い方には合いません。",
+        "2": "EC2用の永続的なブロックストレージです この要件で優先する使い方には合いません。",
+        "3": "Linux向けの共有ファイルシステムです この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "保存先",
+      "difficulty": 1,
+      "tags": [
+        "保存先",
+        "ストレージ"
+      ],
+      "beginnerNote": "保存方法と利用条件を合わせましょう。"
+    },
+    {
+      "id": "b-pf1-06",
+      "question": "汎用SSDとして容量とIOPSを別々に設定できるEBSボリュームはどれですか。",
+      "choices": [
+        "io2",
+        "gp3",
+        "st1",
+        "sc1"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "gp3は汎用SSDで、容量と性能を別に設定できます。io2は高いIOPSと低遅延を求める処理向けです。st1は頻繁な大きい連続処理、sc1はアクセス頻度が低い大きい連続処理向けのHDDです。",
+      "wrongChoiceExplanations": {
+        "0": "高いIOPSを求めるSSDです この要件で優先する使い方には合いません。",
+        "2": "頻繁な大きい連続処理向けのHDDです この要件で優先する使い方には合いません。",
+        "3": "アクセス頻度の低い連続処理向けのHDDです この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "EBS種別",
+      "difficulty": 1,
+      "tags": [
+        "EBS種別",
+        "ストレージ"
+      ],
+      "beginnerNote": "保存方法と利用条件を合わせましょう。"
+    },
+    {
+      "id": "b-pf1-07",
+      "question": "高いIOPSと低遅延が必要なデータベース向けのEBSはどれですか。",
+      "choices": [
+        "gp3",
+        "st1",
+        "io2",
+        "sc1"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "gp3は汎用SSDで、容量と性能を別に設定できます。io2は高いIOPSと低遅延を求める処理向けです。st1は頻繁な大きい連続処理、sc1はアクセス頻度が低い大きい連続処理向けのHDDです。",
+      "wrongChoiceExplanations": {
+        "0": "汎用のSSDです この要件で優先する使い方には合いません。",
+        "1": "頻繁な大きい連続処理向けのHDDです この要件で優先する使い方には合いません。",
+        "3": "アクセス頻度の低い連続処理向けのHDDです この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "EBS種別",
+      "difficulty": 1,
+      "tags": [
+        "EBS種別",
+        "ストレージ"
+      ],
+      "beginnerNote": "保存方法と利用条件を合わせましょう。"
+    },
+    {
+      "id": "b-pf1-08",
+      "question": "頻繁に大きなデータを連続処理する場合に向くHDDはどれですか。",
+      "choices": [
+        "gp3",
+        "io2",
+        "sc1",
+        "st1"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "gp3は汎用SSDで、容量と性能を別に設定できます。io2は高いIOPSと低遅延を求める処理向けです。st1は頻繁な大きい連続処理、sc1はアクセス頻度が低い大きい連続処理向けのHDDです。",
+      "wrongChoiceExplanations": {
+        "0": "汎用のSSDです この要件で優先する使い方には合いません。",
+        "1": "高いIOPSを求めるSSDです この要件で優先する使い方には合いません。",
+        "2": "アクセス頻度の低い連続処理向けのHDDです この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "EBS種別",
+      "difficulty": 1,
+      "tags": [
+        "EBS種別",
+        "ストレージ"
+      ],
+      "beginnerNote": "保存方法と利用条件を合わせましょう。"
+    },
+    {
+      "id": "b-pf1-09",
+      "question": "あまり使わないデータを大きく連続読み取りする場合に向くHDDはどれですか。",
+      "choices": [
+        "sc1",
+        "gp3",
+        "io2",
+        "st1"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "gp3は汎用SSDで、容量と性能を別に設定できます。io2は高いIOPSと低遅延を求める処理向けです。st1は頻繁な大きい連続処理、sc1はアクセス頻度が低い大きい連続処理向けのHDDです。",
+      "wrongChoiceExplanations": {
+        "1": "汎用のSSDです この要件で優先する使い方には合いません。",
+        "2": "高いIOPSを求めるSSDです この要件で優先する使い方には合いません。",
+        "3": "頻繁な大きい連続処理向けのHDDです この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "EBS種別",
+      "difficulty": 1,
+      "tags": [
+        "EBS種別",
+        "ストレージ"
+      ],
+      "beginnerNote": "保存方法と利用条件を合わせましょう。"
+    },
+    {
+      "id": "b-pf1-10",
+      "question": "複数のLinux EC2からNFSで共有でき、容量を自動で増減するサーバーレスのファイルシステムはどれですか。",
+      "choices": [
+        "Amazon FSx for Windows File Server",
+        "Amazon EFS",
+        "Amazon FSx for Lustre",
+        "Amazon FSx for NetApp ONTAP"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "Amazon EFSはサーバーレスで容量が自動的に増減するNFSファイルシステムです。複数のLinux EC2で共有できます。Amazon FSx for NetApp ONTAPもNFSに対応しますが、容量を設定して管理します。",
+      "wrongChoiceExplanations": {
+        "0": "Windows向けのSMB共有です この要件で優先する使い方には合いません。",
+        "2": "高速な並列処理向けのファイルシステムです この要件で優先する使い方には合いません。",
+        "3": "NFS共有に対応しますが、容量を設定して管理する必要があります。"
+      },
+      "domain": "performance",
+      "service": "ファイル共有",
+      "difficulty": 1,
+      "tags": [
+        "ファイル共有",
+        "ストレージ"
+      ],
+      "beginnerNote": "保存方法と利用条件を合わせましょう。"
+    },
+    {
+      "id": "b-pf1-11",
+      "question": "SMB共有に加えて、Microsoft製のネイティブなNTFSファイルシステムを利用できるサービスはどれですか。",
+      "choices": [
+        "Amazon EFS",
+        "Amazon FSx for Lustre",
+        "Amazon FSx for Windows File Server",
+        "Amazon FSx for NetApp ONTAP"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "Amazon FSx for Windows File ServerはMicrosoft製のネイティブなNTFSファイルシステムとSMB共有を提供します。Amazon FSx for NetApp ONTAPもSMBに対応しますが、ネイティブなNTFSファイルシステムではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Linux向けの共有ファイルシステムです この要件で優先する使い方には合いません。",
+        "1": "高速な並列処理向けのファイルシステムです この要件で優先する使い方には合いません。",
+        "3": "SMBに対応しますが、Microsoft製のネイティブなNTFSファイルシステムではありません。"
+      },
+      "domain": "performance",
+      "service": "ファイル共有",
+      "difficulty": 1,
+      "tags": [
+        "ファイル共有",
+        "ストレージ"
+      ],
+      "beginnerNote": "保存方法と利用条件を合わせましょう。"
+    },
+    {
+      "id": "b-pf1-12",
+      "question": "多数の計算ノードから高速な並列処理を行う共有ファイルシステムはどれですか。",
+      "choices": [
+        "Amazon EFS",
+        "Amazon FSx for Windows File Server",
+        "Amazon FSx for NetApp ONTAP",
+        "Amazon FSx for Lustre"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon EFSはLinuxのNFS共有、Amazon FSx for Windows File ServerはWindows向けSMB共有、Amazon FSx for Lustreは高速並列処理、Amazon FSx for NetApp ONTAPはONTAP互換機能に向きます。",
+      "wrongChoiceExplanations": {
+        "0": "Linux向けの共有ファイルシステムです この要件で優先する使い方には合いません。",
+        "1": "Windows向けのSMB共有です この要件で優先する使い方には合いません。",
+        "2": "ONTAP互換の機能を提供します この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "ファイル共有",
+      "difficulty": 1,
+      "tags": [
+        "ファイル共有",
+        "ストレージ"
+      ],
+      "beginnerNote": "保存方法と利用条件を合わせましょう。"
+    },
+    {
+      "id": "b-pf1-13",
+      "question": "既存のNetApp製ストレージからSnapMirrorでデータを移行できるサービスはどれですか。",
+      "choices": [
+        "Amazon FSx for NetApp ONTAP",
+        "Amazon FSx for OpenZFS",
+        "Amazon FSx for Lustre",
+        "Amazon FSx for Windows File Server"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "Amazon FSx for NetApp ONTAPはNetApp SnapMirrorを使った既存環境からの移行に対応します。共有プロトコルだけでなく、移行元が使うレプリケーション機能との互換性で選びます。",
+      "wrongChoiceExplanations": {
+        "1": "OpenZFS互換の機能を提供します この要件で優先する使い方には合いません。",
+        "2": "高速な並列処理向けのファイルシステムです この要件で優先する使い方には合いません。",
+        "3": "Windows向けのSMB共有です この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "ファイル製品",
+      "difficulty": 1,
+      "tags": [
+        "ファイル製品",
+        "ストレージ"
+      ],
+      "beginnerNote": "保存方法と利用条件を合わせましょう。"
+    },
+    {
+      "id": "b-pf1-14",
+      "question": "対応する既存バックアップソフトの磁気媒体ライブラリを、クラウド上の仮想装置に置き換える仕組みはどれですか。",
+      "choices": [
+        "S3 File Gateway",
+        "Tape Gateway",
+        "Volume Gateway",
+        "Amazon EFS"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "S3 File GatewayはオンプレミスからファイルとしてS3にアクセスします。Volume GatewayはiSCSIブロック、Tape Gatewayは既存のテープバックアップ向け仮想テープを提供します。Amazon EFSはクラウドの共有ファイルシステムです。",
+      "wrongChoiceExplanations": {
+        "0": "拠点にファイル共有を提供する仕組みです この要件で優先する使い方には合いません。",
+        "2": "iSCSIによるブロック接続を提供します この要件で優先する使い方には合いません。",
+        "3": "Linux向けの共有ファイルシステムです この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "ハイブリッド",
+      "difficulty": 1,
+      "tags": [
+        "ハイブリッド",
+        "ストレージ"
+      ],
+      "beginnerNote": "保存方法と利用条件を合わせましょう。"
+    },
+    {
+      "id": "b-pf1-15",
+      "question": "オンプレミスのアプリからiSCSIでクラウド側のディスク領域を利用する仕組みはどれですか。",
+      "choices": [
+        "S3 File Gateway",
+        "Tape Gateway",
+        "Volume Gateway",
+        "Amazon EFS"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "S3 File GatewayはオンプレミスからファイルとしてS3にアクセスします。Volume GatewayはiSCSIブロック、Tape Gatewayは既存のテープバックアップ向け仮想テープを提供します。Amazon EFSはクラウドの共有ファイルシステムです。",
+      "wrongChoiceExplanations": {
+        "0": "拠点にファイル共有を提供する仕組みです この要件で優先する使い方には合いません。",
+        "1": "バックアップ向けに仮想テープを提供します この要件で優先する使い方には合いません。",
+        "3": "Linux向けの共有ファイルシステムです この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "ハイブリッド",
+      "difficulty": 1,
+      "tags": [
+        "ハイブリッド",
+        "ストレージ"
+      ],
+      "beginnerNote": "保存方法と利用条件を合わせましょう。"
+    },
+    {
+      "id": "q-pf1-01",
+      "question": "画像共有サイトではアプリがAPIで画像を保存し、キーで取得します。OSのディスクとして扱う必要はありません。最も適切な保存先はどれですか。",
+      "choices": [
+        "Amazon EBS",
+        "インスタンスストア",
+        "Amazon EFS",
+        "Amazon S3"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon S3はオブジェクト、Amazon EBSはEC2に接続する永続ブロック、インスタンスストアはホストに付随する一時ブロック、Amazon EFSはLinuxの共有ファイルシステムです。",
+      "wrongChoiceExplanations": {
+        "0": "EC2用の永続的なブロックストレージです この要件で優先する使い方には合いません。",
+        "1": "ホストに付随する一時領域です この要件で優先する使い方には合いません。",
+        "2": "Linux向けの共有ファイルシステムです この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "保存先",
+      "difficulty": 2,
+      "tags": [
+        "保存先",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf1-02",
+      "question": "社内アプリのEC2には、インスタンス停止後もデータを残せるディスクが必要です。最も適切な保存先はどれですか。",
+      "choices": [
+        "Amazon EBS",
+        "Amazon S3",
+        "インスタンスストア",
+        "Amazon EFS"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "Amazon S3はオブジェクト、Amazon EBSはEC2に接続する永続ブロック、インスタンスストアはホストに付随する一時ブロック、Amazon EFSはLinuxの共有ファイルシステムです。",
+      "wrongChoiceExplanations": {
+        "1": "オブジェクトを扱うストレージです この要件で優先する使い方には合いません。",
+        "2": "ホストに付随する一時領域です この要件で優先する使い方には合いません。",
+        "3": "Linux向けの共有ファイルシステムです この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "保存先",
+      "difficulty": 2,
+      "tags": [
+        "保存先",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf1-03",
+      "question": "画像処理ワーカーは中間ファイルを再生成でき、ホストに近い一時領域を使いたいと考えています。最も適切な保存先はどれですか。",
+      "choices": [
+        "Amazon S3",
+        "インスタンスストア",
+        "Amazon EBS",
+        "Amazon EFS"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "Amazon S3はオブジェクト、Amazon EBSはEC2に接続する永続ブロック、インスタンスストアはホストに付随する一時ブロック、Amazon EFSはLinuxの共有ファイルシステムです。",
+      "wrongChoiceExplanations": {
+        "0": "オブジェクトを扱うストレージです この要件で優先する使い方には合いません。",
+        "2": "EC2用の永続的なブロックストレージです この要件で優先する使い方には合いません。",
+        "3": "Linux向けの共有ファイルシステムです この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "保存先",
+      "difficulty": 2,
+      "tags": [
+        "保存先",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf1-04",
+      "question": "業務アプリのシステムディスクに汎用SSDを使い、容量を増やさず性能を調整したいと考えています。最も適切な種類はどれですか。",
+      "choices": [
+        "io2",
+        "st1",
+        "gp3",
+        "sc1"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "gp3は汎用SSDで、容量と性能を別に設定できます。io2は高いIOPSと低遅延を求める処理向けです。st1は頻繁な大きい連続処理、sc1はアクセス頻度が低い大きい連続処理向けのHDDです。",
+      "wrongChoiceExplanations": {
+        "0": "高いIOPSを求めるSSDです この要件で優先する使い方には合いません。",
+        "1": "頻繁な大きい連続処理向けのHDDです この要件で優先する使い方には合いません。",
+        "3": "アクセス頻度の低い連続処理向けのHDDです この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "EBS種別",
+      "difficulty": 2,
+      "tags": [
+        "EBS種別",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf1-05",
+      "question": "受注DBで小さなランダム入出力が多く、高いIOPSと低遅延を優先します。最も適切な種類はどれですか。",
+      "choices": [
+        "gp3",
+        "st1",
+        "sc1",
+        "io2"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "gp3は汎用SSDで、容量と性能を別に設定できます。io2は高いIOPSと低遅延を求める処理向けです。st1は頻繁な大きい連続処理、sc1はアクセス頻度が低い大きい連続処理向けのHDDです。",
+      "wrongChoiceExplanations": {
+        "0": "汎用のSSDです この要件で優先する使い方には合いません。",
+        "1": "頻繁な大きい連続処理向けのHDDです この要件で優先する使い方には合いません。",
+        "2": "アクセス頻度の低い連続処理向けのHDDです この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "EBS種別",
+      "difficulty": 2,
+      "tags": [
+        "EBS種別",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf1-06",
+      "question": "ログ分析で大きなデータを頻繁に連続走査します。HDDの中で最も適切な種類はどれですか。",
+      "choices": [
+        "st1",
+        "gp3",
+        "io2",
+        "sc1"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "gp3は汎用SSDで、容量と性能を別に設定できます。io2は高いIOPSと低遅延を求める処理向けです。st1は頻繁な大きい連続処理、sc1はアクセス頻度が低い大きい連続処理向けのHDDです。",
+      "wrongChoiceExplanations": {
+        "1": "汎用のSSDです この要件で優先する使い方には合いません。",
+        "2": "高いIOPSを求めるSSDです この要件で優先する使い方には合いません。",
+        "3": "アクセス頻度の低い連続処理向けのHDDです この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "EBS種別",
+      "difficulty": 2,
+      "tags": [
+        "EBS種別",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf1-07",
+      "question": "大きなデータをまれに連続走査する処理でHDDを選びます。最も適切な種類はどれですか。",
+      "choices": [
+        "gp3",
+        "sc1",
+        "io2",
+        "st1"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "gp3は汎用SSDで、容量と性能を別に設定できます。io2は高いIOPSと低遅延を求める処理向けです。st1は頻繁な大きい連続処理、sc1はアクセス頻度が低い大きい連続処理向けのHDDです。",
+      "wrongChoiceExplanations": {
+        "0": "汎用のSSDです この要件で優先する使い方には合いません。",
+        "2": "高いIOPSを求めるSSDです この要件で優先する使い方には合いません。",
+        "3": "頻繁な大きい連続処理向けのHDDです この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "EBS種別",
+      "difficulty": 2,
+      "tags": [
+        "EBS種別",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf1-08",
+      "question": "複数のLinuxサーバーで同じディレクトリをNFS共有します。管理の手間を抑えるにはどれが最も適切ですか。",
+      "choices": [
+        "Amazon FSx for Windows File Server",
+        "Amazon FSx for Lustre",
+        "Amazon EFS",
+        "Amazon FSx for NetApp ONTAP"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "Amazon EFSはLinuxのNFS共有、Amazon FSx for Windows File ServerはWindows向けSMB共有、Amazon FSx for Lustreは高速並列処理、Amazon FSx for NetApp ONTAPはONTAP互換機能に向きます。",
+      "wrongChoiceExplanations": {
+        "0": "Windows向けのSMB共有です この要件で優先する使い方には合いません。",
+        "1": "高速な並列処理向けのファイルシステムです この要件で優先する使い方には合いません。",
+        "3": "ONTAP互換の機能を提供します この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "ファイル共有",
+      "difficulty": 2,
+      "tags": [
+        "ファイル共有",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf1-09",
+      "question": "既存の業務アプリがSMB共有を使います。Microsoft製のネイティブなNTFSファイルシステムを維持して移行するには、どれが最も適切ですか。",
+      "choices": [
+        "Amazon EFS",
+        "Amazon FSx for Lustre",
+        "Amazon FSx for NetApp ONTAP",
+        "Amazon FSx for Windows File Server"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon FSx for Windows File ServerはMicrosoft製のネイティブなNTFSファイルシステムとSMB共有を提供します。Amazon FSx for NetApp ONTAPもSMBに対応しますが、ネイティブなNTFSファイルシステムではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Linux向けの共有ファイルシステムです この要件で優先する使い方には合いません。",
+        "1": "高速な並列処理向けのファイルシステムです この要件で優先する使い方には合いません。",
+        "2": "SMBに対応しますが、Microsoft製のネイティブなNTFSファイルシステムではありません。"
+      },
+      "domain": "performance",
+      "service": "ファイル共有",
+      "difficulty": 2,
+      "tags": [
+        "ファイル共有",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf1-10",
+      "question": "研究チームは多数のノードでデータを同時に読み書きする計算基盤を構築します。最も適切な共有ストレージはどれですか。",
+      "choices": [
+        "Amazon FSx for Lustre",
+        "Amazon EFS",
+        "Amazon FSx for Windows File Server",
+        "Amazon FSx for NetApp ONTAP"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "Amazon EFSはLinuxのNFS共有、Amazon FSx for Windows File ServerはWindows向けSMB共有、Amazon FSx for Lustreは高速並列処理、Amazon FSx for NetApp ONTAPはONTAP互換機能に向きます。",
+      "wrongChoiceExplanations": {
+        "1": "Linux向けの共有ファイルシステムです この要件で優先する使い方には合いません。",
+        "2": "Windows向けのSMB共有です この要件で優先する使い方には合いません。",
+        "3": "ONTAP互換の機能を提供します この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "ファイル共有",
+      "difficulty": 2,
+      "tags": [
+        "ファイル共有",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf1-11",
+      "question": "既存のLinuxアプリがZFSの機能に依存しています。互換性を維持できる管理型ファイルシステムとして最も適切なのはどれですか。",
+      "choices": [
+        "Amazon FSx for NetApp ONTAP",
+        "Amazon FSx for OpenZFS",
+        "Amazon FSx for Lustre",
+        "Amazon FSx for Windows File Server"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "Amazon FSx for OpenZFSはOpenZFS互換機能、Amazon FSx for NetApp ONTAPは既存ONTAPの機能を使う移行、Amazon FSx for Lustreは並列計算、Amazon FSx for Windows File ServerはWindows共有に適します。",
+      "wrongChoiceExplanations": {
+        "0": "ONTAP互換の機能を提供します この要件で優先する使い方には合いません。",
+        "2": "高速な並列処理向けのファイルシステムです この要件で優先する使い方には合いません。",
+        "3": "Windows向けのSMB共有です この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "ファイル製品",
+      "difficulty": 2,
+      "tags": [
+        "ファイル製品",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf1-12",
+      "question": "拠点の既存アプリはNFSでデータを読み書きします。クラウド側にはS3のオブジェクトとして保存したい場合、最も適切な仕組みはどれですか。",
+      "choices": [
+        "Volume Gateway",
+        "Tape Gateway",
+        "S3 File Gateway",
+        "Amazon S3"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "S3 File GatewayはオンプレミスからファイルとしてS3にアクセスします。Volume GatewayはiSCSIブロック、Tape Gatewayは既存のテープバックアップ向け仮想テープを提供します。Amazon EFSはクラウドの共有ファイルシステムです。",
+      "wrongChoiceExplanations": {
+        "0": "iSCSIによるブロック接続を提供します この要件で優先する使い方には合いません。",
+        "1": "バックアップ向けに仮想テープを提供します この要件で優先する使い方には合いません。",
+        "3": "オブジェクトを保存できますが、単独では拠点側にNFS共有を提供しません。"
+      },
+      "domain": "performance",
+      "service": "ハイブリッド",
+      "difficulty": 2,
+      "tags": [
+        "ハイブリッド",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf1-13",
+      "question": "データセンターの対応バックアップソフトを維持し、既存の磁気媒体ライブラリをクラウド上の仮想装置に置き換えます。最も適切な仕組みはどれですか。",
+      "choices": [
+        "S3 File Gateway",
+        "Volume Gateway",
+        "Amazon EFS",
+        "Tape Gateway"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "S3 File GatewayはオンプレミスからファイルとしてS3にアクセスします。Volume GatewayはiSCSIブロック、Tape Gatewayは既存のテープバックアップ向け仮想テープを提供します。Amazon EFSはクラウドの共有ファイルシステムです。",
+      "wrongChoiceExplanations": {
+        "0": "拠点にファイル共有を提供する仕組みです この要件で優先する使い方には合いません。",
+        "1": "iSCSIによるブロック接続を提供します この要件で優先する使い方には合いません。",
+        "2": "Linux向けの共有ファイルシステムです この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "ハイブリッド",
+      "difficulty": 2,
+      "tags": [
+        "ハイブリッド",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf1-14",
+      "question": "大きな動画をS3に送る際、転送が途中で失敗しても失敗部分だけを再送したいです。最も適切な方法はどれですか。",
+      "choices": [
+        "S3のマルチパートアップロード",
+        "S3 Transfer Acceleration",
+        "単一リクエストでのS3送信",
+        "S3バケット間のレプリケーション"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "マルチパートアップロードは大きなオブジェクトを分割して並列送信でき、失敗した部分を再送できます。Transfer Accelerationは遠隔地からの転送経路の改善を狙います。",
+      "wrongChoiceExplanations": {
+        "1": "遠隔地からの転送経路の改善を狙う方法です この要件で優先する使い方には合いません。",
+        "2": "データを分割せず送る方法です この要件で優先する使い方には合いません。",
+        "3": "バケット間でオブジェクトを複製する機能で、拠点からのアップロード方法を指定するものではありません。"
+      },
+      "domain": "performance",
+      "service": "S3転送",
+      "difficulty": 2,
+      "tags": [
+        "S3転送",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf1-15",
+      "question": "海外の拠点から遠く離れたリージョンのS3へ直接アップロードします。エッジ拠点とAWSのネットワークを使い転送経路の改善を狙うにはどれが最も適切ですか。",
+      "choices": [
+        "S3のマルチパートアップロード",
+        "S3 Transfer Acceleration",
+        "単一リクエストでのS3送信",
+        "S3バケット間のレプリケーション"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "マルチパートアップロードは大きなオブジェクトを分割して並列送信でき、失敗した部分を再送できます。Transfer Accelerationは遠隔地からの転送経路の改善を狙います。",
+      "wrongChoiceExplanations": {
+        "0": "大きなデータを分割して送る方法です この要件で優先する使い方には合いません。",
+        "2": "データを分割せず送る方法です この要件で優先する使い方には合いません。",
+        "3": "バケット間でオブジェクトを複製する機能で、拠点からのアップロード方法を指定するものではありません。"
+      },
+      "domain": "performance",
+      "service": "S3転送",
+      "difficulty": 2,
+      "tags": [
+        "S3転送",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-pf1-01",
+      "question": "再生成できない業務データを、停止後も残るEC2用ディスクに保存します。要件に最も適切なものはどれですか。",
+      "choices": [
+        "Amazon S3",
+        "インスタンスストア",
+        "Amazon EBS",
+        "Amazon EFS"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "Amazon S3はオブジェクト、Amazon EBSはEC2に接続する永続ブロック、インスタンスストアはホストに付随する一時ブロック、Amazon EFSはLinuxの共有ファイルシステムです。",
+      "wrongChoiceExplanations": {
+        "0": "オブジェクトを扱うストレージです この要件で優先する使い方には合いません。",
+        "1": "ホストに付随する一時領域です この要件で優先する使い方には合いません。",
+        "3": "Linux向けの共有ファイルシステムです この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "保存先",
+      "difficulty": 3,
+      "tags": [
+        "保存先",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-pf1-02",
+      "question": "複数のLinux EC2がファイルを共有します。各サーバーに別々のディスクを置く構成より適切なものはどれですか。",
+      "choices": [
+        "Amazon S3",
+        "Amazon EBS",
+        "インスタンスストア",
+        "Amazon EFS"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon S3はオブジェクト、Amazon EBSはEC2に接続する永続ブロック、インスタンスストアはホストに付随する一時ブロック、Amazon EFSはLinuxの共有ファイルシステムです。",
+      "wrongChoiceExplanations": {
+        "0": "オブジェクトを扱うストレージです この要件で優先する使い方には合いません。",
+        "1": "EC2用の永続的なブロックストレージです この要件で優先する使い方には合いません。",
+        "2": "ホストに付随する一時領域です この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "保存先",
+      "difficulty": 3,
+      "tags": [
+        "保存先",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-pf1-03",
+      "question": "システムディスクで汎用的なランダムアクセスを処理します。HDDの連続処理向けより適切なEBSはどれですか。",
+      "choices": [
+        "gp3",
+        "io2",
+        "st1",
+        "sc1"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "gp3は汎用SSDで、容量と性能を別に設定できます。io2は高いIOPSと低遅延を求める処理向けです。st1は頻繁な大きい連続処理、sc1はアクセス頻度が低い大きい連続処理向けのHDDです。",
+      "wrongChoiceExplanations": {
+        "1": "高いIOPSを求めるSSDです この要件で優先する使い方には合いません。",
+        "2": "頻繁な大きい連続処理向けのHDDです この要件で優先する使い方には合いません。",
+        "3": "アクセス頻度の低い連続処理向けのHDDです この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "EBS種別",
+      "difficulty": 3,
+      "tags": [
+        "EBS種別",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-pf1-04",
+      "question": "トランザクションDBに単一のEBSボリュームを使います。gp3の上限を超えるIOPSが必要で、接続先もその性能に対応します。最も適切なのはどれですか。",
+      "choices": [
+        "gp3",
+        "io2",
+        "st1",
+        "sc1"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "io2 Block Expressはgp3より高いIOPSを設定できるSSDです。単一ボリュームでgp3の上限を超える性能が必要なら、対応するEC2と組み合わせて検討します。",
+      "wrongChoiceExplanations": {
+        "0": "汎用SSDですが、指定された単一ボリュームのIOPS要件は上限を超えています。",
+        "2": "頻繁な大きい連続処理向けのHDDです この要件で優先する使い方には合いません。",
+        "3": "アクセス頻度の低い連続処理向けのHDDです この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "EBS種別",
+      "difficulty": 3,
+      "tags": [
+        "EBS種別",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-pf1-05",
+      "question": "既存の業務共有を移行します。SMB接続を維持し、Microsoft製のネイティブなNTFSファイルシステムを使うにはどれが最も適切ですか。",
+      "choices": [
+        "Amazon EFS",
+        "Amazon FSx for Lustre",
+        "Amazon FSx for Windows File Server",
+        "Amazon FSx for NetApp ONTAP"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "Amazon FSx for Windows File ServerはMicrosoft製のネイティブなNTFSファイルシステムとSMB共有を提供します。Amazon FSx for NetApp ONTAPもSMBに対応しますが、ネイティブなNTFSファイルシステムではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Linux向けの共有ファイルシステムです この要件で優先する使い方には合いません。",
+        "1": "高速な並列処理向けのファイルシステムです この要件で優先する使い方には合いません。",
+        "3": "SMBに対応しますが、Microsoft製のネイティブなNTFSファイルシステムではありません。"
+      },
+      "domain": "performance",
+      "service": "ファイル共有",
+      "difficulty": 3,
+      "tags": [
+        "ファイル共有",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-pf1-06",
+      "question": "NetApp製の既存ファイル基盤を移行します。SnapMirrorによるレプリケーションを利用して移行する場合に最も適切なのはどれですか。",
+      "choices": [
+        "Amazon FSx for OpenZFS",
+        "Amazon FSx for Lustre",
+        "Amazon FSx for Windows File Server",
+        "Amazon FSx for NetApp ONTAP"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon FSx for NetApp ONTAPはNetApp SnapMirrorを使った既存環境からの移行に対応します。共有プロトコルだけでなく、移行元が使うレプリケーション機能との互換性で選びます。",
+      "wrongChoiceExplanations": {
+        "0": "OpenZFS互換の機能を提供します この要件で優先する使い方には合いません。",
+        "1": "高速な並列処理向けのファイルシステムです この要件で優先する使い方には合いません。",
+        "2": "Windows向けのSMB共有です この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "ファイル製品",
+      "difficulty": 3,
+      "tags": [
+        "ファイル製品",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-pf1-07",
+      "question": "拠点のサーバーからディスクとしてアクセスするハイブリッド構成を選びます。ファイル共有ではなくiSCSIを使う場合に最も適切なのはどれですか。",
+      "choices": [
+        "Volume Gateway",
+        "S3 File Gateway",
+        "Tape Gateway",
+        "Amazon EFS"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "S3 File GatewayはオンプレミスからファイルとしてS3にアクセスします。Volume GatewayはiSCSIブロック、Tape Gatewayは既存のテープバックアップ向け仮想テープを提供します。Amazon EFSはクラウドの共有ファイルシステムです。",
+      "wrongChoiceExplanations": {
+        "1": "拠点にファイル共有を提供する仕組みです この要件で優先する使い方には合いません。",
+        "2": "バックアップ向けに仮想テープを提供します この要件で優先する使い方には合いません。",
+        "3": "Linux向けの共有ファイルシステムです この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "ハイブリッド",
+      "difficulty": 3,
+      "tags": [
+        "ハイブリッド",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-pf1-08",
+      "question": "大容量オブジェクトをS3に送る通信が不安定です。転送済みの部分を生かして失敗部分だけを再試行する方法として最も適切なのはどれですか。",
+      "choices": [
+        "S3 Transfer Acceleration",
+        "S3のマルチパートアップロード",
+        "単一リクエストでのS3送信",
+        "S3バケット間のレプリケーション"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "マルチパートアップロードは大きなオブジェクトを分割して並列送信でき、失敗した部分を再送できます。Transfer Accelerationは遠隔地からの転送経路の改善を狙います。",
+      "wrongChoiceExplanations": {
+        "0": "遠隔地からの転送経路の改善を狙う方法です この要件で優先する使い方には合いません。",
+        "2": "データを分割せず送る方法です この要件で優先する使い方には合いません。",
+        "3": "バケット間でオブジェクトを複製する機能で、拠点からのアップロード方法を指定するものではありません。"
+      },
+      "domain": "performance",
+      "service": "S3転送",
+      "difficulty": 3,
+      "tags": [
+        "S3転送",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-pf1-09",
+      "question": "遠隔拠点からS3に直接アップロードします。エッジ拠点を経由してAWSのネットワークを活用し、転送経路の改善を狙う方法はどれですか。",
+      "choices": [
+        "S3のマルチパートアップロード",
+        "単一リクエストでのS3送信",
+        "S3 Transfer Acceleration",
+        "S3バケット間のレプリケーション"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "マルチパートアップロードは大きなオブジェクトを分割して並列送信でき、失敗した部分を再送できます。Transfer Accelerationは遠隔地からの転送経路の改善を狙います。",
+      "wrongChoiceExplanations": {
+        "0": "大きなデータを分割して送る方法です この要件で優先する使い方には合いません。",
+        "1": "データを分割せず送る方法です この要件で優先する使い方には合いません。",
+        "3": "バケット間でオブジェクトを複製する機能で、拠点からのアップロード方法を指定するものではありません。"
+      },
+      "domain": "performance",
+      "service": "S3転送",
+      "difficulty": 3,
+      "tags": [
+        "S3転送",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-pf1-10",
+      "question": "ZFSの機能を必要とするLinuxの社内システムを、互換性を保って管理型ファイルシステムへ移行します。最も適切な選択はどれですか。",
+      "choices": [
+        "Amazon FSx for NetApp ONTAP",
+        "Amazon FSx for Lustre",
+        "Amazon FSx for Windows File Server",
+        "Amazon FSx for OpenZFS"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon FSx for OpenZFSはOpenZFS互換機能、Amazon FSx for NetApp ONTAPは既存ONTAPの機能を使う移行、Amazon FSx for Lustreは並列計算、Amazon FSx for Windows File ServerはWindows共有に適します。",
+      "wrongChoiceExplanations": {
+        "0": "ONTAP互換の機能を提供します この要件で優先する使い方には合いません。",
+        "1": "高速な並列処理向けのファイルシステムです この要件で優先する使い方には合いません。",
+        "2": "Windows向けのSMB共有です この要件で優先する使い方には合いません。"
+      },
+      "domain": "performance",
+      "service": "ファイル製品",
+      "difficulty": 3,
+      "tags": [
+        "ファイル製品",
+        "ストレージ"
+      ],
+      "beginnerNote": null
+    }
+  ],
+  "cards": {
+    "id": "l-pf1",
+    "units": [
+      {
+        "title": "保存方式",
+        "goal": "アクセス方法の違いを選ぶ",
+        "cards": [
+          {
+            "t": "point",
+            "head": "オブジェクト",
+            "body": "オブジェクトはデータとメタデータをまとめ、キーで識別します。Amazon S3はAPIで画像などを保存する用途に適します。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf1-01"
+          },
+          {
+            "t": "point",
+            "head": "ファイル",
+            "body": "ファイル方式はディレクトリ階層とパスを使います。複数の利用者で共有する用途に向きます。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf1-02"
+          },
+          {
+            "t": "point",
+            "head": "ブロック",
+            "body": "ブロック方式はOSからディスクとして見えます。データの一部を読み書きし、ファイルシステムを作れます。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf1-03"
+          },
+          {
+            "t": "point",
+            "head": "方式の違い",
+            "body": "ストリームは連続するデータの処理です。ファイル、オブジェクト、ブロックの保存方法とは区別します。"
+          }
+        ]
+      },
+      {
+        "title": "EC2の保存先",
+        "goal": "永続領域と一時領域を選ぶ",
+        "cards": [
+          {
+            "t": "point",
+            "head": "EBS",
+            "body": "Amazon EBSはEC2に接続する永続的なブロックストレージです。停止後も通常データが残ります。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf1-04"
+          },
+          {
+            "t": "point",
+            "head": "一時領域",
+            "body": "インスタンスストアはホストに付随する一時的な領域です。停止や終了などで失われ得るため、再生成できる中間データに使います。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf1-05"
+          },
+          {
+            "t": "point",
+            "head": "保存と共有",
+            "body": "Amazon S3はオブジェクト保存、Amazon EFSはLinux向けの共有ファイルシステムです。EC2の永続ディスクとは接続方法が異なります。"
+          },
+          {
+            "t": "point",
+            "head": "配置と削除",
+            "body": "gp3、io2、st1、sc1の通常のEBSボリュームは単一AZに置きます。終了時の削除設定にも注意します。"
+          }
+        ]
+      },
+      {
+        "title": "EBSを比較",
+        "goal": "処理に合う種類を選ぶ",
+        "cards": [
+          {
+            "t": "point",
+            "head": "汎用SSD",
+            "body": "gp3は汎用SSDです。容量とIOPS、スループットを別に設定できます。起動ディスクにも使えます。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf1-06"
+          },
+          {
+            "t": "point",
+            "head": "高性能SSD",
+            "body": "io2 Block Expressはgp3より高いIOPSを設定できるSSDです。単一ボリュームでgp3の上限を超える性能が必要なDBで検討します。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf1-07"
+          },
+          {
+            "t": "point",
+            "head": "頻繁な連続処理",
+            "body": "st1は頻繁な大きい連続処理に向くHDDです。小さなランダム入出力にはSSDを考えます。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf1-08"
+          },
+          {
+            "t": "point",
+            "head": "低頻度の処理",
+            "body": "sc1は利用頻度が低い大きな連続処理に向くHDDです。st1とsc1は起動ボリュームに使えません。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf1-09"
+          }
+        ]
+      },
+      {
+        "title": "共有ファイル",
+        "goal": "OSとプロトコルで選ぶ",
+        "cards": [
+          {
+            "t": "point",
+            "head": "Linuxの共有",
+            "body": "Amazon EFSは複数のLinux EC2がNFSで共有できるサーバーレスのファイルシステムです。容量は自動的に増減します。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf1-10"
+          },
+          {
+            "t": "point",
+            "head": "Windowsの共有",
+            "body": "Amazon FSx for Windows File ServerはSMB共有とMicrosoft製のネイティブなNTFSファイルシステムを提供します。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf1-11"
+          },
+          {
+            "t": "point",
+            "head": "並列計算",
+            "body": "Amazon FSx for Lustreは多数の計算ノードが高速に並列処理する用途に向きます。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf1-12"
+          },
+          {
+            "t": "point",
+            "head": "ONTAPの移行",
+            "body": "Amazon FSx for NetApp ONTAPはNFSやSMBに対応し、容量を設定して管理します。NetApp SnapMirrorを使った移行にも対応します。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf1-13"
+          },
+          {
+            "t": "point",
+            "head": "OpenZFSの移行",
+            "body": "Amazon FSx for OpenZFSはZFSの機能に依存するLinuxアプリの移行に向きます。"
+          }
+        ]
+      },
+      {
+        "title": "拠点とクラウド",
+        "goal": "既存の接続方法で選ぶ",
+        "cards": [
+          {
+            "t": "point",
+            "head": "仮想テープ",
+            "body": "Tape Gatewayは既存の対応バックアップソフトに仮想テープを提供します。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf1-14"
+          },
+          {
+            "t": "point",
+            "head": "ブロック接続",
+            "body": "Volume GatewayはiSCSIによるブロックボリュームを提供します。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf1-15"
+          },
+          {
+            "t": "point",
+            "head": "ファイル共有",
+            "body": "S3 File Gatewayは拠点にファイル共有を提供し、データをS3にオブジェクトとして保存します。"
+          },
+          {
+            "t": "point",
+            "head": "ゲートウェイ",
+            "body": "Storage GatewayはオンプレミスとAWSをつなぎます。既存ソフトが使う媒体やアクセス方法で選びます。"
+          }
+        ]
+      },
+      {
+        "title": "S3への転送",
+        "goal": "分割と経路を区別する",
+        "cards": [
+          {
+            "t": "point",
+            "head": "分割して送る",
+            "body": "マルチパートアップロードは大きなオブジェクトを分割して並列送信し、失敗部分を再送できます。"
+          },
+          {
+            "t": "point",
+            "head": "転送経路",
+            "body": "Amazon S3 Transfer Accelerationは遠隔地からの転送経路の改善を狙います。効果はネットワーク状況などに左右されます。"
+          },
+          {
+            "t": "point",
+            "head": "組み合わせ",
+            "body": "分割方法と転送経路は別の判断軸です。両方を組み合わせられます。"
+          },
+          {
+            "t": "point",
+            "head": "単一送信",
+            "body": "単一リクエストは分割しない送信方法です。S3バケット間のレプリケーションはバケット間のオブジェクト複製に使います。"
+          }
+        ]
+      }
+    ]
+  },
+  "hints": {
+    "b-pf1-01": "階層をたどる操作と、識別子で取り出す操作を比べます。",
+    "b-pf1-02": "利用者が共有する際に、パスがどんな役割を持つか考えます。",
+    "b-pf1-03": "アプリが自分でファイルシステムを作る場合を考えます。",
+    "b-pf1-04": "ホストに付属する一時領域と、独立したボリュームを比べます。",
+    "b-pf1-05": "保存先の寿命が、実行するホストに依存するかを考えます。",
+    "b-pf1-06": "容量と性能の設定関係に注目して種類を比べます。",
+    "b-pf1-07": "小さなランダム入出力と大きな連続入出力を比べます。",
+    "b-pf1-08": "HDDの中でも利用頻度の違いに注目します。",
+    "b-pf1-09": "連続処理という共通点のほか、アクセス頻度を見ます。",
+    "b-pf1-10": "利用するOSと共有プロトコルを組み合わせて考えます。",
+    "b-pf1-11": "利用するOSと既存アプリのプロトコルを確認します。",
+    "b-pf1-12": "ファイル共有の中で、処理の並列性に注目します。",
+    "b-pf1-13": "移行前に使っているファイルシステムとの互換性を確認します。",
+    "b-pf1-14": "既存ソフトが認識する保存媒体の形式に注目します。",
+    "b-pf1-15": "アクセス方法がファイル単位かディスク単位かを考えます。",
+    "q-pf1-01": "保存時に使うインターフェイスと、ディスクを必要とするかを比べます。",
+    "q-pf1-02": "停止後に残る必要があるデータの置き場所を考えます。",
+    "q-pf1-03": "失われたときに再生成できるかを判断材料にします。",
+    "q-pf1-04": "ディスク容量と性能を独立に調整できるかを確認します。",
+    "q-pf1-05": "処理の単位と、スループットより重要な指標を見ます。",
+    "q-pf1-06": "同じ連続アクセスでも、利用頻度の差を考えます。",
+    "q-pf1-07": "同じ連続アクセスでも、利用頻度の差を考えます。",
+    "q-pf1-08": "共有プロトコルとクライアントのOSを確認します。",
+    "q-pf1-09": "既存アプリの接続方法を変更せずに済むかを考えます。",
+    "q-pf1-10": "多くの計算ノードが同時に利用する点に注目します。",
+    "q-pf1-11": "既存環境との機能互換性を基準に考えます。",
+    "q-pf1-12": "拠点側のアクセス形式と、クラウド側の保存方式を比べます。",
+    "q-pf1-13": "既存ソフトが利用する媒体の種類に注目します。",
+    "q-pf1-14": "データをひとかたまりとして扱うか、分けて扱うかを考えます。",
+    "q-pf1-15": "転送の経路と、オブジェクトの分割や複製という操作を区別します。",
+    "d-pf1-01": "データの寿命とアプリが必要とする接続形態を合わせます。",
+    "d-pf1-02": "複数台が同じ名前空間を利用する方法を考えます。",
+    "d-pf1-03": "起動ディスクとして使えるかと入出力の型を考えます。",
+    "d-pf1-04": "単一ボリュームに求める入出力性能と、各種類の上限を比べます。",
+    "d-pf1-05": "アプリが現在使う共有プロトコルを確認します。",
+    "d-pf1-06": "移行対象が依存するファイルシステムの機能を確認します。",
+    "d-pf1-07": "ファイル共有とブロック接続の境界を考えます。",
+    "d-pf1-08": "失敗した範囲と再試行する範囲の関係を考えます。",
+    "d-pf1-09": "転送の経路と、オブジェクトの分割や複製という操作を区別します。",
+    "d-pf1-10": "現在のファイルシステムに依存する機能を確認します。"
+  },
+  "glossary": [
+    {
+      "term": "オブジェクトストレージ",
+      "explanation": "データをメタデータとともに保存し、キーで識別する方式。"
+    },
+    {
+      "term": "ブロックストレージ",
+      "explanation": "OSがディスクとして扱い、領域単位で読み書きする方式。"
+    },
+    {
+      "term": "IOPS",
+      "explanation": "一定時間に処理できる入出力操作の回数を表す指標。"
+    },
+    {
+      "term": "スループット",
+      "explanation": "一定時間に転送できるデータ量を表す指標。"
+    },
+    {
+      "term": "NFS",
+      "explanation": "ネットワーク上でファイルシステムを共有するプロトコル。"
+    },
+    {
+      "term": "iSCSI",
+      "explanation": "ネットワークを通してブロックストレージを利用する方式。"
+    }
+  ]
+}
