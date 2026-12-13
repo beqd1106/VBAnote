@@ -54,16 +54,16 @@ def check(path):
     ids = [q.get('id') for q in Q]
     if ids != want: e.append(f'問題IDが規定と違う（{len(ids)}問）: 不足{sorted(set(want)-set(ids))[:5]} 余分{sorted(set(ids)-set(want))[:5]}')
     secs = L.get('sections', [])
-    body = ''.join(s.get('body', '') for s in secs)
+    body = '\n'.join(s.get('body', '') for s in secs)
     if not (5 <= len(secs) <= 7): e.append(f'節の数 {len(secs)}')
     if not (6000 <= len(body) <= 9500): e.append(f'本文 {len(body)}字')
     m = BAD.search(prose(body))
     for s in secs:
         sb = s.get('body', '')
-        for m in re.finditer(r'```python[ \t]*\n(.*?)\n[ \t]*```[ \t]*\n\s*```text[ \t]*\n(.*?)\n[ \t]*```', sb, re.S):
-            exp = m.group(2)
+        for mx in re.finditer(r'```python[ \t]*\n(.*?)\n[ \t]*```[ \t]*\n\s*```text[ \t]*\n(.*?)\n[ \t]*```', sb, re.S):
+            exp = mx.group(2)
             if exp.lstrip().startswith(('>>>', '$', '(')): continue
-            got, err = run_code(m.group(1))
+            got, err = run_code(mx.group(1))
             if err: e.append(f'本文のコード例 実行{err}（{s.get("heading")}）')
             elif got.rstrip() != exp.rstrip(): e.append(f'本文のコード例の結果が違う（{s.get("heading")}）: 実際={got!r} 書いた値={exp!r}')
         for lang, code in blocks(sb):
