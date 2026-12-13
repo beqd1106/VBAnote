@@ -13,8 +13,8 @@ ACTIVE_SEC = 600  # Codex は調べもの中に数分ログが止まるので長
 PROJECTS = [
     ('saa', 'AWS SAA', 'ソリューションアーキテクト', 'design/new_exams/saa'),
     ('az900', 'AZ-900', 'Azure Fundamentals', 'design/new_exams/az900'),
-    ('fe', 'FE+', '基本情報 追加レッスン', 'design/fe_new'),
     ('pma', 'PMA', 'プロジェクトマネジメント・アソシエイト', 'design/new_exams/pma'),
+    ('itil', 'ITIL', 'ファンデーション（Version 5）', 'design/new_exams/itil'),
 ]
 ANSI = re.compile(r'\x1b\[[0-9;]*[A-Za-z]')
 
