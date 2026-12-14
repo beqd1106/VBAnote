@@ -6,10 +6,16 @@ import SafariServices
 enum Training {
     /// 操作トレーニングがある資格と、ツール名
     static let tools: [String: String] = ["dify": "Dify", "wia": "WinActor", "saa": "AWS", "aws": "AWS"]
-    static var isAvailable: Bool { tools[ExamContext.current.key] != nil }
+    /// 限定公開の合言葉（リリースビルドのときだけ Info.plist に入る。無いビルドでは入口を出さない）
+    static var key: String? {
+        guard let k = Bundle.main.object(forInfoDictionaryKey: "ShikakuTrainKey") as? String, !k.isEmpty else { return nil }
+        return k
+    }
+    static var isAvailable: Bool { tools[ExamContext.current.key] != nil && key != nil }
 
     static func url(examKey: String) -> URL? {
-        URL(string: "https://beqd1106.com/shikakunote/app/#/train?exam=\(examKey)")
+        guard let k = key?.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) else { return nil }
+        return URL(string: "https://beqd1106.com/shikakunote/app/train-open?k=\(k)&exam=\(examKey)")
     }
 }
 

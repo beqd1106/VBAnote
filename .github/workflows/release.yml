@@ -46,6 +46,13 @@ jobs:
       - name: Generate Xcode project
         run: xcodegen generate
 
+      # 操作トレーニング（限定公開）の合言葉は公開リポジトリに書かず、ビルドのときだけ Info.plist に入れる
+      - name: Inject training key
+        env:
+          TRAIN_KEY: ${{ secrets.TRAIN_KEY }}
+        run: |
+          if [ -n "$TRAIN_KEY" ]; then /usr/libexec/PlistBuddy -c "Add :ShikakuTrainKey string $TRAIN_KEY" App/Info.plist; fi
+
       - name: Set build number (= run number)
         run: agvtool new-version -all "${{ github.run_number }}"
 
