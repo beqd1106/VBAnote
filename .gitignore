@@ -26,3 +26,5 @@ design/new_exams/*/out/_repair*
 design/**/_rewrite/
 design/**/_dedupe_*.json
 design/new_exams/_rewrite_res/
+design/new_exams/itil/judge/
+design/new_exams/itil/out/_*
