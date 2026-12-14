@@ -18,3 +18,5 @@
 1. `python -I design/new_exams/python/check.py <lessonId>` が OK。
 2. 直した件数と、直さなかった指摘とその理由を、`design/new_exams/python/judge/<lessonId>_fix.md` に書く。
 3. 「<lessonId> 修正完了・直した件数・直さなかった件数」を1行で報告。
+
+- 根拠にしてはいけない資料：公式教材（有料の書籍・PDF）を無断で公開している疑いのあるサイトの資料。リンクも書かない。出典は公式サイト・公式の公開資料（シラバスの公開版・公式FAQ等）か、一般的な知識として書く。
