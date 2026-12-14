@@ -14,6 +14,6 @@ if [ "$eng" = agy ]; then
 fi
 if [ "$eng" = codex ]; then
   { cat design/new_exams/itil/$J; echo; echo "今回の lessonId: $id （ファイル design/new_exams/itil/out/$id.json を読む。出力は書き込めないので、design/new_exams/itil/judge/$id$suf.md に書く内容をそのまま最終回答として出す）"; } > $req
-  codex exec -c model_reasoning_effort="high" -s read-only --skip-git-repo-check -C "$(pwd)" -o $out - < $req >> $log 2>&1
+  bash design/new_exams/ai.sh read $out - < $req >> $log 2>&1
 fi
 echo "$id judged($eng): $(head -1 $out)"

@@ -5,7 +5,7 @@
 #   指示を標準入力で渡すときは "<指示>" の代わりに - を書く
 # どちらで動いたかは標準エラーに [codex] / [claude] と出す。AI_ENGINE=codex|claude で固定もできる。
 set -u
-mode=$1; out=$2; prompt=$3
+mode=$1; out=$(realpath -m "$2"); prompt=$3
 [ "$prompt" = "-" ] && prompt=$(cat)
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 eng=${AI_ENGINE:-}
