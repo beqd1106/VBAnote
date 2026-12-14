@@ -337,9 +337,9 @@
  },
  {
   "id": "s-049",
-  "name": "Amazon Quick",
+  "name": "AWS Quick Sight",
   "category": "分析",
-  "oneLiner": "S3やRedshiftなどのデータを可視化しダッシュボードで共有するBIサービス（旧QuickSight）",
+  "oneLiner": "S3やRedshiftなどのデータを可視化しダッシュボードで共有するBI機能（旧 Amazon QuickSight。2026年11月に Amazon Quick から AWS Quick へ改称）",
   "domain": "performance"
  },
  {

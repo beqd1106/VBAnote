@@ -20,7 +20,7 @@
       },
       {
         "heading": "分析とアクセス管理",
-        "body": "Amazon Athena は、Amazon S3 上のデータを SQL で分析するサーバーレスのクエリサービスです。分析用サーバーを利用者が用意せず、必要なときに問い合わせを実行できます。Athena は AWS Glue Data Catalog のテーブル定義を利用できます。たとえば社内の売上 CSV を S3 に置き、テーブルの列と場所を定義すれば、営業部門ごとの金額を SQL で集計できます。Athena は検索する道具であり、表の定義を見つけて登録するクローラーとは異なります。\nAWS Lake Formation は、データレイクの構築と、対応する分析サービスから利用するデータの権限管理を支援します。データベースやテーブル、列などを対象として権限を設定できます。たとえば営業担当には集計に必要な列を見せ、個人情報を含む列は制限する設計が考えられます。必要な IAM 権限や結果保存先のアクセス権限なども併せて設定する必要があります。分析サービスを使えることと、対象データを読む権限があることは別です。\nAmazon OpenSearch Service は、データを索引付けし、検索や分析を行うためのサービスです。運用ログから特定の語句に合う記録を探す場面に向きます。Amazon Quick は、データをグラフやダッシュボードで可視化し、関係者に共有する BI サービスです。SQL による集計、ログの検索、ダッシュボードの共有は目的が違います。利用者が何をしたいかを先に決め、適切な道具を選びます。\n分析の担当者が SQL を使って S3 の保存データを調べるとき、Athena に問い合わせを渡し、テーブル定義を参照して結果を得る流れを考えられます。データを見つけやすくするための定義と、問い合わせを実行する機能は別の役割です。SQL の実行結果を利用者に伝える段階では、Amazon Quick で推移や比較をグラフにする方法があります。グラフ表示自体が、データのアクセス権限の設定や元データの整形を自動で代行するわけではありません。\nログ検索では、特定の文字列を含む記録を素早く絞り込みたい場合があります。このような目的には、データを索引付けして検索できる Amazon OpenSearch Service を検討します。一方で、データレイクのどの表や列を担当者に公開するかは Lake Formation で管理する役割です。権限を考える際は、対象のデータだけでなく、分析サービスを操作する権限と結果を保存する場所の権限も確認します。"
+        "body": "Amazon Athena は、Amazon S3 上のデータを SQL で分析するサーバーレスのクエリサービスです。分析用サーバーを利用者が用意せず、必要なときに問い合わせを実行できます。Athena は AWS Glue Data Catalog のテーブル定義を利用できます。たとえば社内の売上 CSV を S3 に置き、テーブルの列と場所を定義すれば、営業部門ごとの金額を SQL で集計できます。Athena は検索する道具であり、表の定義を見つけて登録するクローラーとは異なります。\nAWS Lake Formation は、データレイクの構築と、対応する分析サービスから利用するデータの権限管理を支援します。データベースやテーブル、列などを対象として権限を設定できます。たとえば営業担当には集計に必要な列を見せ、個人情報を含む列は制限する設計が考えられます。必要な IAM 権限や結果保存先のアクセス権限なども併せて設定する必要があります。分析サービスを使えることと、対象データを読む権限があることは別です。\nAmazon OpenSearch Service は、データを索引付けし、検索や分析を行うためのサービスです。運用ログから特定の語句に合う記録を探す場面に向きます。AWS Quick Sight（旧Amazon QuickSight／Amazon Quick）は、AWS Quick の BI 機能としてデータをグラフやダッシュボードで可視化し、関係者に共有するサービスです。SQL による集計、ログの検索、ダッシュボードの共有は目的が違います。利用者が何をしたいかを先に決め、適切な道具を選びます。\n分析の担当者が SQL を使って S3 の保存データを調べるとき、Athena に問い合わせを渡し、テーブル定義を参照して結果を得る流れを考えられます。データを見つけやすくするための定義と、問い合わせを実行する機能は別の役割です。SQL の実行結果を利用者に伝える段階では、AWS Quick Sight で推移や比較をグラフにする方法があります。グラフ表示自体が、データのアクセス権限の設定や元データの整形を自動で代行するわけではありません。\nログ検索では、特定の文字列を含む記録を素早く絞り込みたい場合があります。このような目的には、データを索引付けして検索できる Amazon OpenSearch Service を検討します。一方で、データレイクのどの表や列を担当者に公開するかは Lake Formation で管理する役割です。権限を考える際は、対象のデータだけでなく、分析サービスを操作する権限と結果を保存する場所の権限も確認します。"
       },
       {
         "heading": "データの移動",
@@ -28,7 +28,7 @@
       },
       {
         "heading": "要件の言葉と選ぶ設計",
-        "body": "データ処理では、要件の決め手となる言葉を役割に置き換えます。たとえば「あとで別の処理でも読む」は保持と複数の読み手、「保存先に届けたい」は配信、「担当者が見えるグラフ」は可視化です。データをどこに保存するかだけでなく、いつ結果が必要か、どの処理を既に持っているか、誰に何を許すかを整理します。\n・Kafka クラスターを使わず、連続データを複数の処理で読み、後から再処理する → Kinesis Data Streams\n・連続データをバッファし、対応する保存先へ配信する → Amazon Data Firehose\n・映像を取り込む → Kinesis Video Streams\n・既存の Kafka アプリを生かす → Amazon MSK\n・抽出と変換を管理する → AWS Glue\n・列や型の定義を保持する → AWS Glue Data Catalog\n・データを調べて定義を登録する → AWS Glue クローラー\n・S3 のデータを SQL で調べる → Amazon Athena\n・データレイクの表や列の権限を管理する → AWS Lake Formation\n・Spark を使い分散処理する → Amazon EMR\n・グラフやダッシュボードを共有する → Amazon Quick\n・ログを索引付けして検索する → Amazon OpenSearch Service\n・一部の列を分析する形式を選ぶ → Parquet\n・ネットワーク経由で既存ファイル群を転送する → AWS DataSync\n・取引先の SFTP に対応する → AWS Transfer Family\n・回線が不足する拠点から装置で運ぶ → AWS Snow Family\n各サービスには複数の機能がありますが、ここでは問題の条件に対して主となる役割を選びます。たとえばデータを整形してから集計したいとき、整形と問い合わせを同じ機能に押し込める必要はありません。データの形式や接続先、利用権限、既存アプリとの互換性を確認して組み合わせます。\nたとえば、複数店舗から届く売上を毎日集めて整形し、担当者が必要な列だけを集計する会社を考えます。保存したデータの形式を見直し、構造をカタログに記録し、Athena で問い合わせる構成が考えられます。集計を閲覧する部署ごとに見せてよい列が違う場合は、データレイクの権限も設計します。最終的な売上推移は、関係者が読めるダッシュボードとして共有できます。これらは一つのサービスに全工程を任せるのではなく、目的に応じて役割を組み合わせた例です。"
+        "body": "データ処理では、要件の決め手となる言葉を役割に置き換えます。たとえば「あとで別の処理でも読む」は保持と複数の読み手、「保存先に届けたい」は配信、「担当者が見えるグラフ」は可視化です。データをどこに保存するかだけでなく、いつ結果が必要か、どの処理を既に持っているか、誰に何を許すかを整理します。\n・Kafka クラスターを使わず、連続データを複数の処理で読み、後から再処理する → Kinesis Data Streams\n・連続データをバッファし、対応する保存先へ配信する → Amazon Data Firehose\n・映像を取り込む → Kinesis Video Streams\n・既存の Kafka アプリを生かす → Amazon MSK\n・抽出と変換を管理する → AWS Glue\n・列や型の定義を保持する → AWS Glue Data Catalog\n・データを調べて定義を登録する → AWS Glue クローラー\n・S3 のデータを SQL で調べる → Amazon Athena\n・データレイクの表や列の権限を管理する → AWS Lake Formation\n・Spark を使い分散処理する → Amazon EMR\n・グラフやダッシュボードを共有する → AWS Quick Sight\n・ログを索引付けして検索する → Amazon OpenSearch Service\n・一部の列を分析する形式を選ぶ → Parquet\n・ネットワーク経由で既存ファイル群を転送する → AWS DataSync\n・取引先の SFTP に対応する → AWS Transfer Family\n・回線が不足する拠点から装置で運ぶ → AWS Snow Family\n各サービスには複数の機能がありますが、ここでは問題の条件に対して主となる役割を選びます。たとえばデータを整形してから集計したいとき、整形と問い合わせを同じ機能に押し込める必要はありません。データの形式や接続先、利用権限、既存アプリとの互換性を確認して組み合わせます。\nたとえば、複数店舗から届く売上を毎日集めて整形し、担当者が必要な列だけを集計する会社を考えます。保存したデータの形式を見直し、構造をカタログに記録し、Athena で問い合わせる構成が考えられます。集計を閲覧する部署ごとに見せてよい列が違う場合は、データレイクの権限も設計します。最終的な売上推移は、関係者が読めるダッシュボードとして共有できます。これらは一つのサービスに全工程を任せるのではなく、目的に応じて役割を組み合わせた例です。"
       }
     ]
   },
@@ -147,7 +147,7 @@
       "choices": [
         "AWS Glue",
         "Amazon Athena",
-        "Amazon Quick",
+        "AWS Quick Sight",
         "AWS Lake Formation"
       ],
       "correctAnswers": [
@@ -228,15 +228,15 @@
       "choices": [
         "Amazon EMR",
         "Amazon OpenSearch Service",
-        "Amazon Quick",
+        "AWS Quick Sight",
         "Amazon Athena"
       ],
       "correctAnswers": [
         3
       ],
-      "explanation": "Amazon Athena は、Amazon S3 のデータに SQL を実行するサーバーレスのクエリサービスです。サーバーを準備せず、S3 のファイルをその場で調べられる点が条件です。EMR はクラスターを用意して分散処理を行う基盤です。",
+      "explanation": "Amazon Athena は、Amazon S3 のデータに SQL を実行するサーバーレスのクエリサービスです。サーバーを準備せず、S3 のファイルを直接 SQL で調べられる点が条件です。EMR は Spark などの分散処理基盤であり、S3 へ直接 SQL を実行する用途とは異なります。",
       "wrongChoiceExplanations": {
-        "0": "Spark などを動かす分散処理の基盤で、クラスターの準備が前提です。サーバー準備不要で SQL を実行する用途ではありません。",
+        "0": "Spark や Hadoop などの分散処理基盤であり、S3 のファイルに直接 SQL を実行するクエリサービスではありません。",
         "1": "ログなどを索引付けして検索するサービスで、S3 のファイルを SQL で調べるものではありません。",
         "2": "分析結果をダッシュボードで共有する BI サービスで、S3 のファイルに SQL を実行する役割ではありません。"
       },
@@ -282,7 +282,7 @@
       "choices": [
         "Amazon Athena",
         "Amazon EMR",
-        "Amazon Quick",
+        "AWS Quick Sight",
         "AWS Glue クローラー"
       ],
       "correctAnswers": [
@@ -309,24 +309,24 @@
       "choices": [
         "Amazon Athena",
         "AWS Glue",
-        "Amazon Quick",
+        "AWS Quick Sight",
         "AWS Glue Data Catalog"
       ],
       "correctAnswers": [
         2
       ],
-      "explanation": "Amazon Quick は、データを分析し、グラフやダッシュボードとして関係者へ共有する BI サービスです。集計結果を見せる役割が条件に当たります。Athena は集計そのものを SQL で実行する側で、共有用の画面は作りません。",
+      "explanation": "AWS Quick Sight は、AWS Quick の BI 機能としてデータを分析し、グラフやダッシュボードで関係者へ共有するサービスです。集計結果を見せる役割が条件に当たります。Athena は集計そのものを SQL で実行する側で、共有用の画面は作りません。",
       "wrongChoiceExplanations": {
         "0": "S3 のデータに SQL を実行するサービスで、グラフやダッシュボードの共有はしません。",
         "1": "データを変換して書き出す ETL のサービスで、結果を見せる画面を提供するものではありません。",
         "3": "メタデータを管理する場所で、分析結果を視覚化して共有するものではありません。"
       },
       "domain": "performance",
-      "service": "Amazon Quick",
+      "service": "AWS Quick Sight",
       "difficulty": 1,
       "tags": [
         "データ分析",
-        "Amazon Quick"
+        "AWS Quick Sight"
       ],
       "beginnerNote": "まずデータの流れと必要な役割を整理しましょう。"
     },
@@ -334,7 +334,7 @@
       "id": "b-pf6-12",
       "question": "大量の運用ログに索引を付け、語句で検索するにはどれが適切ですか。",
       "choices": [
-        "Amazon Quick",
+        "AWS Quick Sight",
         "Amazon Athena",
         "AWS Lake Formation",
         "Amazon OpenSearch Service"
@@ -480,8 +480,8 @@
       "explanation": "異なる目的のアプリが同じ注文情報を別々に処理し、後で読み直すには、レコードを保持して複数の読み手が独立して読める Kinesis Data Streams が合います。Kafka クラスターを使わない条件が MSK を外す決め手です。",
       "wrongChoiceExplanations": {
         "1": "受信データを保存先へ届けるサービスで、複数のアプリが別々に読み直す用途には向きません。",
-        "2": "複数の読み手に対応できますが、Kafka クラスターを使わないという条件に合いません。",
-        "3": "映像ストリームを取り込むサービスで、注文情報のレコードを扱う用途ではありません。"
+        "2": "映像ストリームを取り込むサービスで、注文情報のレコードを扱う用途ではありません。",
+        "3": "複数の読み手に対応できますが、Kafka クラスターを使わないという条件に合いません。"
       },
       "domain": "performance",
       "service": "Kinesis Data Streams",
@@ -580,7 +580,7 @@
         "AWS Glue",
         "AWS Glue クローラー",
         "AWS Glue Data Catalog",
-        "Amazon Quick"
+        "AWS Quick Sight"
       ],
       "correctAnswers": [
         0
@@ -634,7 +634,7 @@
         "Amazon Athena",
         "AWS Lake Formation",
         "AWS Glue クローラー",
-        "Amazon Quick"
+        "AWS Quick Sight"
       ],
       "correctAnswers": [
         2
@@ -659,16 +659,16 @@
       "question": "アドホックな売上集計を S3 のデータに対して SQL で行います。専用サーバーの管理を避けるにはどれですか。",
       "choices": [
         "Amazon EMR",
-        "Amazon Quick",
+        "AWS Quick Sight",
         "Amazon OpenSearch Service",
         "Amazon Athena"
       ],
       "correctAnswers": [
         3
       ],
-      "explanation": "アドホックな集計を S3 のデータに SQL で行い、専用サーバーの管理を避けたいなら、サーバーレスのクエリサービスである Amazon Athena が適します。EMR はクラスターを管理する分散処理基盤です。",
+      "explanation": "アドホックな集計を S3 のデータに SQL で行い、専用サーバーの管理を避けたいなら、サーバーレスのクエリサービスである Amazon Athena が適します。Amazon EMR は Spark や Hadoop などの分散処理基盤であり、S3 へのアドホックな SQL 集計には Athena が適しています。",
       "wrongChoiceExplanations": {
-        "0": "分散処理のクラスターを用意して使う基盤で、サーバーの管理を避ける条件に合いません。",
+        "0": "Spark や Hadoop などの分散処理基盤であり、S3 へのアドホックな SQL 集計を手軽に行う用途には適しません。",
         "1": "ダッシュボードで結果を共有する BI サービスで、SQL でデータを集計する役割ではありません。",
         "2": "ログを索引付けして検索するサービスで、売上の集計を SQL で行う用途ではありません。"
       },
@@ -714,7 +714,7 @@
       "choices": [
         "Amazon Athena",
         "Amazon EMR",
-        "Amazon Quick",
+        "AWS Quick Sight",
         "AWS Glue Data Catalog"
       ],
       "correctAnswers": [
@@ -741,24 +741,24 @@
       "choices": [
         "AWS Glue",
         "AWS Glue クローラー",
-        "Amazon Quick",
+        "AWS Quick Sight",
         "Amazon Athena"
       ],
       "correctAnswers": [
         2
       ],
-      "explanation": "経営層が売上推移を視覚的に確認できる画面を共有するなら、グラフやダッシュボードとして共有できる BI サービスの Amazon Quick が適切です。Athena は SQL を実行する側で、共有用の画面は提供しません。",
+      "explanation": "経営層が売上推移を視覚的に確認できる画面を共有するなら、AWS Quick の BI 機能でグラフやダッシュボードを共有できる AWS Quick Sight が適切です。Athena は SQL を実行する側で、共有用の画面は提供しません。",
       "wrongChoiceExplanations": {
         "0": "データを変換して書き出す ETL のサービスで、見るための画面を共有するものではありません。",
         "1": "ファイルの構造を調べて定義を登録する機能で、グラフの共有はできません。",
         "3": "S3 に SQL を実行するサービスで、グラフやダッシュボードを作って共有する機能はありません。"
       },
       "domain": "performance",
-      "service": "Amazon Quick",
+      "service": "AWS Quick Sight",
       "difficulty": 2,
       "tags": [
         "データ分析",
-        "Amazon Quick"
+        "AWS Quick Sight"
       ],
       "beginnerNote": null
     },
@@ -767,7 +767,7 @@
       "question": "障害調査のため大量のアプリログを索引付けして検索したいとき、どれが適切ですか。",
       "choices": [
         "Amazon Athena",
-        "Amazon Quick",
+        "AWS Quick Sight",
         "AWS Lake Formation",
         "Amazon OpenSearch Service"
       ],
@@ -823,7 +823,7 @@
         "AWS Transfer Family",
         "AWS DataSync",
         "AWS Snow Family",
-        "Amazon Quick"
+        "AWS Quick Sight"
       ],
       "correctAnswers": [
         1
@@ -982,7 +982,7 @@
       "id": "d-pf6-06",
       "question": "S3 の売上ファイルを SQL で調べ、結果をグラフ化します。SQL による問い合わせを担当するのはどれですか。",
       "choices": [
-        "Amazon Quick",
+        "AWS Quick Sight",
         "AWS Glue",
         "AWS Glue クローラー",
         "Amazon Athena"
@@ -990,7 +990,7 @@
       "correctAnswers": [
         3
       ],
-      "explanation": "S3 の売上ファイルを SQL で調べる部分は Amazon Athena が担当します。グラフ化は Amazon Quick の役割で、問い合わせとは別です。SQL で問い合わせるサービスを聞かれているので、Athena が答えです。",
+      "explanation": "S3 の売上ファイルを SQL で調べる部分は Amazon Athena が担当します。グラフ化は AWS Quick Sight の役割で、問い合わせとは別です。SQL で問い合わせるサービスを聞かれているので、Athena が答えです。",
       "wrongChoiceExplanations": {
         "0": "結果をグラフ化して共有する側のサービスで、SQL による問い合わせは担当しません。",
         "1": "データを変換して書き出す ETL のサービスで、SQL で調べる役割ではありません。",
@@ -1231,8 +1231,8 @@
           },
           {
             "t": "point",
-            "head": "Quick",
-            "body": "Amazon Quickは、データを分析し、グラフやダッシュボードとして共有する BI サービスです。"
+            "head": "AWS Quick Sight",
+            "body": "AWS Quick Sight（旧Amazon QuickSight／Amazon Quick）は、AWS Quick の BI 機能です。データを分析し、グラフやダッシュボードで共有できます。"
           },
           {
             "t": "quiz",

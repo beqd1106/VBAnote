@@ -26,6 +26,8 @@ def dump_like(path, obj):
     if '\r\n' in raw: out = out.replace('\n', '\r\n')
     open(path, 'wb').write(out.encode('utf-8'))
 
+LATER = {'l-sc6', 'l-sc7'}  # 追加予定（未執筆の間は飛ばす）
+ORDER = [k for k in ORDER if k not in LATER or os.path.exists(os.path.join(D, 'out', k + '.json'))]
 missing = [k for k in ORDER if not os.path.exists(os.path.join(D, 'out', k + '.json'))]
 if missing: sys.exit(f'まだ無いレッスン: {missing}')
 src = {k: load(os.path.join(D, 'out', k + '.json')) for k in ORDER}

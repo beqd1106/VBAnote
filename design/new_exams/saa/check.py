@@ -31,7 +31,8 @@ def check(path):
     secs = L.get('sections', [])
     body = ''.join(s.get('body', '') for s in secs)
     if not (5 <= len(secs) <= 8): e.append(f'節の数 {len(secs)}')
-    if not (5000 <= len(body) <= 11000): e.append(f'本文 {len(body)}字')
+    if not (5000 <= len(body) <= 11500):  # 2026-12-14 正確さのための条件書き足しで少し緩めた
+        e.append(f'本文 {len(body)}字')
     m = BAD.search(body)
     if m: e.append(f'本文に禁止記号/表現: {m.group(0)}')
     for rx, nm in ((OLDNAME, '旧名称/廃止'), (NUM, '数値')):

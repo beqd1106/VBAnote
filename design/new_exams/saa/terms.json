@@ -528,7 +528,7 @@
   "id": "t-datalake",
   "term": "データレイクと列指向フォーマット（Parquet）",
   "shortDescription": "S3に多様なデータを蓄積し、分析しやすい形式へ変換して高速に照会する構成",
-  "beginnerExplanation": "Amazon S3を中央のデータ保管庫（データレイク）にし、AWS Glueでスキーマ管理やETL変換を行ってAmazon AthenaやAmazon Quickで分析します。CSVなどをApache Parquetのような列指向形式に変換すると、必要な列だけを読めるため高速かつ低コストになります。",
+  "beginnerExplanation": "Amazon S3を中央のデータ保管庫（データレイク）にし、AWS Glueでスキーマ管理やETL変換を行ってAmazon AthenaやAWS Quick Sightで分析します。CSVなどをApache Parquetのような列指向形式に変換すると、必要な列だけを読めるため高速かつ低コストになります。",
   "useCase": "日々S3に貯まる大量のCSVログをGlueでParquetへ変換し、AthenaのSQLクエリ時間とスキャン料金を大幅に削減するときに使います。",
   "examPoint": "「サーバー管理なしでS3上のデータを直接SQL分析したい」ならAthena、「スキャン量を減らしてAthenaを高速・安価にしたい」ならParquet等への変換とパーティショニングが定番の組み合わせです。",
   "relatedServices": [
