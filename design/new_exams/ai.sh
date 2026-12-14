@@ -26,15 +26,20 @@ if [ "$eng" = codex ]; then
   if grep -q "usage limit" "$out" 2>/dev/null || [ ! -s "$out" ]; then eng=claude; else exit $rc; fi
 fi
 echo "[claude]" >&2
+for try in 1 2 3; do
 if [ "$mode" = write ]; then
   claude -p "$prompt
 
 （作業場所は $ROOT。ファイルの読み書きと、確認のための python -I の実行だけを使う。git の操作はしない。終わったら何をしたかを日本語で短く書く）" \
     --model sonnet --permission-mode acceptEdits \
-    --allowedTools "Read,Write,Edit,Glob,Grep,Bash(python -I:*),Bash(python3 -I:*)" > "$out"
+    --allowedTools "Read,Write,Edit,Glob,Grep,Bash(python -I:*),Bash(python3 -I:*)" < /dev/null > "$out"
 else
   claude -p "$prompt
 
 （作業場所は $ROOT。ファイルを読むだけで、書き込み・コマンド実行はしない。最終回答として結果だけを出す）" \
-    --model sonnet --allowedTools "Read,Glob,Grep" > "$out"
+    --model sonnet --allowedTools "Read,Glob,Grep" < /dev/null > "$out"
 fi
+  [ -s "$out" ] && exit 0
+  echo "[claude] 結果が空（${try}回目）。少し待ってやり直す" >&2; sleep $((try * 120))
+done
+exit 1
