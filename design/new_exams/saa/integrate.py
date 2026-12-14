@@ -82,3 +82,4 @@ for n in files:
     dump(w, load(p), compact=True)
 dump_like(os.path.join(WEB, 'exams.json'), load(os.path.join(R, 'exams.json')))
 print('書き込み済み（Resources・Web data・add_points・SmokeTests）')
+subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'design', 'new_exams', 'sync_web_lessons.py')], check=True)

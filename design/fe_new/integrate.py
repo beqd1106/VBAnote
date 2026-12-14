@@ -77,3 +77,4 @@ subprocess.run([sys.executable, '-I', os.path.join(D, '..', 'add_points.py'), '-
 for name in [EX + '_lessons', EX + '_questions', EX + '_cards', EX + '_hints', EX + '_glossary', 'exams']:
     dump_like(os.path.join(WEB, name + '.json'), load(os.path.join(R, name + '.json')))
 print('書き込み済み（Resources・Web data）')
+subprocess.run([sys.executable, '-I', os.path.join(D, '..', 'new_exams', 'sync_web_lessons.py')], check=True)
