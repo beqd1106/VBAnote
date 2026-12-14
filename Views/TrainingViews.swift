@@ -1,11 +1,11 @@
 import SwiftUI
 import SafariServices
 
-/// 操作トレーニング（Dify・WinActor）。本物の画面と同じ手順で組み立てて自動採点する練習画面は Web 版で作っているので、
+/// 操作トレーニング（Dify・WinActor・AWS〔SAA・CLF〕）。本物の画面と同じ手順で組み立てて自動採点する練習画面は Web 版で作っているので、
 /// アプリ内ブラウザでその画面を開く。他社の画像・ロゴは使っていない練習用の画面。
 enum Training {
     /// 操作トレーニングがある資格と、ツール名
-    static let tools: [String: String] = ["dify": "Dify", "wia": "WinActor"]
+    static let tools: [String: String] = ["dify": "Dify", "wia": "WinActor", "saa": "AWS", "aws": "AWS"]
     static var isAvailable: Bool { tools[ExamContext.current.key] != nil }
 
     static func url(examKey: String) -> URL? {
@@ -27,7 +27,7 @@ struct TrainingEntryCard: View {
                         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                     VStack(alignment: .leading, spacing: 2) {
                         Text("操作トレーニング").font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.navy)
-                        Text("\(tool)の画面と同じ手順で作って、自動で採点").captionStyle()
+                        Text(tool == "AWS" ? "AWSのコンソールに似た画面で作る・直す練習。自動で採点" : "\(tool)の画面と同じ手順で作って、自動で採点").captionStyle()
                             .lineLimit(2).fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer(minLength: 0)
