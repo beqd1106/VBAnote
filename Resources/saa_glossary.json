@@ -112,6 +112,46 @@
   "explanation": "バックアップボールトにWORM保護を掛け、猶予期間終了後は削除や期間短縮を防ぐ機能。"
  },
  {
+  "term": "組織の証跡",
+  "explanation": "管理アカウントで作り、組織内の全アカウントのAPI操作を記録するCloudTrailの証跡。"
+ },
+ {
+  "term": "修復アクション",
+  "explanation": "Configルールの非準拠に対し、Systems Manager Automationで自動是正する設定。"
+ },
+ {
+  "term": "信頼ゾーン",
+  "explanation": "Access Analyzerが「内部」とみなす範囲。アカウントか組織を選ぶ。"
+ },
+ {
+  "term": "行動グラフ",
+  "explanation": "Detectiveがログから作る、リソースやIPの関係を時系列で示す図。"
+ },
+ {
+  "term": "Lambda オーソライザー",
+  "explanation": "API Gateway が自作の Lambda 関数に許可か拒否かを判定させる方式。独自の判定向き。"
+ },
+ {
+  "term": "OAC",
+  "explanation": "CloudFront が署名付きで S3 を読む仕組み。S3 への直接アクセスを防ぐ。OAI の後継。"
+ },
+ {
+  "term": "署名付き Cookie",
+  "explanation": "署名情報を Cookie に入れ、多数のファイルを URL を変えずに配る CloudFront の方式。"
+ },
+ {
+  "term": "VPC エンドポイントポリシー",
+  "explanation": "エンドポイント経由で使える操作や対象を絞るポリシー。許可は与えず範囲を絞る。"
+ },
+ {
+  "term": "PrivateLink",
+  "explanation": "サービスを別の VPC やアカウントに、インターネットを通さず1つだけ見せて公開する仕組み。"
+ },
+ {
+  "term": "キーポリシー",
+  "explanation": "KMS の鍵そのものに付く許可の定義。別アカウントが鍵を使うには持ち主側での許可が要る。"
+ },
+ {
   "term": "疎結合",
   "explanation": "コンポーネント同士を直接つながず、キューやイベントを介して独立して動作させる設計の考え方。"
  },
@@ -336,10 +376,6 @@
   "explanation": "どの要求に同じ保存済み応答を使うかを決める情報。"
  },
  {
-  "term": "OAC",
-  "explanation": "CloudFrontから対応するオリジンへの要求を署名するアクセス制御。"
- },
- {
   "term": "エニーキャスト",
   "explanation": "同じIPを複数拠点から広告し、近い経路へ届ける方式。"
  },
@@ -354,10 +390,6 @@
  {
   "term": "Transit Gateway",
   "explanation": "複数のVPCや拠点接続を集約するハブ。"
- },
- {
-  "term": "PrivateLink",
-  "explanation": "提供されたサービスへプライベートに接続する仕組み。"
  },
  {
   "term": "Route 53 Resolver",
