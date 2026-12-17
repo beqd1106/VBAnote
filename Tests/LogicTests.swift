@@ -198,6 +198,35 @@ final class LogicTests: XCTestCase {
         }
     }
 
+    /// 長文の読み方の補助：全レッスンでマーカーを作れて、印を付けた言葉の文字が本文と一致する（文字を落とさない）
+    func testLessonAidKeepsText() {
+        let original = ExamContext.current
+        defer { ExamContext.activate(original) }
+        XCTAssertTrue(LessonAid.isNumeric("15"))
+        XCTAssertTrue(LessonAid.isNumeric("1101"))
+        XCTAssertFalse(LessonAid.isNumeric("EC2"))
+        XCTAssertFalse(LessonAid.isNumeric("2の補数"))
+        var marked = 0
+        for exam in ExamContext.all {
+            ExamContext.activate(exam)
+            for lesson in ContentRepository.shared.lessons {
+                let plan = LessonAid.plan(lesson)
+                marked += plan.markIds.count
+                for (i, s) in lesson.sections.enumerated() where s.heading != LessonText.pointsHeading {
+                    let rebuilt = plan.sections[i].map { block -> String in
+                        switch block {
+                        case .code(let c): return c
+                        case .lines(let ls): return ls.map { $0.sentences.map { $0.segs.map(\.text).joined() }.joined() }.joined()
+                        }
+                    }.joined()
+                    let squash: (String) -> String = { $0.filter { !$0.isWhitespace && !"・●■`".contains($0) && !"python".contains($0) && !"text".contains($0) } }
+                    XCTAssertEqual(squash(rebuilt), squash(s.body), "\(exam.key) \(lesson.id) 節\(i): 補助つき本文で文字が変わった")
+                }
+            }
+        }
+        XCTAssertGreaterThan(marked, 1000, "マーカーがほとんど付いていない")
+    }
+
     /// 選択肢の書き方だけで答えが分かる問題を入れない（2026-12-11：誤答に「（誤った説明）」「（CAFの観点の一つ）」が付いていた）
     func testChoicesDoNotRevealAnswer() {
         let original = ExamContext.current

@@ -53,6 +53,11 @@ struct LessonSectionsView: View {
     var focusKey: String? = nil
     /// カードから開いたとき：この文に一番近い節へスクロールして枠で示す（答えの強調ではない）
     var nearText: String? = nil
+    /// レッスン画面の長文：読み方の補助（マーカー・かくして覚える）を付ける。問題中のシートでは付けない
+    var aid: Bool = false
+    @AppStorage(LessonAidMode.key) private var aidRaw = LessonAidMode.mark.rawValue
+    @State private var revealed = Set<String>()
+    private var aidMode: LessonAidMode { aid ? (LessonAidMode(rawValue: aidRaw) ?? .mark) : .plain }
 
     /// 強調する場所。出題ポイントにあればそれを優先し、無ければ言葉を含む最初の本文の節。
     private var hitPoint: String? {
@@ -69,6 +74,15 @@ struct LessonSectionsView: View {
     }
 
     var body: some View {
+        let plan: LessonAid.Plan? = aidMode == .plain ? nil : LessonAid.plan(lesson)
+        if aid {
+            let ids = plan?.markIds ?? []
+            LessonAidBar(mode: Binding(get: { LessonAidMode(rawValue: aidRaw) ?? .mark }, set: { aidRaw = $0.rawValue; revealed = [] }),
+                         total: ids.count + pointKeys.count,
+                         opened: revealed.count,
+                         revealAll: { withAnimation { revealed = Set(ids).union(pointKeys.map { "p|" + $0 }) } },
+                         hideAgain: { withAnimation { revealed = [] } })
+        }
         ForEach(Array(lesson.sections.enumerated()), id: \.offset) { i, section in
             if section.heading == LessonText.pointsHeading {
                 pointsBlock(section.body)
@@ -84,7 +98,11 @@ struct LessonSectionsView: View {
                             Label("いま読んでいたカードは、このあたりです", systemImage: "arrow.down.circle.fill")
                                 .font(.system(size: 12, weight: .bold)).foregroundStyle(Theme.blue)
                         }
-                        GlossaryText(text: section.body, size: 15, color: Theme.ink, lineSpacing: 4)
+                        if let plan, plan.sections.indices.contains(i) {
+                            aidBody(plan, i)
+                        } else {
+                            GlossaryText(text: section.body, size: 15, color: Theme.ink, lineSpacing: 4)
+                        }
                     }
                 }
                 .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card).stroke(hit ? (focusKey == nil ? Theme.blue : Theme.orange) : .clear, lineWidth: 2))
@@ -93,14 +111,45 @@ struct LessonSectionsView: View {
         }
     }
 
+    /// 出題ポイントの言葉（かくして覚えるで隠す）
+    private var pointKeys: [String] {
+        guard aidMode == .hide else { return [] }
+        return lesson.sections.filter { $0.heading == LessonText.pointsHeading }.flatMap { LessonText.points($0.body).map(\.key) }.filter { !$0.isEmpty }
+    }
+
+    @ViewBuilder
+    private func aidBody(_ plan: LessonAid.Plan, _ i: Int) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ForEach(Array(plan.sections[i].enumerated()), id: \.offset) { _, block in
+                switch block {
+                case .code(let code):
+                    CodeBlock(code: code, size: 12)
+                case .lines(let lines):
+                    ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
+                        LessonAidLine(line: line, section: i, mode: aidMode, plan: plan, revealed: $revealed)
+                    }
+                }
+            }
+        }
+    }
+
     private func pointsBlock(_ body: String) -> some View {
         VStack(alignment: .leading, spacing: Theme.Space.s) {
             Text("出題ポイント").font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.navy)
-            Text("問題で問われる言葉と、その意味です。").captionStyle()
+            Text(aidMode == .hide ? "説明を読んで、かくれた言葉を思い出してから押してください。" : "問題で問われる言葉と、その意味です。").captionStyle()
             ForEach(LessonText.points(body), id: \.self) { p in
                 let hit = !p.key.isEmpty && p.key == hitPoint
                 VStack(alignment: .leading, spacing: 2) {
-                    if !p.key.isEmpty {
+                    if !p.key.isEmpty, aidMode == .hide, !revealed.contains("p|" + p.key) {
+                        Button {
+                            withAnimation(.easeOut(duration: 0.2)) { _ = revealed.insert("p|" + p.key) }
+                        } label: {
+                            Text(p.key).font(.system(size: 14, weight: .bold)).foregroundStyle(LessonAid.hideFill)
+                                .background(LessonAid.hideFill, in: RoundedRectangle(cornerRadius: 4))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("かくした言葉。押すと表示")
+                    } else if !p.key.isEmpty {
                         Text(p.key).font(.system(size: 14, weight: .bold)).foregroundStyle(Theme.navy)
                     }
                     GlossaryText(text: p.desc, size: 14, color: Theme.ink, lineSpacing: 3)

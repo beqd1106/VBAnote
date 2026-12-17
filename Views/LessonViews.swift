@@ -220,10 +220,10 @@ struct LessonDetailView: View {
                         CardUnitsSection(lesson: lesson, cards: cards, mode: mode, finishStep: finishStep)
                             .id(lesson.id)
                         longTextToggle
-                        if showLongText { LessonSectionsView(lesson: lesson) }
+                        if showLongText { LessonSectionsView(lesson: lesson, aid: true) }
                     } else {
-                        // 本文の節＋出題ポイント（言葉と意味のカード）
-                        LessonSectionsView(lesson: lesson)
+                        // 本文の節＋出題ポイント（言葉と意味のカード）。マーカー・かくして覚える付き
+                        LessonSectionsView(lesson: lesson, aid: true)
                         // 読み終えたら、そのまま基礎問題へ
                         if let finishStep {
                             PrimaryButton(title: finishStep.title, icon: "arrow.right") { finishStep.action() }
