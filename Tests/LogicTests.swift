@@ -189,7 +189,8 @@ final class LogicTests: XCTestCase {
             let domains = Set(ExamDomain.allCases.map(\.rawValue))
             XCTAssertTrue(repo.questions.allSatisfy { domains.contains($0.domain.rawValue) },
                           "\(exam.key): 分野にない domain の問題がある")
-            XCTAssertEqual(ExamInfo.roadmap.count, 8, "\(exam.key): ロードマップは8週")
+            // 範囲の小さい資格（ITIL・PMA）は6週。4〜12週の範囲ならよい
+            XCTAssertTrue((4...12).contains(ExamInfo.roadmap.count), "\(exam.key): ロードマップは4〜12週（いま\(ExamInfo.roadmap.count)週）")
             XCTAssertTrue(ExamInfo.roadmap.allSatisfy { !$0.domains.isEmpty }, "\(exam.key): 分野のない週がある")
             for id in ExamInfo.keyTermIds {
                 XCTAssertTrue(repo.terms.contains { $0.id == id }, "\(exam.key): 重要用語 \(id) が無い")
