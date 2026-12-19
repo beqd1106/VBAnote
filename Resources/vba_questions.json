@@ -15895,7 +15895,7 @@
  },
  {
   "id": "q-b2-02",
-  "question": "次のコードを実行したとき、名前が「予備」に変わるシートはどれか。\nWorksheets(\"Sheet1\").Copy After:=Worksheets(Worksheets.Count)\nActiveSheet.Name = \"予備\"",
+  "question": "次のコードを実行したとき、名前が「予備」に変わるシートはどれか。（同じブックに「予備」という名前のシートは無いものとする）\nWorksheets(\"Sheet1\").Copy After:=Worksheets(Worksheets.Count)\nActiveSheet.Name = \"予備\"",
   "choices": [
    "コピーで新しく作られたシート",
    "コピー元のSheet1",
@@ -15949,7 +15949,7 @@
  },
  {
   "id": "q-b2-04",
-  "question": "Application.DisplayAlerts = False を設定したあとで、Worksheets(\"Sheet2\").Delete を実行すると、どうなるか。",
+  "question": "Application.DisplayAlerts = False を設定したあとで、Worksheets(\"Sheet2\").Delete を実行すると、どうなるか。（Sheet2があり、ほかにもシートがあるものとする）",
   "choices": [
    "確認なしで削除が取り消され、Sheet2が残る",
    "確認なしでSheet2が削除される",
@@ -16057,7 +16057,7 @@
  },
  {
   "id": "q-b2-08",
-  "question": "Sheet2が非表示のとき、Sheet2に対して実行するとエラーになるものはどれか。",
+  "question": "Sheet2が非表示のとき、Sheet2に対して実行するとエラーになるものはどれか。（ブックに「集計」という名前のシートは無いものとする）",
   "choices": [
    "Worksheets(\"Sheet2\").Range(\"A1\").Value = 5",
    "Worksheets(\"Sheet2\").Name = \"集計\"",
@@ -16084,7 +16084,7 @@
  },
  {
   "id": "q-b2-09",
-  "question": "ブックにSheet1という名前のシートがあるとき、次のコードで追加されるシートの名前として、通常表示されるものはどれか。\nWorksheets(\"Sheet1\").Copy After:=Worksheets(\"Sheet1\")",
+  "question": "ブックのシートがSheet1だけのとき、次のコードで追加されるシートの名前として、通常表示されるものはどれか。\nWorksheets(\"Sheet1\").Copy After:=Worksheets(\"Sheet1\")",
   "choices": [
    "Copy of Sheet1",
    "Sheet1 (2)",
