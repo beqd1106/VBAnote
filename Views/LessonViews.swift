@@ -369,7 +369,7 @@ struct LessonDetailView: View {
         for (i, chunk) in patterns(lesson.quizIds).enumerated()
         where i != done.index && !chunk.allSatisfy(answered.contains) {
             let next = PracticeSet(kind: .confirm, index: i, ids: chunk, flow: done.flow)
-            return [QuizPlayerView.NextStep(title: "別の確認問題\(next.letter)へ（\(chunk.count)問）") {
+            return [QuizPlayerView.NextStep(title: "次の問題へ：確認問題\(next.letter)（\(chunk.count)問）", leads: true) {
                 activeSet = nil
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { activeSet = next }
             }]

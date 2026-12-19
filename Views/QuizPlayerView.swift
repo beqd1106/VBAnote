@@ -26,6 +26,8 @@ struct QuizPlayerView: View {
 
     struct NextStep {
         let title: String
+        /// true なら「次のレッスン」より上に一番大きいボタンで出す（同じレッスンの続きの問題がまだあるとき）
+        var leads: Bool = false
         let action: () -> Void
     }
 
@@ -613,12 +615,24 @@ struct QuizPlayerView: View {
                     let extras = moreSteps?() ?? []
                     if nextStep != nil || !extras.isEmpty {
                         // 次のレッスン（一番大きいボタン）と、別の候補（別の確認問題・ランダム問題）から選べる
+                        // 同じレッスンの続きの問題が残っていれば、それを一番上の大きいボタンにする。
+                        // 全部解き終えたら「次のレッスン」が一番大きいボタン（ランダム問題はその下）
+                        let lead = extras.first?.leads == true
+                        if lead {
+                            PrimaryButton(title: extras[0].title, icon: "arrow.right") { extras[0].action() }
+                                .accessibilityIdentifier("flowMore0")
+                        }
                         if nextStep != nil { overallProgress }
                         if let nextStep {
-                            PrimaryButton(title: nextStep.title, icon: "arrow.right") { nextStep.action() }
-                                .accessibilityIdentifier("flowNext")
+                            if lead {
+                                SecondaryButton(title: nextStep.title, icon: "arrow.right") { nextStep.action() }
+                                    .accessibilityIdentifier("flowNext")
+                            } else {
+                                PrimaryButton(title: nextStep.title, icon: "arrow.right") { nextStep.action() }
+                                    .accessibilityIdentifier("flowNext")
+                            }
                         }
-                        ForEach(extras.indices, id: \.self) { i in
+                        ForEach(extras.indices.filter { !(lead && $0 == 0) }, id: \.self) { i in
                             if nextStep == nil && i == 0 {
                                 PrimaryButton(title: extras[i].title, icon: "arrow.right") { extras[i].action() }
                                     .accessibilityIdentifier("flowMore\(i)")
