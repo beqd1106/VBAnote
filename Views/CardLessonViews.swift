@@ -209,6 +209,13 @@ struct CardUnitView: View {
     @State private var finished = false
     @State private var reader: LessonReaderItem?
     @State private var toast: String?
+    /// 読み方の補助（マーカー・かくして覚える）。長文と同じ設定を使う
+    @AppStorage(LessonAidMode.key) private var aidRaw = LessonAidMode.mark.rawValue
+    @State private var revealed = Set<String>()
+    private var aidMode: LessonAidMode { LessonAidMode(rawValue: aidRaw) ?? .mark }
+    private var aidBar: some View {
+        LessonAidBar(mode: Binding(get: { aidMode }, set: { aidRaw = $0.rawValue; revealed = [] }), total: 0, opened: 0, compact: true)
+    }
 
     init(lesson: Lesson, cards: LessonCards, unitIndex: Int, mode: LessonMode, finishStep: LessonFinishStep? = nil) {
         self.lesson = lesson
@@ -295,13 +302,14 @@ struct CardUnitView: View {
             VStack(spacing: Theme.Space.m) {
                 header
                 segments
+                aidBar
             }
             ScrollView {
                 Group {
                     if let q {
                         quizBlock(q)
                     } else {
-                        pointCard(item)
+                        pointCard(item, idx: i)
                     }
                 }
                 .id("\(unitIndex)-\(i)")
@@ -347,11 +355,12 @@ struct CardUnitView: View {
                     Label(goal, systemImage: "scope")
                         .font(.system(size: 13, weight: .medium)).foregroundStyle(Theme.navy)
                 }
-                ForEach(Array(unit.cards.enumerated()), id: \.offset) { _, item in
+                aidBar
+                ForEach(Array(unit.cards.enumerated()), id: \.offset) { idx, item in
                     if let q = question(item) {
                         quizBlock(q)
                     } else if item.t == "point" {
-                        pointCard(item)
+                        pointCard(item, idx: idx)
                     }
                 }
                 PrimaryButton(title: "この区切りを終える", enabled: allAnswered) { finish() }
@@ -368,7 +377,18 @@ struct CardUnitView: View {
 
     // MARK: カードの中身
 
-    private func pointCard(_ item: CardItem) -> some View {
+    /// カードの本文。補助が「なし」なら今までどおり用語の下線だけ
+    @ViewBuilder
+    private func aidText(_ text: String, scope: String, size: CGFloat, lineSpacing: CGFloat) -> some View {
+        if aidMode == .plain {
+            GlossaryText(text: text, size: size, color: Theme.ink, lineSpacing: lineSpacing)
+        } else {
+            LessonAidBlocks(blocks: LessonAid.cardBlocks(lesson, text: text), scope: scope, mode: aidMode,
+                            lex: LessonAid.lexicon(lesson), size: size, lineSpacing: lineSpacing, revealed: $revealed)
+        }
+    }
+
+    private func pointCard(_ item: CardItem, idx: Int) -> some View {
         Card(padding: Theme.Space.xl) {
             VStack(alignment: .leading, spacing: Theme.Space.m) {
                 TagChip(text: unit.title, color: Theme.orange)
@@ -376,13 +396,13 @@ struct CardUnitView: View {
                     Text(head).font(.system(size: 21, weight: .bold)).foregroundStyle(Theme.navy)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                GlossaryText(text: item.body ?? "", size: 17, color: Theme.ink, lineSpacing: 7)
+                aidText(item.body ?? "", scope: "c\(unitIndex).\(idx)", size: 17, lineSpacing: 7)
                 if let ex = item.ex, !ex.isEmpty {
                     HStack(alignment: .top, spacing: Theme.Space.s) {
                         Text("例").font(.system(size: 11, weight: .bold)).foregroundStyle(.white)
                             .frame(width: 22, height: 22)
                             .background(Circle().fill(Theme.orange))
-                        GlossaryText(text: ex, size: 14, color: Theme.ink, lineSpacing: 4)
+                        aidText(ex, scope: "c\(unitIndex).\(idx)e", size: 14, lineSpacing: 4)
                     }
                     .padding(Theme.Space.m)
                     .frame(maxWidth: .infinity, alignment: .leading)

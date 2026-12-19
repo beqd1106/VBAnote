@@ -119,18 +119,7 @@ struct LessonSectionsView: View {
 
     @ViewBuilder
     private func aidBody(_ plan: LessonAid.Plan, _ i: Int) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            ForEach(Array(plan.sections[i].enumerated()), id: \.offset) { _, block in
-                switch block {
-                case .code(let code):
-                    CodeBlock(code: code, size: 12)
-                case .lines(let lines):
-                    ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
-                        LessonAidLine(line: line, section: i, mode: aidMode, plan: plan, revealed: $revealed)
-                    }
-                }
-            }
-        }
+        LessonAidBlocks(blocks: plan.sections[i], scope: "\(i)", mode: aidMode, lex: LessonAid.lexicon(lesson), revealed: $revealed)
     }
 
     private func pointsBlock(_ body: String) -> some View {

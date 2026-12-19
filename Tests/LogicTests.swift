@@ -228,6 +228,40 @@ final class LogicTests: XCTestCase {
         XCTAssertGreaterThan(marked, 1000, "マーカーがほとんど付いていない")
     }
 
+    /// カード（サクッと・ふつう）の補助：文字を落とさず、数字＋単位に印が付く。「1つの」のような言い回しには付けない
+    func testCardAidKeepsTextAndMarksNumbers() {
+        let original = ExamContext.current
+        defer { ExamContext.activate(original) }
+        var nums = 0
+        for exam in ExamContext.all {
+            ExamContext.activate(exam)
+            let repo = ContentRepository.shared
+            for lesson in repo.lessons {
+                for u in repo.cards[lesson.id]?.units ?? [] {
+                    for c in u.cards where c.t == "point" {
+                        let body = c.body ?? ""
+                        let blocks = LessonAid.cardBlocks(lesson, text: body)
+                        let rebuilt = blocks.map { b -> String in
+                            switch b {
+                            case .code(let t): return t
+                            case .lines(let ls): return ls.map { $0.sentences.map { $0.segs.map(\.text).joined() }.joined() }.joined()
+                            }
+                        }.joined()
+                        let squash: (String) -> String = { $0.filter { !$0.isWhitespace && !"・●■`".contains($0) && !"python".contains($0) && !"text".contains($0) } }
+                        XCTAssertEqual(squash(rebuilt), squash(body), "\(exam.key) \(lesson.id): カードの補助で文字が変わった")
+                        for case .lines(let ls) in blocks {
+                            for l in ls { for s in l.sentences { for g in s.segs where g.kind == .num {
+                                nums += 1
+                                XCTAssertFalse(LessonAid.numSkip.contains(g.text), "\(g.text) に印が付いた")
+                            } } }
+                        }
+                    }
+                }
+            }
+        }
+        XCTAssertGreaterThan(nums, 300, "数字の印がほとんど付いていない")
+    }
+
     /// 選択肢の書き方だけで答えが分かる問題を入れない（2026-12-11：誤答に「（誤った説明）」「（CAFの観点の一つ）」が付いていた）
     func testChoicesDoNotRevealAnswer() {
         let original = ExamContext.current
