@@ -1,0 +1,1303 @@
+Reading additional input from stdin...
+OpenAI Codex v0.164.0
+--------
+workdir: C:\Users\user\Desktop\note系アプリ\VBAnote
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a292c9-4ca0-7901-a000-0496a1915d42
+--------
+user
+design/new_exams/g2024/FIX_DRILL.md を読み、その指示どおりにレッスン l-dlt2 の追加ドリルを直してください。日本語で。
+codex
+指示書と対象レッスンの構成を確認し、指定された範囲のドリルを修正して検証します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw 'design/new_exams/g2024/FIX_DRILL.md'; Get-Content -Raw 'C:/Users/user/.agents/rules/ai-common-rules.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 446ms:
+# 謗｡轤ｹ邨先棡繧貞女縺代※霑ｽ蜉繝峨Μ繝ｫ繧堤峩縺呻ｼ・讀懷ｮ夲ｼ・蟇ｾ雎｡・啻design/new_exams/g2024/drill_out/<lessonId>.json`縲∵治轤ｹ邨先棡・啻design/new_exams/g2024/drill_judge/<lessonId>.md`
+縺ｾ縺・`design/new_exams/g2024/DRILL_SPEC.md` 縺ｨ `design/HINT_SPEC.md`・育ｬｬ2迚医Ν繝ｼ繝ｫ8縲・3・峨ｒ隱ｭ縺ｿ逶ｴ縺吶・- 謖・遭縺ｯ1莉ｶ縺壹▽閾ｪ蛻・〒遒ｺ縺九ａ縲∵ｭ｣縺励＞繧ゅ・縺縺醍峩縺吶・- C・井ｺ句ｮ滂ｼ峨ｒ譛蜆ｪ蜈医よｪ縺励￠繧後・驕ｸ謚櫁い縺斐→遒ｺ縺九↑繧ゅ・縺ｫ譖ｿ縺医ｋ縲・- A繝ｻE繝ｻ譛ｬ譁・〒隗｣縺代↑縺・ｼ壼ｿ・★逶ｴ縺吶よ悽譁・↓譬ｹ諡縺後↑縺・撫鬘後・縲∵悽譁・〒隗｣縺代ｋ蛻･縺ｮ蝠城｡後↓菴懊ｊ譖ｿ縺医ｋ・域悽譁・・譖ｸ縺肴鋤縺医↑縺・ｼ峨・- D・壹ヲ繝ｳ繝医・豕ｨ逶ｮ轤ｹ縺縺代↓縺吶ｋ縲・・夊ｪ､遲斐ｒ蜷後§蛻・㍽縺ｮ縺ゅｊ縺昴≧縺ｪ險倩ｿｰ縺ｫ縺励・聞縺輔・蜈ｷ菴捺ｧ繧偵◎繧阪∴繧九・- 蝠城｡栗D縺ｨ蝠城｡梧焚縺ｯ螟峨∴縺ｪ縺・る∈謚櫁い繧貞・繧梧崛縺医◆繧・correctAnswers 縺ｨ ﾃ励・逅・罰縺ｮ繧ｭ繝ｼ繧ょ粋繧上○繧九・邨ゅｏ縺｣縺溘ｉ `python -I design/new_exams/g2024/check_drill.py <lessonId>` 縺・OK 縺ｫ縺ｪ繧九％縺ｨ繧堤｢ｺ縺九ａ縲√・lessonId> 菫ｮ豁｣螳御ｺ・・逶ｴ縺励◆莉ｶ謨ｰ縲阪ｒ1陦後〒蝣ｱ蜻翫・
+# AI蜈ｱ騾壹Ν繝ｼ繝ｫ
+
+譖ｴ譁ｰ譌･・・026-10-28・丞ｯｾ雎｡・夂浹莠募蕪螟ｪ縺輔ｓ縺ｨ縺ｮ菴懈･ｭ
+驕主悉縺ｮ繝ｦ繝ｼ繧ｶ繝ｼ謖・､ｺ繝ｻ險俶・縺九ｉ謨ｴ逅・＠縺溷・迚医ょ・螻･豁ｴ縺ｮ螳悟・縺ｪ譖ｸ縺榊・縺励〒縺ｯ縺ｪ縺・・迴ｾ蝨ｨ縺ｮ萓晞ｼ縺ｨ遏帷崟縺吶ｋ縺ｨ縺阪・迴ｾ蝨ｨ縺ｮ譏守､ｺ謖・､ｺ繧貞━蜈医☆繧九ょ推繧ｵ繝ｼ繝薙せ縺ｮ荳贋ｽ崎ｦ丞援縺ｮ遽・峇縺ｧ驕ｩ逕ｨ縺吶ｋ縲・
+## 蟇ｾ隧ｱ
+- 譌･譛ｬ隱槭〒縲∝・蠢・・↓繧ら炊隗｣縺ｧ縺阪ｋ蜈ｷ菴鍋噪縺ｪ隱ｬ譏弱ｒ縺吶ｋ縲・- 髻ｳ螢ｰ縺ｧ縺ｯ隧ｱ繧帝・繧峨★縲√Θ繝ｼ繧ｶ繝ｼ縺瑚ｩｱ縺礼ｵゅ∴繧九∪縺ｧ蠕・▽縲ゑｼ・026-10-19縺ｮ蟶梧悍・・- 荳肴・縺ｪ莠句ｮ溘ｒ陬懊▲縺ｦ譁ｭ螳壹＠縺ｪ縺・ゆｸ崎ｶｳ諠・ｱ縺ｯ縲御ｻｮ螳壹阪瑚ｦ∫｢ｺ隱阪阪↑縺ｩ縺ｨ譏手ｨ倥☆繧九・
+## 隱ｿ譟ｻ縺ｨ菴懈･ｭ
+- 縺・″縺ｪ繧雁ｮ溯｣・○縺壹∬ｪｿ譟ｻ竊定ｦ∽ｻｶ謨ｴ逅・・MVP遽・峇竊呈ｧ区・竊貞ｮ溯｣・・讀懆ｨｼ縺ｮ鬆・↓騾ｲ繧√ｋ縲ゑｼ・026-06-12・・- 譛蛻昴°繧牙ｮ檎挑繧堤漁繧上★縲∝娼縺榊床繧剃ｽ懊▲縺ｦ蟇ｾ隧ｱ縺ｧ謾ｹ蝟・☆繧九・- 蜈ｬ蠑上・荳谺｡諠・ｱ繧貞━蜈医＠縲∝・蜈ｸ繝ｻ譌･莉倥・譚｡莉ｶ繝ｻ蛻ｩ逕ｨ蜿ｯ蜷ｦ繧堤｢ｺ隱阪☆繧九よ悴遒ｺ隱阪・讖溯・繧・｣謳ｺ繧貞茜逕ｨ蜿ｯ閭ｽ縺ｨ譁ｭ螳壹＠縺ｪ縺・・- 騾比ｸｭ縺ｧ霑ｽ蜉謖・､ｺ縺梧擂縺ｦ繧ゅ∵里蟄倥・萓晞ｼ繧剃ｿ晄戟縺励∵欠遉ｺ縺輔ｌ縺溯ｦ∫ｴ繧呈ｼ上ｉ縺輔★謇ｱ縺・ゆｸｭ豁｢繝ｻ螟画峩縺ｮ譏守､ｺ縺後≠繧後・蜿肴丐縺吶ｋ縲・- 蟇ｾ雎｡遽・峇縲∵ｨｩ髯舌∝・蜉帛ｽ｢蠑上∫ｦ∵ｭ｢謫堺ｽ懊∝ｮ梧・譚｡莉ｶ繧貞・菴灘喧縺吶ｋ縲・- 螟夜Κ縺ｸ縺ｮ騾∽ｿ｡繧・･ｭ蜍吩ｸ翫・讓ｩ髯先桃菴懊・縲∵悽莠ｺ縺ｮ蜷梧э繝ｻ蠢・ｦ√↑邂｡逅・・価隱阪ｒ雕上∪縺医ｋ縲ら┌譁ｭ繝｡繝ｼ繝ｫ髢ｲ隕ｧ繧・・蜍暮∽ｿ｡繧貞匡繧√↑縺・・
+## 隕∽ｻｶ繧偵・繝ｭ繝ｳ繝励ヨ縺ｫ謨ｴ逅・☆繧句ｽ｢蠑・谺｡縺ｮ鬆・岼縺ｫ謨ｴ逅・＠縲∵悴遒ｺ螳壻ｺ矩・・莉ｮ螳壹→蛹ｺ蛻･縺吶ｋ縲ゑｼ・026-06-12・・縲舌ち繝ｼ繧ｲ繝・ヨ縲代千岼逧・代先・譫懃黄縲代舌ざ繝ｼ繝ｫ繧､繝｡繝ｼ繧ｸ縲代舌ョ繧ｶ繧､繝ｳ譁ｹ蜷第ｧ縲代仙盾閠・代宣∩縺代◆縺・ｂ縺ｮ縲代仙ｿ・郁ｦ∫ｴ縲代仙━蜈磯・ｽ阪代先ュ蝣ｱ險ｭ險医代先枚菴薙・繝医・繝ｳ縲代仙ｮ溯｣・擅莉ｶ縲代仙・蜉帛ｽ｢蠑上代仙ｮ梧・譚｡莉ｶ縲代宣ｲ繧∵婿縲・
+## 雉・侭繝ｻ繝・じ繧､繝ｳ
+- 繧ｳ繝ｳ繧ｵ繝ｫ雉・侭縺ｯ縲・繧ｹ繝ｩ繧､繝・繝｡繝・そ繝ｼ繧ｸ縲阪ｒ蝓ｺ譛ｬ縺ｨ縺吶ｋ縲ゑｼ・026-09-26・・- 謨ｰ蛟､繧・ｮ溽ｸｾ繧貞卸菴懊＠縺ｪ縺・・- UI蛻ｶ菴懊〒縺ｯ縲∵ｴ礼ｷｴ繝ｻ繝｢繝繝ｳ繝ｻ繧ｷ繝ｳ繝励Ν繝ｻ繝昴ャ繝励・讌ｽ縺励＆繧貞･ｽ繧縲ょ商縺・ｺｻ髮繧｢繝励Μ鬚ｨ縺ｮ隕九◆逶ｮ縺ｯ驕ｿ縺代ｋ縲ゑｼ・026-06-12縺ｮ蛻ｶ菴懈凾縺ｮ蟶梧悍縲よ｡井ｻｶ縺ｮ謖・ｮ壹ｒ蜆ｪ蜈茨ｼ・- HTML蜊倅ｽ薙・繝ｬ繧ｹ繝昴Φ繧ｷ繝悶↑雉・侭繧呈ｱゅａ縺溷ｮ溽ｸｾ縺後≠繧九′縲∝・譯井ｻｶ縺ｧ蠑ｷ蛻ｶ縺励↑縺・・
+## 驕主悉縺ｮ髢狗匱髢｢騾｣雉・侭縺九ｉ謚ｽ蜃ｺ縺励◆譚｡莉ｶ
+莉･荳九・驕主悉雉・侭縺ｫ險倩ｼ峨＆繧後◆譚｡莉ｶ縺ｧ縺ゅｊ縲∝・譯井ｻｶ縺ｸ縺ｮ諱貞ｸｸ逧・←逕ｨ縺ｯ譛ｪ遒ｺ隱阪る幕逋ｺ譯井ｻｶ縺ｮ蛻晄悄譁ｹ驥昴→縺励※蜿ら・縺吶ｋ縲・- 萓晞ｼ遽・峇螟悶・讖溯・霑ｽ蜉繧・Μ繝輔ぃ繧ｯ繧ｿ繧定｡後ｏ縺ｪ縺・・- 譌｢蟄倥さ繝ｳ繝昴・繝阪Φ繝医・蜻ｽ蜷崎ｦ丞援繧貞━蜈医＠縲∵眠繝ｩ繧､繝悶Λ繝ｪ縺ｮ霑ｽ蜉縺ｯ譏守､ｺ險ｱ蜿ｯ繧貞ｾ励ｋ縲・- 繝・せ繝医√ン繝ｫ繝峨∫判髱｢遒ｺ隱阪↑縺ｩ縲∝､画峩縺ｫ蜷医▲縺滓婿豕輔〒讀懆ｨｼ縺吶ｋ縲・- 螳御ｺ・ｱ蜻翫・縲∝､画峩轤ｹ繝ｻ讀懆ｨｼ邨先棡繝ｻ谿玖ｪｲ鬘後ｒ邁｡貎斐↓遉ｺ縺吶・- 繧ｳ繝溘ャ繝医ｄ驟堺ｿ｡縺ｾ縺ｧ豎ゅａ繧峨ｌ縺滓｡井ｻｶ縺ｧ縺ｯ縲∵欠遉ｺ縺輔ｌ縺溷ｮ御ｺ・ｯ・峇縺ｾ縺ｧ騾ｲ繧√ｋ縲ょ・譯井ｻｶ縺ｮ閾ｪ蜍暮・菫｡險ｱ蜿ｯ縺ｨ縺ｯ謇ｱ繧上↑縺・・
+## 譬ｹ諡縺ｨ謇ｱ縺・繝ｦ繝ｼ繧ｶ繝ｼ縺ｮ驕主悉謖・､ｺ・井ｸｻ縺ｫ2026-06-12縲・6-17縲・9-26縲・0-19・峨→縲・℃蜴ｻ雉・侭縲粂ouserule_謖・､ｺ荳隕ｧ.txt縲阪靴laude_Code_Fable5_Tips.pdf縲阪・讀懃ｴ｢邨先棡縺九ｉ謨ｴ逅・る℃蜴ｻAI縺梧署譯医＠縺溘□縺代・譁・擇縺ｯ縲∵価隱肴ｸ医∩繝ｫ繝ｼ繝ｫ縺ｨ縺励※霑ｽ蜉縺励※縺・↑縺・ょ次雉・侭蜈ｨ譁・→縺ｮ騾占ｪ樒・蜷医・譛ｪ螳滓命縲・
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new(); Get-Content -Encoding UTF8 -Raw '"'design/new_exams/g2024/FIX_DRILL.md'; Get-Content -Encoding UTF8 -Raw 'design/new_exams/g2024/DRILL_SPEC.md'; Get-Content -Encoding UTF8 -Raw 'design/HINT_SPEC.md'; Get-Content -Encoding UTF8 -Raw 'design/new_exams/g2024/drill_judge/l-dlt2.md'; Get-Content -Encoding UTF8 -Raw 'design/new_exams/g2024/drill_out/l-dlt2.json'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 266ms:
+# 採点結果を受けて追加ドリルを直す（G検定）
+対象：`design/new_exams/g2024/drill_out/<lessonId>.json`、採点結果：`design/new_exams/g2024/drill_judge/<lessonId>.md`
+まず `design/new_exams/g2024/DRILL_SPEC.md` と `design/HINT_SPEC.md`（第2版ルール8〜13）を読み直す。
+- 指摘は1件ずつ自分で確かめ、正しいものだけ直す。
+- C（事実）を最優先。怪しければ選択肢ごと確かなものに替える。
+- A・E・本文で解けない：必ず直す。本文に根拠がない問題は、本文で解ける別の問題に作り替える（本文は書き換えない）。
+- D：ヒントは注目点だけにする。B：誤答を同じ分野のありそうな記述にし、長さ・具体性をそろえる。
+- 問題IDと問題数は変えない。選択肢を入れ替えたら correctAnswers と ×の理由のキーも合わせる。
+終わったら `python -I design/new_exams/g2024/check_drill.py <lessonId>` が OK になることを確かめ、「<lessonId> 修正完了・直した件数」を1行で報告。
+
+# G検定 既存レッスンのランダム問題（ドリル）を増やす（資格note・2026-12-19）
+
+非公式の学習アプリ「資格note」の G検定。各レッスンの「ランダム問題」は、そのレッスンのドリル問題（drillQuizIds）からシャッフルで出る。今は1レッスン0〜13問と少なく偏っているので、**1レッスン20問**になるように新しいドリル問題を書き足す。読者は社内の新入社員中心で、2027年1月の本番を受ける。**正確さが最優先。**
+**あなたの担当は1レッスン。**
+
+## 必ず読むもの
+- `Resources/g_lessons.json` の担当レッスン（title・summary・sections の本文）
+- `Resources/g_cards.json` の担当レッスンのカード
+- `Resources/g_questions.json` のうち、担当レッスンの basicQuizIds・quizIds・drillQuizIds の問題（**これらと同じことを同じ形で聞かない**）
+- `design/new_exams/g2024/src/syllabus.txt`（公式シラバス。担当レッスンに当たる項目の「目標」）
+- `design/HINT_SPEC.md`（ヒント・第2版ルール8〜13まで全部）、`design/leak_audit/prompt_head.md`（「選択肢だけで答えが分かる」の型A〜D。**これを作らない**）
+
+## 作るもの
+- 問題数：`20 − 今のドリル問題数`（依頼文に書く）。ID は `qd-<略>-01` から連番（<略> はレッスンIDの l- の後ろ。l-hist3 → `qd-hist3-01`）。
+- **すべて、そのレッスンの本文だけで解け、カードだけでも解けること。** 本文にない知識が要る問題は作らない（本文を書き換えるのは今回の作業に含まない）。
+- 本文の言い回しをそのまま問題文にしない。同じ知識を**別の具体例・場面**で問う、**紛らわしい2つの違い**を問う、**「適切でないもの」**（全体の2割まで）を混ぜる。
+- 本文の大事な内容に広く散らす。同じ用語ばかり聞かない。今ある問題が薄い節を優先する。
+- 難易度 difficulty は 2〜3。
+
+## 形式（既存の G検定の問題と同じ）
+```json
+{"id":"qd-hist3-01","question":"…","choices":["…","…","…","…"],"correctAnswers":[2],
+ "explanation":"正解の理由と、紛らわしい点（80〜220字）",
+ "wrongChoiceExplanations":{"0":"…","1":"…","3":"…"},
+ "domain":"<レッスンの domain>","service":"小分類名（6〜14字）","difficulty":3,"tags":["…","…"],"beginnerNote":null}
+```
+- 選択肢は4つ、correctAnswers は0始まり・1つ。**正解の位置は0〜3にほぼ均等に散らす**。
+- 解説は「正解が何か・問題文のどの言葉で決まるか・紛らわしい誤答との違い」を80〜180字で。同じ締めの文を使い回さない。
+- wrongChoiceExplanations は誤答3つすべてに1文（25〜80字）。**選択肢の番号に触れない。×の理由に正解の語を書かない**（2段目のヒントとして表示される）。
+- 誤答は「実在する、でもこの問題には合わない用語・手法・説明」。存在しない手法や無関係な語は使わない。
+- **選択肢だけで答えが分からないこと**：長さ・形・具体性をそろえる、正解だけ問題文の言葉を使わない、括弧書きで補足しない。
+- 定説だけを書く。自信がない人名・年・数値は正解の決め手にしない。「すべての」「必ず」「決して」で断定しない。
+- ヒントは HINT_SPEC.md のとおり（12〜100字・正解の語を含めない・どこに注目するかだけ）。
+
+## 問題の質で特に気をつけること（試作の反省・2026-12-19）
+- **G検定らしい素直な問い方にする。** 「展示で」「図解する」「分類表を作る」のような作り物の場面設定をしない。場面を使うのは、手法を選ぶ・現象を説明する必然があるときだけ（例：「欠損の多いデータで〜」「報酬がまれにしか得られない課題で〜」）。
+- **並べ順だけが違う選択肢を作らない**（「AとB」「BとA」）。年代順の問題は、どの出来事も年代がはっきりしているものだけにする（期間をもつ「ブーム」は並べる対象にしない）。
+- **正解だけが否定形・誤答3つが同じ型の肯定形、のような形の違いで当たる選択肢にしない。**
+- 解説・×の理由に、どの問題にも付けられる締めの文（「問題で示された対象や目的を手掛かりに判断します」「違いを確認することが大切です」など）を足さない。字数が足りなければ、その問題に固有の根拠を足す。check.py は同じ文を4問以上で使うと NG にする。
+
+## 出力
+`design/new_exams/g2024/drill_out/<lessonId>.json`（UTF-8。Pythonで書く。PowerShellで日本語を書かない）
+```json
+{"lessonId":"l-hist3","questions":[ … ],"hints":{"qd-hist3-01":"…", …}}
+```
+
+## 出す前に自分で確かめる
+1. `python -I design/new_exams/g2024/check_drill.py <lessonId>` を実行して OK になるまで直す。
+2. 全問、本文だけで解けるか・カードだけで解けるかを頭の中で解く。
+3. 事実の誤り・断定しすぎがないか読み直す。
+
+終わったら「<lessonId> 完了・問題数・正解位置の分布」を1行で報告。
+
+- 根拠にしてはいけない資料：公式教材（有料の書籍・PDF）を無断で公開している疑いのあるサイトの資料。リンクも書かない。
+
+# ヒント（1段目「考え方」）の書き方
+
+資格note の問題画面で「ヒント」を押すと最初に出る1文。押した人は「答えが分からない・何から考えればいいか分からない」状態。
+
+## 目的
+**読んだ人が、自分の頭で正解にたどり着ける取っかかりを1つ渡す。** 答えは言わない。
+
+## 良いヒントの型（どれか1つ）
+- **何で決まるかを示す**：「“いつ”通知したいかに注目。過去の分析か、超える前の知らせか。」
+- **比べる軸を示す**：「DRAMとSRAMは“速さ”と“値段”が逆。主記憶に大量に使うならどちらか。」
+- **問題文の決め手の語を指す**：「“すぐ洗い出したい”がカギ。機器ごとの使用状況を一覧で持つ仕組みは？」
+- **計算は最初の一手**：「2進数は右から1・2・4・8の重み。1が立つ桁の重みを足す。」
+- **手順・画面問題はどこを見るか**：「ノードの“プロパティ”画面のどのタブか、を思い出す。」
+
+## 決まり
+1. 正解の名前・正解とすぐ分かる言い換えを書かない（例：答えが「AWS Budgets」なら「Budgets」「予算アラートのサービス」も×）。「使ってはいけない語」が書いてあればそれは絶対に入れない。
+2. 「正解は」「答えは」「選択肢A」「①」などの言い回しを使わない。
+3. 「〜の基本を思い出しましょう」のような、どの問題にも言える中身のない文は×。**その問題にしか言えないこと**を書く。
+3b. **問題文の言い換えだけは×**（例：問題「DDoSから守るサービスは？」→「大量アクセスの攻撃から守るサービスです」は役に立たない）。必ず問題文に無い手がかりを1つ入れる：紛らわしい相手との違い（「Webの中身を検査する仕組みとは別物」）、決め手の性質、思い出し方、計算の最初の一手。
+4. 不正解の選択肢を名指しで「これは違う」と言わない（それは2段目の仕事）。
+5. 事実は入力（問題・選択肢・解説）にあるものだけ。自分の知識で足さない。
+6. 15〜90字・1〜2文・改行なし・です/ます か である のどちらでもよいが束の中でそろえる。
+7. 「今のヒント」が良ければ活かしてよいが、答えを言っている・中身がないものは書き直す。
+
+## 出力
+`design/hints_v2/<exam>/<束>.json` に `{"問題ID": "ヒント", ...}` を、その束の**全問ぶん**。
+
+## 第2版の追加ルール（2026-11-17 抜き取り確認で 31% しか良くなかったため）
+抜き取りで多かった失敗は「答えの説明を書く」51%・「問題文の言い換え」18%。次を必ず守る。
+
+8. **正解の選択肢の説明・定義・式・結論を書かない。** ヒントを読んだだけで正解が1つに決まるなら失格。
+   - ×「損益分岐点は固定費を(1−変動費率)で割る」→ ○「損益がゼロ＝売上と費用が等しい点。売上をS、変動費率をvとして S＝固定費＋vS を整理します。」
+   - ×「名前はキーボードのタブキーに由来します」（vbTab）→ ○「特殊文字の定数は『vb』の後に文字の呼び名が続く形。横の区切りに使う文字の呼び名を考えます。」
+9. **名前の由来・頭文字・含まれる語で答えを指さない。**（×「名前に『複数』が付く」「3つの頭文字が名前」「勾配・降下が手がかり」）
+10. **ほかの選択肢を名前や説明で2つ以上消さない。**「Aとは別、Bとも別」で残りが1つになる書き方は2段目の仕事。紛らわしい相手に触れるのは1つまで、しかも違いの“軸”だけ。
+11. **「誤っているもの」を選ぶ問題で、誤りの箇所を指さない。**「どの記述が何の性質を言っているか、1つずつ定義と照らす。特に◯◯の数・時期に注意」程度まで。
+12. **良い型は3つ。** ①計算・手順の最初の一手（式の“立て方”まで、答えの式は書かない）②何で決まるかの軸（過去か未来か・内か外か・誰が設計するか）③どこを見るか（問題文の決め手の語・画面のどの場所）。
+13. 迷ったら「このヒントを読んで、まだ自分で考える一歩が残っているか」で判断する。残っていなければ言いすぎ、何も足していなければ弱すぎ。
+
+本文だけで解けた: 17/17
+qd-dlt2-01 | D | ヒントの「系列の長さ」が正解0の「系列長」と一対一対応し、答えが絞れる。 | ヒントを「時刻が増えてもパラメータを増やさずに済む利点を考えます」等に変え、選択肢固有の語を避ける。
+qd-dlt2-03 | B | 問題文の「勾配が極端に大きく」に対し「勾配」を含むのは正解1だけで言葉合わせで分かる。 | 「勾配爆発への直接的な対策はどれか」と手法名を問うか、誤選択肢にも「勾配をゼロに置換」など勾配関連の表現を入れる。
+qd-dlt2-04 | B | 「消失→縮小」「過学習→適合しすぎる」と語感だけで分かり、他選択肢も無関係な内容ばかり。 | 誤選択肢を「勾配爆発」「内部共変量シフト」など学習上の問題に揃え、現象と対策の組み合わせで問う形にする。
+qd-dlt2-04 | D | ヒントの「訓練データへの適合」が正解0の表現そのままになっており、他選択肢が消える。 | ヒントを「逆伝播での変化と、汎化性能の低下という観点で区別します」のように選択肢の語句を使わず言い換える。
+qd-dlt2-05 | B | 問題文の「勾配クリッピング」に対し「勾配」を含むのは正解2だけで、言葉合わせで決まる。 | 誤選択肢にも「勾配を直接抑える」「更新幅を自動で変える」など両手法の混同しやすい説明を入れて区別させる。
+qd-dlt2-07 | D | ヒントの「層をまたぐ」が正解2にしか無い固有フレーズと一致し、知識なしで選べる。 | ヒントを「時間方向の記憶経路と、CNNの層構造における接続の違いに注目します」に変え、正解の語句を削る。
+qd-dlt2-09 | D | ヒントの「情報がどの程度残るか」で符号反転や学習率などの誤選択肢が全て消え、0に確定する。 | 誤選択肢に「1に近いほど遮り、0に近いほど通す」など通過方向の逆案を入れ、ヒントだけでは絞れないようにする。
+qd-dlt2-10 | D | ヒントの「状態の持ち方と部品の数」が正解0の「状態」「数」に直接対応し、答えを言っている。 | ヒントを「LSTMの構造をどのように簡略化したか考えます」に留め、誤選択肢も「ゲートを増やす」など構造の比較に変える。
+qd-dlt2-12 | B | 「2つあるのに同じ処理」は不自然で、他2つも荒唐無稽なため知識なしで正解1が分かる。 | 省略の可否ではなく「更新ゲートとリセットゲートの役割の違い」を問う形式に変え、役割を入れ替えた誤選択肢を作る。
+qd-dlt2-13 | B | 誤選択肢が「入力を無視」「順序を毎回変更」「画像に変換」と不合理で、消去法だけで3と分かる。 | 誤選択肢を「系列長が固定であること」「学習データが大量であること」「過去の情報のみを使うこと」など現実的な条件に変える。
+qd-dlt2-13 | D | ヒント「予測位置より後の情報が手元にあるか」が正解3「未来側の文脈も利用できる」の言い換え。 | ヒントを「順方向と逆方向の2つの処理を行うために必要な前提を考えます」に変え、正解内容の直接の言い換えを避ける。
+qd-dlt2-15 | B | 誤選択肢3つが「〜に限る」の極端な表現で、機械翻訳の常識と見た目だけで3が分かる。 | 「seq2seqの利点・制約として正しいものはどれか」に変え、固定長ベクトルへの圧縮や長さの扱い等を混ぜて問う。
+
+{
+  "lessonId": "l-dlt2",
+  "questions": [
+    {
+      "id": "qd-dlt2-01",
+      "question": "RNNの重みを時刻ごとに別々に用意せず共有することの利点はどれか。",
+      "choices": [
+        "系列長が変わっても同じ仕組みを使える",
+        "入力の順序を無視して処理できる",
+        "各時刻の情報を独立に分類できる",
+        "画像の局所的な模様を抽出できる"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "時刻をまたいで重みを共有するため、系列長が変わっても同じ仕組みを繰り返し使えます。各時刻の処理は状態を介してつながるので、独立に分類するという意味ではありません。",
+      "wrongChoiceExplanations": {
+        "1": "系列の順序を踏まえて状態を更新するため、順序を無視する処理にはなりません。",
+        "2": "前の状態が次の処理に渡されるので、時刻ごとの情報は独立には扱われません。",
+        "3": "画像上の局所的な模様の抽出は、主に畳み込み層が担う処理です。"
+      },
+      "domain": "dlTech",
+      "service": "系列処理と重み共有",
+      "difficulty": 2,
+      "tags": [
+        "RNN",
+        "系列処理と重み共有"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-dlt2-02",
+      "question": "RNNをBPTTで学習するとき、共有された重みの更新に使う勾配はどのように扱うか。",
+      "choices": [
+        "各時刻の勾配を別々の重みに適用する",
+        "各時刻の勾配を使わず状態を更新する",
+        "最終時刻以外の勾配を常に捨てる",
+        "各時刻で得た勾配を累積して用いる"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "BPTTでは時間方向に展開した各時刻から、共有重みに対する勾配を累積して更新に使います。重みを時刻ごとに別々に持つわけではなく、誤差は時間をさかのぼって伝わります。",
+      "wrongChoiceExplanations": {
+        "0": "各時刻は同じパラメータを使うため、それぞれ別の重みに適用するわけではありません。",
+        "1": "状態の更新と重みの学習は別で、後者には誤差から得た情報を使います。",
+        "2": "時間方向に誤差を伝える学習では、最終時刻以外の寄与も更新に関係します。"
+      },
+      "domain": "dlTech",
+      "service": "時間方向の学習",
+      "difficulty": 2,
+      "tags": [
+        "RNN",
+        "時間方向の学習"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-dlt2-03",
+      "question": "RNNで勾配が極端に大きくなり、重みの更新が発散しそうなときに直接抑える対象はどれか。",
+      "choices": [
+        "各層に入るデータの分布",
+        "更新に用いる勾配の大きさ",
+        "訓練時に有効なユニットの割合",
+        "複数の入力サンプルの個数"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "更新が発散しそうなほど勾配が大きい場合、勾配クリッピングでそのノルムを上限内に縮小します。バッチ正規化は各層の入力分布を整える手法で、勾配の直接的な上限制御とは異なります。",
+      "wrongChoiceExplanations": {
+        "0": "各層の入力分布を整えるのはバッチ正規化であり、勾配への上限制御ではありません。",
+        "2": "ユニットをランダムに無効化する操作は、過学習を抑えるために使われます。",
+        "3": "一度に扱うサンプルの個数は、更新に使うデータのまとまりに関する設定です。"
+      },
+      "domain": "dlTech",
+      "service": "勾配爆発への対処",
+      "difficulty": 3,
+      "tags": [
+        "RNN",
+        "勾配爆発への対処"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-dlt2-04",
+      "question": "勾配消失と過学習の違いを説明したものはどれか。",
+      "choices": [
+        "前者は勾配が縮小し、後者は訓練データに適合しすぎる",
+        "前者は勾配が増大し、後者は入力が欠損する",
+        "前者は入力を圧縮し、後者は誤差を逆方向に伝える",
+        "前者は系列を翻訳し、後者は画像を分類する"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "勾配消失は逆伝播で勾配が小さくなり、特に遠い過去の学習が進みにくくなる現象です。過学習は訓練データに適合しすぎる問題で、正則化やドロップアウトが対策に使われます。",
+      "wrongChoiceExplanations": {
+        "1": "勾配の増大は学習の発散につながる現象であり、入力の欠損とは別の問題です。",
+        "2": "入力の圧縮や誤差の伝播は処理の説明であり、二つの学習上の問題を示していません。",
+        "3": "翻訳や分類はモデルを使う課題であり、学習時に生じる問題の説明ではありません。"
+      },
+      "domain": "dlTech",
+      "service": "学習上の問題の区別",
+      "difficulty": 2,
+      "tags": [
+        "RNN",
+        "学習上の問題の区別"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-dlt2-05",
+      "question": "学習率の調整と勾配クリッピングについて、適切な説明はどれか。",
+      "choices": [
+        "どちらも各層の入力分布を整える",
+        "どちらもユニットを無作為に無効化する",
+        "前者は更新幅の設定、後者は勾配の上限制御である",
+        "前者は系列を圧縮し、後者は系列を復元する"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "学習率は重みの更新幅を決める設定値です。一方、勾配クリッピングは勾配のノルムが閾値を超えたときに縮小します。学習率の調整そのものは勾配の大きさを直接抑える操作ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "各層の入力分布の調整はバッチ正規化の役割で、二つの方法の共通目的ではありません。",
+        "1": "ユニットを無作為に無効化するのは、過学習への対策として使う手法です。",
+        "3": "系列の圧縮と生成はエンコーダとデコーダの役割に関する説明です。"
+      },
+      "domain": "dlTech",
+      "service": "勾配と学習率の違い",
+      "difficulty": 2,
+      "tags": [
+        "RNN",
+        "勾配と学習率の違い"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-dlt2-06",
+      "question": "LSTMで長期に情報を伝える経路と、各時刻の出力となる情報の組み合わせはどれか。",
+      "choices": [
+        "隠れ状態とコンテキストベクトル",
+        "コンテキストベクトルと勾配",
+        "セル状態と隠れ状態",
+        "重みと学習率"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "LSTMではセル状態が内部で長期的な情報を伝え、隠れ状態が各時刻の出力となる短期的な情報を担います。コンテキストベクトルは基本的なseq2seqで入力系列を圧縮した表現です。",
+      "wrongChoiceExplanations": {
+        "0": "前者は各時刻の出力であり、後者は系列変換で入力を圧縮した表現です。",
+        "1": "前者は系列変換で入力を圧縮した表現で、後者は重みの更新に関係する値です。",
+        "3": "前者は学習するパラメータ、後者は更新幅を決める設定値です。"
+      },
+      "domain": "dlTech",
+      "service": "LSTMの状態の役割",
+      "difficulty": 3,
+      "tags": [
+        "RNN",
+        "LSTMの状態の役割"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-dlt2-07",
+      "question": "CECとResNetのスキップ結合の違いとして適切なものはどれか。",
+      "choices": [
+        "前者は入力分布を整え、後者は勾配を制限する",
+        "前者は系列を復号し、後者は系列を符号化する",
+        "前者はセル状態の誤差の経路、後者は層をまたぐ加算である",
+        "前者は標本をまとめ、後者は重みを時刻ごとに分ける"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "CECはLSTMのセル状態を誤差がほぼ減衰せずに流れる経路です。ResNetのスキップ結合は層をまたいで入力を出力に加算する仕組みで、両者は同じ名称ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "入力分布の調整と勾配の制限は、それぞれ別の学習安定化手法の説明です。",
+        "1": "系列の符号化と復号は、系列変換モデルで入力と出力を扱う役割です。",
+        "3": "標本をまとめることと時刻ごとに重みを分けることは、両者の説明には当たりません。"
+      },
+      "domain": "dlTech",
+      "service": "記憶経路と結合の違い",
+      "difficulty": 2,
+      "tags": [
+        "RNN",
+        "記憶経路と結合の違い"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-dlt2-08",
+      "question": "LSTMで新しい情報を記憶へ取り込む量に関係するゲートはどれか。",
+      "choices": [
+        "忘却ゲート",
+        "出力ゲート",
+        "更新ゲート",
+        "入力ゲート"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "新しい情報をセル状態にどれだけ取り込むかは入力ゲートが調整します。忘却ゲートは過去の情報をどの程度残すかを決め、出力ゲートはセル状態から外へ出す情報を調整します。",
+      "wrongChoiceExplanations": {
+        "0": "過去の情報をセル状態にどれほど残すかを調整するゲートです。",
+        "1": "セル状態の内容を隠れ状態としてどれほど出すかを調整するゲートです。",
+        "2": "GRUで過去の状態と新しい候補の混合割合を決めるゲートです。"
+      },
+      "domain": "dlTech",
+      "service": "LSTMの入力制御",
+      "difficulty": 2,
+      "tags": [
+        "RNN",
+        "LSTMの入力制御"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-dlt2-09",
+      "question": "LSTMのゲートの値が1に近い場合と0に近い場合の違いはどれか。",
+      "choices": [
+        "1に近いほど多く通し、0に近いほど遮る",
+        "1に近いほど符号を反転し、0に近いほど維持する",
+        "1に近いほど学習率を下げ、0に近いほど上げる",
+        "1に近いほど系列を短くし、0に近いほど長くする"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "LSTMのゲートは0から1の値によって情報の通過量を連続的に調整します。1に近いと多く通し、0に近いと遮る方向に働きます。符号を反転する操作や、学習率の設定とは異なります。",
+      "wrongChoiceExplanations": {
+        "1": "ゲート値は情報の符号を反転する指示ではなく、通過の割合を調整します。",
+        "2": "学習率は重みの更新幅を決める設定値で、ゲートの通過率とは別の値です。",
+        "3": "入力系列の長さをゲート値によって直接変更する仕組みではありません。"
+      },
+      "domain": "dlTech",
+      "service": "ゲート値と情報量",
+      "difficulty": 3,
+      "tags": [
+        "RNN",
+        "ゲート値と情報量"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-dlt2-10",
+      "question": "LSTMとGRUの計算量を比べる際、GRUが軽量になる傾向の理由はどれか。",
+      "choices": [
+        "状態を統合しゲートの数を減らしている",
+        "時系列の入力を使わず画像だけを扱う",
+        "誤差逆伝播を使わずに重みを固定する",
+        "入力系列を時間順に処理せず破棄する"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "GRUはLSTMのセル状態と隠れ状態を一つにまとめ、ゲートを二つに簡略化しています。そのため一般にパラメータや計算量が少ない傾向です。両者とも回帰結合で系列を扱います。",
+      "wrongChoiceExplanations": {
+        "1": "時系列を扱う回帰結合のモデルであり、画像だけに対象を限定する構造ではありません。",
+        "2": "重みを固定して学習をやめることが、モデルの軽量化の理由ではありません。",
+        "3": "入力を順に処理しながら状態を更新する点は、両モデルに共通しています。"
+      },
+      "domain": "dlTech",
+      "service": "GRUの軽量化",
+      "difficulty": 2,
+      "tags": [
+        "RNN",
+        "GRUの軽量化"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-dlt2-11",
+      "question": "GRUのリセットゲートが作用するのは、どの計算の場面か。",
+      "choices": [
+        "勾配のノルムが上限を超えた場面",
+        "新しい候補状態を作る場面",
+        "入力系列を固定長に圧縮する場面",
+        "訓練データを複数まとめる場面"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "リセットゲートは新しい候補の隠れ状態を計算するとき、過去の隠れ状態をどの程度無視するかを調整します。更新ゲートは過去の状態と候補の混合割合を決めるため、役割が異なります。",
+      "wrongChoiceExplanations": {
+        "0": "ノルムの上限を設けて更新の暴走を防ぐのは、別の勾配対策です。",
+        "2": "入力を固定長の表現に圧縮するのは、基本的な系列変換モデルの符号化側の役割です。",
+        "3": "複数のサンプルをまとめる操作は、系列モデル内のゲートの役割ではありません。"
+      },
+      "domain": "dlTech",
+      "service": "GRUの候補状態",
+      "difficulty": 2,
+      "tags": [
+        "RNN",
+        "GRUの候補状態"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-dlt2-12",
+      "question": "GRUの二つのゲートを比べたとき、片方を省略するとどうなるか。",
+      "choices": [
+        "両者が同じ処理なので計算結果は変わらない",
+        "役割が異なるため計算結果が変わる",
+        "系列の並び順が自動的に逆転する",
+        "学習データのラベルが自動で付く"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "GRUの更新ゲートは過去と候補の混合比を決め、リセットゲートは候補を計算するときの過去の無視の度合いを決めます。役割が異なるため、片方を省略すると計算結果が変わります。",
+      "wrongChoiceExplanations": {
+        "0": "二つは情報を調整する場面が異なるため、一方を取り除いても同じ計算にはなりません。",
+        "2": "処理の向きを逆にすることは、二つのゲートの一方を省略する効果ではありません。",
+        "3": "ラベル付けは学習データに関する作業であり、ゲートの省略による効果ではありません。"
+      },
+      "domain": "dlTech",
+      "service": "GRUのゲートの役割",
+      "difficulty": 3,
+      "tags": [
+        "RNN",
+        "GRUのゲートの役割"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-dlt2-13",
+      "question": "双方向RNNが文章中の各単語を扱うときに必要となる条件として適切なものはどれか。",
+      "choices": [
+        "各単語の入力を無視できること",
+        "系列の順序を毎回変更できること",
+        "入力を画像に変換できること",
+        "未来側の文脈も利用できること"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "双方向RNNは順方向と逆方向の処理を組み合わせるため、各時刻で前後の文脈を利用できます。文章全体が先に得られる場合に向き、後続の情報を使えない状況とは区別します。",
+      "wrongChoiceExplanations": {
+        "0": "各入力を無視すれば、文脈に基づく各時刻の予測に必要な情報が失われます。",
+        "1": "順序を変更すると系列の文脈が変わるため、前後の情報を使う条件とはいえません。",
+        "2": "画像への変換は、文章の前後を使う系列処理の条件ではありません。"
+      },
+      "domain": "dlTech",
+      "service": "双方向処理の条件",
+      "difficulty": 2,
+      "tags": [
+        "RNN",
+        "双方向処理の条件"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-dlt2-14",
+      "question": "基本的なseq2seqで、出力を生成する側が最初に受け取るものはどれか。",
+      "choices": [
+        "各層の入力分布",
+        "固定長のコンテキストベクトル",
+        "訓練データのミニバッチ数",
+        "勾配クリッピングの閾値"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "基本的なseq2seqではEncoderが入力系列を固定長のコンテキストベクトルに圧縮し、Decoderがそれを初期状態として出力系列を生成します。勾配の閾値は学習時の別の設定です。",
+      "wrongChoiceExplanations": {
+        "0": "入力分布は各層が受け取る値の統計的な性質で、入力系列をまとめた表現ではありません。",
+        "2": "ミニバッチの数はサンプルをまとめる学習の設定で、系列の内容を表しません。",
+        "3": "閾値は大きすぎる勾配を抑えるための設定で、入力内容を保持しません。"
+      },
+      "domain": "dlTech",
+      "service": "系列変換の受け渡し",
+      "difficulty": 2,
+      "tags": [
+        "RNN",
+        "系列変換の受け渡し"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-dlt2-15",
+      "question": "機械翻訳に基本的なseq2seqを用いる場合、入力文と出力文の系列長について適切なものはどれか。",
+      "choices": [
+        "同じ長さに限り変換できる",
+        "出力は入力より短い場合に限る",
+        "出力は入力より長い場合に限る",
+        "両者の長さが異なってもよい"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "seq2seqでは入力系列と出力系列の長さが異なっていても構いません。機械翻訳では言語によって表現に必要な単語数が変わるため、両者を同じ長さに固定する必要はありません。",
+      "wrongChoiceExplanations": {
+        "0": "入力と出力の長さの一致を前提にしないため、この条件は必要ありません。",
+        "1": "出力が短くなる場合だけに限定される構造ではありません。",
+        "2": "出力が長くなる場合だけに限定される構造ではありません。"
+      },
+      "domain": "dlTech",
+      "service": "系列変換と系列長",
+      "difficulty": 3,
+      "tags": [
+        "RNN",
+        "系列変換と系列長"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-dlt2-16",
+      "question": "基本的なseq2seqで長い入力を扱う際の課題に対し、導入の動機となった仕組みはどれか。",
+      "choices": [
+        "ドロップアウト",
+        "ミニバッチ学習",
+        "Attention",
+        "勾配クリッピング"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "入力全体を固定長ベクトルに圧縮すると、長い系列では情報を詰め込みきれず失われやすくなります。この課題はAttentionを導入する動機の一つです。勾配の大きさを制限する対策とは目的が異なります。",
+      "wrongChoiceExplanations": {
+        "0": "訓練時にユニットを無効化し、過学習を抑えるための手法です。",
+        "1": "複数のサンプルをまとめて勾配を計算する学習の進め方です。",
+        "3": "大きくなりすぎた勾配を縮小し、更新の暴走を抑える手法です。"
+      },
+      "domain": "dlTech",
+      "service": "系列圧縮の課題",
+      "difficulty": 2,
+      "tags": [
+        "RNN",
+        "系列圧縮の課題"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-dlt2-17",
+      "question": "基本的なseq2seqのEncoderとDecoderの学習について、適切なものはどれか。",
+      "choices": [
+        "両者は通常、同じデータを使って一体的に学習する",
+        "両者は通常、異なるデータだけで別々に学習する",
+        "前者だけを学習し、後者の重みは固定する",
+        "後者だけを学習し、前者の重みは固定する"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "基本的なseq2seqのEncoderとDecoderは、通常、同じ学習データを使って一体的に学習します。入力の符号化と出力の生成を担う別の部分ですが、別々のデータセットで学ぶとは限りません。",
+      "wrongChoiceExplanations": {
+        "1": "入力側と出力側を別々のデータだけで学習することが、通常の構成ではありません。",
+        "2": "系列変換では出力を生成する側も学習に参加し、一方だけを固定する前提ではありません。",
+        "3": "入力を符号化する側も学習に参加し、一方だけを固定する前提ではありません。"
+      },
+      "domain": "dlTech",
+      "service": "系列変換の学習",
+      "difficulty": 2,
+      "tags": [
+        "RNN",
+        "系列変換の学習"
+      ],
+      "beginnerNote": null
+    }
+  ],
+  "hints": {
+    "qd-dlt2-01": "系列の長さと、時刻ごとに必要なパラメータの関係を考えます。",
+    "qd-dlt2-02": "時刻ごとに現れるパラメータが、同一のものか別々のものかに注目します。",
+    "qd-dlt2-03": "重みの更新幅を大きくしている値そのものに注目します。",
+    "qd-dlt2-04": "更新に使う値の変化と、訓練データへの適合の度合いを区別します。",
+    "qd-dlt2-05": "更新式で設定する値と、更新に先立って調整する値を分けて考えます。",
+    "qd-dlt2-06": "内部で長く保持する情報と、その時刻に外へ出す情報を区別します。",
+    "qd-dlt2-07": "時間方向の記憶と、ネットワークの層をまたぐ接続という軸で比べます。",
+    "qd-dlt2-08": "既にある記憶の扱いと、新しい内容を加える扱いを比べます。",
+    "qd-dlt2-09": "両端の値で情報がどの程度残るかを、連続的な割合として考えます。",
+    "qd-dlt2-10": "状態の持ち方と、情報を調整する部品の数に注目します。",
+    "qd-dlt2-11": "過去の状態を参照する度合いが、混合の前と後のどちらで決まるかに注目します。",
+    "qd-dlt2-12": "候補を作る段階と、候補を過去の状態と混ぜる段階を比べます。",
+    "qd-dlt2-13": "予測したい位置より後の情報が、処理時に手元にあるかを考えます。",
+    "qd-dlt2-14": "入力側が情報をまとめた表現と、学習の設定値を区別します。",
+    "qd-dlt2-15": "翻訳前後で表現に使う単語数が変わる場合を考えます。",
+    "qd-dlt2-16": "情報を一つの固定長表現に集める際の制約に注目します。",
+    "qd-dlt2-17": "入力側と出力側を別々のモデルとして扱うか、一つの構造として扱うか考えます。"
+  }
+}
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -I -c \"import json; from pathlib import Path; x=json.loads(Path('Resources/g_lessons.json').read_text(encoding='utf-8')); print(type(x)); print(json.dumps(x if isinstance(x,dict) and 'l-dlt2' in x else [v for v in (x if isinstance(x,list) else x.values()) if isinstance(v,dict) and v.get('id')=='l-dlt2'],ensure_ascii=False,indent=2))\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 377ms:
+プログラム 'python.exe' の実行に失敗しました: 指定されたログオン セッションは存在しません。そのセッションは既に終了している可能性があります。発生場所 行:2 文字:1
++ python -I -c "import json; from pathlib import Path; x=json.loads(Pat ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~。
+発生場所 行:2 文字:1
++ python -I -c "import json; from pathlib import Path; x=json.loads(Pat ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command python, py -All | Select-Object Name,Source; $OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new(); rg -n '"'\"id\": \"l-dlt2\"|\"lessonId\": \"l-dlt2\"' Resources/g_lessons.json Resources/g_cards.json; git status --short" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 563ms:
+Get-Command : 用語 'py' は、コマンドレット、関数、スクリプト ファイル、または操作可能なプログラムの名前として認識されません。名前が正しく記述されていることを確認し、パスが含まれている場合はそのパスが正しいことを確認し
+てから、再試行してください。
+発生場所 行:2 文字:1
++ Get-Command python, py -All | Select-Object Name,Source; $OutputEncod ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (py:String) [Get-Command], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException,Microsoft.PowerShell.Commands.GetCommandCommand
+ 
+
+?? design/__pycache__/
+?? design/card_judge/
+?? design/card_pack/
+?? design/card_run.log
+?? design/card_run_status.json
+?? design/fe_audit/jobs/
+?? design/fe_audit/src/
+?? design/fe_audit/verify_out_0.jsonl
+?? design/fe_audit/verify_out_1.jsonl
+?? design/hint_leak/flagged.json
+?? design/hint_leak/held.json
+?? design/hint_leak/jobs/jobs.txt
+?? design/hint_leak/jobs/log_aip_00.txt
+?? design/hint_leak/jobs/log_aip_01.txt
+?? design/hint_leak/jobs/log_aip_02.txt
+?? design/hint_leak/jobs/log_aip_03.txt
+?? design/hint_leak/jobs/log_aip_04.txt
+?? design/hint_leak/jobs/log_aip_05.txt
+?? design/hint_leak/jobs/log_aip_06.txt
+?? design/hint_leak/jobs/log_aip_07.txt
+?? design/hint_leak/jobs/log_aip_08.txt
+?? design/hint_leak/jobs/log_aip_09.txt
+?? design/hint_leak/jobs/log_aip_10.txt
+?? design/hint_leak/jobs/log_aws_00.txt
+?? design/hint_leak/jobs/log_aws_01.txt
+?? design/hint_leak/jobs/log_aws_02.txt
+?? design/hint_leak/jobs/log_aws_03.txt
+?? design/hint_leak/jobs/log_aws_04.txt
+?? design/hint_leak/jobs/log_aws_05.txt
+?? design/hint_leak/jobs/log_aws_06.txt
+?? design/hint_leak/jobs/log_aws_07.txt
+?? design/hint_leak/jobs/log_aws_08.txt
+?? design/hint_leak/jobs/log_aws_09.txt
+?? design/hint_leak/jobs/log_aws_10.txt
+?? design/hint_leak/jobs/log_aws_11.txt
+?? design/hint_leak/jobs/log_aws_12.txt
+?? design/hint_leak/jobs/log_aws_13.txt
+?? design/hint_leak/jobs/log_aws_14.txt
+?? design/hint_leak/jobs/log_aws_15.txt
+?? design/hint_leak/jobs/log_aws_16.txt
+?? design/hint_leak/jobs/log_aws_17.txt
+?? design/hint_leak/jobs/log_aws_18.txt
+?? design/hint_leak/jobs/log_aws_19.txt
+?? design/hint_leak/jobs/log_aws_20.txt
+?? design/hint_leak/jobs/log_aws_21.txt
+?? design/hint_leak/jobs/log_aws_22.txt
+?? design/hint_leak/jobs/log_dify_00.txt
+?? design/hint_leak/jobs/log_dify_01.txt
+?? design/hint_leak/jobs/log_fe_00.txt
+?? design/hint_leak/jobs/log_fe_01.txt
+?? design/hint_leak/jobs/log_fe_02.txt
+?? design/hint_leak/jobs/log_fe_03.txt
+?? design/hint_leak/jobs/log_fe_04.txt
+?? design/hint_leak/jobs/log_fe_05.txt
+?? design/hint_leak/jobs/log_fe_06.txt
+?? design/hint_leak/jobs/log_fe_07.txt
+?? design/hint_leak/jobs/log_fe_08.txt
+?? design/hint_leak/jobs/log_fe_09.txt
+?? design/hint_leak/jobs/log_g_00.txt
+?? design/hint_leak/jobs/log_g_01.txt
+?? design/hint_leak/jobs/log_g_02.txt
+?? design/hint_leak/jobs/log_g_03.txt
+?? design/hint_leak/jobs/log_g_04.txt
+?? design/hint_leak/jobs/log_g_05.txt
+?? design/hint_leak/jobs/log_g_06.txt
+?? design/hint_leak/jobs/log_g_07.txt
+?? design/hint_leak/jobs/log_itp_00.txt
+?? design/hint_leak/jobs/log_itp_01.txt
+?? design/hint_leak/jobs/log_itp_02.txt
+?? design/hint_leak/jobs/log_itp_03.txt
+?? design/hint_leak/jobs/log_itp_04.txt
+?? design/hint_leak/jobs/log_itp_05.txt
+?? design/hint_leak/jobs/log_itp_06.txt
+?? design/hint_leak/jobs/log_itp_07.txt
+?? design/hint_leak/jobs/log_itp_08.txt
+?? design/hint_leak/jobs/log_mos_00.txt
+?? design/hint_leak/jobs/log_mos_01.txt
+?? design/hint_leak/jobs/log_mos_02.txt
+?? design/hint_leak/jobs/log_mos_03.txt
+?? design/hint_leak/jobs/log_mos_04.txt
+?? design/hint_leak/jobs/log_mos_05.txt
+?? design/hint_leak/jobs/log_mos_06.txt
+?? design/hint_leak/jobs/log_mos_07.txt
+?? design/hint_leak/jobs/log_mos_08.txt
+?? design/hint_leak/jobs/log_pmos_00.txt
+?? design/hint_leak/jobs/log_pmos_01.txt
+?? design/hint_leak/jobs/log_pmos_02.txt
+?? design/hint_leak/jobs/log_pmos_03.txt
+?? design/hint_leak/jobs/log_pmos_04.txt
+?? design/hint_leak/jobs/log_pmos_05.txt
+?? design/hint_leak/jobs/log_vba_00.txt
+?? design/hint_leak/jobs/log_vba_01.txt
+?? design/hint_leak/jobs/log_vba_02.txt
+?? design/hint_leak/jobs/log_vba_03.txt
+?? design/hint_leak/jobs/log_vba_04.txt
+?? design/hint_leak/jobs/log_vba_05.txt
+?? design/hint_leak/jobs/log_wia_00.txt
+?? design/hint_leak/jobs/log_wia_01.txt
+?? design/hint_leak/jobs/log_wia_02.txt
+?? design/hint_leak/jobs/log_wia_03.txt
+?? design/hint_leak/jobs/log_wia_04.txt
+?? design/hint_leak/jobs/log_wia_05.txt
+?? design/hint_leak/jobs/log_wia_06.txt
+?? design/hint_leak/jobs/log_wia_07.txt
+?? design/hint_leak/jobs/log_wia_08.txt
+?? design/hint_leak/jobs/log_wia_09.txt
+?? design/hint_leak/jobs/log_wia_10.txt
+?? design/hint_leak/jobs/log_wia_11.txt
+?? design/hint_leak/jobs/out_aip_00.md
+?? design/hint_leak/jobs/out_aip_01.md
+?? design/hint_leak/jobs/out_aip_02.md
+?? design/hint_leak/jobs/out_aip_03.md
+?? design/hint_leak/jobs/out_aip_04.md
+?? design/hint_leak/jobs/out_aip_05.md
+?? design/hint_leak/jobs/out_aip_06.md
+?? design/hint_leak/jobs/out_aip_07.md
+?? design/hint_leak/jobs/out_aip_08.md
+?? design/hint_leak/jobs/out_aip_09.md
+?? design/hint_leak/jobs/out_aip_10.md
+?? design/hint_leak/jobs/out_aws_00.md
+?? design/hint_leak/jobs/out_aws_01.md
+?? design/hint_leak/jobs/out_aws_02.md
+?? design/hint_leak/jobs/out_aws_03.md
+?? design/hint_leak/jobs/out_aws_04.md
+?? design/hint_leak/jobs/out_aws_05.md
+?? design/hint_leak/jobs/out_aws_06.md
+?? design/hint_leak/jobs/out_aws_07.md
+?? design/hint_leak/jobs/out_aws_08.md
+?? design/hint_leak/jobs/out_aws_09.md
+?? design/hint_leak/jobs/out_aws_10.md
+?? design/hint_leak/jobs/out_aws_11.md
+?? design/hint_leak/jobs/out_aws_12.md
+?? design/hint_leak/jobs/out_aws_13.md
+?? design/hint_leak/jobs/out_aws_14.md
+?? design/hint_leak/jobs/out_aws_15.md
+?? design/hint_leak/jobs/out_aws_16.md
+?? design/hint_leak/jobs/out_aws_17.md
+?? design/hint_leak/jobs/out_aws_18.md
+?? design/hint_leak/jobs/out_aws_19.md
+?? design/hint_leak/jobs/out_aws_20.md
+?? design/hint_leak/jobs/out_aws_21.md
+?? design/hint_leak/jobs/out_aws_22.md
+?? design/hint_leak/jobs/out_dify_00.md
+?? design/hint_leak/jobs/out_dify_01.md
+?? design/hint_leak/jobs/out_fe_00.md
+?? design/hint_leak/jobs/out_fe_01.md
+?? design/hint_leak/jobs/out_fe_02.md
+?? design/hint_leak/jobs/out_fe_03.md
+?? design/hint_leak/jobs/out_fe_04.md
+?? design/hint_leak/jobs/out_fe_05.md
+?? design/hint_leak/jobs/out_fe_06.md
+?? design/hint_leak/jobs/out_fe_07.md
+?? design/hint_leak/jobs/out_fe_08.md
+?? design/hint_leak/jobs/out_fe_09.md
+?? design/hint_leak/jobs/out_g_00.md
+?? design/hint_leak/jobs/out_g_01.md
+?? design/hint_leak/jobs/out_g_02.md
+?? design/hint_leak/jobs/out_g_03.md
+?? design/hint_leak/jobs/out_g_04.md
+?? design/hint_leak/jobs/out_g_05.md
+?? design/hint_leak/jobs/out_g_06.md
+?? design/hint_leak/jobs/out_g_07.md
+?? design/hint_leak/jobs/out_itp_00.md
+?? design/hint_leak/jobs/out_itp_01.md
+?? design/hint_leak/jobs/out_itp_02.md
+?? design/hint_leak/jobs/out_itp_03.md
+?? design/hint_leak/jobs/out_itp_04.md
+?? design/hint_leak/jobs/out_itp_05.md
+?? design/hint_leak/jobs/out_itp_06.md
+?? design/hint_leak/jobs/out_itp_07.md
+?? design/hint_leak/jobs/out_itp_08.md
+?? design/hint_leak/jobs/out_mos_00.md
+?? design/hint_leak/jobs/out_mos_01.md
+?? design/hint_leak/jobs/out_mos_02.md
+?? design/hint_leak/jobs/out_mos_03.md
+?? design/hint_leak/jobs/out_mos_04.md
+?? design/hint_leak/jobs/out_mos_05.md
+?? design/hint_leak/jobs/out_mos_06.md
+?? design/hint_leak/jobs/out_mos_07.md
+?? design/hint_leak/jobs/out_mos_08.md
+?? design/hint_leak/jobs/out_pmos_00.md
+?? design/hint_leak/jobs/out_pmos_01.md
+?? design/hint_leak/jobs/out_pmos_02.md
+?? design/hint_leak/jobs/out_pmos_03.md
+?? design/hint_leak/jobs/out_pmos_04.md
+?? design/hint_leak/jobs/out_pmos_05.md
+?? design/hint_leak/jobs/out_vba_00.md
+?? design/hint_leak/jobs/out_vba_01.md
+?? design/hint_leak/jobs/out_vba_02.md
+?? design/hint_leak/jobs/out_vba_03.md
+?? design/hint_leak/jobs/out_vba_04.md
+?? design/hint_leak/jobs/out_vba_05.md
+?? design/hint_leak/jobs/out_wia_00.md
+?? design/hint_leak/jobs/out_wia_01.md
+?? design/hint_leak/jobs/out_wia_02.md
+?? design/hint_leak/jobs/out_wia_03.md
+?? design/hint_leak/jobs/out_wia_04.md
+?? design/hint_leak/jobs/out_wia_05.md
+?? design/hint_leak/jobs/out_wia_06.md
+?? design/hint_leak/jobs/out_wia_07.md
+?? design/hint_leak/jobs/out_wia_08.md
+?? design/hint_leak/jobs/out_wia_09.md
+?? design/hint_leak/jobs/out_wia_10.md
+?? design/hint_leak/jobs/out_wia_11.md
+?? design/hint_leak/jobs/req_aip_00.md
+?? design/hint_leak/jobs/req_aip_01.md
+?? design/hint_leak/jobs/req_aip_02.md
+?? design/hint_leak/jobs/req_aip_03.md
+?? design/hint_leak/jobs/req_aip_04.md
+?? design/hint_leak/jobs/req_aip_05.md
+?? design/hint_leak/jobs/req_aip_06.md
+?? design/hint_leak/jobs/req_aip_07.md
+?? design/hint_leak/jobs/req_aip_08.md
+?? design/hint_leak/jobs/req_aip_09.md
+?? design/hint_leak/jobs/req_aip_10.md
+?? design/hint_leak/jobs/req_aws_00.md
+?? design/hint_leak/jobs/req_aws_01.md
+?? design/hint_leak/jobs/req_aws_02.md
+?? design/hint_leak/jobs/req_aws_03.md
+?? design/hint_leak/jobs/req_aws_04.md
+?? design/hint_leak/jobs/req_aws_05.md
+?? design/hint_leak/jobs/req_aws_06.md
+?? design/hint_leak/jobs/req_aws_07.md
+?? design/hint_leak/jobs/req_aws_08.md
+?? design/hint_leak/jobs/req_aws_09.md
+?? design/hint_leak/jobs/req_aws_10.md
+?? design/hint_leak/jobs/req_aws_11.md
+?? design/hint_leak/jobs/req_aws_12.md
+?? design/hint_leak/jobs/req_aws_13.md
+?? design/hint_leak/jobs/req_aws_14.md
+?? design/hint_leak/jobs/req_aws_15.md
+?? design/hint_leak/jobs/req_aws_16.md
+?? design/hint_leak/jobs/req_aws_17.md
+?? design/hint_leak/jobs/req_aws_18.md
+?? design/hint_leak/jobs/req_aws_19.md
+?? design/hint_leak/jobs/req_aws_20.md
+?? design/hint_leak/jobs/req_aws_21.md
+?? design/hint_leak/jobs/req_aws_22.md
+?? design/hint_leak/jobs/req_dify_00.md
+?? design/hint_leak/jobs/req_dify_01.md
+?? design/hint_leak/jobs/req_fe_00.md
+?? design/hint_leak/jobs/req_fe_01.md
+?? design/hint_leak/jobs/req_fe_02.md
+?? design/hint_leak/jobs/req_fe_03.md
+?? design/hint_leak/jobs/req_fe_04.md
+?? design/hint_leak/jobs/req_fe_05.md
+?? design/hint_leak/jobs/req_fe_06.md
+?? design/hint_leak/jobs/req_fe_07.md
+?? design/hint_leak/jobs/req_fe_08.md
+?? design/hint_leak/jobs/req_fe_09.md
+?? design/hint_leak/jobs/req_g_00.md
+?? design/hint_leak/jobs/req_g_01.md
+?? design/hint_leak/jobs/req_g_02.md
+?? design/hint_leak/jobs/req_g_03.md
+?? design/hint_leak/jobs/req_g_04.md
+?? design/hint_leak/jobs/req_g_05.md
+?? design/hint_leak/jobs/req_g_06.md
+?? design/hint_leak/jobs/req_g_07.md
+?? design/hint_leak/jobs/req_itp_00.md
+?? design/hint_leak/jobs/req_itp_01.md
+?? design/hint_leak/jobs/req_itp_02.md
+?? design/hint_leak/jobs/req_itp_03.md
+?? design/hint_leak/jobs/req_itp_04.md
+?? design/hint_leak/jobs/req_itp_05.md
+?? design/hint_leak/jobs/req_itp_06.md
+?? design/hint_leak/jobs/req_itp_07.md
+?? design/hint_leak/jobs/req_itp_08.md
+?? design/hint_leak/jobs/req_mos_00.md
+?? design/hint_leak/jobs/req_mos_01.md
+?? design/hint_leak/jobs/req_mos_02.md
+?? design/hint_leak/jobs/req_mos_03.md
+?? design/hint_leak/jobs/req_mos_04.md
+?? design/hint_leak/jobs/req_mos_05.md
+?? design/hint_leak/jobs/req_mos_06.md
+?? design/hint_leak/jobs/req_mos_07.md
+?? design/hint_leak/jobs/req_mos_08.md
+?? design/hint_leak/jobs/req_pmos_00.md
+?? design/hint_leak/jobs/req_pmos_01.md
+?? design/hint_leak/jobs/req_pmos_02.md
+?? design/hint_leak/jobs/req_pmos_03.md
+?? design/hint_leak/jobs/req_pmos_04.md
+?? design/hint_leak/jobs/req_pmos_05.md
+?? design/hint_leak/jobs/req_vba_00.md
+?? design/hint_leak/jobs/req_vba_01.md
+?? design/hint_leak/jobs/req_vba_02.md
+?? design/hint_leak/jobs/req_vba_03.md
+?? design/hint_leak/jobs/req_vba_04.md
+?? design/hint_leak/jobs/req_vba_05.md
+?? design/hint_leak/jobs/req_wia_00.md
+?? design/hint_leak/jobs/req_wia_01.md
+?? design/hint_leak/jobs/req_wia_02.md
+?? design/hint_leak/jobs/req_wia_03.md
+?? design/hint_leak/jobs/req_wia_04.md
+?? design/hint_leak/jobs/req_wia_05.md
+?? design/hint_leak/jobs/req_wia_06.md
+?? design/hint_leak/jobs/req_wia_07.md
+?? design/hint_leak/jobs/req_wia_08.md
+?? design/hint_leak/jobs/req_wia_09.md
+?? design/hint_leak/jobs/req_wia_10.md
+?? design/hint_leak/jobs/req_wia_11.md
+?? design/hint_leak/jobs/run.sh
+?? design/hint_leak/jobs2/
+?? design/hint_leak/shift_suspects.json
+?? design/hint_pack/aip/
+?? design/hint_pack/aws/
+?? design/hint_pack/dify/
+?? design/hint_pack/fe/
+?? design/hint_pack/g/
+?? design/hint_pack/itp/
+?? design/hint_pack/mos/
+?? design/hint_pack/pmos/
+?? design/hint_pack/vba/
+?? design/hint_pack/wia/
+?? design/judge/_old_itp/
+?? design/judge/_old_wia/
+?? design/judge/aip/
+?? design/judge/aws/
+?? design/judge/fe/
+?? design/judge/g/
+?? design/judge/itp/
+?? design/judge/mos/
+?? design/judge/wia/
+?? design/leak_audit/applied.json
+?? design/leak_audit/flagged.json
+?? design/leak_audit/held.json
+?? design/leak_audit/jobs/
+?? design/leak_audit/jobs2/
+?? design/lesson_pack/aip/
+?? design/lesson_pack/aws/
+?? design/lesson_pack/dify/
+?? design/lesson_pack/fe/
+?? design/lesson_pack/g/
+?? design/lesson_pack/itp/
+?? design/lesson_pack/mos/
+?? design/lesson_pack/pmos/
+?? design/lesson_pack/vba/
+?? design/lesson_pack/wia/
+?? design/new_exams/g2024/
+?? design/new_exams/python/judge/
+?? design/new_exams/python/out/
+?? design/new_exams/saa/_build_sc6/
+?? design/new_exams/saa/_build_sc7/
+?? design/new_exams/saa/judge/l-pf3_fix3.md
+?? design/new_exams/saa/judge/l-rs1_fix3.md
+?? design/new_exams/saa/judge/l-rs2_fix3.md
+?? design/new_exams/saa/judge/l-rs3_fix3.md
+?? design/new_exams/saa/judge/l-rs4_fix3.md
+?? design/new_exams/saa/judge/l-rs5_fix3.md
+?? design/new_exams/saa/judge/l-rs7_fix3.md
+?? design/new_exams/saa/judge/l-sc1_fix3.md
+?? design/new_exams/saa/judge/l-sc2_fix3.md
+?? design/new_exams/saa/judge/l-sc3_fix3.md
+?? design/new_exams/saa/judge/l-sc5_fix3.md
+?? design/new_exams/saa/out/_notes_l-sc6.md
+?? design/new_exams/saa/out/_notes_l-sc7.md
+?? design/order_judge/__pycache__/
+?? design/order_judge/add_pass1/
+?? design/order_judge/after_pass1/
+?? design/order_judge/after_pass2/
+?? design/order_judge/after_pass3/
+?? design/order_judge/missing.json
+?? design/order_judge/moved.log
+?? design/order_judge/out/
+?? design/order_judge/out_add/
+?? design/order_judge/out_after/
+?? design/order_judge/pass1/
+?? design/order_judge/run.log
+?? design/order_judge/run2.log
+?? design/order_judge/run3.log
+?? design/order_judge/run_add.log
+?? design/order_judge/run_add2.log
+?? design/order_judge/run_after.log
+?? design/order_judge/run_after2.log
+?? design/order_judge/run_after3.log
+?? design/order_judge/run_after4.log
+?? design/order_judge/run_after5.log
+?? design/pmos_new/judge/log_l-cs1.txt
+?? design/pmos_new/judge/log_l-pr1.txt
+?? design/pmos_new/judge/log_l-ps1.txt
+?? design/pmos_new/judge/log_l-ps2.txt
+?? design/pmos_new/judge/log_l-ps3.txt
+?? design/pmos_new/judge/log_l-ps4.txt
+?? design/remake_batch.log
+?? fix_ex6_tmp.py
+?? make_dlt2_tmp.py
+?? store/appeal_4.3a.txt
+?? store/reply_4.0_design.txt
+Name       Source                                                      
+----       ------                                                      
+python.exe C:\Users\user\AppData\Local\Microsoft\WindowsApps\python.exe
+
+
+
+codex
+採点の指摘を確認しました。選択肢の見た目による正解の推測と、答えを絞りすぎるヒントを中心に修正します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new(); Get-Command node, uv, python3 -ErrorAction SilentlyContinue | Select-Object Name,Source; Get-ChildItem '"'C:/Users/user/AppData/Local/Programs/Python' -Recurse -Filter python.exe -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName; Get-Content -Encoding UTF8 -Raw 'make_dlt2_tmp.py'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 899ms:
+
+Name        Source                                                       
+----        ------                                                       
+node.exe    C:\Program Files\nodejs\node.exe                             
+uv.exe      C:\Users\user\.local\bin\uv.exe                              
+python3.exe C:\Users\user\AppData\Local\Microsoft\WindowsApps\python3.exe
+import json
+from pathlib import Path
+
+# Each entry contains the question, correct choice, three distractors, explanation,
+# three distractor explanations, topic and hint. The correct choice is rotated below.
+rows = [
+('系列の長さが異なる入力をRNNで扱うとき、同じ処理の仕組みを使えることに関係する性質はどれか。', '時刻をまたぐ重みの共有', '層の入力分布の正規化', '学習時のユニットの無効化', '領域ごとの代表値への圧縮', 'RNNでは時刻が変わっても同じ重みを使うため、系列の長さに応じて同じ処理を繰り返せます。入力分布を整える処理や領域の圧縮は、長さの異なる系列に共通の重みを適用する仕組みとは別です。', ['入力分布の調整は学習の安定化を目的とする別の処理です。','ユニットの無効化は過学習を抑えるために学習時に行います。','領域の代表値を求める処理は空間的な情報を縮約します。'], '系列処理の基本', '系列の各位置で新しいパラメータを用意する必要があるかに注目します。'),
+('RNNの学習で、各時刻に現れる同一の重みに対する勾配は更新前にどう扱われるか。', '各時刻の寄与を累積する', '各時刻の最大値だけを使う', '最終時刻の寄与だけを使う', '各時刻の寄与を独立に捨てる', '時間方向に展開したRNNでは、時刻ごとの処理が同じ重みを共有します。そのためBPTTで得られた各時刻の勾配の寄与を累積して更新に使います。最後の時刻だけを別の重みとして更新するわけではありません。', ['最大値だけを選ぶ処理では、他の時刻からの寄与が反映されません。','最後の時刻の寄与だけでは、共有された重みへの影響を取りこぼします。','各時刻の寄与を捨てると、共有された重みの更新に活用できません。'], '時間方向の学習', '同じパラメータが複数の時刻で使われることに着目します。'),
+('長い系列で遠い過去の影響を学びにくい場合、勾配に起きている可能性が高い現象はどれか。', '逆伝播の途中で極めて小さくなる', '逆伝播の途中で極めて大きくなる', '訓練データに適合しすぎてしまう', '層の入力分布が学習中に変化する', '遠い過去の情報が学習に反映されにくいときは、勾配消失が疑われます。時間方向の逆伝播で勾配が小さくなり、更新が進みにくくなるためです。勾配爆発は反対に更新幅が大きくなり、学習が不安定になります。', ['大きくなりすぎる現象は更新の暴走や発散につながります。','訓練データへの過剰な適合は汎化に関わる別の問題です。','入力分布の変化は各層への入力を整える手法で扱う課題です。'], '勾配と学習課題', '更新の手掛かりが小さくなりすぎる場合と大きくなりすぎる場合を比べます。'),
+('勾配のノルムが設定した閾値を超えた場合の勾配クリッピングの処理として適切なものはどれか。', '勾配を閾値内に収まるよう縮小する', '勾配を閾値より大きくなるよう拡大する', '勾配が小さいときに勾配をゼロにする', '各層の入力の平均と分散を整える', '勾配クリッピングは、ノルムが閾値を超えた勾配を縮小し、更新量の暴走を抑えます。主に勾配爆発に対する処置です。小さな勾配をゼロにする方法ではなく、勾配消失への十分な対策にもなりません。', ['大きすぎる値をさらに拡大すると、更新が不安定になるおそれがあります。','小さな値をゼロにすると、かえって重みが更新されにくくなります。','入力の平均や分散を整える処理はバッチ正規化に関係します。'], '勾配の安定化', '上限を超えた場合と、すでに小さすぎる場合を区別します。'),
+('学習中に各層への入力分布が変化することへの対処として、本文に挙げられている手法はどれか。', 'バッチ正規化', '勾配クリッピング', 'ドロップアウト', 'ミニバッチ学習', 'バッチ正規化は各層への入力分布を整え、学習を安定させる手法です。学習中に入力分布が変わる内部共変量シフトへの対処に使われます。勾配そのものの大きさに上限を設ける処理とは目的が異なります。', ['勾配の大きさに上限を設け、更新量の暴走を抑える手法です。','学習時にユニットを無効化して過学習を抑える手法です。','複数サンプルの勾配を平均して更新に使う学習方法です。'], '学習安定化手法', '入力分布、勾配の大きさ、過学習のどれを扱うかを比べます。'),
+('LSTMで長期情報を伝える状態が、通常のRNNより勾配消失を起こしにくい理由として適切なものはどれか。', '情報を加算的に更新する経路を持つ', '画像を局所領域に分割する経路を持つ', '入力の代表値を抽出する経路を持つ', '学習時のユニットを無効化する経路を持つ', 'LSTMのセル状態は加算的に更新され、誤差が減衰しにくい経路を持ちます。通常のRNNで繰り返される乗算的な変換と対比すると、長い系列で過去の情報を学びやすくする理由が分かります。', ['局所領域の特徴抽出は畳み込み層に関係する処理です。','代表値による圧縮はプーリング層が担う処理です。','ユニットの無効化は過学習対策であり記憶経路ではありません。'], '長期記憶の仕組み', '情報の更新が乗算中心か加算を含むかに着目します。'),
+('LSTMのセル状態を流れる誤差がほぼ減衰せず伝わる経路の名称はどれか。', '定誤差カルーセル', 'スキップ結合', '回帰結合', '畳み込み層', '定誤差カルーセルはCECとも呼ばれ、LSTMのセル状態を誤差がほぼ減衰せず伝わる経路です。長期の依存関係を学ぶ助けになります。ResNetのスキップ結合は層をまたいで入力を加算する別の仕組みです。', ['層をまたいで入力を出力へ加算する、ResNetの仕組みです。','前の時刻の状態を次の時刻へ戻す、RNNの基本的な結合です。','画像などの局所的な空間特徴を取り出すために使う層です。'], '長期記憶の経路', '時間方向の記憶経路と、層をまたぐ接続との違いを考えます。'),
+('LSTMの入力ゲートが調整する対象として適切なものはどれか。', '新しい情報をセル状態に取り込む量', '過去の情報をセル状態に残しておく量', 'セル状態から隠れ状態へ出力する量', '過去と候補の隠れ状態を混合する割合', '入力ゲートは新たな情報をセル状態にどの程度取り込むかを調整します。過去の情報を残す度合いを決める忘却ゲートや、セル状態から外へ出す量を決める出力ゲートと役割が異なります。', ['過去の記憶をどれだけ残すかは、別のゲートが担当します。','隠れ状態として外に出す情報量は、別のゲートが制御します。','過去の状態と候補の混合比は、GRUで用いるゲートが決めます。'], '記憶への情報入力', '新規情報の取り込みと既存情報の維持を区別して考えます。'),
+('LSTMのゲートの値が1に近い場合と0に近い場合の比較として適切なものはどれか。', '1に近いほど多く通し、0に近いほど遮る', '1に近いほど強く遮り、0に近いほど通す', 'どちらの値でも情報の符号だけを反転する', 'どちらの値でも入力分布の平均だけを変える', 'LSTMのゲートは0から1の間の値で通過量を連続的に調整し、1に近いほど多く通します。0に近いほど遮断に近づきます。値は符号反転だけを表すものでも、入力分布の平均を調整するものでもありません。', ['値の大小と通過量の関係が逆になっており、ゲートの働きと合いません。','符号の反転だけでは、通す情報の割合を調整する働きを表せません。','入力分布を整える処理は、情報の通過量を決める働きとは異なります。'], 'ゲートの通過量', '二値の切り替えではなく、値の大小と通過量の関係を考えます。'),
+('GRUのリセットゲートの働きとして適切なものはどれか。', '新しい候補を計算する際の過去の状態の扱いを調整する', '新しい候補と過去の状態を最終的に混ぜる割合を調整する', 'セル状態から隠れ状態として外に出す情報量を調整する', 'セル状態に残す過去の情報をどれだけ消すかを調整する', 'GRUのリセットゲートは、新しい候補の隠れ状態を計算する際に過去の隠れ状態をどの程度無視するかを制御します。候補と過去の状態を混合する割合を決める更新ゲートとは、作用する段階が異なります。', ['候補と過去の状態を混ぜる比率を決めるのは、別のゲートの役割です。','セル状態から隠れ状態への出力量を制御するのはLSTMのゲートです。','セル状態に残す過去の情報の量を調整するのはLSTMのゲートです。'], 'GRUの状態制御', '候補を作る段階と、できた候補を過去の状態と混ぜる段階を比べます。'),
+('LSTMと比べたGRUの状態の扱いとして適切なものはどれか。', '二種類の状態を一つに統合している', '二種類の状態を時刻ごとに独立させる', '隠れ状態を分けて二方向へ伝えている', '入力系列を固定長ベクトルに圧縮する', 'GRUはLSTMのセル状態と隠れ状態を一つに統合し、二つのゲートで制御する簡略化モデルです。パラメータや計算量は少なくなる傾向があります。二方向から系列を処理すること自体がGRUの定義ではありません。', ['時刻ごとに状態を独立させると、回帰結合による情報の引き継ぎと合いません。','二方向の処理を組み合わせることは、双方向RNNの構造を表します。','固定長ベクトルへの圧縮は、基本的な系列変換モデルの符号化側の働きです。'], 'GRUとLSTM', '記憶を担う状態の数とゲートの構成に着目して比較します。'),
+('文章全体が手元にあり、各単語の予測で後続の文脈も使いたい。適した構造はどれか。', '順方向と逆方向のRNNを組み合わせる', '過去から未来へのRNNだけを用いる', '各層への入力分布の正規化だけを行う', '学習時にユニットの無効化だけを行う', '文章全体が利用できるなら、双方向RNNで各単語の前後の文脈を利用できます。順方向のRNNだけでは、その時点より後ろから逆向きに得る情報を利用できません。入力分布の調整は情報の伝播方向を変える構造ではありません。', ['過去から未来への一方向だけでは、後続から遡る情報は得られません。','入力分布の調整は、後続の単語から情報を伝える構造ではありません。','ユニットの無効化は過学習対策で、文脈の参照方向を変えません。'], '双方向の系列処理', '判断時に、対象の単語より後ろの情報を利用できるかに注目します。'),
+('基本的なseq2seqで、EncoderがDecoderへ渡す情報について適切なものはどれか。', '入力系列を要約した固定長の表現', '各層の勾配の大きさを制限する閾値', '複数サンプルの入力分布の平均値', '学習時に無効化したユニットの一覧', '基本的なseq2seqではEncoderが入力系列を固定長のコンテキストベクトルに圧縮し、Decoderがそれを初期状態として出力系列を生成します。勾配の閾値やバッチの統計量は系列の意味を渡す表現とは異なります。', ['勾配の上限は、重みの更新が大きくなりすぎることを抑える設定です。','複数サンプルの平均は、分布を整える処理で使われる統計量です。','無効化されたユニットの一覧は、入力系列の内容を要約した情報ではありません。'], '系列変換の構造', '入力を読む側と出力を作る側が何を受け渡すかを考えます。'),
+('Attentionを持たない基本的なseq2seqで、入力が長くなるほど生じやすい問題はどれか。', '固定長の表現に情報を収めきれない', '入出力の系列長を同じにできなくなる', '時刻間で重みを共有できなくなる', '逆伝播を使って重みを更新できなくなる', '基本的なseq2seqは入力全体を固定長ベクトルに圧縮して渡すため、長い入力では情報が失われやすくなります。この制約がAttention導入の動機の一つです。入出力の長さが異なってもよい点は系列変換の特徴です。', ['入力系列と出力系列の長さが異なること自体は、系列変換で許容されます。','時刻間で同じ重みを使う性質は、入力を長くしても失われません。','系列の長さが増えても、逆伝播による学習自体が禁止されるわけではありません。'], '系列変換の限界', '入力が増えても、受け渡しに使う表現の大きさが変わらない点を考えます。'),
+('基本的なseq2seqの入力と出力の長さに関する説明として適切なものはどれか。', '入力系列と出力系列は異なる長さでもよい', '入力系列と出力系列は同じ長さに限られる', '入力系列は常に出力系列より短くなければならない', '出力系列は常に入力系列より短くなければならない', 'seq2seqは入力と出力の系列長が異なっても扱えるため、機械翻訳のような系列変換に利用できます。固定長なのは基本構造で受け渡すコンテキストベクトルであり、入力と出力の系列長をそろえる必要はありません。', ['入力と出力の各要素を一対一で対応させることは必須条件ではありません。','出力側の長さとの大小関係は、入力側の系列に一律には定められません。','入力側より短い出力だけに限定する構造ではなく、長さはタスクに応じます。'], '系列長と系列変換', '固定長なのは中間表現か、それとも入出力の系列かを区別します。'),
+('基本的なseq2seqのEncoderとDecoderの学習方法として適切なものはどれか。', '同じ学習データを使い一体的に学習する', 'それぞれ異なるデータを使い独立に学習する', 'Encoderだけを学習しDecoderは更新しない', 'Decoderだけを学習しEncoderは更新しない', '基本的なseq2seqでは、EncoderとDecoderを通常、同じ学習データを使って一体的に学習します。入力を要約する側と出力を生成する側が連携する構造であり、片側だけを更新するという説明は適切ではありません。', ['二つを別々のデータで独立に学習することが、通常の構成ではありません。','出力を生成する側も、入力と出力の対応を学習する必要があります。','入力を要約する側も、系列変換に適した表現を学習する必要があります。'], '系列変換の学習', '入力側と出力側を別モデルとして扱うか、一つのモデルとして扱うかに注目します。'),
+('RNNを用いた系列処理と、ミニバッチ学習の説明の組合せとして適切なものはどれか。', '系列内は順に処理し、複数サンプルの勾配を平均する', '系列内は順に処理し、各サンプルの順序を無作為にする', '系列内は順序を無視し、複数サンプルの勾配を平均する', '系列内は順序を無視し、各時刻の重みを個別にする', 'RNNは系列内の並びを保って状態を更新し、ミニバッチ学習では複数サンプルの勾配を平均します。時刻方向の処理順と、複数サンプルをまとめる単位は別の話なので、ミニバッチ化しても系列内の順序は失いません。', ['系列内の並びを無作為にすると、過去からの状態の引き継ぎが変わります。','複数サンプルをまとめることと、系列内の順序を無視することは別です。','時刻ごとに独立した重みを用意する説明は、RNNの共有と合いません。'], '系列と学習単位', '一つの系列の時間順序と、複数のサンプルをまとめる単位を分けて考えます。'),
+]
+
+questions=[]
+hints={}
+for i, (question, correct, *rest) in enumerate(rows, 1):
+    wrong_choices = rest[:3]
+    explanation, wrong_explanations, service, hint = rest[3:]
+    position=(i-1)%4
+    choices=wrong_choices.copy(); choices.insert(position, correct)
+    wi=iter(wrong_explanations)
+    wrong={str(j):next(wi) for j in range(4) if j != position}
+    qid=f'qd-dlt2-{i:02d}'
+    questions.append(dict(id=qid, question=question, choices=choices, correctAnswers=[position], explanation=explanation, wrongChoiceExplanations=wrong, domain='dlTech', service=service, difficulty=2 if i in (1,3,4,8,9,11,12,15) else 3, tags=['RNN・系列処理',service], beginnerNote=None))
+    hints[qid]=hint
+Path('design/new_exams/g2024/drill_out/l-dlt2.json').write_text(json.dumps(dict(lessonId='l-dlt2',questions=questions,hints=hints),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "uv python find; node -e \"const fs=require('fs'); for(const f of ['g_lessons','g_cards']) {let x=JSON.parse(fs.readFileSync('Resources/'+f+'.json','utf8')); console.log(f,JSON.stringify(x).indexOf('l-dlt2')); let a=Array.isArray(x)?x:Object.values(x).flat(); console.log(JSON.stringify(a.filter(v=>v && (v.id==='l-dlt2'||v.lessonId==='l-dlt2')),null,2));}\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 314ms:
+error: Failed to initialize cache at `C:\Users\user\AppData\Local\uv\cache`
+  Caused by: failed to open file `C:\Users\user\AppData\Local\uv\cache\sdists-v9\.git`: アクセスが拒否されました。 (os error 5)
+g_lessons 73343
+[
+  {
+    "id": "l-dlt2",
+    "title": "RNN・LSTMと系列処理",
+    "domain": "dlTech",
+    "estimatedMinutes": 12,
+    "summary": "RNNの仕組みと勾配消失・爆発、LSTM・GRUのゲート、双方向RNN、seq2seqを、似た用語との違いまで整理して説明します。",
+    "sections": [
+      {
+        "heading": "RNNの仕組みと向いているデータ",
+        "body": "RNN（回帰結合層、リカレント層）は、データの並び順に意味がある時系列・系列データ（株価の推移、文章、1週間分の来店客数の推移など）を扱うためのニューラルネットワークです。\n特徴は回帰結合です。前の時刻の出力（隠れ状態）を次の時刻の入力の一部として戻すことで、過去の情報を引き継ぎながら処理します。例えば1週間分の来店客数から翌日の来店客数を予測するように、過去の並び順を踏まえた予測ができます。\n・隠れ状態：これまでに読んだ入力を要約した情報。次の時刻へ受け渡され、過去の文脈を反映する\n・重みの共有：RNNはすべての時刻で同じ重みパラメータを使い回す。時刻ごと・層ごと・出力層だけ、といった別々の重みを用意するのではない。重みを共有するので、系列の長さによらず同じ仕組みで処理できる\n・処理の流れ：RNN・LSTM・GRUは共通して、系列を先頭から順に1時刻ずつ読み込み、状態を更新しながら進む。順序を無視して一括並列処理したり、ランダムにシャッフルしたりはしない\n紛らわしい別の層との違いを押さえます。\n・畳み込み層（CNN）：画像のような空間的な位置関係を持つデータから局所的な特徴を取り出す。過去の時刻の情報を保持する仕組みはない\n・プーリング層：領域の代表値（最大値など）に圧縮する。時間方向のフィードバックは持たない\n・ドロップアウト：学習時にユニットをランダムに無効化して過学習を抑える。層の構造ではなく手法\n・オートエンコーダ：入力を圧縮・復元して特徴を学ぶ構造。順序を記憶する仕組みではない\n・クラスタリング：正解なしでデータを群に分ける手法。翌日の値を予測する用途には向かない\n順序に意味がなく各サンプルが独立しているデータや、ラベルの有無といった区分は、RNNを選ぶ判断材料とは別の話です。「並び順に意味があるか」がRNNを使う目安です。"
+      },
+      {
+        "heading": "BPTTと勾配消失・勾配爆発",
+        "body": "RNNの学習はBPTT（Backpropagation Through Time）で行います。RNNを時刻ごとのネットワークが連なった形に時間方向へ展開し、層の深いネットワークとみなして、誤差を時間をさかのぼって逆伝播させます。各時刻で共有されている重みの勾配は累積して更新に使います。名前に「Through Time」が入っていることがヒントです。\n・BPTT：時間方向に展開して誤差を逆伝播させるRNN特有の学習法\n・SGD：勾配を使って重みを更新する最適化手法。時間方向の展開を指す言葉ではない\n・k-means法：教師なしのクラスタリング手法\n・ID3：決定木を作るアルゴリズム\n・ミニバッチ学習：複数サンプルの勾配を平均する別の概念で、時間方向の展開とは無関係\nBPTTでは、同じ重み行列が時刻の数だけ繰り返し掛け合わされます。そのため系列が長いほど、勾配が指数的に増減しやすくなります。\n・勾配消失：勾配が指数的に小さくなり、更新幅がほぼゼロになって学習がほとんど進まなくなる。遠い過去の情報が学習に反映されにくい\n・勾配爆発：勾配が指数的に大きくなり、更新幅が大きくなりすぎて学習が不安定になったり発散したりする\n重み行列の固有値（特異値）が1より大きければ爆発、1より小さければ消失の方向に進みます。原因は同じ重みの繰り返し乗算であり、プーリング層やミニバッチの大きさ、活性化関数にReLUを使うかどうかが直接の原因ではありません。活性化関数はsigmoidやtanhでも起こり、むしろsigmoidなどで顕著です。\n対策も区別します。\n・勾配クリッピング：勾配のノルム（大きさ）が閾値を超えたら、閾値内に収まるよう縮小する。更新量の暴走を防ぐので、主に勾配爆発への対策。勾配が小さくなりすぎたときにゼロを代入する手法ではなく、勾配消失には十分効かない\n・バッチ正規化：各層への入力分布を整えて学習を安定させる別の手法。内部共変量シフト（学習中に各層の入力分布が変動する現象）への対処に使われる\n・正則化やドロップアウト：訓練データへの過剰適合である過学習への対処\n・学習率の調整：学習率は重みの更新幅を決める設定値（ハイパーパラメータ）で、勾配の大きさを直接抑えるものではない。増加させ続けると更新が不安定になりやすい"
+      },
+      {
+        "heading": "LSTMの構造とゲートの役割",
+        "body": "LSTM（Long Short-Term Memory）は、通常のRNNが抱える「長い系列で勾配が消失し、遠い過去の長期的な依存関係を学習しにくい」という課題を解決するために作られました。画像の空間的特徴の抽出（CNNの領域）、データ量の多さ、活性化関数の選択肢の少なさを解決するものではありません。\n通常のRNNは隠れ状態だけを持ちます。LSTMは隠れ状態に加えて、情報を長期にわたって伝える記憶の経路であるセル状態を持ちます。\n・セル状態：各時刻で情報を加算的に更新しながら伝える長期記憶の経路。ゲートがその内容を調整する。隠れ状態は各時刻の出力として外に出る短期的な情報で、セル状態は内部で長期記憶を担う\n・CEC（Constant Error Carousel＝定誤差カルーセル）：セル状態を流れる、誤差がほぼ減衰せずに伝わる経路。長期の記憶を可能にして勾配消失を起こしにくくする\n通常のRNNは同じ重み行列との掛け算（乗算的な変換）を毎時刻繰り返すので勾配が増減しやすいのに対し、LSTMのセル状態は加算的に更新されるので誤差が減衰しにくい、というのが勾配消失を起こしにくい理由です。学習率を自動で増やすわけでも、プーリング層を使うわけでも、誤差逆伝播をやめるわけでもありません。LSTMもBPTTで時間方向に誤差を逆伝播させ、各時刻で同じ重みを共有し、系列を1時刻ずつ処理する点は通常のRNNと共通です。\nLSTMのゲートは3つで、それぞれ役割が異なります。\n・忘却ゲート（forget gate）：不要になった過去の情報をセル状態から消す（残す度合いを決める）\n・入力ゲート（input gate）：新しい情報をセル状態へどれだけ取り込むかを決める\n・出力ゲート（output gate）：セル状態の内容を隠れ状態としてどれだけ外へ出すかを決める\n文章を1単語ずつ読むときに、もう不要な文脈を取り除くのは忘却ゲートです。この3つの組み合わせが答えで、符号化ゲート・復号化ゲート・注意ゲートや、畳み込みゲート・プーリングゲート・正規化ゲート、拡張・縮小・回転ゲートといったものはLSTMには存在しません。\n各ゲートは0から1の間の値を使って、情報を通す割合を連続的に調整します。1に近いほど多く通し、0に近いほど遮断します。符号の反転や、整数の二択（丸ごと通すか遮断するか）で決めるのではありません。「どれくらい通すか」を決める仕組みです。\nなお勾配を上限で切り詰める勾配クリッピングはゲートではなく、LSTMのゲートとは別の対策です。"
+      },
+      {
+        "heading": "GRUとLSTMの違い",
+        "body": "GRU（Gated Recurrent Unit）は、LSTMを簡略化した軽量版です。LSTMのセル状態と隠れ状態を1つに統合し、ゲートを2つに減らしたので、LSTMよりパラメータや計算量が少なくなる傾向があります。\n・GRUのゲート：更新ゲート（update gate）とリセットゲート（reset gate）の2つ\n・LSTMのゲート：忘却ゲート・入力ゲート・出力ゲートの3つ（セル状態も持つ）\nGRUの2つのゲートは役割が違い、片方を省略すると計算結果が変わります。\n・更新ゲート：過去の隠れ状態と、新しく計算された候補の隠れ状態を、どの割合で混合するかを決める\n・リセットゲート：新しい候補の隠れ状態を計算するとき、過去の隠れ状態をどの程度無視するかを決める\n更新ゲートはGRUのゲートであり、LSTMにはありません。反対に、忘却ゲートと出力ゲートはLSTMのゲートです。\nGRUもLSTMと同じ回帰結合の仕組みで時系列を扱います。畳み込み演算を使うのはCNN、画像分類専用でもありません。ゲート数もLSTMより多いのではなく少ないのが正しい関係です。\nLSTMの簡略版を選ぶ場面で出てくる別系統のモデルも区別します。\n・Seq2Seq：系列を別の系列へ変換する構造の名前。LSTMの簡略版ではない\n・BERT：Transformerをもとにした言語モデル。RNN系のゲート機構とは別物\n・ResNet：スキップ結合（層をまたいで入力を出力に直接加算する仕組み）を持つ画像向けのCNN。系列処理のモデルではない\nスキップ結合はLSTMのセル状態の経路（CEC）の名称でもありません。CECはセル状態を誤差が減衰せず流れる経路、スキップ結合は層をまたぐ加算で、混同しないようにします。"
+      },
+      {
+        "heading": "双方向RNNとseq2seq",
+        "body": "通常のRNNは過去から未来の方向にだけ情報を伝えます。双方向RNN（バイディレクショナルRNN）は、過去から未来方向に処理する順方向RNNと、未来から過去方向に処理する逆方向RNNを組み合わせた構造です。そのため各時刻の予測で、前後両方の文脈を使えます。通常のRNNに比べて追加で使えるのは、未来の時刻から遡って得られる情報です。\n例えば、文章全体が先に手に入っていて、各単語の品詞をタグ付けするタスクのように、ある時刻の予測に未来の情報も使える場面に向いています。文章全体を見て単語の意味を判断したい場面で有効です。\n次のものは情報の向きを双方向にする構造ではありません。\n・バッチ正規化：各層の入力分布を整える手法。入力データの正規化はバッチ正規化など別の仕組みで行う\n・オートエンコーダのエンコーダ部分：系列全体を1つのベクトルに圧縮してしまい、各時刻ごとの出力を得る構造ではない\n・ResNetのスキップ結合：層をまたぐ加算\n・CNN単体：空間的特徴の抽出に使い、系列の前後の文脈を扱う仕組みではない\n・各時刻の入力を無視して最終時刻の出力だけを使う単方向RNN：時系列の情報をほとんど活用できない\n・ミニバッチ：複数サンプルをまとめて扱う処理で、双方向RNNの仕組みとは無関係\nEncoder-Decoder（seq2seq）モデルは、ある系列を別の系列に変換するタスク（機械翻訳など）に使われます。入力系列をEncoderで固定長ベクトル（コンテキストベクトル）に圧縮し、それを初期状態としてDecoderが出力系列を生成します。\n・課題：入力全体を固定長ベクトルに圧縮して渡すため、入力が長いほど情報を詰め込みきれず、情報が失われやすい。この課題がAttention機構を導入する動機の一つになった\n・Decoderが入力全体を毎時刻参照できるわけではなく、系列が長くても情報が失われないわけではない\n・EncoderとDecoderは通常、同一のモデルとして同じ学習データで一体的に学習する。別々のデータセットで学習するのではない\n・入力系列と出力系列の長さは異なっていてもよい。これがseq2seqの利点の一つ\n画像から物体の輪郭を検出するのはCNN（畳み込み層）の領域、数値の正規化はバッチ正規化など別の処理、単語の出現頻度を数えるのは単純な統計処理で、いずれも系列変換のタスクではありません。"
+      },
+      {
+        "heading": "出題ポイント（問題で問われる言葉）",
+        "body": "・長期的な依存関係を学習しにくいという点：結論として、LSTMは長い系列で勾配が消失し長期的な依存関係を学習しにくいという通常のRNNの課題を解決するために考案された。\n・0から1の間の値を使い：結論として、LSTMの各ゲートは0から1の間の値を使って情報の通過量を調整する。\n・通常のRNNは隠れ状態のみを持つが：結論として、通常のRNNは隠れ状態のみを持つが、LSTMは隠れ状態に加えてセル状態(CEC)も持つ。\n・すべての時刻で同じ重みパラメータを共有して使う：結論として、RNNはすべての時刻で同じ重みパラメータを共有して使う。\n・系列データを先頭から順に1時刻ずつ読み込み：結論として、RNN・LSTM・GRUはいずれも系列データを先頭から順に1時刻ずつ読み込み、内部の状態を更新しながら処理するという基本構造を共有している。\n・セル状態の内容を隠れ状態として外へ出す量を決める：出力ゲートは、セル状態の情報をどれだけ隠れ状態として出力するかを決めます。\n・前の時刻の出力を次の時刻へ渡す：回帰結合とは、前の時刻の出力（状態）を次の時刻の入力として戻す結合で、過去の情報を引き継げます。\n・これまでに読んだ入力の要約情報：隠れ状態は、これまでの時刻の入力を要約した情報を持ち、次の時刻へ受け渡されます。\n・各時刻の出力を次の時刻へ戻し：結論はRNN(回帰結合層)の説明である。\n・時間方向に展開して誤差を逆伝播し：結論はBPTTが時間方向の展開と誤差逆伝播を組み合わせた手法だという点である。\n・同じ重み行列が繰り返し掛かり：結論は、BPTTで同じ重み行列が時刻数だけ繰り返し掛け合わされるためである。\n・勾配のノルムが閾値を超えたら：結論は勾配のノルムが閾値を超えたときに縮小する手法である。\n・加算的に更新しつつ長期的に情報を伝え：結論は、セル状態が情報を長期にわたって伝える記憶の経路だという点である。\n・GRUは状態を統合し更新・リセットの2つのゲートを持ち：結論はGRUがLSTMを簡略化した構造だという点である。\n・忘却は過去の消去：LSTMでは忘却ゲートが不要になった過去の情報をセル状態から消去する度合いを、入力ゲートが新しい情報をセル状態にどれだけ取り込むかを、出力ゲートがセル状態の情報を隠れ状態としてどれだけ出力するかをそれぞれ制御する。\n・順方向と逆方向の2つのRNNを組み合わせ：双方向RNNは過去から未来方向に処理する順方向RNNと、未来から過去方向に処理する逆方向RNNを組み合わせた構造であり、各時刻の予測において前後両方向の文脈情報を利用できる。\n・RNNは乗算的更新だが：通常のRNNは隠れ状態が毎時刻同じ重み行列との掛け算(乗算的な変換)を繰り返すため、時刻数が増えるほど勾配が指数的に増減しやすい。\n・更新ゲートが過去と候補の混合比：GRUの更新ゲートは過去の隠れ状態と新しく計算された候補の隠れ状態をどの程度の割合で混合するかを制御し、リセットゲートは新しい候補の隠れ状態を計算する際に過去の隠れ状態をどの程度無視するかを制御する。\n・更新ゲートとリセットゲートの2つ：結論は更新ゲートとリセットゲートである。"
+      }
+    ],
+    "quizIds": [
+      "q-dlt-013",
+      "q-dlt-014",
+      "q-dlt-015",
+      "q-dlt-016",
+      "q-dlt-017",
+      "q-dlt-018",
+      "q-dlt-019",
+      "q-dlt-107",
+      "q-dlt-108",
+      "q-dlt-109",
+      "q-dlt-110",
+      "q-dlt-111",
+      "qd-dlt-07",
+      "qd-dlt-06",
+      "qd-dlt-05"
+    ],
+    "challengeQuizIds": null,
+    "drillQuizIds": [
+      "qd-dlt-08",
+      "qd-dlt-09",
+      "qd-dlt-10"
+    ],
+    "basicQuizIds": [
+      "b-dlt2-01",
+      "b-dlt2-02",
+      "b-dlt2-03",
+      "b-dlt2-04",
+      "b-dlt2-05",
+      "b-dlt2-06",
+      "b-dlt2-07",
+      "b-dlt2-08",
+      "b-dlt2-09",
+      "b-dlt2-10",
+      "b-dlt2-11",
+      "b-dlt2-12",
+      "b-dlt2-13",
+      "b-dlt2-14",
+      "b-dlt2-15"
+    ]
+  }
+]
+g_cards 54448
+[]
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:UV_CACHE_DIR = "$env:TEMP'"\\codex-uv-cache\"; uv python find; Get-ChildItem 'C:/Users/user/.local/share/uv/python' -Recurse -Filter python.exe -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 426ms:
+C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\python.exe
+
+apply patch
+patch: completed
+C:\Users\user\Desktop\note系アプリ\VBAnote\fix_dlt2_drill_tmp.py
+diff --git a/fix_dlt2_drill_tmp.py b/fix_dlt2_drill_tmp.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..16015f4f435e184f4a8f4cd84adcb6dc068f9ba6
+--- /dev/null
++++ b/fix_dlt2_drill_tmp.py
+@@ -0,0 +1,33 @@
++import json
++from pathlib import Path
++
++p = Path('design/new_exams/g2024/drill_out/l-dlt2.json')
++d = json.loads(p.read_text(encoding='utf-8'))
++qs = {q['id'][-2:]: q for q in d['questions']}
++def edit(n, **kw):
++    qs[n].update(kw)
++
++edit('03', question='RNNの学習で勾配爆発による更新の発散を抑える手法はどれか。',
++     choices=['バッチ正規化', '勾配クリッピング', 'ドロップアウト', 'ミニバッチ学習'],
++     wrongChoiceExplanations={'0':'各層の入力分布を整えて学習を安定させる手法です。', '2':'訓練時にユニットを無作為に無効化し、過学習を抑える手法です。', '3':'複数サンプルの勾配を平均して更新に使う学習方法です。'})
++edit('04', choices=['前者は逆伝播で勾配が小さくなり、後者は訓練データに過剰に適合する', '前者は逆伝播で勾配が大きくなり、後者は各層の入力分布が変動する', '前者は訓練データに過剰に適合し、後者は逆伝播で勾配が小さくなる', '前者は各層の入力分布が変動し、後者は逆伝播で勾配が大きくなる'],
++     wrongChoiceExplanations={'1':'前者は更新が暴走する現象で、後者は学習中の分布変化を指します。', '2':'前者は汎化に関わる問題であり、後者は逆伝播に関わる問題です。', '3':'前者は学習中の分布変化であり、後者は更新が暴走する現象です。'})
++edit('05', choices=['前者は勾配を閾値内に縮小し、後者は更新幅の設定を変える', '前者は勾配を閾値内に縮小し、後者は入力分布の変動を抑える', '前者は更新幅の設定を変え、後者は勾配を閾値内に縮小する', '前者は入力分布の変動を抑え、後者は更新幅の設定を変える'],
++     wrongChoiceExplanations={'0':'重みの更新幅の設定と、閾値を使う処理の役割が逆になっています。', '1':'前者は閾値による制御ではなく、後者も入力分布を整える手法ではありません。', '3':'前者は更新幅を決める設定であり、後者は勾配そのものを対象にします。'})
++edit('09', choices=['1に近いほど多く通し、0に近いほど遮る', '1に近いほど遮り、0に近いほど多く通す', '両端に近いほど遮り、中間に近いほど多く通す', '両端に近いほど多く通し、中間に近いほど遮る'],
++     wrongChoiceExplanations={'1':'通過量の大小と、値の大小の対応が逆になっています。', '2':'中間だけでなく、端の一方でも情報を多く通す方向に働きます。', '3':'中間と両端の関係ではなく、値に応じて通過量が変わります。'})
++edit('10', choices=['状態を統合しゲートの数を減らしている', '状態を分離しゲートの数を増やしている', '状態を分離しゲートの数を減らしている', '状態を統合しゲートの数を増やしている'],
++     wrongChoiceExplanations={'1':'二種類の状態を分けて保持し、より多くのゲートを持つ構成ではありません。', '2':'ゲートは少なくなりますが、二種類の状態を分けて保持する構成ではありません。', '3':'状態はまとめますが、情報を調整するゲートの数は増やしていません。'})
++edit('12', question='GRUの更新ゲートとリセットゲートの役割の組合せとして適切なものはどれか。',
++     choices=['前者は候補計算時の過去の無視、後者は過去と候補の混合を調整する', '前者は過去と候補の混合、後者は候補計算時の過去の無視を調整する', '前者は過去と候補の混合、後者はセル状態からの出力を調整する', '前者はセル状態への入力、後者は候補計算時の過去の無視を調整する'],
++     explanation='更新ゲートは過去の隠れ状態と新しい候補の混合割合を決めます。リセットゲートは候補を作る際に過去の状態をどの程度無視するかを調整します。セル状態への入力や出力の制御はLSTMのゲートの役割です。',
++     wrongChoiceExplanations={'0':'候補の計算時と状態を混合するときの役割が逆になっています。', '2':'後者は候補を計算する際に過去の状態を参照する度合いに関係します。', '3':'前者は過去の状態と新たな候補をどの割合で混ぜるかに関係します。'})
++edit('13', choices=['入力系列の長さが常に同じであること', '大量の学習データが必ず用意できること', '予測時に過去の情報だけを使えること', '予測時に前後の文脈を利用できること'],
++     wrongChoiceExplanations={'0':'系列の長さを固定することは、前後の文脈を使うための条件ではありません。', '1':'データ量は学習に影響しますが、処理方向の組合せを決める条件ではありません。', '2':'後続の情報を使えない状況では、逆方向の処理を予測に利用できません。'})
++edit('15', question='機械翻訳に用いる基本的なseq2seqの性質として適切なものはどれか。',
++     choices=['入力と出力の系列長を同じにそろえる必要がある', '入力の情報を保持する中間表現は系列長に応じて長くなる', '出力の各時刻で入力全体を直接参照する仕組みを持つ', '入力と出力の系列長が異なる場合にも変換できる'],
++     explanation='基本的なseq2seqは、入力系列と出力系列が異なる長さでも変換できます。一方で入力全体を固定長の表現に圧縮するため、長い文章では情報が失われやすく、Attention導入の動機の一つとなりました。',
++     wrongChoiceExplanations={'0':'翻訳前後の系列を一対一に対応させ、同じ長さにする必要はありません。', '1':'入力全体は一定の大きさの中間表現に圧縮されるため、長文では情報が失われやすくなります。', '2':'基本構造では入力を圧縮して渡すため、入力全体を毎時刻直接参照するわけではありません。'})
++h=d['hints']
++h.update({'qd-dlt2-01':'時刻ごとに別のパラメータを用意する場合と比較します。', 'qd-dlt2-03':'更新の暴走を抑える方法と、過剰適合への対策を区別します。', 'qd-dlt2-04':'逆伝播での値の変化と、未知のデータへの性能に関わる問題を区別します。', 'qd-dlt2-07':'時間方向の記憶経路と、CNNの構造における接続を比べます。', 'qd-dlt2-09':'ゲートの値と通過量が、同じ方向に変化するかを考えます。', 'qd-dlt2-10':'二つのモデルの構造を比べ、簡略化された部分に注目します。', 'qd-dlt2-12':'候補を作る段階と、候補を過去の状態と混ぜる段階を比べます。', 'qd-dlt2-13':'順方向と逆方向の処理を組み合わせる際に必要な情報を考えます。', 'qd-dlt2-15':'中間表現の大きさと、入出力それぞれの長さを分けて考えます。'})
++p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 'C:/Users/user/AppData/Roaming/uv/python/cpython-3.14-windows-x86_64-none/python.exe' -I fix_dlt2_drill_tmp.py; & 'C:/Users/user/AppData/Roaming/uv/python/cpython-3.14-windows-x86_64-none/python.exe' -I design/new_exams/g2024/check_drill.py l-dlt2" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 1489ms:
+l-dlt2 OK {0: 5, 1: 4, 2: 4, 3: 4}
+
+apply patch
+patch: completed
+C:\Users\user\Desktop\note系アプリ\VBAnote\fix_dlt2_drill_tmp.py
+diff --git a/fix_dlt2_drill_tmp.py b/fix_dlt2_drill_tmp.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..3569b3e8c4730ec35dde39d96fb275192ccaf83c
+--- /dev/null
++++ b/fix_dlt2_drill_tmp.py
+@@ -0,0 +1,33 @@
++import json
++from pathlib import Path
++
++p = Path('design/new_exams/g2024/drill_out/l-dlt2.json')
++d = json.loads(p.read_text(encoding='utf-8'))
++qs = {q['id'][-2:]: q for q in d['questions']}
++def edit(n, **kw):
++    qs[n].update(kw)
++
++edit('03', question='RNNの学習で勾配爆発による更新の発散を抑える手法はどれか。',
++     choices=['バッチ正規化', '勾配クリッピング', 'ドロップアウト', 'ミニバッチ学習'],
++     wrongChoiceExplanations={'0':'各層の入力分布を整えて学習を安定させる手法です。', '2':'訓練時にユニットを無作為に無効化し、過学習を抑える手法です。', '3':'複数サンプルの勾配を平均して更新に使う学習方法です。'})
++edit('04', choices=['前者は逆伝播で勾配が小さくなり、後者は訓練データに過剰に適合する', '前者は逆伝播で勾配が大きくなり、後者は各層の入力分布が変動する', '前者は訓練データに過剰に適合し、後者は逆伝播で勾配が小さくなる', '前者は各層の入力分布が変動し、後者は逆伝播で勾配が大きくなる'],
++     wrongChoiceExplanations={'1':'前者は更新が暴走する現象で、後者は学習中の分布変化を指します。', '2':'前者は汎化に関わる問題であり、後者は逆伝播に関わる問題です。', '3':'前者は学習中の分布変化であり、後者は更新が暴走する現象です。'})
++edit('05', choices=['前者は勾配を閾値内に縮小し、後者は更新幅の設定を変える', '前者は勾配を閾値内に縮小し、後者は入力分布の変動を抑える', '前者は更新幅の設定を変え、後者は勾配を閾値内に縮小する', '前者は入力分布の変動を抑え、後者は更新幅の設定を変える'],
++     wrongChoiceExplanations={'0':'重みの更新幅の設定と、閾値を使う処理の役割が逆になっています。', '1':'前者は閾値による制御ではなく、後者も入力分布を整える手法ではありません。', '3':'前者は更新幅を決める設定であり、後者は勾配そのものを対象にします。'})
++edit('09', choices=['1に近いほど多く通し、0に近いほど遮る', '1に近いほど遮り、0に近いほど多く通す', '両端に近いほど遮り、中間に近いほど多く通す', '両端に近いほど多く通し、中間に近いほど遮る'],
++     wrongChoiceExplanations={'1':'通過量の大小と、値の大小の対応が逆になっています。', '2':'中間だけでなく、端の一方でも情報を多く通す方向に働きます。', '3':'中間と両端の関係ではなく、値に応じて通過量が変わります。'})
++edit('10', choices=['状態を統合しゲートの数を減らしている', '状態を分離しゲートの数を増やしている', '状態を分離しゲートの数を減らしている', '状態を統合しゲートの数を増やしている'],
++     wrongChoiceExplanations={'1':'二種類の状態を分けて保持し、より多くのゲートを持つ構成ではありません。', '2':'ゲートは少なくなりますが、二種類の状態を分けて保持する構成ではありません。', '3':'状態はまとめますが、情報を調整するゲートの数は増やしていません。'})
++edit('12', question='GRUの更新ゲートとリセットゲートの役割の組合せとして適切なものはどれか。',
++     choices=['前者は候補計算時の過去の無視、後者は過去と候補の混合を調整する', '前者は過去と候補の混合、後者は候補計算時の過去の無視を調整する', '前者は過去と候補の混合、後者はセル状態からの出力を調整する', '前者はセル状態への入力、後者は候補計算時の過去の無視を調整する'],
++     explanation='更新ゲートは過去の隠れ状態と新しい候補の混合割合を決めます。リセットゲートは候補を作る際に過去の状態をどの程度無視するかを調整します。セル状態への入力や出力の制御はLSTMのゲートの役割です。',
++     wrongChoiceExplanations={'0':'候補の計算時と状態を混合するときの役割が逆になっています。', '2':'後者は候補を計算する際に過去の状態を参照する度合いに関係します。', '3':'前者は過去の状態と新たな候補をどの割合で混ぜるかに関係します。'})
++edit('13', choices=['入力系列の長さが常に同じであること', '大量の学習データが必ず用意できること', '予測時に過去の情報だけを使えること', '予測時に前後の文脈を利用できること'],
++     wrongChoiceExplanations={'0':'系列の長さを固定することは、前後の文脈を使うための条件ではありません。', '1':'データ量は学習に影響しますが、処理方向の組合せを決める条件ではありません。', '2':'後続の情報を使えない状況では、逆方向の処理を予測に利用できません。'})
++edit('15', question='機械翻訳に用いる基本的なseq2seqの性質として適切なものはどれか。',
++     choices=['入力と出力の系列長を同じにそろえる必要がある', '入力の情報を保持する中間表現は系列長に応じて長くなる', '出力の各時刻で入力全体を直接参照する仕組みを持つ', '入力と出力の系列長が異なる場合にも変換できる'],
++     explanation='基本的なseq2seqは、入力系列と出力系列が異なる長さでも変換できます。一方で入力全体を固定長の表現に圧縮するため、長い文章では情報が失われやすく、Attention導入の動機の一つとなりました。',
++     wrongChoiceExplanations={'0':'翻訳前後の系列を一対一に対応させ、同じ長さにする必要はありません。', '1':'入力全体は一定の大きさの中間表現に圧縮されるため、長文では情報が失われやすくなります。', '2':'基本構造では入力を圧縮して渡すため、入力全体を毎時刻直接参照するわけではありません。'})
++h=d['hints']
++h.update({'qd-dlt2-01':'時刻ごとに別のパラメータを用意する場合と比較します。', 'qd-dlt2-03':'更新の暴走を抑える方法と、過剰適合への対策を区別します。', 'qd-dlt2-04':'逆伝播での値の変化と、未知のデータへの性能に関わる問題を区別します。', 'qd-dlt2-07':'時間方向の記憶経路と、CNNの構造における接続を比べます。', 'qd-dlt2-09':'値が両端から中間へ変わるとき、通過量がどう変化するか考えます。', 'qd-dlt2-10':'二つのモデルの構造を比べ、簡略化された部分に注目します。', 'qd-dlt2-12':'候補を作る段階と、候補を過去の状態と混ぜる段階を比べます。', 'qd-dlt2-13':'順方向と逆方向の処理を組み合わせる際に必要な情報を考えます。', 'qd-dlt2-15':'中間表現の大きさと、入出力それぞれの長さを分けて考えます。'})
++p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 'C:/Users/user/AppData/Roaming/uv/python/cpython-3.14-windows-x86_64-none/python.exe' -I fix_dlt2_drill_tmp.py; & 'C:/Users/user/AppData/Roaming/uv/python/cpython-3.14-windows-x86_64-none/python.exe' -I design/new_exams/g2024/check_drill.py l-dlt2; Remove-Item -LiteralPath 'fix_dlt2_drill_tmp.py'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 434ms:
+l-dlt2 OK {0: 5, 1: 4, 2: 4, 3: 4}
+
+codex
+l-dlt2 修正完了・10問（指摘12件）・チェックOK
+tokens used
+37,954
+l-dlt2 修正完了・10問（指摘12件）・チェックOK

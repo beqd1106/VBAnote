@@ -1,0 +1,1 @@
+l-dlt3 完了：[12問を保存](design/new_exams/g2024/drill_out/l-dlt3.json)・正解位置 0〜3 に各3問・チェック OK。

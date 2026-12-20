@@ -1,0 +1,1096 @@
+Reading additional input from stdin...
+OpenAI Codex v0.164.0
+--------
+workdir: C:\Users\user\Desktop\note系アプリ\VBAnote
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a28f23-2005-7b22-b042-e9d27d0d33f7
+--------
+user
+design/new_exams/g2024/FIX_DRILL.md を読み、その指示どおりにレッスン l-ml1 の追加ドリルを直してください。日本語で。
+codex
+指示書と既存のレッスン構成を確認し、指定されたドリルを修正して動作を検証します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files -g AGENTS.md -g '*ml1*' -g '*drill*' -g 'package.json'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw 'design/new_exams/g2024/FIX_DRILL.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw 'C:/Users/user/.agents/rules/ai-common-rules.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 259ms:
+design\cards_v1\g\l-ml1.json
+design\lesson_v2\g\l-ml1.json
+design\card_pack\_runs\g\l-ml1.convert.md
+design\card_pack\_runs\g\l-ml1.convert.log
+design\new_exams\saa\_build_sc7\__pycache__\p4_drill.cpython-311.pyc
+design\new_exams\saa\_build_sc7\p4_drill.py
+design\order_judge\pass1\g__l-ml1.json
+design\order_judge\out_after\g__l-ml1.json
+design\new_exams\g2024\drill_pilot.log
+design\new_exams\g2024\drill_out\_run_l-ml1.txt
+design\new_exams\g2024\drill_out\_log_l-ml1.md
+design\new_exams\g2024\drill_out\l-ml1.json
+design\card_pack\g\l-ml1.md
+design\new_exams\g2024\drill_judge\_fixrun_l-ml1.txt
+design\new_exams\g2024\drill_judge\req_l-ml1.md
+design\new_exams\g2024\drill_judge\l-ml1.md
+design\new_exams\g2024\check_drill.py
+design\new_exams\g2024\drill_pipeline.log
+design\new_exams\g2024\drill_pipeline.sh
+design\order_judge\after_pass1\g__l-ml1.json
+design\order_judge\out\g__l-ml1.json
+design\order_judge\out\g__l-ml1.raw
+design\lesson_pack\g\l-ml1.md
+design\card_judge\g\l-ml1.key.json
+design\card_judge\g\l-ml1.judge_out.md
+design\card_judge\g\l-ml1.judge_out.log
+design\card_judge\g\l-ml1.md
+design\card_judge\g\l-ml1.result.json
+
+ succeeded in 301ms:
+# 謗｡轤ｹ邨先棡繧貞女縺代※霑ｽ蜉繝峨Μ繝ｫ繧堤峩縺呻ｼ・讀懷ｮ夲ｼ・蟇ｾ雎｡・啻design/new_exams/g2024/drill_out/<lessonId>.json`縲∵治轤ｹ邨先棡・啻design/new_exams/g2024/drill_judge/<lessonId>.md`
+縺ｾ縺・`design/new_exams/g2024/DRILL_SPEC.md` 縺ｨ `design/HINT_SPEC.md`・育ｬｬ2迚医Ν繝ｼ繝ｫ8縲・3・峨ｒ隱ｭ縺ｿ逶ｴ縺吶・- 謖・遭縺ｯ1莉ｶ縺壹▽閾ｪ蛻・〒遒ｺ縺九ａ縲∵ｭ｣縺励＞繧ゅ・縺縺醍峩縺吶・- C・井ｺ句ｮ滂ｼ峨ｒ譛蜆ｪ蜈医よｪ縺励￠繧後・驕ｸ謚櫁い縺斐→遒ｺ縺九↑繧ゅ・縺ｫ譖ｿ縺医ｋ縲・- A繝ｻE繝ｻ譛ｬ譁・〒隗｣縺代↑縺・ｼ壼ｿ・★逶ｴ縺吶よ悽譁・↓譬ｹ諡縺後↑縺・撫鬘後・縲∵悽譁・〒隗｣縺代ｋ蛻･縺ｮ蝠城｡後↓菴懊ｊ譖ｿ縺医ｋ・域悽譁・・譖ｸ縺肴鋤縺医↑縺・ｼ峨・- D・壹ヲ繝ｳ繝医・豕ｨ逶ｮ轤ｹ縺縺代↓縺吶ｋ縲・・夊ｪ､遲斐ｒ蜷後§蛻・㍽縺ｮ縺ゅｊ縺昴≧縺ｪ險倩ｿｰ縺ｫ縺励・聞縺輔・蜈ｷ菴捺ｧ繧偵◎繧阪∴繧九・- 蝠城｡栗D縺ｨ蝠城｡梧焚縺ｯ螟峨∴縺ｪ縺・る∈謚櫁い繧貞・繧梧崛縺医◆繧・correctAnswers 縺ｨ ﾃ励・逅・罰縺ｮ繧ｭ繝ｼ繧ょ粋繧上○繧九・邨ゅｏ縺｣縺溘ｉ `python -I design/new_exams/g2024/check_drill.py <lessonId>` 縺・OK 縺ｫ縺ｪ繧九％縺ｨ繧堤｢ｺ縺九ａ縲√・lessonId> 菫ｮ豁｣螳御ｺ・・逶ｴ縺励◆莉ｶ謨ｰ縲阪ｒ1陦後〒蝣ｱ蜻翫・
+
+ succeeded in 285ms:
+# AI蜈ｱ騾壹Ν繝ｼ繝ｫ
+
+譖ｴ譁ｰ譌･・・026-10-28・丞ｯｾ雎｡・夂浹莠募蕪螟ｪ縺輔ｓ縺ｨ縺ｮ菴懈･ｭ
+驕主悉縺ｮ繝ｦ繝ｼ繧ｶ繝ｼ謖・､ｺ繝ｻ險俶・縺九ｉ謨ｴ逅・＠縺溷・迚医ょ・螻･豁ｴ縺ｮ螳悟・縺ｪ譖ｸ縺榊・縺励〒縺ｯ縺ｪ縺・・迴ｾ蝨ｨ縺ｮ萓晞ｼ縺ｨ遏帷崟縺吶ｋ縺ｨ縺阪・迴ｾ蝨ｨ縺ｮ譏守､ｺ謖・､ｺ繧貞━蜈医☆繧九ょ推繧ｵ繝ｼ繝薙せ縺ｮ荳贋ｽ崎ｦ丞援縺ｮ遽・峇縺ｧ驕ｩ逕ｨ縺吶ｋ縲・
+## 蟇ｾ隧ｱ
+- 譌･譛ｬ隱槭〒縲∝・蠢・・↓繧ら炊隗｣縺ｧ縺阪ｋ蜈ｷ菴鍋噪縺ｪ隱ｬ譏弱ｒ縺吶ｋ縲・- 髻ｳ螢ｰ縺ｧ縺ｯ隧ｱ繧帝・繧峨★縲√Θ繝ｼ繧ｶ繝ｼ縺瑚ｩｱ縺礼ｵゅ∴繧九∪縺ｧ蠕・▽縲ゑｼ・026-10-19縺ｮ蟶梧悍・・- 荳肴・縺ｪ莠句ｮ溘ｒ陬懊▲縺ｦ譁ｭ螳壹＠縺ｪ縺・ゆｸ崎ｶｳ諠・ｱ縺ｯ縲御ｻｮ螳壹阪瑚ｦ∫｢ｺ隱阪阪↑縺ｩ縺ｨ譏手ｨ倥☆繧九・
+## 隱ｿ譟ｻ縺ｨ菴懈･ｭ
+- 縺・″縺ｪ繧雁ｮ溯｣・○縺壹∬ｪｿ譟ｻ竊定ｦ∽ｻｶ謨ｴ逅・・MVP遽・峇竊呈ｧ区・竊貞ｮ溯｣・・讀懆ｨｼ縺ｮ鬆・↓騾ｲ繧√ｋ縲ゑｼ・026-06-12・・- 譛蛻昴°繧牙ｮ檎挑繧堤漁繧上★縲∝娼縺榊床繧剃ｽ懊▲縺ｦ蟇ｾ隧ｱ縺ｧ謾ｹ蝟・☆繧九・- 蜈ｬ蠑上・荳谺｡諠・ｱ繧貞━蜈医＠縲∝・蜈ｸ繝ｻ譌･莉倥・譚｡莉ｶ繝ｻ蛻ｩ逕ｨ蜿ｯ蜷ｦ繧堤｢ｺ隱阪☆繧九よ悴遒ｺ隱阪・讖溯・繧・｣謳ｺ繧貞茜逕ｨ蜿ｯ閭ｽ縺ｨ譁ｭ螳壹＠縺ｪ縺・・- 騾比ｸｭ縺ｧ霑ｽ蜉謖・､ｺ縺梧擂縺ｦ繧ゅ∵里蟄倥・萓晞ｼ繧剃ｿ晄戟縺励∵欠遉ｺ縺輔ｌ縺溯ｦ∫ｴ繧呈ｼ上ｉ縺輔★謇ｱ縺・ゆｸｭ豁｢繝ｻ螟画峩縺ｮ譏守､ｺ縺後≠繧後・蜿肴丐縺吶ｋ縲・- 蟇ｾ雎｡遽・峇縲∵ｨｩ髯舌∝・蜉帛ｽ｢蠑上∫ｦ∵ｭ｢謫堺ｽ懊∝ｮ梧・譚｡莉ｶ繧貞・菴灘喧縺吶ｋ縲・- 螟夜Κ縺ｸ縺ｮ騾∽ｿ｡繧・･ｭ蜍吩ｸ翫・讓ｩ髯先桃菴懊・縲∵悽莠ｺ縺ｮ蜷梧э繝ｻ蠢・ｦ√↑邂｡逅・・価隱阪ｒ雕上∪縺医ｋ縲ら┌譁ｭ繝｡繝ｼ繝ｫ髢ｲ隕ｧ繧・・蜍暮∽ｿ｡繧貞匡繧√↑縺・・
+## 隕∽ｻｶ繧偵・繝ｭ繝ｳ繝励ヨ縺ｫ謨ｴ逅・☆繧句ｽ｢蠑・谺｡縺ｮ鬆・岼縺ｫ謨ｴ逅・＠縲∵悴遒ｺ螳壻ｺ矩・・莉ｮ螳壹→蛹ｺ蛻･縺吶ｋ縲ゑｼ・026-06-12・・縲舌ち繝ｼ繧ｲ繝・ヨ縲代千岼逧・代先・譫懃黄縲代舌ざ繝ｼ繝ｫ繧､繝｡繝ｼ繧ｸ縲代舌ョ繧ｶ繧､繝ｳ譁ｹ蜷第ｧ縲代仙盾閠・代宣∩縺代◆縺・ｂ縺ｮ縲代仙ｿ・郁ｦ∫ｴ縲代仙━蜈磯・ｽ阪代先ュ蝣ｱ險ｭ險医代先枚菴薙・繝医・繝ｳ縲代仙ｮ溯｣・擅莉ｶ縲代仙・蜉帛ｽ｢蠑上代仙ｮ梧・譚｡莉ｶ縲代宣ｲ繧∵婿縲・
+## 雉・侭繝ｻ繝・じ繧､繝ｳ
+- 繧ｳ繝ｳ繧ｵ繝ｫ雉・侭縺ｯ縲・繧ｹ繝ｩ繧､繝・繝｡繝・そ繝ｼ繧ｸ縲阪ｒ蝓ｺ譛ｬ縺ｨ縺吶ｋ縲ゑｼ・026-09-26・・- 謨ｰ蛟､繧・ｮ溽ｸｾ繧貞卸菴懊＠縺ｪ縺・・- UI蛻ｶ菴懊〒縺ｯ縲∵ｴ礼ｷｴ繝ｻ繝｢繝繝ｳ繝ｻ繧ｷ繝ｳ繝励Ν繝ｻ繝昴ャ繝励・讌ｽ縺励＆繧貞･ｽ繧縲ょ商縺・ｺｻ髮繧｢繝励Μ鬚ｨ縺ｮ隕九◆逶ｮ縺ｯ驕ｿ縺代ｋ縲ゑｼ・026-06-12縺ｮ蛻ｶ菴懈凾縺ｮ蟶梧悍縲よ｡井ｻｶ縺ｮ謖・ｮ壹ｒ蜆ｪ蜈茨ｼ・- HTML蜊倅ｽ薙・繝ｬ繧ｹ繝昴Φ繧ｷ繝悶↑雉・侭繧呈ｱゅａ縺溷ｮ溽ｸｾ縺後≠繧九′縲∝・譯井ｻｶ縺ｧ蠑ｷ蛻ｶ縺励↑縺・・
+## 驕主悉縺ｮ髢狗匱髢｢騾｣雉・侭縺九ｉ謚ｽ蜃ｺ縺励◆譚｡莉ｶ
+莉･荳九・驕主悉雉・侭縺ｫ險倩ｼ峨＆繧後◆譚｡莉ｶ縺ｧ縺ゅｊ縲∝・譯井ｻｶ縺ｸ縺ｮ諱貞ｸｸ逧・←逕ｨ縺ｯ譛ｪ遒ｺ隱阪る幕逋ｺ譯井ｻｶ縺ｮ蛻晄悄譁ｹ驥昴→縺励※蜿ら・縺吶ｋ縲・- 萓晞ｼ遽・峇螟悶・讖溯・霑ｽ蜉繧・Μ繝輔ぃ繧ｯ繧ｿ繧定｡後ｏ縺ｪ縺・・- 譌｢蟄倥さ繝ｳ繝昴・繝阪Φ繝医・蜻ｽ蜷崎ｦ丞援繧貞━蜈医＠縲∵眠繝ｩ繧､繝悶Λ繝ｪ縺ｮ霑ｽ蜉縺ｯ譏守､ｺ險ｱ蜿ｯ繧貞ｾ励ｋ縲・- 繝・せ繝医√ン繝ｫ繝峨∫判髱｢遒ｺ隱阪↑縺ｩ縲∝､画峩縺ｫ蜷医▲縺滓婿豕輔〒讀懆ｨｼ縺吶ｋ縲・- 螳御ｺ・ｱ蜻翫・縲∝､画峩轤ｹ繝ｻ讀懆ｨｼ邨先棡繝ｻ谿玖ｪｲ鬘後ｒ邁｡貎斐↓遉ｺ縺吶・- 繧ｳ繝溘ャ繝医ｄ驟堺ｿ｡縺ｾ縺ｧ豎ゅａ繧峨ｌ縺滓｡井ｻｶ縺ｧ縺ｯ縲∵欠遉ｺ縺輔ｌ縺溷ｮ御ｺ・ｯ・峇縺ｾ縺ｧ騾ｲ繧√ｋ縲ょ・譯井ｻｶ縺ｮ閾ｪ蜍暮・菫｡險ｱ蜿ｯ縺ｨ縺ｯ謇ｱ繧上↑縺・・
+## 譬ｹ諡縺ｨ謇ｱ縺・繝ｦ繝ｼ繧ｶ繝ｼ縺ｮ驕主悉謖・､ｺ・井ｸｻ縺ｫ2026-06-12縲・6-17縲・9-26縲・0-19・峨→縲・℃蜴ｻ雉・侭縲粂ouserule_謖・､ｺ荳隕ｧ.txt縲阪靴laude_Code_Fable5_Tips.pdf縲阪・讀懃ｴ｢邨先棡縺九ｉ謨ｴ逅・る℃蜴ｻAI縺梧署譯医＠縺溘□縺代・譁・擇縺ｯ縲∵価隱肴ｸ医∩繝ｫ繝ｼ繝ｫ縺ｨ縺励※霑ｽ蜉縺励※縺・↑縺・ょ次雉・侭蜈ｨ譁・→縺ｮ騾占ｪ樒・蜷医・譛ｪ螳滓命縲・
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 185ms:
+?? design/__pycache__/
+?? design/card_judge/
+?? design/card_pack/
+?? design/card_run.log
+?? design/card_run_status.json
+?? design/fe_audit/jobs/
+?? design/fe_audit/src/
+?? design/fe_audit/verify_out_0.jsonl
+?? design/fe_audit/verify_out_1.jsonl
+?? design/hint_leak/flagged.json
+?? design/hint_leak/held.json
+?? design/hint_leak/jobs/jobs.txt
+?? design/hint_leak/jobs/log_aip_00.txt
+?? design/hint_leak/jobs/log_aip_01.txt
+?? design/hint_leak/jobs/log_aip_02.txt
+?? design/hint_leak/jobs/log_aip_03.txt
+?? design/hint_leak/jobs/log_aip_04.txt
+?? design/hint_leak/jobs/log_aip_05.txt
+?? design/hint_leak/jobs/log_aip_06.txt
+?? design/hint_leak/jobs/log_aip_07.txt
+?? design/hint_leak/jobs/log_aip_08.txt
+?? design/hint_leak/jobs/log_aip_09.txt
+?? design/hint_leak/jobs/log_aip_10.txt
+?? design/hint_leak/jobs/log_aws_00.txt
+?? design/hint_leak/jobs/log_aws_01.txt
+?? design/hint_leak/jobs/log_aws_02.txt
+?? design/hint_leak/jobs/log_aws_03.txt
+?? design/hint_leak/jobs/log_aws_04.txt
+?? design/hint_leak/jobs/log_aws_05.txt
+?? design/hint_leak/jobs/log_aws_06.txt
+?? design/hint_leak/jobs/log_aws_07.txt
+?? design/hint_leak/jobs/log_aws_08.txt
+?? design/hint_leak/jobs/log_aws_09.txt
+?? design/hint_leak/jobs/log_aws_10.txt
+?? design/hint_leak/jobs/log_aws_11.txt
+?? design/hint_leak/jobs/log_aws_12.txt
+?? design/hint_leak/jobs/log_aws_13.txt
+?? design/hint_leak/jobs/log_aws_14.txt
+?? design/hint_leak/jobs/log_aws_15.txt
+?? design/hint_leak/jobs/log_aws_16.txt
+?? design/hint_leak/jobs/log_aws_17.txt
+?? design/hint_leak/jobs/log_aws_18.txt
+?? design/hint_leak/jobs/log_aws_19.txt
+?? design/hint_leak/jobs/log_aws_20.txt
+?? design/hint_leak/jobs/log_aws_21.txt
+?? design/hint_leak/jobs/log_aws_22.txt
+?? design/hint_leak/jobs/log_dify_00.txt
+?? design/hint_leak/jobs/log_dify_01.txt
+?? design/hint_leak/jobs/log_fe_00.txt
+?? design/hint_leak/jobs/log_fe_01.txt
+?? design/hint_leak/jobs/log_fe_02.txt
+?? design/hint_leak/jobs/log_fe_03.txt
+?? design/hint_leak/jobs/log_fe_04.txt
+?? design/hint_leak/jobs/log_fe_05.txt
+?? design/hint_leak/jobs/log_fe_06.txt
+?? design/hint_leak/jobs/log_fe_07.txt
+?? design/hint_leak/jobs/log_fe_08.txt
+?? design/hint_leak/jobs/log_fe_09.txt
+?? design/hint_leak/jobs/log_g_00.txt
+?? design/hint_leak/jobs/log_g_01.txt
+?? design/hint_leak/jobs/log_g_02.txt
+?? design/hint_leak/jobs/log_g_03.txt
+?? design/hint_leak/jobs/log_g_04.txt
+?? design/hint_leak/jobs/log_g_05.txt
+?? design/hint_leak/jobs/log_g_06.txt
+?? design/hint_leak/jobs/log_g_07.txt
+?? design/hint_leak/jobs/log_itp_00.txt
+?? design/hint_leak/jobs/log_itp_01.txt
+?? design/hint_leak/jobs/log_itp_02.txt
+?? design/hint_leak/jobs/log_itp_03.txt
+?? design/hint_leak/jobs/log_itp_04.txt
+?? design/hint_leak/jobs/log_itp_05.txt
+?? design/hint_leak/jobs/log_itp_06.txt
+?? design/hint_leak/jobs/log_itp_07.txt
+?? design/hint_leak/jobs/log_itp_08.txt
+?? design/hint_leak/jobs/log_mos_00.txt
+?? design/hint_leak/jobs/log_mos_01.txt
+?? design/hint_leak/jobs/log_mos_02.txt
+?? design/hint_leak/jobs/log_mos_03.txt
+?? design/hint_leak/jobs/log_mos_04.txt
+?? design/hint_leak/jobs/log_mos_05.txt
+?? design/hint_leak/jobs/log_mos_06.txt
+?? design/hint_leak/jobs/log_mos_07.txt
+?? design/hint_leak/jobs/log_mos_08.txt
+?? design/hint_leak/jobs/log_pmos_00.txt
+?? design/hint_leak/jobs/log_pmos_01.txt
+?? design/hint_leak/jobs/log_pmos_02.txt
+?? design/hint_leak/jobs/log_pmos_03.txt
+?? design/hint_leak/jobs/log_pmos_04.txt
+?? design/hint_leak/jobs/log_pmos_05.txt
+?? design/hint_leak/jobs/log_vba_00.txt
+?? design/hint_leak/jobs/log_vba_01.txt
+?? design/hint_leak/jobs/log_vba_02.txt
+?? design/hint_leak/jobs/log_vba_03.txt
+?? design/hint_leak/jobs/log_vba_04.txt
+?? design/hint_leak/jobs/log_vba_05.txt
+?? design/hint_leak/jobs/log_wia_00.txt
+?? design/hint_leak/jobs/log_wia_01.txt
+?? design/hint_leak/jobs/log_wia_02.txt
+?? design/hint_leak/jobs/log_wia_03.txt
+?? design/hint_leak/jobs/log_wia_04.txt
+?? design/hint_leak/jobs/log_wia_05.txt
+?? design/hint_leak/jobs/log_wia_06.txt
+?? design/hint_leak/jobs/log_wia_07.txt
+?? design/hint_leak/jobs/log_wia_08.txt
+?? design/hint_leak/jobs/log_wia_09.txt
+?? design/hint_leak/jobs/log_wia_10.txt
+?? design/hint_leak/jobs/log_wia_11.txt
+?? design/hint_leak/jobs/out_aip_00.md
+?? design/hint_leak/jobs/out_aip_01.md
+?? design/hint_leak/jobs/out_aip_02.md
+?? design/hint_leak/jobs/out_aip_03.md
+?? design/hint_leak/jobs/out_aip_04.md
+?? design/hint_leak/jobs/out_aip_05.md
+?? design/hint_leak/jobs/out_aip_06.md
+?? design/hint_leak/jobs/out_aip_07.md
+?? design/hint_leak/jobs/out_aip_08.md
+?? design/hint_leak/jobs/out_aip_09.md
+?? design/hint_leak/jobs/out_aip_10.md
+?? design/hint_leak/jobs/out_aws_00.md
+?? design/hint_leak/jobs/out_aws_01.md
+?? design/hint_leak/jobs/out_aws_02.md
+?? design/hint_leak/jobs/out_aws_03.md
+?? design/hint_leak/jobs/out_aws_04.md
+?? design/hint_leak/jobs/out_aws_05.md
+?? design/hint_leak/jobs/out_aws_06.md
+?? design/hint_leak/jobs/out_aws_07.md
+?? design/hint_leak/jobs/out_aws_08.md
+?? design/hint_leak/jobs/out_aws_09.md
+?? design/hint_leak/jobs/out_aws_10.md
+?? design/hint_leak/jobs/out_aws_11.md
+?? design/hint_leak/jobs/out_aws_12.md
+?? design/hint_leak/jobs/out_aws_13.md
+?? design/hint_leak/jobs/out_aws_14.md
+?? design/hint_leak/jobs/out_aws_15.md
+?? design/hint_leak/jobs/out_aws_16.md
+?? design/hint_leak/jobs/out_aws_17.md
+?? design/hint_leak/jobs/out_aws_18.md
+?? design/hint_leak/jobs/out_aws_19.md
+?? design/hint_leak/jobs/out_aws_20.md
+?? design/hint_leak/jobs/out_aws_21.md
+?? design/hint_leak/jobs/out_aws_22.md
+?? design/hint_leak/jobs/out_dify_00.md
+?? design/hint_leak/jobs/out_dify_01.md
+?? design/hint_leak/jobs/out_fe_00.md
+?? design/hint_leak/jobs/out_fe_01.md
+?? design/hint_leak/jobs/out_fe_02.md
+?? design/hint_leak/jobs/out_fe_03.md
+?? design/hint_leak/jobs/out_fe_04.md
+?? design/hint_leak/jobs/out_fe_05.md
+?? design/hint_leak/jobs/out_fe_06.md
+?? design/hint_leak/jobs/out_fe_07.md
+?? design/hint_leak/jobs/out_fe_08.md
+?? design/hint_leak/jobs/out_fe_09.md
+?? design/hint_leak/jobs/out_g_00.md
+?? design/hint_leak/jobs/out_g_01.md
+?? design/hint_leak/jobs/out_g_02.md
+?? design/hint_leak/jobs/out_g_03.md
+?? design/hint_leak/jobs/out_g_04.md
+?? design/hint_leak/jobs/out_g_05.md
+?? design/hint_leak/jobs/out_g_06.md
+?? design/hint_leak/jobs/out_g_07.md
+?? design/hint_leak/jobs/out_itp_00.md
+?? design/hint_leak/jobs/out_itp_01.md
+?? design/hint_leak/jobs/out_itp_02.md
+?? design/hint_leak/jobs/out_itp_03.md
+?? design/hint_leak/jobs/out_itp_04.md
+?? design/hint_leak/jobs/out_itp_05.md
+?? design/hint_leak/jobs/out_itp_06.md
+?? design/hint_leak/jobs/out_itp_07.md
+?? design/hint_leak/jobs/out_itp_08.md
+?? design/hint_leak/jobs/out_mos_00.md
+?? design/hint_leak/jobs/out_mos_01.md
+?? design/hint_leak/jobs/out_mos_02.md
+?? design/hint_leak/jobs/out_mos_03.md
+?? design/hint_leak/jobs/out_mos_04.md
+?? design/hint_leak/jobs/out_mos_05.md
+?? design/hint_leak/jobs/out_mos_06.md
+?? design/hint_leak/jobs/out_mos_07.md
+?? design/hint_leak/jobs/out_mos_08.md
+?? design/hint_leak/jobs/out_pmos_00.md
+?? design/hint_leak/jobs/out_pmos_01.md
+?? design/hint_leak/jobs/out_pmos_02.md
+?? design/hint_leak/jobs/out_pmos_03.md
+?? design/hint_leak/jobs/out_pmos_04.md
+?? design/hint_leak/jobs/out_pmos_05.md
+?? design/hint_leak/jobs/out_vba_00.md
+?? design/hint_leak/jobs/out_vba_01.md
+?? design/hint_leak/jobs/out_vba_02.md
+?? design/hint_leak/jobs/out_vba_03.md
+?? design/hint_leak/jobs/out_vba_04.md
+?? design/hint_leak/jobs/out_vba_05.md
+?? design/hint_leak/jobs/out_wia_00.md
+?? design/hint_leak/jobs/out_wia_01.md
+?? design/hint_leak/jobs/out_wia_02.md
+?? design/hint_leak/jobs/out_wia_03.md
+?? design/hint_leak/jobs/out_wia_04.md
+?? design/hint_leak/jobs/out_wia_05.md
+?? design/hint_leak/jobs/out_wia_06.md
+?? design/hint_leak/jobs/out_wia_07.md
+?? design/hint_leak/jobs/out_wia_08.md
+?? design/hint_leak/jobs/out_wia_09.md
+?? design/hint_leak/jobs/out_wia_10.md
+?? design/hint_leak/jobs/out_wia_11.md
+?? design/hint_leak/jobs/req_aip_00.md
+?? design/hint_leak/jobs/req_aip_01.md
+?? design/hint_leak/jobs/req_aip_02.md
+?? design/hint_leak/jobs/req_aip_03.md
+?? design/hint_leak/jobs/req_aip_04.md
+?? design/hint_leak/jobs/req_aip_05.md
+?? design/hint_leak/jobs/req_aip_06.md
+?? design/hint_leak/jobs/req_aip_07.md
+?? design/hint_leak/jobs/req_aip_08.md
+?? design/hint_leak/jobs/req_aip_09.md
+?? design/hint_leak/jobs/req_aip_10.md
+?? design/hint_leak/jobs/req_aws_00.md
+?? design/hint_leak/jobs/req_aws_01.md
+?? design/hint_leak/jobs/req_aws_02.md
+?? design/hint_leak/jobs/req_aws_03.md
+?? design/hint_leak/jobs/req_aws_04.md
+?? design/hint_leak/jobs/req_aws_05.md
+?? design/hint_leak/jobs/req_aws_06.md
+?? design/hint_leak/jobs/req_aws_07.md
+?? design/hint_leak/jobs/req_aws_08.md
+?? design/hint_leak/jobs/req_aws_09.md
+?? design/hint_leak/jobs/req_aws_10.md
+?? design/hint_leak/jobs/req_aws_11.md
+?? design/hint_leak/jobs/req_aws_12.md
+?? design/hint_leak/jobs/req_aws_13.md
+?? design/hint_leak/jobs/req_aws_14.md
+?? design/hint_leak/jobs/req_aws_15.md
+?? design/hint_leak/jobs/req_aws_16.md
+?? design/hint_leak/jobs/req_aws_17.md
+?? design/hint_leak/jobs/req_aws_18.md
+?? design/hint_leak/jobs/req_aws_19.md
+?? design/hint_leak/jobs/req_aws_20.md
+?? design/hint_leak/jobs/req_aws_21.md
+?? design/hint_leak/jobs/req_aws_22.md
+?? design/hint_leak/jobs/req_dify_00.md
+?? design/hint_leak/jobs/req_dify_01.md
+?? design/hint_leak/jobs/req_fe_00.md
+?? design/hint_leak/jobs/req_fe_01.md
+?? design/hint_leak/jobs/req_fe_02.md
+?? design/hint_leak/jobs/req_fe_03.md
+?? design/hint_leak/jobs/req_fe_04.md
+?? design/hint_leak/jobs/req_fe_05.md
+?? design/hint_leak/jobs/req_fe_06.md
+?? design/hint_leak/jobs/req_fe_07.md
+?? design/hint_leak/jobs/req_fe_08.md
+?? design/hint_leak/jobs/req_fe_09.md
+?? design/hint_leak/jobs/req_g_00.md
+?? design/hint_leak/jobs/req_g_01.md
+?? design/hint_leak/jobs/req_g_02.md
+?? design/hint_leak/jobs/req_g_03.md
+?? design/hint_leak/jobs/req_g_04.md
+?? design/hint_leak/jobs/req_g_05.md
+?? design/hint_leak/jobs/req_g_06.md
+?? design/hint_leak/jobs/req_g_07.md
+?? design/hint_leak/jobs/req_itp_00.md
+?? design/hint_leak/jobs/req_itp_01.md
+?? design/hint_leak/jobs/req_itp_02.md
+?? design/hint_leak/jobs/req_itp_03.md
+?? design/hint_leak/jobs/req_itp_04.md
+?? design/hint_leak/jobs/req_itp_05.md
+?? design/hint_leak/jobs/req_itp_06.md
+?? design/hint_leak/jobs/req_itp_07.md
+?? design/hint_leak/jobs/req_itp_08.md
+?? design/hint_leak/jobs/req_mos_00.md
+?? design/hint_leak/jobs/req_mos_01.md
+?? design/hint_leak/jobs/req_mos_02.md
+?? design/hint_leak/jobs/req_mos_03.md
+?? design/hint_leak/jobs/req_mos_04.md
+?? design/hint_leak/jobs/req_mos_05.md
+?? design/hint_leak/jobs/req_mos_06.md
+?? design/hint_leak/jobs/req_mos_07.md
+?? design/hint_leak/jobs/req_mos_08.md
+?? design/hint_leak/jobs/req_pmos_00.md
+?? design/hint_leak/jobs/req_pmos_01.md
+?? design/hint_leak/jobs/req_pmos_02.md
+?? design/hint_leak/jobs/req_pmos_03.md
+?? design/hint_leak/jobs/req_pmos_04.md
+?? design/hint_leak/jobs/req_pmos_05.md
+?? design/hint_leak/jobs/req_vba_00.md
+?? design/hint_leak/jobs/req_vba_01.md
+?? design/hint_leak/jobs/req_vba_02.md
+?? design/hint_leak/jobs/req_vba_03.md
+?? design/hint_leak/jobs/req_vba_04.md
+?? design/hint_leak/jobs/req_vba_05.md
+?? design/hint_leak/jobs/req_wia_00.md
+?? design/hint_leak/jobs/req_wia_01.md
+?? design/hint_leak/jobs/req_wia_02.md
+?? design/hint_leak/jobs/req_wia_03.md
+?? design/hint_leak/jobs/req_wia_04.md
+?? design/hint_leak/jobs/req_wia_05.md
+?? design/hint_leak/jobs/req_wia_06.md
+?? design/hint_leak/jobs/req_wia_07.md
+?? design/hint_leak/jobs/req_wia_08.md
+?? design/hint_leak/jobs/req_wia_09.md
+?? design/hint_leak/jobs/req_wia_10.md
+?? design/hint_leak/jobs/req_wia_11.md
+?? design/hint_leak/jobs/run.sh
+?? design/hint_leak/jobs2/
+?? design/hint_leak/shift_suspects.json
+?? design/hint_pack/aip/
+?? design/hint_pack/aws/
+?? design/hint_pack/dify/
+?? design/hint_pack/fe/
+?? design/hint_pack/g/
+?? design/hint_pack/itp/
+?? design/hint_pack/mos/
+?? design/hint_pack/pmos/
+?? design/hint_pack/vba/
+?? design/hint_pack/wia/
+?? design/judge/_old_itp/
+?? design/judge/_old_wia/
+?? design/judge/aip/
+?? design/judge/aws/
+?? design/judge/fe/
+?? design/judge/g/
+?? design/judge/itp/
+?? design/judge/mos/
+?? design/judge/wia/
+?? design/leak_audit/applied.json
+?? design/leak_audit/flagged.json
+?? design/leak_audit/held.json
+?? design/leak_audit/jobs/
+?? design/leak_audit/jobs2/
+?? design/lesson_pack/aip/
+?? design/lesson_pack/aws/
+?? design/lesson_pack/dify/
+?? design/lesson_pack/fe/
+?? design/lesson_pack/g/
+?? design/lesson_pack/itp/
+?? design/lesson_pack/mos/
+?? design/lesson_pack/pmos/
+?? design/lesson_pack/vba/
+?? design/lesson_pack/wia/
+?? design/new_exams/g2024/
+?? design/new_exams/python/judge/
+?? design/new_exams/python/out/
+?? design/new_exams/saa/_build_sc6/
+?? design/new_exams/saa/_build_sc7/
+?? design/new_exams/saa/judge/l-pf3_fix3.md
+?? design/new_exams/saa/judge/l-rs1_fix3.md
+?? design/new_exams/saa/judge/l-rs2_fix3.md
+?? design/new_exams/saa/judge/l-rs3_fix3.md
+?? design/new_exams/saa/judge/l-rs4_fix3.md
+?? design/new_exams/saa/judge/l-rs5_fix3.md
+?? design/new_exams/saa/judge/l-rs7_fix3.md
+?? design/new_exams/saa/judge/l-sc1_fix3.md
+?? design/new_exams/saa/judge/l-sc2_fix3.md
+?? design/new_exams/saa/judge/l-sc3_fix3.md
+?? design/new_exams/saa/judge/l-sc5_fix3.md
+?? design/new_exams/saa/out/_notes_l-sc6.md
+?? design/new_exams/saa/out/_notes_l-sc7.md
+?? design/order_judge/__pycache__/
+?? design/order_judge/add_pass1/
+?? design/order_judge/after_pass1/
+?? design/order_judge/after_pass2/
+?? design/order_judge/after_pass3/
+?? design/order_judge/missing.json
+?? design/order_judge/moved.log
+?? design/order_judge/out/
+?? design/order_judge/out_add/
+?? design/order_judge/out_after/
+?? design/order_judge/pass1/
+?? design/order_judge/run.log
+?? design/order_judge/run2.log
+?? design/order_judge/run3.log
+?? design/order_judge/run_add.log
+?? design/order_judge/run_add2.log
+?? design/order_judge/run_after.log
+?? design/order_judge/run_after2.log
+?? design/order_judge/run_after3.log
+?? design/order_judge/run_after4.log
+?? design/order_judge/run_after5.log
+?? design/pmos_new/judge/log_l-cs1.txt
+?? design/pmos_new/judge/log_l-pr1.txt
+?? design/pmos_new/judge/log_l-ps1.txt
+?? design/pmos_new/judge/log_l-ps2.txt
+?? design/pmos_new/judge/log_l-ps3.txt
+?? design/pmos_new/judge/log_l-ps4.txt
+?? design/remake_batch.log
+?? fix_ex6_tmp.py
+?? store/appeal_4.3a.txt
+?? store/reply_4.0_design.txt
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$OutputEncoding = [Console]::OutputEncoding = [Text.UTF8Encoding]::new(); Get-Content -Encoding UTF8 -Raw '"'design/new_exams/g2024/FIX_DRILL.md','design/new_exams/g2024/DRILL_SPEC.md','design/HINT_SPEC.md','design/new_exams/g2024/drill_judge/l-ml1.md','design/new_exams/g2024/drill_out/l-ml1.json','design/lesson_v2/g/l-ml1.json'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 195ms:
+# 採点結果を受けて追加ドリルを直す（G検定）
+対象：`design/new_exams/g2024/drill_out/<lessonId>.json`、採点結果：`design/new_exams/g2024/drill_judge/<lessonId>.md`
+まず `design/new_exams/g2024/DRILL_SPEC.md` と `design/HINT_SPEC.md`（第2版ルール8〜13）を読み直す。
+- 指摘は1件ずつ自分で確かめ、正しいものだけ直す。
+- C（事実）を最優先。怪しければ選択肢ごと確かなものに替える。
+- A・E・本文で解けない：必ず直す。本文に根拠がない問題は、本文で解ける別の問題に作り替える（本文は書き換えない）。
+- D：ヒントは注目点だけにする。B：誤答を同じ分野のありそうな記述にし、長さ・具体性をそろえる。
+- 問題IDと問題数は変えない。選択肢を入れ替えたら correctAnswers と ×の理由のキーも合わせる。
+終わったら `python -I design/new_exams/g2024/check_drill.py <lessonId>` が OK になることを確かめ、「<lessonId> 修正完了・直した件数」を1行で報告。
+
+# G検定 既存レッスンのランダム問題（ドリル）を増やす（資格note・2026-12-19）
+
+非公式の学習アプリ「資格note」の G検定。各レッスンの「ランダム問題」は、そのレッスンのドリル問題（drillQuizIds）からシャッフルで出る。今は1レッスン0〜13問と少なく偏っているので、**1レッスン20問**になるように新しいドリル問題を書き足す。読者は社内の新入社員中心で、2027年1月の本番を受ける。**正確さが最優先。**
+**あなたの担当は1レッスン。**
+
+## 必ず読むもの
+- `Resources/g_lessons.json` の担当レッスン（title・summary・sections の本文）
+- `Resources/g_cards.json` の担当レッスンのカード
+- `Resources/g_questions.json` のうち、担当レッスンの basicQuizIds・quizIds・drillQuizIds の問題（**これらと同じことを同じ形で聞かない**）
+- `design/new_exams/g2024/src/syllabus.txt`（公式シラバス。担当レッスンに当たる項目の「目標」）
+- `design/HINT_SPEC.md`（ヒント・第2版ルール8〜13まで全部）、`design/leak_audit/prompt_head.md`（「選択肢だけで答えが分かる」の型A〜D。**これを作らない**）
+
+## 作るもの
+- 問題数：`20 − 今のドリル問題数`（依頼文に書く）。ID は `qd-<略>-01` から連番（<略> はレッスンIDの l- の後ろ。l-hist3 → `qd-hist3-01`）。
+- **すべて、そのレッスンの本文だけで解け、カードだけでも解けること。** 本文にない知識が要る問題は作らない（本文を書き換えるのは今回の作業に含まない）。
+- 本文の言い回しをそのまま問題文にしない。同じ知識を**別の具体例・場面**で問う、**紛らわしい2つの違い**を問う、**「適切でないもの」**（全体の2割まで）を混ぜる。
+- 本文の大事な内容に広く散らす。同じ用語ばかり聞かない。今ある問題が薄い節を優先する。
+- 難易度 difficulty は 2〜3。
+
+## 形式（既存の G検定の問題と同じ）
+```json
+{"id":"qd-hist3-01","question":"…","choices":["…","…","…","…"],"correctAnswers":[2],
+ "explanation":"正解の理由と、紛らわしい点（80〜220字）",
+ "wrongChoiceExplanations":{"0":"…","1":"…","3":"…"},
+ "domain":"<レッスンの domain>","service":"小分類名（6〜14字）","difficulty":3,"tags":["…","…"],"beginnerNote":null}
+```
+- 選択肢は4つ、correctAnswers は0始まり・1つ。**正解の位置は0〜3にほぼ均等に散らす**。
+- 解説は「正解が何か・問題文のどの言葉で決まるか・紛らわしい誤答との違い」を80〜180字で。同じ締めの文を使い回さない。
+- wrongChoiceExplanations は誤答3つすべてに1文（25〜80字）。**選択肢の番号に触れない。×の理由に正解の語を書かない**（2段目のヒントとして表示される）。
+- 誤答は「実在する、でもこの問題には合わない用語・手法・説明」。存在しない手法や無関係な語は使わない。
+- **選択肢だけで答えが分からないこと**：長さ・形・具体性をそろえる、正解だけ問題文の言葉を使わない、括弧書きで補足しない。
+- 定説だけを書く。自信がない人名・年・数値は正解の決め手にしない。「すべての」「必ず」「決して」で断定しない。
+- ヒントは HINT_SPEC.md のとおり（12〜100字・正解の語を含めない・どこに注目するかだけ）。
+
+## 問題の質で特に気をつけること（試作の反省・2026-12-19）
+- **G検定らしい素直な問い方にする。** 「展示で」「図解する」「分類表を作る」のような作り物の場面設定をしない。場面を使うのは、手法を選ぶ・現象を説明する必然があるときだけ（例：「欠損の多いデータで〜」「報酬がまれにしか得られない課題で〜」）。
+- **並べ順だけが違う選択肢を作らない**（「AとB」「BとA」）。年代順の問題は、どの出来事も年代がはっきりしているものだけにする（期間をもつ「ブーム」は並べる対象にしない）。
+- **正解だけが否定形・誤答3つが同じ型の肯定形、のような形の違いで当たる選択肢にしない。**
+- 解説・×の理由に、どの問題にも付けられる締めの文（「問題で示された対象や目的を手掛かりに判断します」「違いを確認することが大切です」など）を足さない。字数が足りなければ、その問題に固有の根拠を足す。check.py は同じ文を4問以上で使うと NG にする。
+
+## 出力
+`design/new_exams/g2024/drill_out/<lessonId>.json`（UTF-8。Pythonで書く。PowerShellで日本語を書かない）
+```json
+{"lessonId":"l-hist3","questions":[ … ],"hints":{"qd-hist3-01":"…", …}}
+```
+
+## 出す前に自分で確かめる
+1. `python -I design/new_exams/g2024/check_drill.py <lessonId>` を実行して OK になるまで直す。
+2. 全問、本文だけで解けるか・カードだけで解けるかを頭の中で解く。
+3. 事実の誤り・断定しすぎがないか読み直す。
+
+終わったら「<lessonId> 完了・問題数・正解位置の分布」を1行で報告。
+
+- 根拠にしてはいけない資料：公式教材（有料の書籍・PDF）を無断で公開している疑いのあるサイトの資料。リンクも書かない。
+
+# ヒント（1段目「考え方」）の書き方
+
+資格note の問題画面で「ヒント」を押すと最初に出る1文。押した人は「答えが分からない・何から考えればいいか分からない」状態。
+
+## 目的
+**読んだ人が、自分の頭で正解にたどり着ける取っかかりを1つ渡す。** 答えは言わない。
+
+## 良いヒントの型（どれか1つ）
+- **何で決まるかを示す**：「“いつ”通知したいかに注目。過去の分析か、超える前の知らせか。」
+- **比べる軸を示す**：「DRAMとSRAMは“速さ”と“値段”が逆。主記憶に大量に使うならどちらか。」
+- **問題文の決め手の語を指す**：「“すぐ洗い出したい”がカギ。機器ごとの使用状況を一覧で持つ仕組みは？」
+- **計算は最初の一手**：「2進数は右から1・2・4・8の重み。1が立つ桁の重みを足す。」
+- **手順・画面問題はどこを見るか**：「ノードの“プロパティ”画面のどのタブか、を思い出す。」
+
+## 決まり
+1. 正解の名前・正解とすぐ分かる言い換えを書かない（例：答えが「AWS Budgets」なら「Budgets」「予算アラートのサービス」も×）。「使ってはいけない語」が書いてあればそれは絶対に入れない。
+2. 「正解は」「答えは」「選択肢A」「①」などの言い回しを使わない。
+3. 「〜の基本を思い出しましょう」のような、どの問題にも言える中身のない文は×。**その問題にしか言えないこと**を書く。
+3b. **問題文の言い換えだけは×**（例：問題「DDoSから守るサービスは？」→「大量アクセスの攻撃から守るサービスです」は役に立たない）。必ず問題文に無い手がかりを1つ入れる：紛らわしい相手との違い（「Webの中身を検査する仕組みとは別物」）、決め手の性質、思い出し方、計算の最初の一手。
+4. 不正解の選択肢を名指しで「これは違う」と言わない（それは2段目の仕事）。
+5. 事実は入力（問題・選択肢・解説）にあるものだけ。自分の知識で足さない。
+6. 15〜90字・1〜2文・改行なし・です/ます か である のどちらでもよいが束の中でそろえる。
+7. 「今のヒント」が良ければ活かしてよいが、答えを言っている・中身がないものは書き直す。
+
+## 出力
+`design/hints_v2/<exam>/<束>.json` に `{"問題ID": "ヒント", ...}` を、その束の**全問ぶん**。
+
+## 第2版の追加ルール（2026-11-17 抜き取り確認で 31% しか良くなかったため）
+抜き取りで多かった失敗は「答えの説明を書く」51%・「問題文の言い換え」18%。次を必ず守る。
+
+8. **正解の選択肢の説明・定義・式・結論を書かない。** ヒントを読んだだけで正解が1つに決まるなら失格。
+   - ×「損益分岐点は固定費を(1−変動費率)で割る」→ ○「損益がゼロ＝売上と費用が等しい点。売上をS、変動費率をvとして S＝固定費＋vS を整理します。」
+   - ×「名前はキーボードのタブキーに由来します」（vbTab）→ ○「特殊文字の定数は『vb』の後に文字の呼び名が続く形。横の区切りに使う文字の呼び名を考えます。」
+9. **名前の由来・頭文字・含まれる語で答えを指さない。**（×「名前に『複数』が付く」「3つの頭文字が名前」「勾配・降下が手がかり」）
+10. **ほかの選択肢を名前や説明で2つ以上消さない。**「Aとは別、Bとも別」で残りが1つになる書き方は2段目の仕事。紛らわしい相手に触れるのは1つまで、しかも違いの“軸”だけ。
+11. **「誤っているもの」を選ぶ問題で、誤りの箇所を指さない。**「どの記述が何の性質を言っているか、1つずつ定義と照らす。特に◯◯の数・時期に注意」程度まで。
+12. **良い型は3つ。** ①計算・手順の最初の一手（式の“立て方”まで、答えの式は書かない）②何で決まるかの軸（過去か未来か・内か外か・誰が設計するか）③どこを見るか（問題文の決め手の語・画面のどの場所）。
+13. 迷ったら「このヒントを読んで、まだ自分で考える一歩が残っているか」で判断する。残っていなければ言いすぎ、何も足していなければ弱すぎ。
+
+本文だけで解けた: 14/14
+
+qd-ml1-01 | C | 販売数は整数値なのに連続値と説明している | 離散的な販売数も数値予測として回帰で扱える、と説明する
+qd-ml1-13 | B | 「k個に分ける」と「k分割」の言葉が直接対応する | 分割名を伏せ、検証用データを順に入れ替える手順を問う
+{
+  "lessonId": "l-ml1",
+  "questions": [
+    {
+      "id": "qd-ml1-01",
+      "question": "商品の需要を予測する課題のうち、分類として扱うものはどれか。",
+      "choices": [
+        "翌月の販売数を予測する",
+        "翌月の売上高を予測する",
+        "購入の有無を予測する",
+        "来店客の平均滞在時間を予測する"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "購入の有無は「購入する」「購入しない」というカテゴリなので分類です。販売数や売上高、平均滞在時間を数値で予測する課題は回帰に当たります。両方とも正解付きのデータから学べます。",
+      "wrongChoiceExplanations": {
+        "0": "販売数を数値として予測する課題は、連続値を扱う回帰として扱います。",
+        "1": "売上高を数値として予測する課題は、カテゴリを判定する分類ではありません。",
+        "3": "平均滞在時間を数値で求める課題は、回帰として扱うことができます。"
+      },
+      "domain": "ml",
+      "service": "教師あり学習の分類",
+      "difficulty": 2,
+      "tags": [
+        "教師あり学習",
+        "分類"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-ml1-02",
+      "question": "正解ラベルが付いたデータが少量あり、ラベルなしのデータが大量にある。両方を組み合わせて学ぶ方法はどれか。",
+      "choices": [
+        "半教師あり学習",
+        "教師あり学習",
+        "教師なし学習",
+        "強化学習"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "半教師あり学習は、少量の正解付きデータと大量の正解なしデータを組み合わせます。教師あり学習は入力と正解の組を使い、教師なし学習は正解のないデータから構造を見つけます。",
+      "wrongChoiceExplanations": {
+        "1": "入力と正解の組を使う学習であり、ラベルなしの大量データとの併用が特徴ではありません。",
+        "2": "正解ラベルを使わず、データの構造やまとまりを見つける学習です。",
+        "3": "エージェントが行動して得られる報酬をもとに、方策を学ぶ方法です。"
+      },
+      "domain": "ml",
+      "service": "学習方式の区別",
+      "difficulty": 2,
+      "tags": [
+        "教師あり学習",
+        "半教師あり学習"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-ml1-03",
+      "question": "多クラス分類で、モデルの出力を各クラスの確率分布に変換する関数はどれか。",
+      "choices": [
+        "tanh関数",
+        "ReLU関数",
+        "シグモイド関数",
+        "ソフトマックス関数"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "ソフトマックス関数は複数クラスに対応する値を確率分布に変換します。シグモイド関数も出力を0〜1に変換しますが、本文では二値分類のロジスティック回帰に用いる関数として説明されています。",
+      "wrongChoiceExplanations": {
+        "0": "出力をマイナス1から1の範囲に変換する活性化関数として説明されています。",
+        "1": "負の値を0にする活性化関数で、主にニューラルネットワークの隠れ層で使います。",
+        "2": "出力を0〜1に変換し、二値分類のロジスティック回帰で用いられます。"
+      },
+      "domain": "ml",
+      "service": "分類と活性化関数",
+      "difficulty": 2,
+      "tags": [
+        "多クラス分類",
+        "関数"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-ml1-04",
+      "question": "ソフトマージンSVMで、誤分類へのペナルティを弱めるようCを小さくした。一般的な傾向として適切なものはどれか。",
+      "choices": [
+        "許容度が小さくなり、境界の余裕は狭くなる",
+        "許容度が大きくなり、境界の余裕は広がる",
+        "特徴量の次元が増え、境界の余裕は狭くなる",
+        "カーネルの種類が変わり、境界の余裕は広がる"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "Cを小さくするとマージン違反への許容度が大きくなり、マージンは広がる傾向があります。モデルが単純化して未学習になりやすく、逆にCを大きくすると訓練データに強く適合しやすくなります。",
+      "wrongChoiceExplanations": {
+        "0": "誤分類への許容を小さくして余裕を狭める傾向は、ペナルティを強めた場合の説明です。",
+        "2": "Cは誤分類へのペナルティに関わる値で、特徴量の次元数を増やす設定ではありません。",
+        "3": "Cは違反に対するペナルティを調整する値で、カーネルの種類を決める設定ではありません。"
+      },
+      "domain": "ml",
+      "service": "SVMのパラメータ",
+      "difficulty": 3,
+      "tags": [
+        "SVM",
+        "正則化"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-ml1-05",
+      "question": "分類用の決定木で、分岐前のエントロピーが0.9、分岐後の加重平均が0.4だった。情報利得はいくらか。",
+      "choices": [
+        "0.4",
+        "0.5",
+        "0.9",
+        "1.3"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "情報利得は分岐前のエントロピーから、分岐後の各グループのエントロピーを件数で重み付けした平均を引きます。したがって0.9−0.4＝0.5です。0.4は分岐後の加重平均そのものです。",
+      "wrongChoiceExplanations": {
+        "0": "この値は分岐後の加重平均そのもので、分岐前からの減少量ではありません。",
+        "2": "この値は分岐前の混ざり具合を示しており、分岐後の値を考慮していません。",
+        "3": "分岐前と分岐後の値を足した結果であり、減少した量を表していません。"
+      },
+      "domain": "ml",
+      "service": "決定木の分岐評価",
+      "difficulty": 3,
+      "tags": [
+        "決定木",
+        "情報利得"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-ml1-06",
+      "question": "回帰木の分岐候補を比較するとき、本文で挙げられている評価の考え方はどれか。",
+      "choices": [
+        "分岐後のクラスの混ざり具合",
+        "分岐後のエントロピーの増加量",
+        "分岐後の分散やMSEの減少量",
+        "決定境界から最も近い点までの距離"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "回帰木では、分岐によって各グループの分散やMSEがどれだけ減るかで評価します。分類木で使うジニ不純度やエントロピーはクラスの混ざり具合に関わり、予測対象が連続値の課題とは区別します。",
+      "wrongChoiceExplanations": {
+        "0": "クラスがどれだけ混ざっているかは、カテゴリを扱う分類木の評価に関係します。",
+        "1": "エントロピーは分類木の指標ですが、情報利得では増加量ではなく減少量を見ます。",
+        "3": "境界と最寄りのデータ点の距離は、SVMで使うマージンに関する考え方です。"
+      },
+      "domain": "ml",
+      "service": "決定木の分岐評価",
+      "difficulty": 3,
+      "tags": [
+        "回帰木",
+        "分散"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-ml1-07",
+      "question": "k近傍法で、近い5件の訓練データの目的値が10、12、14、16、18だった。回帰での予測値はいくらか。",
+      "choices": [
+        "12",
+        "13",
+        "15",
+        "14"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "k近傍法の回帰では、近くのk件の目的値の平均を予測に用います。5件の合計70を5で割るため14です。分類であれば近いデータのクラスの多数決を使う点が異なります。",
+      "wrongChoiceExplanations": {
+        "0": "この値は近傍に含まれる個々の観測値の一つで、5件全体の平均ではありません。",
+        "1": "近い5件の目的値を足して件数で割った結果とは一致しない数値です。",
+        "2": "近傍の一部ではなく5件の目的値すべてを使って計算すると、この値にはなりません。"
+      },
+      "domain": "ml",
+      "service": "近傍法の予測",
+      "difficulty": 2,
+      "tags": [
+        "k近傍法",
+        "回帰"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-ml1-08",
+      "question": "k近傍法のkを小さくしたときに起こりやすい変化はどれか。",
+      "choices": [
+        "少数の点に左右され、境界が複雑になる",
+        "多くの点を参照し、境界が滑らかになる",
+        "学習時に境界のパラメータを最適化する",
+        "訓練データを参照せずに予測できる"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "kが小さいと予測は少数の近傍点に強く左右され、決定境界が複雑になって過学習しやすくなります。kを大きくした場合は参照範囲が広がり、局所的なノイズの影響を受けにくくなります。",
+      "wrongChoiceExplanations": {
+        "1": "より多くの点を参照して局所的なノイズの影響が小さくなるのは、kを大きくした場合です。",
+        "2": "この手法は訓練時に決定境界のパラメータを最適化する仕組みではありません。",
+        "3": "予測時には、kの大小にかかわらず訓練データを直接参照する必要があります。"
+      },
+      "domain": "ml",
+      "service": "近傍法のパラメータ",
+      "difficulty": 3,
+      "tags": [
+        "k近傍法",
+        "過学習"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-ml1-09",
+      "question": "ナイーブベイズの特徴量に関する仮定が実データで厳密には成り立たない場合の説明として、適切なものはどれか。",
+      "choices": [
+        "教師ラベルを使わない学習に変わる",
+        "必ず多数派クラスだけを出力する",
+        "多少仮定が崩れても良い精度を得ることがある",
+        "特徴量の相関を厳密にモデル化する"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "ナイーブベイズでは特徴量の条件付き独立を仮定しますが、その仮定が実際には厳密に成り立たなくても、実務上良好な分類精度を得ることがあります。仮定により確率計算を簡略化する手法です。",
+      "wrongChoiceExplanations": {
+        "0": "正解ラベルを使ってクラスごとの確率を学ぶ教師あり分類手法として扱います。",
+        "1": "クラスごとの確率を計算して分類するため、常に多数派だけを出す仕組みではありません。",
+        "3": "特徴量間の相関を厳密にモデル化する代わりに、単純化した仮定を置きます。"
+      },
+      "domain": "ml",
+      "service": "確率に基づく分類",
+      "difficulty": 3,
+      "tags": [
+        "ナイーブベイズ",
+        "条件付き独立"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-ml1-10",
+      "question": "バギングの分類モデルが3つあり、それぞれ「陽性」「陰性」「陽性」と予測した。多数決による統合結果はどれか。",
+      "choices": [
+        "陽性",
+        "陰性",
+        "各予測の平均値",
+        "前段の予測残差"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "バギングの分類では各モデルのクラス予測を多数決で統合します。陽性が2票、陰性が1票なので陽性です。回帰では各モデルの数値予測を平均する方法が用いられます。今回の結果は、各モデルの予測を一票ずつ数えて決まります。",
+      "wrongChoiceExplanations": {
+        "1": "この予測は3モデル中1票であり、最も票数が多いクラスにはなりません。",
+        "2": "数値予測の平均は回帰での統合方法であり、ここではクラスの票を集計します。",
+        "3": "前段までの予測残差は逐次的な学習で使われ、分類結果の多数決ではありません。"
+      },
+      "domain": "ml",
+      "service": "モデルの予測統合",
+      "difficulty": 2,
+      "tags": [
+        "バギング",
+        "分類"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-ml1-11",
+      "question": "ランダムフォレストで連続値を予測するとき、複数の決定木の出力をまとめる方法はどれか。",
+      "choices": [
+        "各木の予測クラスで多数決を取る",
+        "各木の数値予測の平均を取る",
+        "各木を順番に追加して残差を補う",
+        "各木で誤分類したデータに重みを付ける"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "ランダムフォレストの回帰では、複数の決定木が出した数値予測を平均して統合します。分類の場合はクラスの多数決を用います。誤りを次のモデルで補う逐次学習とは進め方が異なります。",
+      "wrongChoiceExplanations": {
+        "0": "多数決はクラスを判定する分類での統合方法であり、連続値の統合には合いません。",
+        "2": "前段までの残差を補うよう学習器を追加するのは、逐次学習の考え方です。",
+        "3": "誤分類したデータを重視して次に学ばせるのは、逐次学習における重み付けです。"
+      },
+      "domain": "ml",
+      "service": "モデルの予測統合",
+      "difficulty": 2,
+      "tags": [
+        "ランダムフォレスト",
+        "回帰"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-ml1-12",
+      "question": "アンサンブル学習の計算コストに関する説明として、最も適切なものはどれか。",
+      "choices": [
+        "単独モデルより常に小さくなる",
+        "ラベルの有無だけで決まる",
+        "モデル数にかかわらず一定になる",
+        "複数モデルを扱うため増える傾向がある"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "アンサンブル学習は複数モデルの予測を組み合わせて精度や安定性を高めます。その分、複数のモデルを学習・利用するため、単独モデルと比べて計算コストは増える傾向があります。",
+      "wrongChoiceExplanations": {
+        "0": "複数のモデルを扱う処理が加わるため、単独モデルより小さくなるとは限りません。",
+        "1": "正解ラベルの有無だけでなく、複数のモデルを扱うことが計算量に関わります。",
+        "2": "利用するモデルが増えれば、それぞれの学習や予測に必要な処理も関係します。"
+      },
+      "domain": "ml",
+      "service": "アンサンブル学習",
+      "difficulty": 3,
+      "tags": [
+        "アンサンブル学習",
+        "計算コスト"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-ml1-13",
+      "question": "データをk個に分け、評価を繰り返してモデルを調べる方法はどれか。",
+      "choices": [
+        "k分割交差検証",
+        "k近傍法",
+        "勾配ブースティング",
+        "主成分分析"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "k分割交差検証は、データをk個に分けて評価を繰り返すモデルの評価手法です。k近傍法は予測時に近い訓練データを参照し、勾配ブースティングは学習器を逐次追加する学習方式です。",
+      "wrongChoiceExplanations": {
+        "1": "予測対象に近い訓練データを参照して、多数決や平均で予測する手法です。",
+        "2": "予測残差を補う弱学習器を逐次追加する学習方式で、評価の分割手順ではありません。",
+        "3": "高次元データを少ない次元に圧縮する手法で、評価を反復する方法ではありません。"
+      },
+      "domain": "ml",
+      "service": "モデルの評価方法",
+      "difficulty": 2,
+      "tags": [
+        "交差検証",
+        "モデル評価"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-ml1-14",
+      "question": "ブースティングで弱学習器を追加し続けた場合の注意点として、最も適切なものはどれか。",
+      "choices": [
+        "訓練データが不要になりやすい",
+        "特徴量の数が自動的に増えやすい",
+        "学習器が多すぎると過学習しやすい",
+        "学習器を重ねると評価が不要になる"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "ブースティングは前のモデルの誤りを次のモデルが補うように学習器を追加しますが、増やしすぎると訓練データに過度に適合し、過学習しやすくなります。モデルの評価は別途必要です。",
+      "wrongChoiceExplanations": {
+        "0": "弱学習器を順に学習する際にも訓練データは必要で、追加によって不要にはなりません。",
+        "1": "学習器を追加しても、入力データの特徴量の数が自動的に増えるわけではありません。",
+        "3": "学習器を組み合わせても、得られたモデルの性能を確かめる評価は必要です。"
+      },
+      "domain": "ml",
+      "service": "逐次学習の注意点",
+      "difficulty": 3,
+      "tags": [
+        "ブースティング",
+        "過学習"
+      ],
+      "beginnerNote": null
+    }
+  ],
+  "hints": {
+    "qd-ml1-01": "予測結果が数値の大きさなのか、ラベルなのかに注目します。",
+    "qd-ml1-02": "正解付きデータと正解なしデータを、それぞれ使うかに注目します。",
+    "qd-ml1-03": "一つの値の範囲だけでなく、複数のクラスを一緒に扱う点を考えます。",
+    "qd-ml1-04": "誤分類への許容度と、境界周辺の余裕の関係を考えます。",
+    "qd-ml1-05": "分岐前後の値を比べる際、足すのか引くのかを考えます。",
+    "qd-ml1-06": "予測する対象がカテゴリではなく、連続値である点に注目します。",
+    "qd-ml1-07": "分類で使う多数決と、数値を予測する際の集約方法を区別します。",
+    "qd-ml1-08": "参照する近傍点の数と、局所的なノイズの影響を結び付けます。",
+    "qd-ml1-09": "計算を簡略化する仮定と、現実のデータが完全に一致する必要があるか考えます。",
+    "qd-ml1-10": "数値を予測する回帰と、カテゴリを予測する分類の集約方法を比べます。",
+    "qd-ml1-11": "各モデルの出力がクラス名か数値かによって、まとめ方が変わります。",
+    "qd-ml1-12": "単独モデルと比べて、学習や予測で扱うモデルの数に注目します。",
+    "qd-ml1-13": "モデルを学習する方法か、学習結果を評価する方法かを区別します。",
+    "qd-ml1-14": "学習を進めるほど、訓練データへの適合と未知データへの対応がどう変わるか考えます。"
+  }
+}
+
+{
+  "id": "l-ml1",
+  "summary": "教師あり学習の考え方、回帰と分類、ロジスティック回帰、SVM、決定木、k近傍法、ナイーブベイズ、バギングとブースティングを違いまで整理します。",
+  "sections": [
+    {
+      "heading": "教師あり学習と回帰・分類",
+      "body": "教師あり学習は、入力データと正解ラベルの組から、予測の規則を学習する枠組みです。ほかの学習との違いは「データに正解が付いているか」で区別します。\n・教師なし学習：正解ラベルのないデータから、データの構造やまとまりを見つける\n・強化学習：エージェントが行動し、得られる報酬をもとに方策（行動の選び方）を学習する\n・半教師あり学習：少量のラベル付きデータと大量のラベルなしデータを組み合わせて学ぶ\n教師あり学習のタスクは、予測する対象で2つに分かれます。\n・回帰：連続値（売上や気温など）を予測する\n・分類：カテゴリ（クラス）を予測する\nどちらも教師あり学習に含まれます。「回帰はラベルなし、分類はラベルあり」「回帰は教師なし学習」という説明は誤りです。また決定木やSVMなどの手法は、回帰にも分類にも使えます。片方専用ではありません。\n代表的な回帰手法が線形回帰です。入力と出力の直線的な関係を学習し、連続値を予測します。単回帰分析では、最小二乗法でパラメータ（切片・傾き）を推定します。\n・最小二乗法：予測値と実測値の差（残差）を二乗した和が最小になるようにする\n・似て非なるもの：相関係数（変数間の関係の強さを示す指標）、目的変数の分散（ばらつき）、残差の絶対値の合計を最小にする最小絶対偏差法。いずれも通常の最小二乗法の最小化対象ではない"
+    },
+    {
+      "heading": "ロジスティック回帰と関連する関数",
+      "body": "ロジスティック回帰は、名前に「回帰」とありますが、分類の手法です。\n・仕組み：説明変数の線形結合（重み付きの足し合わせ）をシグモイド関数に通し、0〜1の確率値として出力する。その確率をもとにカテゴリを判定する\n・使い所：メールがスパムかどうかを判定する二値分類など\n・線形回帰との違い：線形回帰は金額のような連続値を予測する。ロジスティック回帰は確率でカテゴリを決める\n出力を変換する関数は、範囲で区別します。\n・シグモイド関数：出力を0〜1の範囲に変換する。ロジスティック回帰で使う\n・ソフトマックス関数：複数クラスの確率分布に変換する。多クラス分類で使う\n・tanh関数：出力を-1〜1の範囲に変換する活性化関数\n・ReLU関数：負の値をすべて0にする活性化関数。主にニューラルネットワークの隠れ層で使う\nロジスティック回帰は、決定木をベースにしたアンサンブル学習ではなく、出力層の活性化関数にReLU関数を使う手法でもありません。目的変数を連続値のまま予測する回帰手法でもありません。\n分類以外のタスクとの区別です。\n・似た者同士のグループに分けるのは、k-meansなどのクラスタリング（教師なし）\n・高次元データを少ない次元に圧縮するのは、主成分分析などの次元削減\n・スパムの確率を0〜1で出して判定したいときは、ロジスティック回帰が適する。主成分分析やクラスタリングは確率を出す分類には向かない"
+    },
+    {
+      "heading": "サポートベクターマシン（SVM）",
+      "body": "サポートベクターマシン（SVM）は、決定境界（クラスを分ける境界。高次元では超平面）と、各クラスの最も近いデータ点（サポートベクター）との距離を最大にするよう境界を引く分類手法です。この距離をマージンといい、マージンを最大にすることをマージン最大化と呼びます。これにより、未知のデータへの汎化性能の高い境界を得られます。\nマージン最大化の取り違えに注意します。\n・最大にするのは「最も近いサポートベクターとの距離」。すべてのデータ点との距離の合計を最小にする手法ではない\n・誤分類の数を最大にするのではなく、むしろ誤分類を抑えつつマージンを大きくする\n・各クラスの重心間の距離を最大にするのは、線形判別分析など他の手法の考え方\nカーネルトリックは、直線（線形）では分けられない非線形なデータの分離を可能にする工夫です。\n・内容：データを高次元空間に写像した状態での内積を、カーネル関数を使って元の次元のままの計算で求める\n・目的：計算量を増やすためではなく、効率よく計算するための工夫\n・混同しやすいもの：ソフトマージンのペナルティ係数の調整、データの標準化（特徴量のスケールをそろえる前処理）、決定木の分岐条件の置き換えは、いずれもカーネルトリックではない\nソフトマージンSVMには、誤分類（マージン違反）に対するペナルティの強さを表す正則化パラメータCがあります。\n・Cを大きくする：誤分類の許容度が小さくなり、マージンが狭まる。訓練データに強く適合し、過学習しやすい\n・Cを小さくする：誤分類の許容度が大きくなり、マージンが広がる。単純化されて未学習になりやすい\nCは、データの次元数を変えるものでも、カーネル関数の種類を決めるものでもありません。"
+    },
+    {
+      "heading": "決定木・不純度・枝刈り",
+      "body": "決定木は、特徴量に対する条件（閾値）による分岐をノードごとに繰り返し、木構造でデータを分類・回帰するモデルです。内部構造が条件分岐の連なりとして読み取れるため、人間にとって解釈しやすいのが特徴です。\n分岐の良さは不純度で測ります。不純度とは、ノード（分岐先）に含まれるクラス（ラベル）の混ざり具合です。決定木は、この不純度が最も減る特徴量を選んで分岐を繰り返します。\n・ジニ不純度：クラスの混ざり具合を測る代表的な指標\n・情報利得：エントロピーの減少量。ID3やC4.5などの決定木アルゴリズムで分岐基準として使う。分岐前のエントロピーから、分岐後の加重平均エントロピーを引いて求める\n・回帰木の場合：分岐後の各グループの分散（またはMSE）の減少量で評価する\n・マージン幅：SVMの概念であり、決定木の分岐評価の指標ではない\n情報利得の計算例です。あるノードに正例4件・負例4件の計8件があり、分岐前のエントロピーは1.0とします。ある特徴量で分岐したら、グループAは正例4件・負例1件、グループBは負例3件のみ（純粋なノード）になりました。\n・グループAのエントロピー：-(0.8×log2 0.8 + 0.2×log2 0.2)で約0.72\n・グループBのエントロピー：純粋なノードなので0\n・加重平均：(5/8)×0.72+(3/8)×0で約0.45\n・情報利得：1.0-0.45で約0.55\n約0.72はグループAだけのエントロピー、約1.00は分岐前のエントロピーそのもので、いずれも情報利得ではありません。\n決定木は、重要度の低い特徴量が一度も使われないこともあります。「学習時に必ずすべての特徴量を1回ずつ使って分岐する」という説明は誤りです。\n枝刈り（プルーニング）は、深くなりすぎた木から、予測精度への寄与が小さい不要な枝や末端ノードを取り除いて単純化し、過学習を防ぐ処理です。\n・1本の木を対象にする。複数の木を組み合わせるアンサンブル学習（バギングなど）ではない\n・データの水増しではない\n・分岐基準をジニ不純度からエントロピーに変えることでもない\nなお、1つの決定木をできる限り深く成長させるだけでは過学習しやすくなります。"
+    },
+    {
+      "heading": "k近傍法とナイーブベイズ",
+      "body": "k近傍法（k-NN）は、予測したいデータに近いk個の訓練データを探し、その多数決（分類）や平均（回帰）で予測を決める手法です。\n・怠惰学習（インスタンスベース学習）：訓練時に決定境界のパラメータを最適化するような学習フェーズを持たず、予測時に毎回訓練データを直接参照する\n・kの大小の影響：kを大きくすると多数決の範囲が広がり、局所的なノイズの影響を受けにくくなって決定境界が滑らかになりやすい（バリアンスが下がる一方、バイアスは大きくなりやすい）。kを小さくすると、少数の近傍点にだけ依存するので境界が複雑になり、過学習しやすい\n・kの値は予測結果に明確に影響する。kを大きくしても記憶が不要になるわけではない\n他の手法との取り違えに注意します。\n・木構造で分岐を繰り返すのは決定木\n・決定境界のパラメータを最適化して学習するのは、線形モデルやSVM\n・誤差を逆向きに伝播させて重みを更新するのは、ニューラルネットワークの学習（誤差逆伝播法）\n・訓練データ全体の平均との誤差を最小にする考え方は、線形回帰などのパラメータ推定\nナイーブベイズは、特徴量同士が互いに条件付き独立であるという単純な仮定を置き、ベイズの定理で各クラスに属する確率を計算する、シンプルで高速な教師あり分類手法です。スパムメールの判定によく使われます。\n・「ナイーブ（単純）」の由来：特徴量が条件付き独立という単純化した仮定を置く点。実際には厳密に成り立たないことも多いが、仮定が多少崩れても実務上は分類精度が良いことが多い\n・特徴量間の相関を多変量正規分布で厳密にモデル化するのではなく、独立と仮定することで計算を簡略化する（計算コストを抑えられる）\n・教師データを使わない手法ではない。正解ラベルの分布からクラスごとの確率を学習する\n・常に多数派クラスだけを出力する仕組みでもない\n主成分分析（次元削減）、階層型クラスタリング、k-means法（どちらも教師なしのクラスタリング）は、確率を計算する分類手法ではありません。"
+    },
+    {
+      "heading": "アンサンブル学習：バギングとブースティング",
+      "body": "アンサンブル学習は、複数のモデルを組み合わせて、単独のモデルより精度と安定性を高める考え方です。1つのモデルの学習を高速化する、計算コストを下げる（むしろ複数モデルを扱うので増える傾向がある）、ラベルなしデータから構造を見つける、報酬から方策を学ぶ、といったことが目的ではありません。\n代表的な実現方法がバギングとブースティングで、学習の進め方が対照的です。\n・バギング（Bootstrap Aggregating）：元のデータから重複を許して（復元抽出で）無作為に取り出したブートストラップ標本を作り、標本ごとに複数のモデルを独立・並列に学習する。予測は多数決（分類）や平均（回帰）で統合する。バリアンス（予測のばらつき）を下げる効果がある\n・ブースティング：前のモデルの誤りを次のモデルが補うよう、直列（逐次）に学習する。バイアス（予測の偏り）を下げる効果がある。学習器（イテレーション）を増やしすぎると過学習しやすい\nブートストラップ標本の取り違えに注意します。元のデータを前半と後半に固定的に分けて取り出すのはホールドアウト法のような分割、特徴量を減らして圧縮するのは主成分分析のような次元削減、誤分類データだけに重みを付けて集めるのはブースティング側の考え方です。\nランダムフォレストはバギングの代表例です。\n・ブートストラップ標本と、特徴量の無作為選択で、多数の決定木を作る\n・分類は多数決、回帰は平均で統合する\n・束ねるのは多数の決定木。線形回帰やk近傍法、SVMを束ねるものではない\n・決定木1本より過学習しにくく、安定する\nブースティングの代表例は次の2つです。\n・AdaBoost：前段の弱学習器が誤分類したデータの重みを大きくして、次の弱学習器に学習させることを繰り返す。各弱学習器の性能に応じた重みを付けて統合する\n・勾配ブースティング：前段までの予測残差（損失関数の勾配）を新たな目的変数にして、決定木などの弱学習器を逐次追加し、予測を段階的に改善する\n取り違えに注意します。「全データに同じ重みを与え、複数の決定木を独立に学習して平均を取る」のはバギングの考え方で、AdaBoostではありません。「各弱学習器を独立かつ並列に学習して多数決を取る」のも、勾配ブースティングではなくバギングです。\nデータを複数のサブセットに分けて最適なパラメータを探すのはハイパーパラメータ探索（グリッドサーチなど）、主成分分析で特徴量を圧縮してから学習するのは前処理を使う場合の説明で、どちらも勾配ブースティングの仕組みそのものではありません。\nk分割交差検証は、データをk個に分けて評価を繰り返す、モデルの評価手法です。学習方式ではありません。\nバギングもブースティングも、決定木をベース学習器として使うことが多いですが、原理上は他のモデルにも適用できます。"
+    }
+  ]
+}
+
+
+codex
+採点の2件を確認しました。販売数の説明は整数値と回帰を混同しており、交差検証の問題は名称と問題文が直接対応しているため、どちらも修正します。
+apply patch
+patch: completed
+C:\Users\user\Desktop\note系アプリ\VBAnote\design\new_exams\g2024\drill_out\l-ml1.json
+diff --git a/design/new_exams/g2024/drill_out/l-ml1.json b/design/new_exams/g2024/drill_out/l-ml1.json
+index 04fc73d350997d795382f8afb488a14a08e3f1e3..171906186830bbcc5831334080b3c466ac1f9d57
+--- a/design/new_exams/g2024/drill_out/l-ml1.json
++++ b/design/new_exams/g2024/drill_out/l-ml1.json
+@@ -15,7 +15,7 @@
+       ],
+       "explanation": "購入の有無は「購入する」「購入しない」というカテゴリなので分類です。販売数や売上高、平均滞在時間を数値で予測する課題は回帰に当たります。両方とも正解付きのデータから学べます。",
+       "wrongChoiceExplanations": {
+-        "0": "販売数を数値として予測する課題は、連続値を扱う回帰として扱います。",
++        "0": "販売数は整数値ですが、その数量を数値として予測する課題は回帰として扱えます。",
+         "1": "売上高を数値として予測する課題は、カテゴリを判定する分類ではありません。",
+         "3": "平均滞在時間を数値で求める課題は、回帰として扱うことができます。"
+       },
+@@ -327,7 +327,7 @@
+     },
+     {
+       "id": "qd-ml1-13",
+-      "question": "データをk個に分け、評価を繰り返してモデルを調べる方法はどれか。",
++      "question": "データを複数の部分に分け、評価を繰り返してモデルを調べる方法はどれか。",
+       "choices": [
+         "k分割交差検証",
+         "k近傍法",
+@@ -337,7 +337,7 @@
+       "correctAnswers": [
+         0
+       ],
+-      "explanation": "k分割交差検証は、データをk個に分けて評価を繰り返すモデルの評価手法です。k近傍法は予測時に近い訓練データを参照し、勾配ブースティングは学習器を逐次追加する学習方式です。",
++      "explanation": "k分割交差検証は、データを複数の部分に分けて評価を繰り返すモデルの評価手法です。k近傍法は予測時に近い訓練データを参照し、勾配ブースティングは学習器を逐次追加する学習方式です。",
+       "wrongChoiceExplanations": {
+         "1": "予測対象に近い訓練データを参照して、多数決や平均で予測する手法です。",
+         "2": "予測残差を補う弱学習器を逐次追加する学習方式で、評価の分割手順ではありません。",
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'python -I design/new_exams/g2024/check_drill.py l-ml1' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 320ms:
+プログラム 'python.exe' の実行に失敗しました: 指定されたログオン セッションは存在しません。そのセッションは既に終了している可能性があります。発生場所 行:2 文字:1
++ python -I design/new_exams/g2024/check_drill.py l-ml1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~。
+発生場所 行:2 文字:1
++ python -I design/new_exams/g2024/check_drill.py l-ml1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 'C:/Users/user/AppData/Local/Programs/Python' -Filter python.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command python,py,python3 -All | Select-Object Name,Source' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 377ms:
+Get-Command : 用語 'py' は、コマンドレット、関数、スクリプト ファイル、または操作可能なプログラムの名前として認識されません。名前が正しく記述されていることを確認し、パスが含まれている場合はそのパスが正しいことを確認し
+てから、再試行してください。
+発生場所 行:2 文字:1
++ Get-Command python,py,python3 -All | Select-Object Name,Source
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (py:String) [Get-Command], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException,Microsoft.PowerShell.Commands.GetCommandCommand
+ 
+
+Name        Source                                                       
+----        ------                                                       
+python.exe  C:\Users\user\AppData\Local\Microsoft\WindowsApps\python.exe 
+python3.exe C:\Users\user\AppData\Local\Microsoft\WindowsApps\python3.exe
+
+
+
+ succeeded in 744ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 'C:/Users/user/.cache','C:/Users/user/.codex','C:/Program Files' -Filter python.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 15 -ExpandProperty FullName" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 15536ms:
+C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe
+C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\venv\scripts\nt\python.exe
+C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\bin\python.exe
+C:\Program Files\LibreOffice\program\python.exe
+C:\Program Files\LibreOffice\program\python-core-3.12.13\bin\python.exe
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 'C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -I design/new_exams/g2024/check_drill.py l-ml1" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 201ms:
+l-ml1 OK {0: 4, 1: 3, 2: 4, 3: 3}
+
+codex
+l-ml1 修正完了・直した件数：2件（チェック OK）
+tokens used
+24,746
+l-ml1 修正完了・直した件数：2件（チェック OK）

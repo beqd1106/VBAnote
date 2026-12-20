@@ -1,0 +1,1568 @@
+Reading additional input from stdin...
+OpenAI Codex v0.164.0
+--------
+workdir: C:\Users\user\Desktop\note系アプリ\VBAnote
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a28f1f-62e0-7f13-9e37-d018d66f14c5
+--------
+user
+design/new_exams/g2024/FIX_DRILL.md を読み、その指示どおりにレッスン l-hist3 の追加ドリルを直してください。日本語で。
+codex
+指示書と対象レッスンの構成を確認し、指定された範囲の修正と検証を行います。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw 'design/new_exams/g2024/FIX_DRILL.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 187ms:
+# 謗｡轤ｹ邨先棡繧貞女縺代※霑ｽ蜉繝峨Μ繝ｫ繧堤峩縺呻ｼ・讀懷ｮ夲ｼ・蟇ｾ雎｡・啻design/new_exams/g2024/drill_out/<lessonId>.json`縲∵治轤ｹ邨先棡・啻design/new_exams/g2024/drill_judge/<lessonId>.md`
+縺ｾ縺・`design/new_exams/g2024/DRILL_SPEC.md` 縺ｨ `design/HINT_SPEC.md`・育ｬｬ2迚医Ν繝ｼ繝ｫ8縲・3・峨ｒ隱ｭ縺ｿ逶ｴ縺吶・- 謖・遭縺ｯ1莉ｶ縺壹▽閾ｪ蛻・〒遒ｺ縺九ａ縲∵ｭ｣縺励＞繧ゅ・縺縺醍峩縺吶・- C・井ｺ句ｮ滂ｼ峨ｒ譛蜆ｪ蜈医よｪ縺励￠繧後・驕ｸ謚櫁い縺斐→遒ｺ縺九↑繧ゅ・縺ｫ譖ｿ縺医ｋ縲・- A繝ｻE繝ｻ譛ｬ譁・〒隗｣縺代↑縺・ｼ壼ｿ・★逶ｴ縺吶よ悽譁・↓譬ｹ諡縺後↑縺・撫鬘後・縲∵悽譁・〒隗｣縺代ｋ蛻･縺ｮ蝠城｡後↓菴懊ｊ譖ｿ縺医ｋ・域悽譁・・譖ｸ縺肴鋤縺医↑縺・ｼ峨・- D・壹ヲ繝ｳ繝医・豕ｨ逶ｮ轤ｹ縺縺代↓縺吶ｋ縲・・夊ｪ､遲斐ｒ蜷後§蛻・㍽縺ｮ縺ゅｊ縺昴≧縺ｪ險倩ｿｰ縺ｫ縺励・聞縺輔・蜈ｷ菴捺ｧ繧偵◎繧阪∴繧九・- 蝠城｡栗D縺ｨ蝠城｡梧焚縺ｯ螟峨∴縺ｪ縺・る∈謚櫁い繧貞・繧梧崛縺医◆繧・correctAnswers 縺ｨ ﾃ励・逅・罰縺ｮ繧ｭ繝ｼ繧ょ粋繧上○繧九・邨ゅｏ縺｣縺溘ｉ `python -I design/new_exams/g2024/check_drill.py <lessonId>` 縺・OK 縺ｫ縺ｪ繧九％縺ｨ繧堤｢ｺ縺九ａ縲√・lessonId> 菫ｮ豁｣螳御ｺ・・逶ｴ縺励◆莉ｶ謨ｰ縲阪ｒ1陦後〒蝣ｱ蜻翫・
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -X utf8 -c \"from pathlib import Path; print(Path('design/new_exams/g2024/drill_judge/l-hist3.md').read_text(encoding='utf-8')); print(Path('design/new_exams/g2024/drill_out/l-hist3.json').read_text(encoding='utf-8'))\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -X utf8 -c \"from pathlib import Path; print(Path('design/new_exams/g2024/FIX_DRILL.md').read_text(encoding='utf-8')); print(Path('design/new_exams/g2024/DRILL_SPEC.md').read_text(encoding='utf-8')); print(Path('design/HINT_SPEC.md').read_text(encoding='utf-8'))\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 415ms:
+プログラム 'python.exe' の実行に失敗しました: 指定されたログオン セッションは存在しません。そのセッションは既に終了している可能性があります。発生場所 行:2 文字:1
++ python -X utf8 -c "from pathlib import Path; print(Path('design/new_e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~。
+発生場所 行:2 文字:1
++ python -X utf8 -c "from pathlib import Path; print(Path('design/new_e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+ exited 1 in 421ms:
+プログラム 'python.exe' の実行に失敗しました: 指定されたログオン セッションは存在しません。そのセッションは既に終了している可能性があります。発生場所 行:2 文字:1
++ python -X utf8 -c "from pathlib import Path; print(Path('design/new_e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~。
+発生場所 行:2 文字:1
++ python -X utf8 -c "from pathlib import Path; print(Path('design/new_e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -X utf8 -c \"from pathlib import Path; print(Path(r'C:\\Users\\user\\.agents\\rules\\ai-common-rules.md').read_text(encoding='utf-8'))\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 361ms:
+プログラム 'python.exe' の実行に失敗しました: 指定されたログオン セッションは存在しません。そのセッションは既に終了している可能性があります。発生場所 行:2 文字:1
++ python -X utf8 -c "from pathlib import Path; print(Path(r'C:\Users\us ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~。
+発生場所 行:2 文字:1
++ python -X utf8 -c "from pathlib import Path; print(Path(r'C:\Users\us ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; Get-Content -Encoding UTF8 -Raw 'design/new_exams/g2024/FIX_DRILL.md','design/new_exams/g2024/DRILL_SPEC.md','design/HINT_SPEC.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; Get-Content -Encoding UTF8 -Raw 'design/new_exams/g2024/drill_judge/l-hist3.md','design/new_exams/g2024/drill_out/l-hist3.json'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; Get-Content -Encoding UTF8 -Raw 'C:\\Users\\user\\.agents\\rules\\ai-common-rules.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 0ms:
+# 採点結果を受けて追加ドリルを直す（G検定）
+対象：`design/new_exams/g2024/drill_out/<lessonId>.json`、採点結果：`design/new_exams/g2024/drill_judge/<lessonId>.md`
+まず `design/new_exams/g2024/DRILL_SPEC.md` と `design/HINT_SPEC.md`（第2版ルール8〜13）を読み直す。
+- 指摘は1件ずつ自分で確かめ、正しいものだけ直す。
+- C（事実）を最優先。怪しければ選択肢ごと確かなものに替える。
+- A・E・本文で解けない：必ず直す。本文に根拠がない問題は、本文で解ける別の問題に作り替える（本文は書き換えない）。
+- D：ヒントは注目点だけにする。B：誤答を同じ分野のありそうな記述にし、長さ・具体性をそろえる。
+- 問題IDと問題数は変えない。選択肢を入れ替えたら correctAnswers と ×の理由のキーも合わせる。
+終わったら `python -I design/new_exams/g2024/check_drill.py <lessonId>` が OK になることを確かめ、「<lessonId> 修正完了・直した件数」を1行で報告。
+
+# G検定 既存レッスンのランダム問題（ドリル）を増やす（資格note・2026-12-19）
+
+非公式の学習アプリ「資格note」の G検定。各レッスンの「ランダム問題」は、そのレッスンのドリル問題（drillQuizIds）からシャッフルで出る。今は1レッスン0〜13問と少なく偏っているので、**1レッスン20問**になるように新しいドリル問題を書き足す。読者は社内の新入社員中心で、2027年1月の本番を受ける。**正確さが最優先。**
+**あなたの担当は1レッスン。**
+
+## 必ず読むもの
+- `Resources/g_lessons.json` の担当レッスン（title・summary・sections の本文）
+- `Resources/g_cards.json` の担当レッスンのカード
+- `Resources/g_questions.json` のうち、担当レッスンの basicQuizIds・quizIds・drillQuizIds の問題（**これらと同じことを同じ形で聞かない**）
+- `design/new_exams/g2024/src/syllabus.txt`（公式シラバス。担当レッスンに当たる項目の「目標」）
+- `design/HINT_SPEC.md`（ヒント・第2版ルール8〜13まで全部）、`design/leak_audit/prompt_head.md`（「選択肢だけで答えが分かる」の型A〜D。**これを作らない**）
+
+## 作るもの
+- 問題数：`20 − 今のドリル問題数`（依頼文に書く）。ID は `qd-<略>-01` から連番（<略> はレッスンIDの l- の後ろ。l-hist3 → `qd-hist3-01`）。
+- **すべて、そのレッスンの本文だけで解け、カードだけでも解けること。** 本文にない知識が要る問題は作らない（本文を書き換えるのは今回の作業に含まない）。
+- 本文の言い回しをそのまま問題文にしない。同じ知識を**別の具体例・場面**で問う、**紛らわしい2つの違い**を問う、**「適切でないもの」**（全体の2割まで）を混ぜる。
+- 本文の大事な内容に広く散らす。同じ用語ばかり聞かない。今ある問題が薄い節を優先する。
+- 難易度 difficulty は 2〜3。
+
+## 形式（既存の G検定の問題と同じ）
+```json
+{"id":"qd-hist3-01","question":"…","choices":["…","…","…","…"],"correctAnswers":[2],
+ "explanation":"正解の理由と、紛らわしい点（80〜220字）",
+ "wrongChoiceExplanations":{"0":"…","1":"…","3":"…"},
+ "domain":"<レッスンの domain>","service":"小分類名（6〜14字）","difficulty":3,"tags":["…","…"],"beginnerNote":null}
+```
+- 選択肢は4つ、correctAnswers は0始まり・1つ。**正解の位置は0〜3にほぼ均等に散らす**。
+- 解説は「正解が何か・問題文のどの言葉で決まるか・紛らわしい誤答との違い」を80〜180字で。同じ締めの文を使い回さない。
+- wrongChoiceExplanations は誤答3つすべてに1文（25〜80字）。**選択肢の番号に触れない。×の理由に正解の語を書かない**（2段目のヒントとして表示される）。
+- 誤答は「実在する、でもこの問題には合わない用語・手法・説明」。存在しない手法や無関係な語は使わない。
+- **選択肢だけで答えが分からないこと**：長さ・形・具体性をそろえる、正解だけ問題文の言葉を使わない、括弧書きで補足しない。
+- 定説だけを書く。自信がない人名・年・数値は正解の決め手にしない。「すべての」「必ず」「決して」で断定しない。
+- ヒントは HINT_SPEC.md のとおり（12〜100字・正解の語を含めない・どこに注目するかだけ）。
+
+## 問題の質で特に気をつけること（試作の反省・2026-12-19）
+- **G検定らしい素直な問い方にする。** 「展示で」「図解する」「分類表を作る」のような作り物の場面設定をしない。場面を使うのは、手法を選ぶ・現象を説明する必然があるときだけ（例：「欠損の多いデータで〜」「報酬がまれにしか得られない課題で〜」）。
+- **並べ順だけが違う選択肢を作らない**（「AとB」「BとA」）。年代順の問題は、どの出来事も年代がはっきりしているものだけにする（期間をもつ「ブーム」は並べる対象にしない）。
+- **正解だけが否定形・誤答3つが同じ型の肯定形、のような形の違いで当たる選択肢にしない。**
+- 解説・×の理由に、どの問題にも付けられる締めの文（「問題で示された対象や目的を手掛かりに判断します」「違いを確認することが大切です」など）を足さない。字数が足りなければ、その問題に固有の根拠を足す。check.py は同じ文を4問以上で使うと NG にする。
+
+## 出力
+`design/new_exams/g2024/drill_out/<lessonId>.json`（UTF-8。Pythonで書く。PowerShellで日本語を書かない）
+```json
+{"lessonId":"l-hist3","questions":[ … ],"hints":{"qd-hist3-01":"…", …}}
+```
+
+## 出す前に自分で確かめる
+1. `python -I design/new_exams/g2024/check_drill.py <lessonId>` を実行して OK になるまで直す。
+2. 全問、本文だけで解けるか・カードだけで解けるかを頭の中で解く。
+3. 事実の誤り・断定しすぎがないか読み直す。
+
+終わったら「<lessonId> 完了・問題数・正解位置の分布」を1行で報告。
+
+- 根拠にしてはいけない資料：公式教材（有料の書籍・PDF）を無断で公開している疑いのあるサイトの資料。リンクも書かない。
+
+# ヒント（1段目「考え方」）の書き方
+
+資格note の問題画面で「ヒント」を押すと最初に出る1文。押した人は「答えが分からない・何から考えればいいか分からない」状態。
+
+## 目的
+**読んだ人が、自分の頭で正解にたどり着ける取っかかりを1つ渡す。** 答えは言わない。
+
+## 良いヒントの型（どれか1つ）
+- **何で決まるかを示す**：「“いつ”通知したいかに注目。過去の分析か、超える前の知らせか。」
+- **比べる軸を示す**：「DRAMとSRAMは“速さ”と“値段”が逆。主記憶に大量に使うならどちらか。」
+- **問題文の決め手の語を指す**：「“すぐ洗い出したい”がカギ。機器ごとの使用状況を一覧で持つ仕組みは？」
+- **計算は最初の一手**：「2進数は右から1・2・4・8の重み。1が立つ桁の重みを足す。」
+- **手順・画面問題はどこを見るか**：「ノードの“プロパティ”画面のどのタブか、を思い出す。」
+
+## 決まり
+1. 正解の名前・正解とすぐ分かる言い換えを書かない（例：答えが「AWS Budgets」なら「Budgets」「予算アラートのサービス」も×）。「使ってはいけない語」が書いてあればそれは絶対に入れない。
+2. 「正解は」「答えは」「選択肢A」「①」などの言い回しを使わない。
+3. 「〜の基本を思い出しましょう」のような、どの問題にも言える中身のない文は×。**その問題にしか言えないこと**を書く。
+3b. **問題文の言い換えだけは×**（例：問題「DDoSから守るサービスは？」→「大量アクセスの攻撃から守るサービスです」は役に立たない）。必ず問題文に無い手がかりを1つ入れる：紛らわしい相手との違い（「Webの中身を検査する仕組みとは別物」）、決め手の性質、思い出し方、計算の最初の一手。
+4. 不正解の選択肢を名指しで「これは違う」と言わない（それは2段目の仕事）。
+5. 事実は入力（問題・選択肢・解説）にあるものだけ。自分の知識で足さない。
+6. 15〜90字・1〜2文・改行なし・です/ます か である のどちらでもよいが束の中でそろえる。
+7. 「今のヒント」が良ければ活かしてよいが、答えを言っている・中身がないものは書き直す。
+
+## 出力
+`design/hints_v2/<exam>/<束>.json` に `{"問題ID": "ヒント", ...}` を、その束の**全問ぶん**。
+
+## 第2版の追加ルール（2026-11-17 抜き取り確認で 31% しか良くなかったため）
+抜き取りで多かった失敗は「答えの説明を書く」51%・「問題文の言い換え」18%。次を必ず守る。
+
+8. **正解の選択肢の説明・定義・式・結論を書かない。** ヒントを読んだだけで正解が1つに決まるなら失格。
+   - ×「損益分岐点は固定費を(1−変動費率)で割る」→ ○「損益がゼロ＝売上と費用が等しい点。売上をS、変動費率をvとして S＝固定費＋vS を整理します。」
+   - ×「名前はキーボードのタブキーに由来します」（vbTab）→ ○「特殊文字の定数は『vb』の後に文字の呼び名が続く形。横の区切りに使う文字の呼び名を考えます。」
+9. **名前の由来・頭文字・含まれる語で答えを指さない。**（×「名前に『複数』が付く」「3つの頭文字が名前」「勾配・降下が手がかり」）
+10. **ほかの選択肢を名前や説明で2つ以上消さない。**「Aとは別、Bとも別」で残りが1つになる書き方は2段目の仕事。紛らわしい相手に触れるのは1つまで、しかも違いの“軸”だけ。
+11. **「誤っているもの」を選ぶ問題で、誤りの箇所を指さない。**「どの記述が何の性質を言っているか、1つずつ定義と照らす。特に◯◯の数・時期に注意」程度まで。
+12. **良い型は3つ。** ①計算・手順の最初の一手（式の“立て方”まで、答えの式は書かない）②何で決まるかの軸（過去か未来か・内か外か・誰が設計するか）③どこを見るか（問題文の決め手の語・画面のどの場所）。
+13. 迷ったら「このヒントを読んで、まだ自分で考える一歩が残っているか」で判断する。残っていなければ言いすぎ、何も足していなければ弱すぎ。
+
+
+ succeeded in 0ms:
+# AI共通ルール
+
+更新日：2026-10-28／対象：石井啓太さんとの作業
+過去のユーザー指示・記憶から整理した初版。全履歴の完全な書き出しではない。
+現在の依頼と矛盾するときは現在の明示指示を優先する。各サービスの上位規則の範囲で適用する。
+
+## 対話
+- 日本語で、初心者にも理解できる具体的な説明をする。
+- 音声では話を遮らず、ユーザーが話し終えるまで待つ。（2026-10-19の希望）
+- 不明な事実を補って断定しない。不足情報は「仮定」「要確認」などと明記する。
+
+## 調査と作業
+- いきなり実装せず、調査→要件整理→MVP範囲→構成→実装→検証の順に進める。（2026-06-12）
+- 最初から完璧を狙わず、叩き台を作って対話で改善する。
+- 公式・一次情報を優先し、出典・日付・条件・利用可否を確認する。未確認の機能や連携を利用可能と断定しない。
+- 途中で追加指示が来ても、既存の依頼を保持し、指示された要素を漏らさず扱う。中止・変更の明示があれば反映する。
+- 対象範囲、権限、出力形式、禁止操作、完成条件を具体化する。
+- 外部への送信や業務上の権限操作は、本人の同意・必要な管理者承認を踏まえる。無断メール閲覧や自動送信を勧めない。
+
+## 要件をプロンプトに整理する形式
+次の項目に整理し、未確定事項は仮定と区別する。（2026-06-12）
+【ターゲット】【目的】【成果物】【ゴールイメージ】【デザイン方向性】【参考】【避けたいもの】【必須要素】【優先順位】【情報設計】【文体・トーン】【実装条件】【出力形式】【完成条件】【進め方】
+
+## 資料・デザイン
+- コンサル資料は「1スライド1メッセージ」を基本とする。（2026-09-26）
+- 数値や実績を創作しない。
+- UI制作では、洗練・モダン・シンプル・ポップ・楽しさを好む。古い麻雀アプリ風の見た目は避ける。（2026-06-12の制作時の希望。案件の指定を優先）
+- HTML単体・レスポンシブな資料を求めた実績があるが、全案件で強制しない。
+
+## 過去の開発関連資料から抽出した条件
+以下は過去資料に記載された条件であり、全案件への恒常的適用は未確認。開発案件の初期方針として参照する。
+- 依頼範囲外の機能追加やリファクタを行わない。
+- 既存コンポーネント・命名規則を優先し、新ライブラリの追加は明示許可を得る。
+- テスト、ビルド、画面確認など、変更に合った方法で検証する。
+- 完了報告は、変更点・検証結果・残課題を簡潔に示す。
+- コミットや配信まで求められた案件では、指示された完了範囲まで進める。全案件の自動配信許可とは扱わない。
+
+## 根拠と扱い
+ユーザーの過去指示（主に2026-06-12、06-17、09-26、10-19）と、過去資料「Houserule_指示一覧.txt」「Claude_Code_Fable5_Tips.pdf」の検索結果から整理。過去AIが提案しただけの文面は、承認済みルールとして追加していない。原資料全文との逐語照合は未実施。
+
+
+ succeeded in 0ms:
+本文だけで解けた: 20/20
+qd-hist3-05 | B | 設問の「専門知識」と正解の語句が直結する | 知識の更新や検証に関する紛らわしい選択肢を加える
+qd-hist3-09 | B | 設問の「規則を記述」と正解の表現が直結する | 人手による規則と学習後の規則を比較する選択肢にする
+qd-hist3-15 | B | 正解だけが否定形で、他は不自然な断定である | 全選択肢の文型をそろえ、意味理解に関する判断を比較する
+qd-hist3-19 | B | 正解以外はすべて文章の深い理解に関する選択肢である | データ照合や計算など、複数の近い課題を選択肢に含める
+{
+  "lessonId": "l-hist3",
+  "questions": [
+    {
+      "id": "qd-hist3-01",
+      "question": "第1次AIブームで成果を挙げた課題の特徴はどれか。",
+      "choices": [
+        "条件を単純化した迷路やパズル",
+        "専門家の診断知識を整理する課題",
+        "大量の画像から特徴を学ぶ課題",
+        "大量の文章から共起を学ぶ課題"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "第1次ブームの探索・推論は、条件を単純化した迷路やパズルなどのトイプロブレムで成果を挙げました。一方、複雑な現実の問題への対応には限界があり、後の知識表現やデータからの学習とは区別されます。",
+      "wrongChoiceExplanations": {
+        "1": "専門家の知識を整理して利用するのは、第2次ブームで中心になった取り組みです。",
+        "2": "大量の画像から特徴を学ぶ手法は、後のディープラーニングで注目されました。",
+        "3": "文章中の共起を調べる方法は、統計的な言語処理に関わる取り組みです。"
+      },
+      "domain": "hist",
+      "service": "探索とトイ問題",
+      "difficulty": 2,
+      "tags": [
+        "探索とトイ問題",
+        "AIの歴史"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-hist3-02",
+      "question": "専門家の知識を規則として整備し、診断を支援する研究が中心になったのはどの時期か。",
+      "choices": [
+        "第1次AIブーム",
+        "第2次AIブーム",
+        "第3次AIブーム",
+        "第1次ブーム後の冬"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "専門家の知識を規則として用いるエキスパートシステムは、第2次AIブームの代表的な技術です。第1次は探索・推論が中心で、第3次は大量のデータから学ぶ機械学習やディープラーニングが中心でした。",
+      "wrongChoiceExplanations": {
+        "0": "探索や推論によるトイプロブレムの解法が中心となった時期です。",
+        "2": "データから規則を学ぶ機械学習や深層学習が中心となった時期です。",
+        "3": "期待された成果の限界が明らかになり、研究や投資が停滞した時期です。"
+      },
+      "domain": "hist",
+      "service": "知識表現の歴史",
+      "difficulty": 2,
+      "tags": [
+        "知識表現の歴史",
+        "AIの歴史"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-hist3-03",
+      "question": "第1次AIブーム後の停滞につながった限界として適切なのはどれか。",
+      "choices": [
+        "専門家の知識を規則として維持するのが難しかった",
+        "画像から特徴を自動で学ぶための文章が不足した",
+        "単純な課題から現実の複雑な課題へ広げにくかった",
+        "コーパスから単語の共起関係を得るのが難しかった"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "第1次では探索・推論が迷路などで成果を挙げたものの、現実の複雑な問題に対応できない限界がありました。専門家の知識を人手で整備し続ける負担は、主に第2次のエキスパートシステムの課題です。",
+      "wrongChoiceExplanations": {
+        "0": "専門家の知識を人手で整備し続ける負担は、後の知識表現の時期の課題です。",
+        "1": "画像からの特徴学習は、文章ではなく画像データを扱う後の技術です。",
+        "3": "文章中の単語の関係を学ぶ考え方は、後の統計的な言語処理に関わります。"
+      },
+      "domain": "hist",
+      "service": "第1次の限界",
+      "difficulty": 2,
+      "tags": [
+        "第1次の限界",
+        "AIの歴史"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-hist3-04",
+      "question": "知識獲得のボトルネックと関係が深い作業はどれか。",
+      "choices": [
+        "大量の画像から特徴を自動で抽出する",
+        "対訳文から言葉の対応を統計的に学ぶ",
+        "迷路で通行可能な経路を探索して探す",
+        "専門家から知識を集めて規則を整備する"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "専門家から知識を集めて規則として整備し、維持する負担が、知識獲得のボトルネックです。第2次ブームのエキスパートシステムの限界となりました。画像や対訳文からデータを用いて学ぶ話とは異なります。",
+      "wrongChoiceExplanations": {
+        "0": "画像の特徴をデータから自動で学ぶ方法は、深層学習の成果に関係します。",
+        "1": "対訳文を利用する方法は、統計的な機械翻訳に関係する取り組みです。",
+        "2": "経路を探す課題は、初期の探索・推論で扱われた問題に当たります。"
+      },
+      "domain": "hist",
+      "service": "知識獲得の課題",
+      "difficulty": 2,
+      "tags": [
+        "知識獲得の課題",
+        "AIの歴史"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-hist3-05",
+      "question": "専門知識を組み込んだシステムの維持が難しい理由として、最も適切なものはどれか。",
+      "choices": [
+        "専門家の知識を人手で整え続ける負担がある",
+        "迷路の正解を人手で毎回描画する負担がある",
+        "画像の分類を人手で表示し続ける負担がある",
+        "発言を定型文に置き換え続ける負担がある"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "エキスパートシステムでは、専門家から集めた知識を規則にし、整備・維持する作業に負担がかかります。単純な迷路の探索が現実の問題に広がりにくかった第1次の限界とは、停滞の原因が異なります。",
+      "wrongChoiceExplanations": {
+        "1": "迷路は初期の探索で扱われた課題で、専門知識の維持とは別の話です。",
+        "2": "画像認識における特徴の学習は、後のブームで注目された技術です。",
+        "3": "発言を型に従い返す方式は、初期の対話プログラムに見られます。"
+      },
+      "domain": "hist",
+      "service": "専門知識の整備",
+      "difficulty": 2,
+      "tags": [
+        "専門知識の整備",
+        "AIの歴史"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-hist3-06",
+      "question": "第3次AIブームの背景として、Webの普及は何を後押ししたか。",
+      "choices": [
+        "専門家による知識の手作業だけの拡大",
+        "学習に利用できる大量のデータの蓄積",
+        "単純な迷路だけを対象にした研究への回帰",
+        "研究や投資が停滞する冬の時代の到来"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "Webの普及によって大量のデータが集まり、データから規則を学ぶ手法が力を持ったことが第3次ブームの背景です。専門家の知識を人手で記述する方式の負担は、むしろ第2次ブームの行き詰まりに関わりました。",
+      "wrongChoiceExplanations": {
+        "0": "専門知識を手作業で規則化する方式は、それ以前のブームで中心でした。",
+        "2": "迷路などの単純な問題は、初期の探索・推論が成果を示した対象です。",
+        "3": "冬の時代は期待された成果の限界が明らかになり、停滞した時期です。"
+      },
+      "domain": "hist",
+      "service": "Webと学習資源",
+      "difficulty": 2,
+      "tags": [
+        "Webと学習資源",
+        "AIの歴史"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-hist3-07",
+      "question": "文章中で「雨」と「傘」が一緒に現れる傾向を調べるとき、利用している情報はどれか。",
+      "choices": [
+        "画像に含まれる形状の特徴",
+        "専門家が書いた診断規則",
+        "単語どうしの共起関係",
+        "迷路の各地点の通行経路"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "共起関係は、複数の単語が文章中で一緒に現れやすい関係です。統計的自然言語処理では、こうした関係や出現頻度を大量の文章から学び、解析や生成に活用します。専門家が文法を手書きする方法とは異なります。",
+      "wrongChoiceExplanations": {
+        "0": "画像内の形状は視覚情報であり、文章中の語の関係を表す情報ではありません。",
+        "1": "診断の規則は専門家の知識を記述するもので、文章の統計とは異なります。",
+        "3": "通行経路は迷路の探索で扱う情報であり、語の出現傾向ではありません。"
+      },
+      "domain": "hist",
+      "service": "文章の統計情報",
+      "difficulty": 2,
+      "tags": [
+        "文章の統計情報",
+        "AIの歴史"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-hist3-08",
+      "question": "統計的自然言語処理で用いるコーパスとは何か。",
+      "choices": [
+        "画像認識の精度を競う国際的な大会",
+        "専門家が診断用に定めた知識の規則",
+        "対話の返答を定めた言い換えの型",
+        "分析や学習に使う大量の文章データ"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "コーパスは、言語の規則性を調べるために用いる大量の文章データです。統計的自然言語処理では、単語の頻度や共起を学習に活用します。画像認識の大会や専門家が記述する診断規則とは役割が異なります。",
+      "wrongChoiceExplanations": {
+        "0": "国際大会では画像の認識精度を競い、言語データそのものを指しません。",
+        "1": "診断用の規則は専門知識の表現であり、文章を集めた資料とは異なります。",
+        "2": "発言の言い換えに使う型は、初期の対話プログラムの応答方式です。"
+      },
+      "domain": "hist",
+      "service": "言語データの活用",
+      "difficulty": 2,
+      "tags": [
+        "言語データの活用",
+        "AIの歴史"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-hist3-09",
+      "question": "言語を扱う方式のうち、専門家が規則を記述する方法に当たるものはどれか。",
+      "choices": [
+        "文法規則を人手で定めて文章を解析する",
+        "対訳文の集まりから対応の傾向を学ぶ",
+        "単語が共に現れる頻度を文章から学ぶ",
+        "大量の文中の単語の出現頻度を調べる"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "専門家が文法規則を人手で定める方法はルールベースの言語処理です。大量の文章や対訳文から頻度・共起などの規則性を学ぶ統計的な方法とは、知識をどのように得るかが異なります。",
+      "wrongChoiceExplanations": {
+        "1": "対訳文を材料に対応の傾向を学ぶのは、統計的な翻訳に関係します。",
+        "2": "複数の語が共に現れる傾向を学ぶのは、文章データを使う方法です。",
+        "3": "語の出現頻度を調べる方法では、文章データの統計を利用しています。"
+      },
+      "domain": "hist",
+      "service": "言語処理の方式",
+      "difficulty": 2,
+      "tags": [
+        "言語処理の方式",
+        "AIの歴史"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-hist3-10",
+      "question": "統計的な言語処理で、文章データを増やすことについて適切な説明はどれか。",
+      "choices": [
+        "専門家による文法規則の記述だけが必要になる",
+        "学習に使える例が増え、精度を高めやすくなる",
+        "画像認識の大会で競う評価対象が文章に変わる",
+        "迷路の探索が現実の全問題を解けるようになる"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "統計的自然言語処理では、多くの文章から単語の頻度や共起などを学ぶため、データを増やすことで精度を高めやすくなります。人手で文法を記述する方式とは異なり、増加だけで成果が保証されるわけではありません。",
+      "wrongChoiceExplanations": {
+        "0": "文法を専門家が書く方式は、文章から統計を学ぶ方式とは別の考え方です。",
+        "2": "画像の認識精度を競う大会の対象が、文章の増加で変わるわけではありません。",
+        "3": "迷路の探索には複雑な現実の問題に対応しにくいという限界がありました。"
+      },
+      "domain": "hist",
+      "service": "統計的言語処理",
+      "difficulty": 2,
+      "tags": [
+        "統計的言語処理",
+        "AIの歴史"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-hist3-11",
+      "question": "2012年の画像認識で注目されたAlexNetの入力と学習対象の組合せはどれか。",
+      "choices": [
+        "文章を使い、単語の共起関係を学ぶ",
+        "専門家の知識を使い、診断規則を整備する",
+        "画像を使い、認識に役立つ特徴を学ぶ",
+        "対話の発言を使い、定型の返答を選ぶ"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "AlexNetは画像を入力に用い、深層CNNによって認識に役立つ特徴そのものを学習しました。2012年のILSVRCで高い成績を収めた背景です。文章の共起を学ぶ統計的自然言語処理とは、扱うデータも目的も異なります。",
+      "wrongChoiceExplanations": {
+        "0": "文章中の語の出現傾向を学ぶ取り組みは、統計的な言語処理に当たります。",
+        "1": "専門家の知識を診断規則として整備するのは、知識表現の取り組みです。",
+        "3": "発言に型を当てて返答する仕組みは、初期の対話プログラムに見られます。"
+      },
+      "domain": "hist",
+      "service": "画像特徴の学習",
+      "difficulty": 2,
+      "tags": [
+        "画像特徴の学習",
+        "AIの歴史"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-hist3-12",
+      "question": "AlexNet以前の画像認識で、人が担うことが多かった作業はどれか。",
+      "choices": [
+        "対訳文に含まれる語の共起の計測",
+        "専門家の知識を診断規則にする作業",
+        "迷路で進める経路を推論する作業",
+        "画像を見分けるための特徴量の設計"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "従来の画像認識では、人間が認識に用いる特徴量を設計することが多くありました。AlexNetでは深層CNNが大量の画像から特徴を自動で学び、高い精度を示しました。診断規則の整備は別の技術の課題です。",
+      "wrongChoiceExplanations": {
+        "0": "語の共起の計測は文章の統計的な処理であり、視覚的な特徴の設計ではありません。",
+        "1": "診断規則の整備は、専門家の知識を利用するシステムの作業です。",
+        "2": "迷路の経路を探すのは、探索・推論によって扱う初期の課題です。"
+      },
+      "domain": "hist",
+      "service": "画像認識の変化",
+      "difficulty": 2,
+      "tags": [
+        "画像認識の変化",
+        "AIの歴史"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-hist3-13",
+      "question": "ImageNetとILSVRCの関係を示す説明として適切なのはどれか。",
+      "choices": [
+        "前者の画像データを使い、後者で認識精度を競う",
+        "前者の診断規則を使い、後者で専門知識を競う",
+        "前者の対訳文を使い、後者で翻訳精度を競う",
+        "前者の対話の型を使い、後者で会話速度を競う"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "ImageNetは大規模な画像データセットで、ILSVRCはそれを用いて画像認識の精度を競う国際大会です。2012年にはAlexNetが高い成績を示しました。対訳文を利用する言語処理や専門知識の規則化とは異なります。",
+      "wrongChoiceExplanations": {
+        "1": "診断規則を使う取り組みは、医療のエキスパートシステムに関わります。",
+        "2": "対訳文の規則性を学ぶことは、統計的な機械翻訳の例として挙げられます。",
+        "3": "発言を一定の型で言い換える方法は、初期の対話プログラムの仕組みです。"
+      },
+      "domain": "hist",
+      "service": "画像大会とデータ",
+      "difficulty": 2,
+      "tags": [
+        "画像大会とデータ",
+        "AIの歴史"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-hist3-14",
+      "question": "スタンフォード大学とAI研究の事例について、適切な組合せはどれか。",
+      "choices": [
+        "大学入試を目指す東ロボくんの主導",
+        "エキスパートシステムのMYCINの開発",
+        "質問応答システムのワトソンの開発",
+        "2012年のAlexNetを用いた優勝チーム"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "スタンフォード大学では、医療診断を支援するエキスパートシステムMYCINが開発されました。同大学はILSVRCの運営でも知られますが、2012年にAlexNetで高い成績を収めたのはトロント大学のチームです。",
+      "wrongChoiceExplanations": {
+        "0": "大学入試を目指した研究は、国立情報学研究所が中心となって進めました。",
+        "2": "クイズ番組で勝利した質問応答システムは、IBMが開発したものです。",
+        "3": "画像認識大会でそのモデルを用いたのは、トロント大学のチームです。"
+      },
+      "domain": "hist",
+      "service": "研究機関と事例",
+      "difficulty": 2,
+      "tags": [
+        "研究機関と事例",
+        "AIの歴史"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-hist3-15",
+      "question": "ELIZAの応答から言えることとして、最も適切なものはどれか。",
+      "choices": [
+        "会話らしい返答があれば専門知識の保有を示せる",
+        "会話らしい返答があれば画像認識の能力を示せる",
+        "会話らしい返答だけでは意味の理解を示せない",
+        "会話らしい返答だけで大学入試の合格を示せる"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "ELIZAは発言を決まった型で言い換えることで対話を演出しましたが、それ自体は発言の意味を理解している証拠ではありません。専門知識を用いた診断や、大学入試に挑む研究とは目的も仕組みも異なります。",
+      "wrongChoiceExplanations": {
+        "0": "型に従った返答ができても、診断に必要な専門知識を持つとは限りません。",
+        "1": "自然言語の応答ができることと、画像を識別する能力は別の事柄です。",
+        "3": "大学入試への挑戦には、対話の見かけとは異なる問題解決が必要です。"
+      },
+      "domain": "hist",
+      "service": "対話と意味理解",
+      "difficulty": 2,
+      "tags": [
+        "対話と意味理解",
+        "AIの歴史"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-hist3-16",
+      "question": "ELIZAで使われた方法と、Cycの取り組みを区別する観点はどれか。",
+      "choices": [
+        "画像の特徴学習か、文章の共起学習か",
+        "大学入試への挑戦か、クイズ番組への出場か",
+        "迷路の経路探索か、囲碁の対局か",
+        "発言の型による返答か、常識の知識記述か"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "ELIZAは発言を型に従って言い換える対話プログラムで、Cycは常識を大量に知識として記述する試みです。どちらもAI史の事例ですが、前者は会話の見かけ、後者は知識の整備に重点があります。",
+      "wrongChoiceExplanations": {
+        "0": "画像の特徴と文章の共起は、それぞれ別のデータから学ぶ取り組みです。",
+        "1": "入試への挑戦とクイズ番組への出場は、それぞれ別のシステムの事例です。",
+        "2": "迷路の探索と囲碁の対局は、それぞれ異なる問題を扱う取り組みです。"
+      },
+      "domain": "hist",
+      "service": "対話と知識記述",
+      "difficulty": 2,
+      "tags": [
+        "対話と知識記述",
+        "AIの歴史"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-hist3-17",
+      "question": "ワトソンとAlphaGoを、知られている成果の対象で区別した説明はどれか。",
+      "choices": [
+        "前者は質問応答、後者は囲碁の対局",
+        "前者は医療診断、後者は大学入試",
+        "前者は画像認識、後者は機械翻訳",
+        "前者は迷路探索、後者は常識の記述"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "ワトソンは自然言語の質問に蓄えた知識から答え、クイズ番組で人間のチャンピオンに勝利しました。AlphaGoは囲碁でプロ棋士に勝利したAIです。両者は人間との競争で知られますが、課題の種類が異なります。",
+      "wrongChoiceExplanations": {
+        "1": "医療診断の支援と入試への挑戦は、別々のAI研究事例として知られます。",
+        "2": "画像の認識と機械翻訳は、視覚と言語という異なる対象を扱う課題です。",
+        "3": "迷路探索は初期の課題であり、常識の記述は知識を蓄える試みです。"
+      },
+      "domain": "hist",
+      "service": "代表的AIの成果",
+      "difficulty": 2,
+      "tags": [
+        "代表的AIの成果",
+        "AIの歴史"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-hist3-18",
+      "question": "東ロボくんが目指した目標と、その後の方針の組合せはどれか。",
+      "choices": [
+        "東京大学合格を目指し、満点で研究を終えた",
+        "東京大学合格を目指し、その方針は凍結された",
+        "囲碁のプロ棋士に挑み、研究方針が凍結された",
+        "米国のクイズ番組に挑み、満点で研究を終えた"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "東ロボくんは東京大学合格を目指して大学入試問題に挑みました。模擬試験では難関私立大学の合格圏に達した一方、深い読解に課題が残り、東大合格の方針は凍結されました。満点で終了したわけではありません。",
+      "wrongChoiceExplanations": {
+        "0": "模擬試験で一定の成果はありましたが、入試で満点を取って終えたわけではありません。",
+        "2": "囲碁でプロ棋士に勝利した事例は、大学入試に挑んだ研究とは別です。",
+        "3": "米国のクイズ番組で人間のチャンピオンに勝利したのは質問応答の事例です。"
+      },
+      "domain": "hist",
+      "service": "入試研究の結果",
+      "difficulty": 2,
+      "tags": [
+        "入試研究の結果",
+        "AIの歴史"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-hist3-19",
+      "question": "東ロボくんの結果を踏まえ、AIが比較的処理しやすいとされる課題はどれか。",
+      "choices": [
+        "文章全体の意味を深く読み解く",
+        "文章の意味を人間と同じように体験する",
+        "蓄えたデータから過去問の類題を探す",
+        "文章の背景を深く理解して読解する"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "東ロボくんの事例では、過去問の類題検索のようにデータを照合して処理できる作業は比較的得意とされます。一方、文章の意味を深く読み解く課題は苦手さが浮き彫りになり、東大合格の方針は凍結されました。",
+      "wrongChoiceExplanations": {
+        "0": "文章の意味を深く読み解くことには、入試研究で課題が残りました。",
+        "1": "人間と同じ体験を持つかどうかは、処理できたことだけでは示されません。",
+        "3": "背景を含めた深い読解は、意味理解を要するため難しさが指摘されました。"
+      },
+      "domain": "hist",
+      "service": "入試問題の得手不得手",
+      "difficulty": 2,
+      "tags": [
+        "入試問題の得手不得手",
+        "AIの歴史"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-hist3-20",
+      "question": "MYCINとディープブルーを、扱った課題によって区別した説明はどれか。",
+      "choices": [
+        "前者は大学入試への挑戦、後者は囲碁の対局",
+        "前者は文章の翻訳、後者は画像の認識",
+        "前者は定型の対話、後者は常識の知識記述",
+        "前者は医療診断の支援、後者はチェスの対局"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "MYCINは専門家の知識を利用して医療診断を支援するエキスパートシステムです。ディープブルーはチェスで人間のチャンピオンに勝利しました。どちらもAI史上の事例ですが、診断と対局という異なる課題を扱います。",
+      "wrongChoiceExplanations": {
+        "0": "大学入試の研究と囲碁での勝利は、別々の事例として紹介されています。",
+        "1": "文章の翻訳と画像の認識は、それぞれ異なるデータを対象とする課題です。",
+        "2": "発言の型による対話と常識の記述は、それぞれ別のAI研究の取り組みです。"
+      },
+      "domain": "hist",
+      "service": "AI事例と対象分野",
+      "difficulty": 2,
+      "tags": [
+        "AI事例と対象分野",
+        "AIの歴史"
+      ],
+      "beginnerNote": null
+    }
+  ],
+  "hints": {
+    "qd-hist3-01": "現実の問題と比べたとき、課題の条件がどの程度整理されていたかに注目します。",
+    "qd-hist3-02": "診断に使う知識を誰が整備するのかを、各時期の中心技術と照らします。",
+    "qd-hist3-03": "迷路などで得た成果を、そのまま現実の課題に適用できたかを考えます。",
+    "qd-hist3-04": "専門家の協力が必要な工程と、データから学ぶ工程を区別します。",
+    "qd-hist3-05": "知識の追加や更新が生じる際、どの部分に人手が必要かを考えます。",
+    "qd-hist3-06": "規則を人が書く場合と、手元の材料から学ぶ場合の違いに注目します。",
+    "qd-hist3-07": "文章に含まれる複数の語について、同時に現れるかどうかを見ています。",
+    "qd-hist3-08": "解析する対象となる材料と、その材料を使う大会や規則を区別します。",
+    "qd-hist3-09": "言語に関する規則を誰が用意するか、各方式の知識の得方を比較します。",
+    "qd-hist3-10": "学習材料の量が、観察できる言葉の使われ方にどう影響するか考えます。",
+    "qd-hist3-11": "どの種類のデータを入力し、何を人手に頼らず得るかに注目します。",
+    "qd-hist3-12": "画像から何を取り出して認識に使うか、その決め方の変化を考えます。",
+    "qd-hist3-13": "一方が材料で、もう一方が成果を評価する場であることに注目します。",
+    "qd-hist3-14": "医療診断に関係する研究と、画像大会の運営・出場を区別します。",
+    "qd-hist3-15": "外から見える応答と、内部で何が行われているかを分けて考えます。",
+    "qd-hist3-16": "利用者への返答の作り方と、知識として蓄える対象を比べます。",
+    "qd-hist3-17": "人間と競ったことに加えて、何を行う場で競ったかを比べます。",
+    "qd-hist3-18": "目標と、模擬試験で得た結果を受けた研究方針を分けて確認します。",
+    "qd-hist3-19": "データ照合で進められる作業と、深い意味理解を要する作業を比べます。",
+    "qd-hist3-20": "専門家の判断を支援する課題と、人間と盤上で競う課題を比較します。"
+  }
+}
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command python,py,node -ErrorAction SilentlyContinue | Select-Object Name,Source' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 313ms:
+
+Name       Source                                                      
+----       ------                                                      
+python.exe C:\Users\user\AppData\Local\Microsoft\WindowsApps\python.exe
+node.exe   C:\Program Files\nodejs\node.exe                            
+
+
+
+codex
+採点結果の4件を確認しています。本文にある根拠と選択肢の妥当性を照らし、正解が文の形から浮かないように整えます。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "node -e \"const fs=require('fs');for(const f of ['Resources/g_lessons.json','Resources/g_cards.json']){let x=JSON.parse(fs.readFileSync(f,'utf8')); console.log(f, JSON.stringify(x).slice(0,1200))} let d=JSON.parse(fs.readFileSync('design/new_exams/g2024/drill_out/l-hist3.json','utf8')); for(let i of [5,9,15,19]) console.log(JSON.stringify(d.questions[i-1],null,2));\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 'C:\\Users\\user\\AppData\\Local\\Programs\\Python','C:\\Python*','C:\\Users\\user\\miniconda3','C:\\Program Files\\Python*' -Filter python.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 0ms:
+Resources/g_lessons.json [{"id":"l-hist1","title":"AIの定義と議論","domain":"hist","estimatedMinutes":13,"summary":"AIの定義、チューリングテストと中国語の部屋、強いAI・弱いAI、フレーム問題、シンボルグラウンディング問題、身体性、シンギュラリティを人物とセットで整理します。","sections":[{"heading":"AIの定義とAI効果","body":"人工知能（AI）には、研究者や専門家の間で共有された唯一の定義がありません。知能や思考をどう捉えるかに複数の立場があるためです。国際機関（ISOなど）が単一の定義を定めたことも、日本の学会の定義が世界共通になったこともありません。「脳を完全に再現したものだけをAIと呼ぶ」という合意もありません。\nただし「定義がまだ一つに決まっていない」ことと「定義について誰も議論していない」ことは別です。議論は多くの研究者が重ねています。\n試験では、AIを次のように大まかに理解しておけば十分です。\n・人間のように思考・学習・推論する機能をコンピュータで実現する技術の総称\n次のものはAIの一般的な理解ではありません。\n・人間の脳の神経細胞を物理的に再現する技術（脳科学寄りの目標）\n・決められた手順を人間より速く繰り返すだけの計算機（知能の実現とは言えない）\n・力仕事をするロボットや機械全般（機械の話で、知的な機能の実現を指すAIとは別）\nAI効果とは、AIが何かをこなせるようになり原理が分かると、「それは本当の知能ではなく、単なる自動化にすぎない」と見なされてしまう現象です。変わるのはAIの性能ではなく、人間側の評価です。\n例えば、自動音声応答システムが登場した当初は「まるで人間のようだ」と驚かれたのに、普及すると「決まったルールに従うだけの機械的な処理で、知能とは呼べない」と言われる、といった場合です。\n次の現象はAI効果ではありません。\n・開発費用の高騰\n・AI同士が高め合う性能向上\n・AIの判断の根拠を人間が理解できなくなる問題（説明可能性の問題）\n・学習データが増えるほど精度が上がること\n・AI導入を発表した企業の株価の上昇"},{"heading":"チューリングテストと中国語の部屋","body":"アラン・チューリングは1950年の論文「計算する機械と知性」で、機械に知能があるかを判定する方法を示しました。これが後にチューリングテストと呼ばれます。\n・内容：判定者が、姿の見えない人間とコンピュータの両方と文字で対話する。どちらが機械か見分けられなければ、その機械には知能があるとみなす。この形式を模倣ゲームともいう\n・着目点：意味を理解しているかではなく、対話の受け答えが人間と区別できるかという振る舞い\nチューリ
+Resources/g_cards.json {"l-hist1":{"units":[{"title":"AIの定義と評価","goal":"AIの大まかな意味とAI効果を説明する","cards":[{"t":"point","head":"AIの定義は一つでない","body":"人工知能（AI）には、専門家の間で共有された唯一の定義がありません。知能や思考の捉え方に複数の立場があるためです。"},{"t":"point","head":"定義についての合意","body":"国際機関や特定の研究者の定義が世界共通になったわけではありません。脳の完全再現だけをAIと呼ぶ合意もありません。多くの研究者が定義を議論しています。"},{"t":"quiz","q":"b-hist1-01"},{"t":"point","head":"AIの大まかな意味","body":"AIは、人間のように思考・学習・推論する機能をコンピュータで実現する技術の総称です。"},{"t":"point","head":"機械と知的な機能","body":"脳の神経細胞の物理的再現や、決まった手順の高速な繰り返しは、AIの一般的な理解とは異なります。力仕事をする機械全般も同じではありません。"},{"t":"quiz","q":"b-hist1-13"},{"t":"point","head":"AI効果","body":"AIが課題をこなし原理が分かると、知能ではなく単なる自動化と見なされる現象をAI効果といいます。変わるのは人間側の評価です。","ex":"自動音声応答が普及し、人間らしいと驚かれる代わりに機械的な処理と評されます。"},{"t":"point","head":"説明可能性との違い","body":"AIの判断根拠を人間が理解できないことは、説明可能性の問題です。AI効果は費用や株価の上昇、データ増加による精度向上でもありません。"},{"t":"quiz","q":"b-hist1-04"}]},{"title":"対話と意味の理解","goal":"テストとその反論を区別する","cards":[{"t":"point","head":"対話による判定","body":"アラン・チューリングは1950年の論文「計算する機械と知性」で、後にチューリングテストと呼ばれる判定法を示しました。"},{"t":"quiz","q":"b-hist1-11"},{"t":"point","head":"模倣ゲーム","body":"判定者が姿の見えない人間と機械の両方と文字で対話します。機械を見分けられなければ知能があるとみなす方法で、模倣ゲームとも呼びます。"},{"t":"quiz","q":"b-hist1-02"},{"t":"point","head":"判定するのは振る舞い","body":"チューリ
+{
+  "id": "qd-hist3-05",
+  "question": "専門知識を組み込んだシステムの維持が難しい理由として、最も適切なものはどれか。",
+  "choices": [
+    "専門家の知識を人手で整え続ける負担がある",
+    "迷路の正解を人手で毎回描画する負担がある",
+    "画像の分類を人手で表示し続ける負担がある",
+    "発言を定型文に置き換え続ける負担がある"
+  ],
+  "correctAnswers": [
+    0
+  ],
+  "explanation": "エキスパートシステムでは、専門家から集めた知識を規則にし、整備・維持する作業に負担がかかります。単純な迷路の探索が現実の問題に広がりにくかった第1次の限界とは、停滞の原因が異なります。",
+  "wrongChoiceExplanations": {
+    "1": "迷路は初期の探索で扱われた課題で、専門知識の維持とは別の話です。",
+    "2": "画像認識における特徴の学習は、後のブームで注目された技術です。",
+    "3": "発言を型に従い返す方式は、初期の対話プログラムに見られます。"
+  },
+  "domain": "hist",
+  "service": "専門知識の整備",
+  "difficulty": 2,
+  "tags": [
+    "専門知識の整備",
+    "AIの歴史"
+  ],
+  "beginnerNote": null
+}
+{
+  "id": "qd-hist3-09",
+  "question": "言語を扱う方式のうち、専門家が規則を記述する方法に当たるものはどれか。",
+  "choices": [
+    "文法規則を人手で定めて文章を解析する",
+    "対訳文の集まりから対応の傾向を学ぶ",
+    "単語が共に現れる頻度を文章から学ぶ",
+    "大量の文中の単語の出現頻度を調べる"
+  ],
+  "correctAnswers": [
+    0
+  ],
+  "explanation": "専門家が文法規則を人手で定める方法はルールベースの言語処理です。大量の文章や対訳文から頻度・共起などの規則性を学ぶ統計的な方法とは、知識をどのように得るかが異なります。",
+  "wrongChoiceExplanations": {
+    "1": "対訳文を材料に対応の傾向を学ぶのは、統計的な翻訳に関係します。",
+    "2": "複数の語が共に現れる傾向を学ぶのは、文章データを使う方法です。",
+    "3": "語の出現頻度を調べる方法では、文章データの統計を利用しています。"
+  },
+  "domain": "hist",
+  "service": "言語処理の方式",
+  "difficulty": 2,
+  "tags": [
+    "言語処理の方式",
+    "AIの歴史"
+  ],
+  "beginnerNote": null
+}
+{
+  "id": "qd-hist3-15",
+  "question": "ELIZAの応答から言えることとして、最も適切なものはどれか。",
+  "choices": [
+    "会話らしい返答があれば専門知識の保有を示せる",
+    "会話らしい返答があれば画像認識の能力を示せる",
+    "会話らしい返答だけでは意味の理解を示せない",
+    "会話らしい返答だけで大学入試の合格を示せる"
+  ],
+  "correctAnswers": [
+    2
+  ],
+  "explanation": "ELIZAは発言を決まった型で言い換えることで対話を演出しましたが、それ自体は発言の意味を理解している証拠ではありません。専門知識を用いた診断や、大学入試に挑む研究とは目的も仕組みも異なります。",
+  "wrongChoiceExplanations": {
+    "0": "型に従った返答ができても、診断に必要な専門知識を持つとは限りません。",
+    "1": "自然言語の応答ができることと、画像を識別する能力は別の事柄です。",
+    "3": "大学入試への挑戦には、対話の見かけとは異なる問題解決が必要です。"
+  },
+  "domain": "hist",
+  "service": "対話と意味理解",
+  "difficulty": 2,
+  "tags": [
+    "対話と意味理解",
+    "AIの歴史"
+  ],
+  "beginnerNote": null
+}
+{
+  "id": "qd-hist3-19",
+  "question": "東ロボくんの結果を踏まえ、AIが比較的処理しやすいとされる課題はどれか。",
+  "choices": [
+    "文章全体の意味を深く読み解く",
+    "文章の意味を人間と同じように体験する",
+    "蓄えたデータから過去問の類題を探す",
+    "文章の背景を深く理解して読解する"
+  ],
+  "correctAnswers": [
+    2
+  ],
+  "explanation": "東ロボくんの事例では、過去問の類題検索のようにデータを照合して処理できる作業は比較的得意とされます。一方、文章の意味を深く読み解く課題は苦手さが浮き彫りになり、東大合格の方針は凍結されました。",
+  "wrongChoiceExplanations": {
+    "0": "文章の意味を深く読み解くことには、入試研究で課題が残りました。",
+    "1": "人間と同じ体験を持つかどうかは、処理できたことだけでは示されません。",
+    "3": "背景を含めた深い読解は、意味理解を要するため難しさが指摘されました。"
+  },
+  "domain": "hist",
+  "service": "入試問題の得手不得手",
+  "difficulty": 2,
+  "tags": [
+    "入試問題の得手不得手",
+    "AIの歴史"
+  ],
+  "beginnerNote": null
+}
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Content -Encoding UTF8 -Raw 'design/new_exams/g2024/check_drill.py'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 180ms:
+# G検定 既存レッスンの追加ドリル（drill_out/<lessonId>.json）の機械チェック
+#   python -I check_drill.py            … 全部
+#   python -I check_drill.py l-hist3    … 1本だけ
+import json, os, re, sys, collections, glob
+sys.stdout.reconfigure(encoding='utf-8')
+D = os.path.dirname(os.path.abspath(__file__))
+R = os.path.join(D, '..', '..', '..', 'Resources')
+TARGET = 20
+
+def norm(s): return re.sub(r'[\s、。「」（）()？?]', '', s)
+L = {l['id']: l for l in json.load(open(os.path.join(R, 'g_lessons.json'), encoding='utf-8'))}
+OLDQ = json.load(open(os.path.join(R, 'g_questions.json'), encoding='utf-8'))
+old_text = {norm(q['question']): q['id'] for q in OLDQ}
+old_ids = {q['id'] for q in OLDQ}
+BAD = re.compile(r'[#*|◎]|\*\*')
+NUMREF = re.compile(r'[0-9０-９]番目?の(選択肢|記述)|[0-9０-９]番[はがのをで、。]|選択肢[0-9０-９ア-エA-D]')
+
+def need(lid): return max(0, TARGET - len(L[lid].get('drillQuizIds') or []))
+
+def filler(Q):
+    """3問以上で同じ文（10字以上）を使い回していたら指摘する"""
+    c = collections.Counter()
+    for q in Q:
+        texts = [q.get('explanation', '')] + list((q.get('wrongChoiceExplanations') or {}).values())
+        for s in set(x.strip() for t in texts for x in re.split(r'(?<=[。．])', t) if len(x.strip()) >= 10):
+            c[s] += 1
+    return [f'定型文の使い回し（{n}問）: {s[:40]}' for s, n in c.items() if n >= 4]
+
+def check(lid):
+    e = []
+    p = os.path.join(D, 'drill_out', lid + '.json')
+    try: d = json.load(open(p, encoding='utf-8'))
+    except Exception as x: return [f'JSONが読めない: {x}'], None
+    Q, H = d.get('questions', []), d.get('hints', {})
+    ab = lid[2:]; n = need(lid)
+    want = [f'qd-{ab}-{i:02d}' for i in range(1, n + 1)]
+    ids = [q.get('id') for q in Q]
+    if ids != want: e.append(f'問題IDが規定と違う（{len(ids)}問・必要{n}問）: 不足{sorted(set(want)-set(ids))[:5]} 余分{sorted(set(ids)-set(want))[:5]}')
+    if set(ids) & old_ids: e.append(f'既存IDと重複: {sorted(set(ids) & old_ids)[:5]}')
+    e += filler(Q)
+    pos = collections.Counter(); seen = set()
+    for q in Q:
+        qi = q.get('id'); ch = q.get('choices', []); ca = q.get('correctAnswers', [])
+        if len(ch) != 4 or len(set(ch)) != 4: e.append(f'{qi} 選択肢が4つでない/重複')
+        if len(ca) != 1 or not (0 <= ca[0] < 4): e.append(f'{qi} 正解番号'); continue
+        pos[ca[0]] += 1
+        w = q.get('wrongChoiceExplanations') or {}
+        if sorted(w) != sorted(str(i) for i in range(4) if i != ca[0]): e.append(f'{qi} ×の理由のキー {sorted(w)}')
+        for k in ['explanation', 'domain', 'service', 'difficulty', 'tags']:
+            if not q.get(k): e.append(f'{qi} {k} が無い')
+        if q.get('domain') != L[lid]['domain']: e.append(f'{qi} domain がレッスンと違う')
+        ex = q.get('explanation', '')
+        if not (60 <= len(ex) <= 260): e.append(f'{qi} 解説 {len(ex)}字')
+        if any(BAD.search(x) for x in ch + [q.get('question', '')]): e.append(f'{qi} 禁止記号')
+        nt = norm(q.get('question', ''))
+        if nt in old_text: e.append(f'{qi} 既存 {old_text[nt]} と同じ問題文')
+        if nt in seen: e.append(f'{qi} 同じ問題文が2つ')
+        seen.add(nt)
+        alltext = q['question'] + ''.join(ch) + ex + ''.join(w.values())
+        mm = NUMREF.search(alltext)
+        if mm: e.append(f'{qi} 選択肢番号: {mm.group(0)}')
+        exq = q.get('explanation', '')
+        if any(len(v) >= 10 and v.strip() in exq for v in (q.get('wrongChoiceExplanations') or {}).values()): e.append(f'{qi} 解説に×の理由の文をそのまま混ぜている（字数合わせ禁止）')
+        lens = [len(c) for c in ch]
+        if lens[ca[0]] == max(lens) and max(lens) > 1.6 * sorted(lens)[-2]: e.append(f'{qi} 正解だけ長い {lens}')
+        if any(re.search(r'[（(][^（）()]+[)）]\s*$', c) for c in ch): e.append(f'{qi} 選択肢末尾の括弧書き')
+        cw = ch[ca[0]] if ch else ''
+        for k, v in w.items():
+            if len(cw) >= 4 and cw in v: e.append(f'{qi} ×の理由に正解の文言')
+        h = H.get(qi, '')
+        if not (12 <= len(h) <= 100): e.append(f'{qi} ヒント {len(h)}字')
+        if h and len(cw) >= 4 and cw in h: e.append(f'{qi} ヒントに正解の文言')
+    if n >= 8 and pos and (max(pos.values()) > n * 0.4 + 1 or min(pos[i] for i in range(4)) < n * 0.15 - 1):
+        e.append(f'正解位置の偏り {dict(sorted(pos.items()))}')
+    if set(H) != set(ids): e.append('ヒントの抜け/余分')
+    return e, dict(sorted(pos.items()))
+
+targets = sys.argv[1:] or list(L)
+allok = True
+for t in targets:
+    if t not in L: print(t, '知らないレッスン'); allok = False; continue
+    if need(t) == 0: print(t, '追加不要'); continue
+    if not os.path.exists(os.path.join(D, 'drill_out', t + '.json')): print(t, 'まだ無い', f'（必要{need(t)}問）'); allok = False; continue
+    e, pos = check(t)
+    print(t, 'OK' if not e else f'NG {len(e)}件', pos)
+    for x in e[:25]: print('  -', x)
+    allok &= not e
+sys.exit(0 if allok else 1)
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "where.exe /R C:\\Users\\user python.exe" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 0ms:
+INFO: Could not find files for the given pattern(s).
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "node -e \"const f=require('fs');const l=JSON.parse(f.readFileSync('Resources/g_lessons.json','utf8')).find(x=>x.id==='l-hist3');console.log(JSON.stringify(l,null,2));console.log(JSON.stringify(JSON.parse(f.readFileSync('Resources/g_cards.json','utf8'))['l-hist3'],null,2))\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 234ms:
+{
+  "id": "l-hist3",
+  "title": "AIブームの変遷と現在",
+  "domain": "hist",
+  "estimatedMinutes": 9,
+  "summary": "ダートマス会議から3度のブームと冬の時代、第3次ブームの契機（Web・統計的自然言語処理・ILSVRC）、ELIZA・ワトソン・東ロボくんなどを整理します。",
+  "sections": [
+    {
+      "heading": "AIの誕生と3度のブーム",
+      "body": "1956年に開かれたダートマス会議で、「人工知能（Artificial Intelligence）」という言葉が初めて使われました。研究者が集まり、機械で知能を実現する可能性を議論した会議で、AI研究の出発点とされます。次の名前は、この会議とは別物です。\n・ILSVRC：画像認識の精度を競うコンペティションで、会議ではない\n・人工知能学会全国大会：学会の研究発表の場で、言葉が生まれた会議ではない\n・第五世代コンピュータ国際会議：人工知能という言葉の誕生した会議ではない\n・チューリング会議：実在の会議名ではない\nAIは、ブームと停滞（冬の時代）を繰り返してきました。流れは次のとおりで、3度のブームは時期をずらして順に起こっています。同時に進行していたのではなく、明確な間隔があります。\n・第1次ブーム：探索・推論が中心。迷路やパズルなどのトイプロブレムが解けるようになった\n・冬の時代\n・第2次ブーム：知識表現・エキスパートシステムが中心\n・冬の時代\n・第3次ブーム：機械学習・ディープラーニングが中心\n冬の時代とは、ブームで期待された成果の限界が明らかになり、研究や投資が停滞した時期です。好況期のことでも、AIが人間の知能を超えた時期のことでも、AI研究が法律で禁止された時期のことでもありません。\n先に知識表現より探索・推論が起こり、機械学習のブームが最初で以降は停滞が続いている、というわけでもありません。"
+    },
+    {
+      "heading": "第1次・第2次ブームが終わった理由",
+      "body": "冬の時代を招いた原因は、ブームごとに異なります。\n・第1次ブームの終焉：推論・探索が単純なトイプロブレムしか解けず、現実の複雑な問題に対応できなかった\n・第2次ブームの終焉：エキスパートシステムで、専門家の知識を人手で整備・維持するのが難しかった（知識獲得のボトルネックなど）\n同じ「AIの冬」でも、技術的な限界が違います。次のような説明は誤りです。\n・GPUの計算能力不足という一点に集約される\n・第1次は個人情報保護法の施行、第2次はGDPRの施行が要因\n・第1次はディープラーニングの登場、第2次は深層強化学習の限界が要因（ディープラーニングは第3次ブームで注目された技術）\nつまり「トイプロブレムしか解けない」は第1次、「知識を書き出し続ける負担」は第2次です。"
+    },
+    {
+      "heading": "第3次ブームの契機：Webとデータ",
+      "body": "第3次AIブームのきっかけは、Webの普及で大量のデータが集まり、データから学ぶ手法が力を持ったことです。第2次ブームの手法（専門家の知識のルール化）は、むしろ行き詰まりの一因でした。\n統計的自然言語処理は、データが力を持った例です。\n・考え方：大量の文章データ（コーパス）から、単語の出現頻度や共起関係（一緒に現れやすさ）といった統計的な規則性を学び、言語の解析や生成に活かす\n・特徴：データが増えるほど精度を高めやすい\n・対照的な従来の手法：専門家が定めた文法ルールを人手で記述する方式（ルールベース）。全単語をあらかじめ人手で定義する方式も人手に頼る点で同じ\n例えば機械翻訳が、人手で文法ルールを書き足す方式から、大量の対訳文を集めて規則性を学ばせる方式へ移ったのは、「知識を人手で記述する方式から、データから統計的に学ぶ方式への転換」です。逆向きの転換ではありません。\n次の説明は統計的自然言語処理ではありません。\n・言語の解析をせず、用意した定型文をそのまま返す\n・音声の周波数成分だけを解析し、意味を解析しない\n・例外を認めない厳密な文法規則だけで解析する\n・身体を通じた経験で言語の意味を習得させる（身体性の考え方）\nまた、第1次から第2次への流れ（探索から知識記述へ）や、ゲームの手を読む方式から画像の特徴を抽出する方式への転換は、この話題とは別です。\n第3次ブームの中心技術は、機械学習・ディープラーニングです。データから規則を学ぶ点が特徴で、探索・推論は第1次、エキスパートシステムは第2次の技術です。トイプロブレムは第1次で扱えた簡略な問題で、第3次の技術ではありません。"
+    },
+    {
+      "heading": "ILSVRCとAlexNet",
+      "body": "ILSVRC（ImageNet Large Scale Visual Recognition Challenge）は、大規模データセットImageNetを使った、画像認識の精度を競う国際的なコンペティションです。次のものを競う大会ではありません。\n・専門家の知識をルール化する能力\n・自然言語の翻訳精度\n・音声認識の速度\n2012年のILSVRCで、トロント大学のチーム（ジェフリー・ヒントンらが率いる）が、ディープラーニングを用いたAlexNet（深層畳み込みニューラルネットワーク）で他を大きく引き離す成績を収めました。これが第3次ブームの決定打、きっかけの一つです。\n・注目された理由：深層CNNが、大量の画像から特徴量そのものを自動で学習して精度を高めた。それまでは人間が特徴量を設計することが多かった\n・ほかの大学との区別：スタンフォード大学はILSVRCを主催・運営した大学として知られ、第2次ブームのエキスパートシステムMYCINが開発された大学でもある。2012年の優勝チームではない。カーネギーメロン大学やMITもAI研究の拠点だが、優勝チームではない\nAlexNetが用いた手法はディープラーニングです。次のものではありません。\n・エキスパートシステム（第2次ブームの技術）\n・Mini-Max法（ゲームの手を読む探索）\n・統計的自然言語処理（言語処理の考え方）\nAlexNetは、専門家のルールを整備して知識獲得の問題を解消したものでも、探索・推論だけで学習せずに高精度を出したものでも、テキストのみから物体を推定するものでもありません。画像データから直接学習します。"
+    },
+    {
+      "heading": "ELIZA・ワトソン・東ロボくんなどの事例",
+      "body": "ブームの中で話題になったAIは、役割で区別します。\n・ELIZA（イライザ）：初期の対話プログラム。利用者の発言を、決まった型・パターンで言い換えたり、一部をおうむ返しにしたりして返す単純な仕組み。カウンセラーのように会話しているように見せたが、意味を理解しているわけではない。学習も専門知識も使わない\n・ワトソン（Watson）：IBMが開発した質問応答システム。自然言語の質問に、蓄えた大量の知識から答えを導き、米国のクイズ番組で人間のチャンピオンに勝利した。機能が人間に並んだことを示したもので、心や意味理解を持つ強いAIの実現を示したものではない\n・東ロボくん：国立情報学研究所が中心となり、AIに大学入試問題を解かせ、東京大学合格を目指した研究プロジェクト\n東ロボくんの結果は次のとおりです。\n・模擬試験では難関私立大学の合格圏に達した\n・一方、文章の意味を深く読み解く読解に課題が残り、東大合格の方針は凍結された\n・AIの得手不得手として、読解の難しさが浮き彫りになった\n・計算問題の処理、年号や単語の暗記、過去問の類題検索のように、手順やデータで処理できる作業は、AIが比較的得意\nここから、パターンや統計で解ける問題は得意でも、意味の理解を要する読解は苦手、と読み取れます。東大の試験で満点を取って終了したわけでも、読解失点の原因が計算資源の不足だけと分かったわけでもありません。\nほかの事例との区別です。\n・マイシン（MYCIN）：医療診断を支援するエキスパートシステム。東ロボくんの先行ではなく、後継でもない\n・AlphaGo：囲碁でプロ棋士に勝利したAI。ワトソンの勝利の舞台はクイズ番組で、囲碁ではない\n・ディープブルー：チェスで人間のチャンピオンに勝利したシステム\n・Cyc：常識を大量に知識として記述する試み。対話プログラムではない\nELIZAとワトソンの違いは、ELIZAは発言の言い換えで会話を演出する（見かけの演出）、ワトソンは質問に答える（知識に基づく回答能力）という点です。学習するのがELIZAで言い換えだけなのがワトソン、という逆の説明は誤りです。"
+    },
+    {
+      "heading": "出来事の年代順",
+      "body": "AIの歴史の出来事は、次の順に並びます。\n・1956年：ダートマス会議で「人工知能」という言葉が初めて使われた（第1次ブームの起点）\n・ELIZA：初期の対話プログラムとして発表された\n・1970年代：スタンフォード大学でエキスパートシステム「マイシン（MYCIN）」が開発された（第2次ブームの代表例）\n・2012年：ILSVRCで、トロント大学のチームがディープラーニングを用いて高い成績を収めた（第3次ブームの決定打）\nつまり、ダートマス会議→ELIZA→マイシン→ILSVRCの順で、第1次・第2次・第3次ブームの流れに対応しています。ILSVRCでの成果は第3次ブームのきっかけなので、最初には置けません。ELIZAは初期の対話プログラムで、マイシンより先に登場しています。ダートマス会議が最も古く、ELIZAが先頭に来ることはありません。"
+    },
+    {
+      "heading": "出題ポイント（問題で問われる言葉）",
+      "body": "・探索・推論→知識表現→機械学習・DLの順で発展してきた：結論、AIは第1次(探索・推論)から冬、第2次(知識表現)から冬、第3次(機械学習・ディープラーニング)という順で、ブームと停滞を繰り返してきた。\n・ブームの限界を迎え：結論、冬の時代とはAIブームで期待された成果の限界が明らかになり、研究や投資が停滞した時期を指す。\n・大量のコーパスから頻度や規則性を学び活用する：結論、統計的自然言語処理とは大量の文章データ(コーパス)から出現頻度や共起の規則性を学び、言語処理に活かす考え方。\n・Webの普及でデータが集まり：結論、第3次AIブームはWebの普及によって大量のデータが集まり、データから学ぶ統計的な手法が力を持ったことが契機となった。\n・文章の意味の読解：文章の意味の読解です。\n・利用者の発言を決まった型で言い換えて返す：利用者の発言を言い換えて返すだけの単純な仕組みです。\n・大量のコーパスから出現頻度や共起の規則性を学び：統計的自然言語処理は、大量のコーパスから単語の出現頻度や共起関係といった統計的な規則性を学び、言語の解析や生成に活かす考え方である。\n・第1次はトイプロブレムしか解けず：第1次AIブームの終焉は、推論・探索が単純なトイプロブレムしか解けず現実の複雑な問題に対応できなかったことが要因とされ、第2次AIブームの終焉は、エキスパートシステムにおける知識獲得のボトルネックなど知識の整備・維持の困難さが要因とされる。\n・①→②→③→④：古い順に、ダートマス会議、対話プログラムELIZA、エキスパートシステムのマイシン、深層学習で成果を上げたILSVRCのトロント大学チームとなる。\n・難関私大の合格圏に達したが：東ロボくんは、国立情報学研究所が中心となり、AIに大学入試問題を解かせて東京大学合格を目指したプロジェクトである。\n・深層CNNが特徴量を大量データから自動で学習し：AlexNetの注目点は、深層CNNが大量の画像から特徴量そのものを自動で学習し、従来手法を大きく上回る精度を出したことである。\n・3度のブームはいずれも同じ時期に同時進行しており：AIブームは第1次・第2次・第3次がそれぞれ異なる時期に起こり、間に研究が停滞するAIの冬を挟んでいる。\n・ELIZAは発言の言い換えで会話を演出し：ELIZAは利用者の発言を言い換えて返す単純な仕組みで人間らしさを演出し、ワトソンは自然言語の質問に答える質問応答システムとしてクイズ番組で勝利しました。\n・パターンや統計で解ける問題は得意だが：パターンや統計で処理できる問題は得意でも、意味の理解を要する読解は苦手、という得手不得手が見えます。\n・自然言語の質問に対して：自然言語で出される質問に、蓄えた大量の知識から答えを導く能力が人間のチャンピオンに並んだ、という成果です。"
+    }
+  ],
+  "quizIds": [
+    "q-hist-027",
+    "q-hist-028",
+    "q-hist-111",
+    "q-hist-112",
+    "q-hist-113",
+    "q-hist-114",
+    "qd-hist-14",
+    "qd-hist-13",
+    "qd-hist-10",
+    "qd-hist-09",
+    "qd-hist-12",
+    "qc-hist3-01",
+    "qc-hist3-02",
+    "qc-hist3-03",
+    "qc-hist3-04"
+  ],
+  "challengeQuizIds": null,
+  "drillQuizIds": [],
+  "basicQuizIds": [
+    "b-hist3-01",
+    "b-hist3-02",
+    "b-hist3-03",
+    "b-hist3-04",
+    "b-hist3-05",
+    "b-hist3-06",
+    "b-hist3-07",
+    "b-hist3-08",
+    "b-hist3-09",
+    "b-hist3-10",
+    "b-hist3-11",
+    "b-hist3-12",
+    "b-hist3-13",
+    "b-hist3-14",
+    "b-hist3-15"
+  ]
+}
+{
+  "units": [
+    {
+      "title": "AIの誕生と冬",
+      "goal": "AIの誕生とブームの流れを説明できる",
+      "cards": [
+        {
+          "t": "point",
+          "head": "AI研究の出発点",
+          "body": "1956年のダートマス会議で「人工知能」という言葉が初めて使われたとされます。機械で知能を実現する可能性を議論した会議です。"
+        },
+        {
+          "t": "point",
+          "head": "会議との区別",
+          "body": "ILSVRCは画像認識の大会です。人工知能学会全国大会は研究発表の場で、第五世代コンピュータ国際会議も言葉の誕生した会議ではありません。チューリング会議は実在しない名称です。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist3-01"
+        },
+        {
+          "t": "point",
+          "head": "3度のブーム",
+          "body": "第1次は探索・推論、第2次は知識表現とエキスパートシステム、第3次は機械学習・ディープラーニングが中心です。順に起こり、同時進行ではありません。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist3-02"
+        },
+        {
+          "t": "point",
+          "head": "冬の時代",
+          "body": "冬の時代は、期待された成果の限界が明らかになり、研究や投資が停滞した時期です。第1次と第2次の後に訪れました。好況期や研究が法律で禁止された時期ではありません。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist3-03"
+        },
+        {
+          "t": "point",
+          "head": "第1次の限界",
+          "body": "第1次の探索・推論は、迷路やパズルのような単純なトイプロブレムは解けましたが、現実の複雑な問題に対応できませんでした。"
+        },
+        {
+          "t": "point",
+          "head": "第2次の限界",
+          "body": "第2次のエキスパートシステムでは、専門家の知識を人手で整備・維持することが難しく、知識獲得のボトルネックになりました。両ブームの終焉をGPU不足だけで説明することはできません。"
+        }
+      ]
+    },
+    {
+      "title": "データから学ぶ",
+      "goal": "第3次ブームと統計的言語処理を説明できる",
+      "cards": [
+        {
+          "t": "point",
+          "head": "Webと第3次",
+          "body": "Webの普及で大量のデータが集まり、データから学ぶ手法が力を持ちました。第2次の専門家の知識をルール化する手法は、むしろ行き詰まりの一因でした。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist3-05"
+        },
+        {
+          "t": "point",
+          "head": "第3次の中心技術",
+          "body": "第3次ブームの中心は、データから規則を学ぶ機械学習・ディープラーニングです。トイプロブレムは第1次で扱えた簡略な問題で、第3次の技術ではありません。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist3-14"
+        },
+        {
+          "t": "point",
+          "head": "統計的自然言語処理",
+          "body": "大量の文章データであるコーパスから、単語の出現頻度や共起（一緒に現れやすい関係）などの規則性を学び、言語の解析や生成に活かします。データが増えるほど精度を高めやすい手法です。"
+        },
+        {
+          "t": "point",
+          "head": "人手の規則との違い",
+          "body": "専門家が文法ルールを書く方式や全単語を人手で定義する方式とは異なります。身体を通じた経験で意味を習得させる考え方とも別です。",
+          "ex": "機械翻訳では、人手の文法ルールから、大量の対訳文の規則性を学ぶ方式へ移りました。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist3-04"
+        }
+      ]
+    },
+    {
+      "title": "画像認識の飛躍",
+      "goal": "ILSVRCとAlexNetの成果を説明できる",
+      "cards": [
+        {
+          "t": "point",
+          "head": "ILSVRCとは",
+          "body": "ILSVRCは、大規模データセットImageNetを使い、画像認識の精度を競う国際大会です。翻訳精度や音声認識の速度、知識をルール化する能力を競う大会ではありません。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist3-06"
+        },
+        {
+          "t": "point",
+          "head": "2012年の成果",
+          "body": "2012年、ジェフリー・ヒントンらが率いるトロント大学チームは、AlexNetで他を大きく引き離しました。この成果は第3次ブームの決定打の一つです。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist3-07"
+        },
+        {
+          "t": "point",
+          "head": "AlexNetの手法",
+          "body": "AlexNetはディープラーニングを使う深層畳み込みニューラルネットワークです。大量の画像から特徴量そのものを自動で学び、精度を高めました。それ以前は人間が特徴量を設計することが多くありました。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist3-11"
+        },
+        {
+          "t": "point",
+          "head": "手法と大学の区別",
+          "body": "Mini-Max法はゲームの手を読む探索です。スタンフォード大学はILSVRCの主催・運営やMYCINの開発で知られますが、2012年の優勝チームではありません。MITやカーネギーメロン大学も優勝チームではありません。"
+        }
+      ]
+    },
+    {
+      "title": "対話と質問応答",
+      "goal": "ELIZAとワトソンの仕組みと役割を区別できる",
+      "cards": [
+        {
+          "t": "point",
+          "head": "初期の対話ELIZA",
+          "body": "ELIZAは、利用者の発言を決まった型で言い換えたり、おうむ返しにしたりする初期の対話プログラムです。カウンセラーのような会話を演出しました。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist3-08"
+        },
+        {
+          "t": "point",
+          "head": "ELIZAの仕組み",
+          "body": "ELIZAは単純なパターン応答で、発言の意味を理解しているわけではありません。学習や専門知識も使いません。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist3-15"
+        },
+        {
+          "t": "point",
+          "head": "ワトソンの回答",
+          "body": "IBMのワトソンは、自然言語の質問に蓄えた大量の知識から答えを導く質問応答システムです。米国のクイズ番組で人間のチャンピオンに勝利しました。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist3-09"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist3-12"
+        },
+        {
+          "t": "point",
+          "head": "成果が示すこと",
+          "body": "ワトソンの勝利は質問に答える機能が人間に並んだことを示します。心や意味理解を持つ強いAIの実現を示したものではありません。ELIZAは会話の見かけを演出し、ワトソンは知識に基づき回答します。"
+        }
+      ]
+    },
+    {
+      "title": "入試と事例の区別",
+      "goal": "東ロボくんの成果と主なAI事例を区別できる",
+      "cards": [
+        {
+          "t": "point",
+          "head": "東ロボくんの挑戦",
+          "body": "東ロボくんは国立情報学研究所が中心となり、AIに大学入試問題を解かせて東京大学合格を目指した研究プロジェクトです。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist3-10"
+        },
+        {
+          "t": "point",
+          "head": "入試で見えた課題",
+          "body": "模擬試験では難関私立大学の合格圏に達しましたが、文章の意味を深く読み解く課題が残り、東大合格の方針は凍結されました。読解の失点が計算資源不足だけによるとは示されていません。"
+        },
+        {
+          "t": "point",
+          "head": "得意と苦手",
+          "body": "AIは計算、年号や単語の暗記、過去問の類題検索など、手順やデータで処理する作業が比較的得意です。一方、意味の理解を要する読解には難しさがあります。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist3-13"
+        },
+        {
+          "t": "point",
+          "head": "別のAI事例",
+          "body": "MYCINは医療診断を支援するエキスパートシステムです。AlphaGoは囲碁でプロ棋士に勝ち、ディープブルーはチェスで人間のチャンピオンに勝ちました。Cycは常識を大量に知識として記述する試みです。"
+        },
+        {
+          "t": "point",
+          "head": "出来事の順番",
+          "body": "古い順に、1956年のダートマス会議、ELIZAの発表、1970年代のスタンフォード大学でのMYCIN開発、2012年のILSVRCでのトロント大学チームの成果です。"
+        }
+      ]
+    }
+  ]
+}
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem C:\\ -Directory -Force | Select-Object -ExpandProperty FullName" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 332ms:
+C:\$Recycle.Bin
+C:\adobeTemp
+C:\Config.Msi
+C:\Dell
+C:\Documents and Settings
+C:\etaxSign
+C:\inetpub
+C:\Microsoft
+C:\PerfLogs
+C:\presets
+C:\Program Files
+C:\Program Files (x86)
+C:\ProgramData
+C:\Recovery
+C:\root
+C:\System Volume Information
+C:\tmp
+C:\tmp_h
+C:\TMRescueDisk
+C:\Users
+C:\Windows
+C:\YostarGames
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 'C:\\Program Files','C:\\ProgramData','C:\\Users\\user\\.codex','C:\\tmp' -Filter python.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 20 -ExpandProperty FullName" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 15670ms:
+C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\bin\python.exe
+C:\Program Files\LibreOffice\program\python.exe
+C:\Program Files\LibreOffice\program\python-core-3.12.13\bin\python.exe
+
+apply patch
+patch: completed
+C:\Users\user\Desktop\note系アプリ\VBAnote\tmp_fix_hist3.py
+diff --git a/tmp_fix_hist3.py b/tmp_fix_hist3.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..a3ea0220a74eea61247d3fc15252dea06e01e2e1
+--- /dev/null
++++ b/tmp_fix_hist3.py
+@@ -0,0 +1,61 @@
++import json
++from pathlib import Path
++
++path = Path('design/new_exams/g2024/drill_out/l-hist3.json')
++data = json.loads(path.read_text(encoding='utf-8'))
++questions = {q['id']: q for q in data['questions']}
++q = questions['qd-hist3-05']
++q['choices'] = [
++    '専門家の知識を人手で整え続ける負担がある',
++    '専門家の知識を自動で更新する負担がある',
++    '学習用の大量の対訳文を人手で集める負担がある',
++    '学習用の大量の画像を人手で集める負担がある',
++]
++q['wrongChoiceExplanations'] = {
++    '1': '専門家の知識を自動で更新できることが、維持の難しさの原因ではありません。',
++    '2': '対訳文を集めて規則性を学ぶのは、統計的な機械翻訳の取り組みです。',
++    '3': '画像を学習材料とするのは、後に注目された画像認識の取り組みです。',
++}
++q = questions['qd-hist3-09']
++q['question'] = 'ルールベースと統計的な言語処理の違いとして、適切なものはどれか。'
++q['choices'] = [
++    '前者は人が文法を定め、後者は文章から規則性を学ぶ',
++    '前者は文章から頻度を学び、後者は人が文法を定める',
++    '前者は対訳文から傾向を学び、後者は発言を言い換える',
++    '前者は人が特徴量を設計し、後者は画像から特徴を学ぶ',
++]
++q['explanation'] = 'ルールベースの言語処理では専門家が文法規則を記述し、統計的な方法では大量の文章から出現頻度や共起などの規則性を学びます。両者は言語を扱いますが、規則を得る方法が異なります。'
++q['wrongChoiceExplanations'] = {
++    '1': '文章の頻度を学ぶ方式と人が文法を定める方式の対応が逆になっています。',
++    '2': '対訳文からの学習は統計的な翻訳で、発言の言い換えは初期の対話の例です。',
++    '3': '特徴量の設計と画像からの学習は、画像認識における方法の違いです。',
++}
++q = questions['qd-hist3-15']
++q['choices'] = [
++    '決まった型で返す応答は、発言の意味理解を示す',
++    '決まった型で返す応答は、専門知識の利用を示す',
++    '決まった型で返す応答は、意味理解の証拠にならない',
++    '決まった型で返す応答は、学習の実施を示している',
++]
++q['explanation'] = 'ELIZAは利用者の発言を決まった型で言い換え、会話らしい応答を演出しました。この見かけだけでは意味を理解している証拠にはなりません。ELIZAは学習や専門知識を使わない仕組みです。'
++q['wrongChoiceExplanations'] = {
++    '0': '会話らしく見える返答があっても、発言の意味を理解しているとはいえません。',
++    '1': '発言を型に当てはめて返す仕組みは、専門家の知識を使うことを意味しません。',
++    '3': '発言の言い換えに決まった型を使うことは、学習を行った証拠にはなりません。',
++}
++q = questions['qd-hist3-19']
++q['question'] = '東ロボくんの事例から見えた、AIの得手不得手の組合せとして適切なものはどれか。'
++q['choices'] = [
++    '比較的得意なのは深い読解で、苦手なのは計算',
++    '比較的得意なのは深い読解で、苦手なのは類題検索',
++    '比較的得意なのは類題検索で、苦手なのは深い読解',
++    '比較的得意なのは年号の暗記で、苦手なのは計算',
++]
++q['explanation'] = '東ロボくんの事例では、過去問の類題検索のようにデータを照合して処理できる作業は比較的得意とされます。一方、文章の意味を深く読み解く課題は苦手さが浮き彫りになり、東大合格の方針は凍結されました。'
++q['wrongChoiceExplanations'] = {
++    '0': '文章の意味を深く読み解くことに課題が残り、計算は比較的得意とされます。',
++    '1': '文章の意味を深く読み解くことに課題が残り、過去問の照合は比較的得意です。',
++    '3': '年号の暗記だけでなく、手順に従って計算を処理することも比較的得意です。',
++}
++data['hints']['qd-hist3-19'] = '過去問や計算を手順・データで扱う場合と、意味を読み取る場合を比べます。'
++path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+apply patch
+patch: completed
+C:\Users\user\Desktop\note系アプリ\VBAnote\tmp_fix_hist3.py
+diff --git a/tmp_fix_hist3.py b/tmp_fix_hist3.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..fa73f96ee8c0995185b2440e552b2002ee9be16a
+--- /dev/null
++++ b/tmp_fix_hist3.py
+@@ -0,0 +1,61 @@
++import json
++from pathlib import Path
++
++path = Path('design/new_exams/g2024/drill_out/l-hist3.json')
++data = json.loads(path.read_text(encoding='utf-8'))
++questions = {q['id']: q for q in data['questions']}
++q = questions['qd-hist3-05']
++q['choices'] = [
++    '専門家の知識を人手で整え続ける負担がある',
++    '専門家の知識を自動で更新する負担がある',
++    '学習用の大量の対訳文を人手で集める負担がある',
++    '学習用の大量の画像を人手で集める負担がある',
++]
++q['wrongChoiceExplanations'] = {
++    '1': '専門家の知識を自動で更新できることが、維持の難しさの原因ではありません。',
++    '2': '対訳文を集めて規則性を学ぶのは、統計的な機械翻訳の取り組みです。',
++    '3': '画像を学習材料とするのは、後に注目された画像認識の取り組みです。',
++}
++q = questions['qd-hist3-09']
++q['question'] = 'ルールベースと統計的な言語処理の違いとして、適切なものはどれか。'
++q['choices'] = [
++    '前者は人が文法を定め、後者は文章から規則性を学ぶ',
++    '前者は文章から頻度を学び、後者は人が文法を定める',
++    '前者は対訳文から傾向を学び、後者は発言を言い換える',
++    '前者は人が特徴量を設計し、後者は画像から特徴を学ぶ',
++]
++q['explanation'] = 'ルールベースの言語処理では専門家が文法規則を記述し、統計的な方法では大量の文章から出現頻度や共起などの規則性を学びます。両者は言語を扱いますが、規則を得る方法が異なります。'
++q['wrongChoiceExplanations'] = {
++    '1': '文章の頻度を学ぶ方式と人が文法を定める方式の対応が逆になっています。',
++    '2': '対訳文からの学習は統計的な翻訳で、発言の言い換えは初期の対話の例です。',
++    '3': '特徴量の設計と画像からの学習は、画像認識における方法の違いです。',
++}
++q = questions['qd-hist3-15']
++q['choices'] = [
++    '発言の意味を理解しなければ、会話らしい応答はできない',
++    '専門家の知識を使わなければ、会話らしい応答はできない',
++    '発言の意味を理解しなくても、会話らしい応答はできる',
++    '大量の文章から学習しなければ、会話らしい応答はできない',
++]
++q['explanation'] = 'ELIZAは利用者の発言を決まった型で言い換え、会話らしい応答を演出しました。この見かけだけでは意味を理解している証拠にはなりません。ELIZAは学習や専門知識を使わない仕組みです。'
++q['wrongChoiceExplanations'] = {
++    '0': '会話らしく見える返答があっても、発言の意味を理解しているとはいえません。',
++    '1': '発言を型に当てはめて返す仕組みは、専門家の知識を使うことを意味しません。',
++    '3': '発言の言い換えに決まった型を使うことは、学習を行った証拠にはなりません。',
++}
++q = questions['qd-hist3-19']
++q['question'] = '東ロボくんの事例から見えた、AIの得手不得手の組合せとして適切なものはどれか。'
++q['choices'] = [
++    '比較的得意なのは深い読解で、苦手なのは計算',
++    '比較的得意なのは深い読解で、苦手なのは類題検索',
++    '比較的得意なのは類題検索で、苦手なのは深い読解',
++    '比較的得意なのは年号の暗記で、苦手なのは計算',
++]
++q['explanation'] = '東ロボくんの事例では、過去問の類題検索のようにデータを照合して処理できる作業は比較的得意とされます。一方、文章の意味を深く読み解く課題は苦手さが浮き彫りになり、東大合格の方針は凍結されました。'
++q['wrongChoiceExplanations'] = {
++    '0': '文章の意味を深く読み解くことに課題が残り、計算は比較的得意とされます。',
++    '1': '文章の意味を深く読み解くことに課題が残り、過去問の照合は比較的得意です。',
++    '3': '年号の暗記だけでなく、手順に従って計算を処理することも比較的得意です。',
++}
++data['hints']['qd-hist3-19'] = '過去問や計算を手順・データで扱う場合と、意味を読み取る場合を比べます。'
++path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 'C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\python\\bin\\python.exe' -I tmp_fix_hist3.py
+& 'C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\python\\bin\\python.exe' -I design/new_exams/g2024/check_drill.py l-hist3" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 622ms:
+l-hist3 OK {0: 5, 1: 5, 2: 5, 3: 5}
+
+apply patch
+patch: completed
+C:\Users\user\Desktop\note系アプリ\VBAnote\tmp_fix_hist3.py
+diff --git a/tmp_fix_hist3.py b/tmp_fix_hist3.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..0127a8dd5a86ebf4ce7173d2cf42c1db4483fa7b
+--- /dev/null
++++ b/tmp_fix_hist3.py
+@@ -0,0 +1,61 @@
++import json
++from pathlib import Path
++
++path = Path('design/new_exams/g2024/drill_out/l-hist3.json')
++data = json.loads(path.read_text(encoding='utf-8'))
++questions = {q['id']: q for q in data['questions']}
++q = questions['qd-hist3-05']
++q['choices'] = [
++    '専門家の知識を人手で整え続ける負担がある',
++    '専門家の知識を自動で更新する負担がある',
++    '学習用の大量の対訳文を人手で集める負担がある',
++    '学習用の大量の画像を人手で集める負担がある',
++]
++q['wrongChoiceExplanations'] = {
++    '1': '専門家の知識を自動で更新できることが、維持の難しさの原因ではありません。',
++    '2': '対訳文を集めて規則性を学ぶのは、統計的な機械翻訳の取り組みです。',
++    '3': '画像を学習材料とするのは、後に注目された画像認識の取り組みです。',
++}
++q = questions['qd-hist3-09']
++q['question'] = 'ルールベースと統計的な言語処理の違いとして、適切なものはどれか。'
++q['choices'] = [
++    '前者は人が文法を定め、後者は文章から規則性を学ぶ',
++    '前者は文章から頻度を学び、後者は人が文法を定める',
++    '前者は対訳文から傾向を学び、後者は発言を言い換える',
++    '前者は人が特徴量を設計し、後者は画像から特徴を学ぶ',
++]
++q['explanation'] = 'ルールベースの言語処理では専門家が文法規則を記述し、統計的な方法では大量の文章から出現頻度や共起などの規則性を学びます。両者は言語を扱いますが、規則を得る方法が異なります。'
++q['wrongChoiceExplanations'] = {
++    '1': '文章の頻度を学ぶ方式と人が文法を定める方式の対応が逆になっています。',
++    '2': '対訳文からの学習は統計的な翻訳で、発言の言い換えは初期の対話の例です。',
++    '3': '特徴量の設計と画像からの学習は、画像認識における方法の違いです。',
++}
++q = questions['qd-hist3-15']
++q['choices'] = [
++    '決まった型で応答し、発言の意味を理解している',
++    '専門家の知識で応答し、発言の意味を理解している',
++    '決まった型で応答し、発言の意味を理解していない',
++    '大量の文章から学習して応答し、発言の意味を理解していない',
++]
++q['explanation'] = 'ELIZAは利用者の発言を決まった型で言い換え、会話らしい応答を演出しました。この見かけだけでは意味を理解している証拠にはなりません。ELIZAは学習や専門知識を使わない仕組みです。'
++q['wrongChoiceExplanations'] = {
++    '0': '会話らしく見える返答があっても、発言の意味を理解しているとはいえません。',
++    '1': '発言を型に当てはめて返す仕組みは、専門家の知識を使うことを意味しません。',
++    '3': '発言の言い換えに決まった型を使うことは、学習を行った証拠にはなりません。',
++}
++q = questions['qd-hist3-19']
++q['question'] = '東ロボくんの事例から見えた、AIの得手不得手の組合せとして適切なものはどれか。'
++q['choices'] = [
++    '比較的得意なのは深い読解で、苦手なのは計算',
++    '比較的得意なのは深い読解で、苦手なのは類題検索',
++    '比較的得意なのは類題検索で、苦手なのは深い読解',
++    '比較的得意なのは年号の暗記で、苦手なのは計算',
++]
++q['explanation'] = '東ロボくんの事例では、過去問の類題検索のようにデータを照合して処理できる作業は比較的得意とされます。一方、文章の意味を深く読み解く課題は苦手さが浮き彫りになり、東大合格の方針は凍結されました。'
++q['wrongChoiceExplanations'] = {
++    '0': '文章の意味を深く読み解くことに課題が残り、計算は比較的得意とされます。',
++    '1': '文章の意味を深く読み解くことに課題が残り、過去問の照合は比較的得意です。',
++    '3': '年号の暗記だけでなく、手順に従って計算を処理することも比較的得意です。',
++}
++data['hints']['qd-hist3-19'] = '過去問や計算を手順・データで扱う場合と、意味を読み取る場合を比べます。'
++path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 'C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\python\\bin\\python.exe' -I tmp_fix_hist3.py
+& 'C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\python\\bin\\python.exe' -I design/new_exams/g2024/check_drill.py l-hist3
+Remove-Item -LiteralPath 'tmp_fix_hist3.py'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 678ms:
+l-hist3 OK {0: 5, 1: 5, 2: 5, 3: 5}
+
+codex
+l-hist3 修正完了・直した件数：4件（チェックOK）
+tokens used
+34,107
+l-hist3 修正完了・直した件数：4件（チェックOK）

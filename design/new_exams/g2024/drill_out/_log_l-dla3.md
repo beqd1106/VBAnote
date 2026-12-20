@@ -1,0 +1,1 @@
+l-dla3 完了・11問・正解位置の分布：0＝3問、1＝3問、2＝3問、3＝2問（[保存先](<C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/drill_out/l-dla3.json>)・チェックOK）

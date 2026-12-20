@@ -1,0 +1,1 @@
+[l-law3](design/new_exams/g2024/drill_out/l-law3.json) 完了・16問・正解位置の分布：0〜3それぞれ4問（指定の検査は OK）。

@@ -1,0 +1,1 @@
+l-dlb3 完了・8問・正解位置（0始まり）は0〜3に各2問・機械チェックOK。[作成したJSON](<C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/drill_out/l-dlb3.json>)

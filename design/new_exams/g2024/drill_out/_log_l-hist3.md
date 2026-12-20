@@ -1,0 +1,1 @@
+[l-hist3.json](<C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/drill_out/l-hist3.json>) 完了・20問・正解位置の分布：0〜3に各5問・指定チェッカー OK

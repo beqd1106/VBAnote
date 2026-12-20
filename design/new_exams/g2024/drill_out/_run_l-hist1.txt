@@ -1,0 +1,2064 @@
+Reading additional input from stdin...
+OpenAI Codex v0.164.0
+--------
+workdir: C:\Users\user\Desktop\note系アプリ\VBAnote
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a28f1a-2b9c-7d51-9d95-3b77a8ffe33a
+--------
+user
+design/new_exams/g2024/DRILL_SPEC.md を読み、その指示どおりに、レッスン l-hist1 の追加ドリル問題を 7 問（qd-hist1-01 〜 qd-hist1-07）書いて design/new_exams/g2024/drill_out/l-hist1.json に保存してください。途中でやめず最後まで書き切ること。日本語で。
+codex
+仕様と既存の教材を確認し、指定された形式で7問を作成して保存します。完了後にJSONの形式と設問数を検証します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 'C:/Users/user/.agents/rules/ai-common-rules.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 'design/new_exams/g2024/DRILL_SPEC.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 1090ms:
+# AI共通ルール
+
+更新日：2026-10-28／対象：石井啓太さんとの作業
+過去のユーザー指示・記憶から整理した初版。全履歴の完全な書き出しではない。
+現在の依頼と矛盾するときは現在の明示指示を優先する。各サービスの上位規則の範囲で適用する。
+
+## 対話
+- 日本語で、初心者にも理解できる具体的な説明をする。
+- 音声では話を遮らず、ユーザーが話し終えるまで待つ。（2026-10-19の希望）
+- 不明な事実を補って断定しない。不足情報は「仮定」「要確認」などと明記する。
+
+## 調査と作業
+- いきなり実装せず、調査→要件整理→MVP範囲→構成→実装→検証の順に進める。（2026-06-12）
+- 最初から完璧を狙わず、叩き台を作って対話で改善する。
+- 公式・一次情報を優先し、出典・日付・条件・利用可否を確認する。未確認の機能や連携を利用可能と断定しない。
+- 途中で追加指示が来ても、既存の依頼を保持し、指示された要素を漏らさず扱う。中止・変更の明示があれば反映する。
+- 対象範囲、権限、出力形式、禁止操作、完成条件を具体化する。
+- 外部への送信や業務上の権限操作は、本人の同意・必要な管理者承認を踏まえる。無断メール閲覧や自動送信を勧めない。
+
+## 要件をプロンプトに整理する形式
+次の項目に整理し、未確定事項は仮定と区別する。（2026-06-12）
+【ターゲット】【目的】【成果物】【ゴールイメージ】【デザイン方向性】【参考】【避けたいもの】【必須要素】【優先順位】【情報設計】【文体・トーン】【実装条件】【出力形式】【完成条件】【進め方】
+
+## 資料・デザイン
+- コンサル資料は「1スライド1メッセージ」を基本とする。（2026-09-26）
+- 数値や実績を創作しない。
+- UI制作では、洗練・モダン・シンプル・ポップ・楽しさを好む。古い麻雀アプリ風の見た目は避ける。（2026-06-12の制作時の希望。案件の指定を優先）
+- HTML単体・レスポンシブな資料を求めた実績があるが、全案件で強制しない。
+
+## 過去の開発関連資料から抽出した条件
+以下は過去資料に記載された条件であり、全案件への恒常的適用は未確認。開発案件の初期方針として参照する。
+- 依頼範囲外の機能追加やリファクタを行わない。
+- 既存コンポーネント・命名規則を優先し、新ライブラリの追加は明示許可を得る。
+- テスト、ビルド、画面確認など、変更に合った方法で検証する。
+- 完了報告は、変更点・検証結果・残課題を簡潔に示す。
+- コミットや配信まで求められた案件では、指示された完了範囲まで進める。全案件の自動配信許可とは扱わない。
+
+## 根拠と扱い
+ユーザーの過去指示（主に2026-06-12、06-17、09-26、10-19）と、過去資料「Houserule_指示一覧.txt」「Claude_Code_Fable5_Tips.pdf」の検索結果から整理。過去AIが提案しただけの文面は、承認済みルールとして追加していない。原資料全文との逐語照合は未実施。
+
+
+ succeeded in 1412ms:
+# G検定 既存レッスンのランダム問題（ドリル）を増やす（資格note・2026-12-19）
+
+非公式の学習アプリ「資格note」の G検定。各レッスンの「ランダム問題」は、そのレッスンのドリル問題（drillQuizIds）からシャッフルで出る。今は1レッスン0〜13問と少なく偏っているので、**1レッスン20問**になるように新しいドリル問題を書き足す。読者は社内の新入社員中心で、2027年1月の本番を受ける。**正確さが最優先。**
+**あなたの担当は1レッスン。**
+
+## 必ず読むもの
+- `Resources/g_lessons.json` の担当レッスン（title・summary・sections の本文）
+- `Resources/g_cards.json` の担当レッスンのカード
+- `Resources/g_questions.json` のうち、担当レッスンの basicQuizIds・quizIds・drillQuizIds の問題（**これらと同じことを同じ形で聞かない**）
+- `design/new_exams/g2024/src/syllabus.txt`（公式シラバス。担当レッスンに当たる項目の「目標」）
+- `design/HINT_SPEC.md`（ヒント・第2版ルール8〜13まで全部）、`design/leak_audit/prompt_head.md`（「選択肢だけで答えが分かる」の型A〜D。**これを作らない**）
+
+## 作るもの
+- 問題数：`20 − 今のドリル問題数`（依頼文に書く）。ID は `qd-<略>-01` から連番（<略> はレッスンIDの l- の後ろ。l-hist3 → `qd-hist3-01`）。
+- **すべて、そのレッスンの本文だけで解け、カードだけでも解けること。** 本文にない知識が要る問題は作らない（本文を書き換えるのは今回の作業に含まない）。
+- 本文の言い回しをそのまま問題文にしない。同じ知識を**別の具体例・場面**で問う、**紛らわしい2つの違い**を問う、**「適切でないもの」**（全体の2割まで）を混ぜる。
+- 本文の大事な内容に広く散らす。同じ用語ばかり聞かない。今ある問題が薄い節を優先する。
+- 難易度 difficulty は 2〜3。
+
+## 形式（既存の G検定の問題と同じ）
+```json
+{"id":"qd-hist3-01","question":"…","choices":["…","…","…","…"],"correctAnswers":[2],
+ "explanation":"正解の理由と、紛らわしい点（80〜220字）",
+ "wrongChoiceExplanations":{"0":"…","1":"…","3":"…"},
+ "domain":"<レッスンの domain>","service":"小分類名（6〜14字）","difficulty":3,"tags":["…","…"],"beginnerNote":null}
+```
+- 選択肢は4つ、correctAnswers は0始まり・1つ。**正解の位置は0〜3にほぼ均等に散らす**。
+- 解説は「正解が何か・問題文のどの言葉で決まるか・紛らわしい誤答との違い」を80〜180字で。同じ締めの文を使い回さない。
+- wrongChoiceExplanations は誤答3つすべてに1文（25〜80字）。**選択肢の番号に触れない。×の理由に正解の語を書かない**（2段目のヒントとして表示される）。
+- 誤答は「実在する、でもこの問題には合わない用語・手法・説明」。存在しない手法や無関係な語は使わない。
+- **選択肢だけで答えが分からないこと**：長さ・形・具体性をそろえる、正解だけ問題文の言葉を使わない、括弧書きで補足しない。
+- 定説だけを書く。自信がない人名・年・数値は正解の決め手にしない。「すべての」「必ず」「決して」で断定しない。
+- ヒントは HINT_SPEC.md のとおり（12〜100字・正解の語を含めない・どこに注目するかだけ）。
+
+## 問題の質で特に気をつけること（試作の反省・2026-12-19）
+- **G検定らしい素直な問い方にする。** 「展示で」「図解する」「分類表を作る」のような作り物の場面設定をしない。場面を使うのは、手法を選ぶ・現象を説明する必然があるときだけ（例：「欠損の多いデータで〜」「報酬がまれにしか得られない課題で〜」）。
+- **並べ順だけが違う選択肢を作らない**（「AとB」「BとA」）。年代順の問題は、どの出来事も年代がはっきりしているものだけにする（期間をもつ「ブーム」は並べる対象にしない）。
+- **正解だけが否定形・誤答3つが同じ型の肯定形、のような形の違いで当たる選択肢にしない。**
+- 解説・×の理由に、どの問題にも付けられる締めの文（「問題で示された対象や目的を手掛かりに判断します」「違いを確認することが大切です」など）を足さない。字数が足りなければ、その問題に固有の根拠を足す。check.py は同じ文を4問以上で使うと NG にする。
+
+## 出力
+`design/new_exams/g2024/drill_out/<lessonId>.json`（UTF-8。Pythonで書く。PowerShellで日本語を書かない）
+```json
+{"lessonId":"l-hist3","questions":[ … ],"hints":{"qd-hist3-01":"…", …}}
+```
+
+## 出す前に自分で確かめる
+1. `python -I design/new_exams/g2024/check_drill.py <lessonId>` を実行して OK になるまで直す。
+2. 全問、本文だけで解けるか・カードだけで解けるかを頭の中で解く。
+3. 事実の誤り・断定しすぎがないか読み直す。
+
+終わったら「<lessonId> 完了・問題数・正解位置の分布」を1行で報告。
+
+- 根拠にしてはいけない資料：公式教材（有料の書籍・PDF）を無断で公開している疑いのあるサイトの資料。リンクも書かない。
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'rg --files design/new_exams/g2024' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 126ms:
+design/new_exams/g2024\src\syllabus.txt
+design/new_exams/g2024\src\cov.json
+design/new_exams/g2024\SPEC.md
+design/new_exams/g2024\pipeline.sh
+design/new_exams/g2024\check_drill.py
+design/new_exams/g2024\DRILL_SPEC.md
+design/new_exams/g2024\check.py
+design/new_exams/g2024\drill_pipeline.sh
+design/new_exams/g2024\build_imp5.py
+design/new_exams/g2024\build_imp4_tmp.py
+design/new_exams/g2024\ai_codex.sh
+design/new_exams/g2024\autorun.sh
+design/new_exams/g2024\out\l-dlt5.json
+design/new_exams/g2024\out\l-dlt4.json
+design/new_exams/g2024\out\l-dlb4.json
+design/new_exams/g2024\out\l-dla7.json
+design/new_exams/g2024\out\l-dla6.json
+design/new_exams/g2024\out\l-dla5.json
+design/new_exams/g2024\out\l-dla4.json
+design/new_exams/g2024\LESSONS.md
+design/new_exams/g2024\JUDGE_FINAL.md
+design/new_exams/g2024\JUDGE_DRILL.md
+design/new_exams/g2024\judge.sh
+design/new_exams/g2024\JUDGE.md
+design/new_exams/g2024\out\l-law6.json
+design/new_exams/g2024\out\l-law5.json
+design/new_exams/g2024\out\l-law4.json
+design/new_exams/g2024\out\l-imp5.json
+design/new_exams/g2024\out\l-imp4.json
+design/new_exams/g2024\out\l-hist4.json
+design/new_exams/g2024\out\_build_law4.cjs
+design/new_exams/g2024\out\l-ml5.json
+design/new_exams/g2024\out\l-ml4.json
+design/new_exams/g2024\out\_notes_l-dlt4.md
+design/new_exams/g2024\out\_notes_l-dla4.md
+design/new_exams/g2024\out\_notes_l-dlt5.md
+design/new_exams/g2024\FIX_DRILL.md
+design/new_exams/g2024\FIX.md
+design/new_exams/g2024\integrate.py
+design/new_exams/g2024\base\g_questions.json
+design/new_exams/g2024\base\g_lessons.json
+design/new_exams/g2024\base\g_hints.json
+design/new_exams/g2024\base\g_glossary.json
+design/new_exams/g2024\base\g_cards.json
+design/new_exams/g2024\drill_out\_run_l-dlb1.txt
+design/new_exams/g2024\drill_out\_run_l-dla3.txt
+design/new_exams/g2024\drill_out\_run_l-dla2.txt
+design/new_exams/g2024\drill_out\_run_l-dla1.txt
+design/new_exams/g2024\drill_out\_run_l-dlb3.txt
+design/new_exams/g2024\drill_out\_run_l-dlb2.txt
+design/new_exams/g2024\drill_out\_run_l-dlt1.txt
+design/new_exams/g2024\judge\l-dla4.md
+design/new_exams/g2024\drill_out\_run_l-hist2.txt
+design/new_exams/g2024\drill_out\_run_l-imp3.txt
+design/new_exams/g2024\drill_out\_run_l-hist1.txt
+design/new_exams/g2024\drill_out\_run_l-dlt3.txt
+design/new_exams/g2024\drill_out\_run_l-law1.txt
+design/new_exams/g2024\drill_out\_run_l-imp2.txt
+design/new_exams/g2024\drill_out\_run_l-dlt2.txt
+design/new_exams/g2024\drill_out\_run_l-hist3.txt
+design/new_exams/g2024\drill_out\_run_l-imp1.txt
+design/new_exams/g2024\drill_out\_run_l-ml3.txt
+design/new_exams/g2024\drill_out\_run_l-ml2.txt
+design/new_exams/g2024\drill_out\_run_l-ml1.txt
+design/new_exams/g2024\drill_out\_run_l-law3.txt
+design/new_exams/g2024\drill_out\_run_l-law2.txt
+design/new_exams/g2024\judge\l-dla5_final.md
+design/new_exams/g2024\judge\l-dla5.md
+design/new_exams/g2024\judge\l-dla4_fix.md
+design/new_exams/g2024\judge\l-dla4_final.md
+design/new_exams/g2024\judge\l-dla5_final_fix.md
+design/new_exams/g2024\judge\l-dla5_final2.md
+design/new_exams/g2024\judge\l-dla5_fix.md
+design/new_exams/g2024\judge\l-dla6.md
+design/new_exams/g2024\judge\req_l-ml5_final2.md
+design/new_exams/g2024\judge\req_l-ml5_final.md
+design/new_exams/g2024\judge\req_l-ml5.md
+design/new_exams/g2024\judge\req_l-ml4_final.md
+design/new_exams/g2024\judge\req_l-ml4.md
+design/new_exams/g2024\judge\req_l-law6_final2.md
+design/new_exams/g2024\judge\req_l-law6_final.md
+design/new_exams/g2024\judge\req_l-law6.md
+design/new_exams/g2024\judge\req_l-law5_final.md
+design/new_exams/g2024\judge\req_l-law5.md
+design/new_exams/g2024\judge\req_l-law4_final2.md
+design/new_exams/g2024\judge\req_l-law4_final.md
+design/new_exams/g2024\judge\req_l-law4.md
+design/new_exams/g2024\judge\req_l-imp5_final2.md
+design/new_exams/g2024\judge\req_l-imp5_final.md
+design/new_exams/g2024\judge\req_l-imp5.md
+design/new_exams/g2024\judge\req_l-imp4_final.md
+design/new_exams/g2024\judge\req_l-imp4.md
+design/new_exams/g2024\judge\req_l-hist4_final2.md
+design/new_exams/g2024\judge\req_l-hist4_final.md
+design/new_exams/g2024\judge\req_l-hist4.md
+design/new_exams/g2024\judge\req_l-dlt5_final2.md
+design/new_exams/g2024\judge\req_l-dlt5_final.md
+design/new_exams/g2024\judge\req_l-dlt5.md
+design/new_exams/g2024\judge\req_l-dlt4_final2.md
+design/new_exams/g2024\judge\req_l-dlt4_final.md
+design/new_exams/g2024\judge\req_l-dlt4.md
+design/new_exams/g2024\judge\req_l-dlb4_final.md
+design/new_exams/g2024\judge\req_l-dlb4.md
+design/new_exams/g2024\judge\req_l-dla7_final.md
+design/new_exams/g2024\judge\req_l-dla7.md
+design/new_exams/g2024\judge\req_l-dla6_final2.md
+design/new_exams/g2024\judge\req_l-dla6_final.md
+design/new_exams/g2024\judge\req_l-dla6.md
+design/new_exams/g2024\judge\req_l-dla5_final2.md
+design/new_exams/g2024\judge\req_l-dla5_final.md
+design/new_exams/g2024\judge\req_l-dla5.md
+design/new_exams/g2024\judge\req_l-dla4_final.md
+design/new_exams/g2024\judge\req_l-dla4.md
+design/new_exams/g2024\judge\l-ml5_fix.md
+design/new_exams/g2024\judge\l-ml5_final_fix.md
+design/new_exams/g2024\judge\l-ml5_final2.md
+design/new_exams/g2024\judge\l-ml5_final.md
+design/new_exams/g2024\judge\l-ml5.md
+design/new_exams/g2024\judge\l-ml4_fix.md
+design/new_exams/g2024\judge\l-ml4_final.md
+design/new_exams/g2024\judge\l-ml4.md
+design/new_exams/g2024\judge\l-law6_fix.md
+design/new_exams/g2024\judge\l-law6_final_fix.md
+design/new_exams/g2024\judge\l-law6_final2.md
+design/new_exams/g2024\judge\l-law6_final.md
+design/new_exams/g2024\judge\l-law6.md
+design/new_exams/g2024\judge\l-law5_fix.md
+design/new_exams/g2024\judge\l-law5_final.md
+design/new_exams/g2024\judge\l-law5.md
+design/new_exams/g2024\judge\l-law4_fix.md
+design/new_exams/g2024\judge\l-law4_final_fix.md
+design/new_exams/g2024\judge\l-law4_final2.md
+design/new_exams/g2024\judge\l-law4_final.md
+design/new_exams/g2024\judge\l-law4.md
+design/new_exams/g2024\judge\l-imp5_fix.md
+design/new_exams/g2024\judge\l-imp5_final_fix.md
+design/new_exams/g2024\judge\l-imp5_final2.md
+design/new_exams/g2024\judge\l-imp5_final.md
+design/new_exams/g2024\judge\l-imp5.md
+design/new_exams/g2024\judge\l-imp4_fix.md
+design/new_exams/g2024\judge\l-imp4_final.md
+design/new_exams/g2024\judge\l-imp4.md
+design/new_exams/g2024\judge\l-hist4_fix.md
+design/new_exams/g2024\judge\l-hist4_final_fix.md
+design/new_exams/g2024\judge\l-hist4_final2.md
+design/new_exams/g2024\judge\l-hist4_final.md
+design/new_exams/g2024\judge\l-hist4.md
+design/new_exams/g2024\judge\l-dlt5_fix.md
+design/new_exams/g2024\judge\l-dlt5_final_fix.md
+design/new_exams/g2024\judge\l-dlt5_final2.md
+design/new_exams/g2024\judge\l-dlt5_final.md
+design/new_exams/g2024\judge\l-dlt5.md
+design/new_exams/g2024\judge\l-dlt4_fix.md
+design/new_exams/g2024\judge\l-dlt4_final_fix.md
+design/new_exams/g2024\judge\l-dlt4_final2.md
+design/new_exams/g2024\judge\l-dlt4_final.md
+design/new_exams/g2024\judge\l-dlt4.md
+design/new_exams/g2024\judge\l-dlb4_fix.md
+design/new_exams/g2024\judge\l-dlb4_final.md
+design/new_exams/g2024\judge\l-dlb4.md
+design/new_exams/g2024\judge\l-dla7_fix.md
+design/new_exams/g2024\judge\l-dla7_final.md
+design/new_exams/g2024\judge\l-dla7.md
+design/new_exams/g2024\judge\l-dla6_fix.md
+design/new_exams/g2024\judge\l-dla6_final_fix.md
+design/new_exams/g2024\judge\l-dla6_final2.md
+design/new_exams/g2024\judge\l-dla6_final.md
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw -Encoding UTF8 design/HINT_SPEC.md' in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw -Encoding UTF8 design/leak_audit/prompt_head.md' in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -c \"import json; x=json.load(open('Resources/g_lessons.json',encoding='utf-8')); print(type(x)); print(json.dumps(next(a for a in (x if isinstance(x,list) else x.get('lessons',[])) if a['id']=='l-hist1'),ensure_ascii=False,indent=2))\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n '人工知能の歴史|第一次|探索・推論|ダートマス' design/new_exams/g2024/src/syllabus.txt" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 0ms:
+# ヒント（1段目「考え方」）の書き方
+
+資格note の問題画面で「ヒント」を押すと最初に出る1文。押した人は「答えが分からない・何から考えればいいか分からない」状態。
+
+## 目的
+**読んだ人が、自分の頭で正解にたどり着ける取っかかりを1つ渡す。** 答えは言わない。
+
+## 良いヒントの型（どれか1つ）
+- **何で決まるかを示す**：「“いつ”通知したいかに注目。過去の分析か、超える前の知らせか。」
+- **比べる軸を示す**：「DRAMとSRAMは“速さ”と“値段”が逆。主記憶に大量に使うならどちらか。」
+- **問題文の決め手の語を指す**：「“すぐ洗い出したい”がカギ。機器ごとの使用状況を一覧で持つ仕組みは？」
+- **計算は最初の一手**：「2進数は右から1・2・4・8の重み。1が立つ桁の重みを足す。」
+- **手順・画面問題はどこを見るか**：「ノードの“プロパティ”画面のどのタブか、を思い出す。」
+
+## 決まり
+1. 正解の名前・正解とすぐ分かる言い換えを書かない（例：答えが「AWS Budgets」なら「Budgets」「予算アラートのサービス」も×）。「使ってはいけない語」が書いてあればそれは絶対に入れない。
+2. 「正解は」「答えは」「選択肢A」「①」などの言い回しを使わない。
+3. 「〜の基本を思い出しましょう」のような、どの問題にも言える中身のない文は×。**その問題にしか言えないこと**を書く。
+3b. **問題文の言い換えだけは×**（例：問題「DDoSから守るサービスは？」→「大量アクセスの攻撃から守るサービスです」は役に立たない）。必ず問題文に無い手がかりを1つ入れる：紛らわしい相手との違い（「Webの中身を検査する仕組みとは別物」）、決め手の性質、思い出し方、計算の最初の一手。
+4. 不正解の選択肢を名指しで「これは違う」と言わない（それは2段目の仕事）。
+5. 事実は入力（問題・選択肢・解説）にあるものだけ。自分の知識で足さない。
+6. 15〜90字・1〜2文・改行なし・です/ます か である のどちらでもよいが束の中でそろえる。
+7. 「今のヒント」が良ければ活かしてよいが、答えを言っている・中身がないものは書き直す。
+
+## 出力
+`design/hints_v2/<exam>/<束>.json` に `{"問題ID": "ヒント", ...}` を、その束の**全問ぶん**。
+
+## 第2版の追加ルール（2026-11-17 抜き取り確認で 31% しか良くなかったため）
+抜き取りで多かった失敗は「答えの説明を書く」51%・「問題文の言い換え」18%。次を必ず守る。
+
+8. **正解の選択肢の説明・定義・式・結論を書かない。** ヒントを読んだだけで正解が1つに決まるなら失格。
+   - ×「損益分岐点は固定費を(1−変動費率)で割る」→ ○「損益がゼロ＝売上と費用が等しい点。売上をS、変動費率をvとして S＝固定費＋vS を整理します。」
+   - ×「名前はキーボードのタブキーに由来します」（vbTab）→ ○「特殊文字の定数は『vb』の後に文字の呼び名が続く形。横の区切りに使う文字の呼び名を考えます。」
+9. **名前の由来・頭文字・含まれる語で答えを指さない。**（×「名前に『複数』が付く」「3つの頭文字が名前」「勾配・降下が手がかり」）
+10. **ほかの選択肢を名前や説明で2つ以上消さない。**「Aとは別、Bとも別」で残りが1つになる書き方は2段目の仕事。紛らわしい相手に触れるのは1つまで、しかも違いの“軸”だけ。
+11. **「誤っているもの」を選ぶ問題で、誤りの箇所を指さない。**「どの記述が何の性質を言っているか、1つずつ定義と照らす。特に◯◯の数・時期に注意」程度まで。
+12. **良い型は3つ。** ①計算・手順の最初の一手（式の“立て方”まで、答えの式は書かない）②何で決まるかの軸（過去か未来か・内か外か・誰が設計するか）③どこを見るか（問題文の決め手の語・画面のどの場所）。
+13. 迷ったら「このヒントを読んで、まだ自分で考える一歩が残っているか」で判断する。残っていなければ言いすぎ、何も足していなければ弱すぎ。
+
+
+ succeeded in 0ms:
+あなたは資格問題集（{EXAM}）の校正担当です。日本語で答えてください。ファイルは編集しないでください。
+今回探すのは「その資格の知識がなくても、選択肢の見た目や言葉だけで正解が分かってしまう問題」です。◎が正解です。
+
+# 探すもの
+A. 選択肢の括弧書き・補足が答えをばらしている
+   例：誤答に「（誤った説明）」「（正しい特徴の一つ）」「（CAFの観点の一つ）」と書いてあり、否定問題で残り1つが答えと分かる
+   例：正解の括弧書きが問題文をほぼそのまま言い換えている（問題「〜の指針をまとめた枠組みはどれ」→ 正解「AWS CAF（クラウド導入の指針をまとめた枠組み）」）
+   例：誤答にだけ括弧の説明がある／正解にだけある、など正解だけ形が違う
+B. 正解だけが問題文と同じ言葉をそのまま含み、誤答には含まれない（言葉合わせだけで解ける）
+C. 正解だけ極端に長い・詳しい、または正解だけ文の形が違う
+D. 誤答が全部、分野と無関係な明らかにありえないもの（例：CAFの活用場面に「給与計算」「広告キャンペーン」）で、知識ゼロでも消去法で当たる
+問題文に出てくる用語の略称表記（例「サービスコントロールポリシー（SCP）」）だけなら、答えのヒントになっていなければ対象外。
+確信が持てないものは出さないでください。〔機械チェック〕は参考の印で、誤検知も混ざります。
+
+# 直し方の決まり
+- 正解の番号・正解の意味は変えない。選択肢の数も変えない。
+- まず「括弧書きを消す／全選択肢で形をそろえる」で直せないか考える（いちばん安全）。
+- 問題文から写した言葉は、正解側を言い換えるか、誤答にも同じくらい問題文の言葉を使う。
+- 誤答を差し替えるときは、同じ分野でまぎらわしいが、確実に間違いと言えるものにする（別の正解が生まれないこと）。
+- 長さは全選択肢でだいたいそろえる。
+- 問題文を変えるのは最後の手段。
+
+# 出力形式（これだけ・1件1行のJSON）
+{"id":"<id>","type":"A|B|C|D","why":"<なぜ分かってしまうか40字以内>","choices":["<直した選択肢1>","<2>","<3>","<4>"],"wrong":{"<変えた誤答の0始まり番号>":"<その誤答がなぜ違うか1文>"}}
+- choices は全選択肢を、◎や番号を付けずに元の順番で書く。
+- wrong は誤答の中身を差し替えたときだけ（括弧を消しただけなら {}）。
+- 問題文を変えたときだけ "question":"<新しい問題文>" を足す。
+1件も無ければ「なし」とだけ書く。
+
+
+ exited 1 in 0ms:
+プログラム 'python.exe' の実行に失敗しました: 指定されたログオン セッションは存在しません。そのセッションは既に終了している可能性があります。発生場所 行:2 文字:1
++ python -c "import json; x=json.load(open('Resources/g_lessons.json',e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~。
+発生場所 行:2 文字:1
++ python -c "import json; x=json.load(open('Resources/g_lessons.json',e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+ succeeded in 0ms:
+117:シンギュラリティ, シンボルグラウンディング問題, 身体性, ダートマス会議, トイ・プロブレム, 知識獲得のボト
+121:3. 探索・推論
+122:・探索・推論の具体例を説明できる
+123:・探索・推論を実現する代表的な手法を説明できる
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw -Encoding UTF8 design/new_exams/g2024/drill_out/_run_l-hist1.txt' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 173ms:
+Reading additional input from stdin...
+OpenAI Codex v0.164.0
+--------
+workdir: C:\Users\user\Desktop\note系アプリ\VBAnote
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a28f1a-2b9c-7d51-9d95-3b77a8ffe33a
+--------
+user
+design/new_exams/g2024/DRILL_SPEC.md を読み、その指示どおりに、レッスン l-hist1 の追加ドリル問題を 7 問（qd-hist1-01 〜 qd-hist1-07）書いて design/new_exams/g2024/drill_out/l-hist1.json に保存してください。途中でやめず最後まで書き切ること。日本語で。
+codex
+仕様と既存の教材を確認し、指定された形式で7問を作成して保存します。完了後にJSONの形式と設問数を検証します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 'C:/Users/user/.agents/rules/ai-common-rules.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 'design/new_exams/g2024/DRILL_SPEC.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 1090ms:
+# AI共通ルール
+
+更新日：2026-10-28／対象：石井啓太さんとの作業
+過去のユーザー指示・記憶から整理した初版。全履歴の完全な書き出しではない。
+現在の依頼と矛盾するときは現在の明示指示を優先する。各サービスの上位規則の範囲で適用する。
+
+## 対話
+- 日本語で、初心者にも理解できる具体的な説明をする。
+- 音声では話を遮らず、ユーザーが話し終えるまで待つ。（2026-10-19の希望）
+- 不明な事実を補って断定しない。不足情報は「仮定」「要確認」などと明記する。
+
+## 調査と作業
+- いきなり実装せず、調査→要件整理→MVP範囲→構成→実装→検証の順に進める。（2026-06-12）
+- 最初から完璧を狙わず、叩き台を作って対話で改善する。
+- 公式・一次情報を優先し、出典・日付・条件・利用可否を確認する。未確認の機能や連携を利用可能と断定しない。
+- 途中で追加指示が来ても、既存の依頼を保持し、指示された要素を漏らさず扱う。中止・変更の明示があれば反映する。
+- 対象範囲、権限、出力形式、禁止操作、完成条件を具体化する。
+- 外部への送信や業務上の権限操作は、本人の同意・必要な管理者承認を踏まえる。無断メール閲覧や自動送信を勧めない。
+
+## 要件をプロンプトに整理する形式
+次の項目に整理し、未確定事項は仮定と区別する。（2026-06-12）
+【ターゲット】【目的】【成果物】【ゴールイメージ】【デザイン方向性】【参考】【避けたいもの】【必須要素】【優先順位】【情報設計】【文体・トーン】【実装条件】【出力形式】【完成条件】【進め方】
+
+## 資料・デザイン
+- コンサル資料は「1スライド1メッセージ」を基本とする。（2026-09-26）
+- 数値や実績を創作しない。
+- UI制作では、洗練・モダン・シンプル・ポップ・楽しさを好む。古い麻雀アプリ風の見た目は避ける。（2026-06-12の制作時の希望。案件の指定を優先）
+- HTML単体・レスポンシブな資料を求めた実績があるが、全案件で強制しない。
+
+## 過去の開発関連資料から抽出した条件
+以下は過去資料に記載された条件であり、全案件への恒常的適用は未確認。開発案件の初期方針として参照する。
+- 依頼範囲外の機能追加やリファクタを行わない。
+- 既存コンポーネント・命名規則を優先し、新ライブラリの追加は明示許可を得る。
+- テスト、ビルド、画面確認など、変更に合った方法で検証する。
+- 完了報告は、変更点・検証結果・残課題を簡潔に示す。
+- コミットや配信まで求められた案件では、指示された完了範囲まで進める。全案件の自動配信許可とは扱わない。
+
+## 根拠と扱い
+ユーザーの過去指示（主に2026-06-12、06-17、09-26、10-19）と、過去資料「Houserule_指示一覧.txt」「Claude_Code_Fable5_Tips.pdf」の検索結果から整理。過去AIが提案しただけの文面は、承認済みルールとして追加していない。原資料全文との逐語照合は未実施。
+
+
+ succeeded in 1412ms:
+# G検定 既存レッスンのランダム問題（ドリル）を増やす（資格note・2026-12-19）
+
+非公式の学習アプリ「資格note」の G検定。各レッスンの「ランダム問題」は、そのレッスンのドリル問題（drillQuizIds）からシャッフルで出る。今は1レッスン0〜13問と少なく偏っているので、**1レッスン20問**になるように新しいドリル問題を書き足す。読者は社内の新入社員中心で、2027年1月の本番を受ける。**正確さが最優先。**
+**あなたの担当は1レッスン。**
+
+## 必ず読むもの
+- `Resources/g_lessons.json` の担当レッスン（title・summary・sections の本文）
+- `Resources/g_cards.json` の担当レッスンのカード
+- `Resources/g_questions.json` のうち、担当レッスンの basicQuizIds・quizIds・drillQuizIds の問題（**これらと同じことを同じ形で聞かない**）
+- `design/new_exams/g2024/src/syllabus.txt`（公式シラバス。担当レッスンに当たる項目の「目標」）
+- `design/HINT_SPEC.md`（ヒント・第2版ルール8〜13まで全部）、`design/leak_audit/prompt_head.md`（「選択肢だけで答えが分かる」の型A〜D。**これを作らない**）
+
+## 作るもの
+- 問題数：`20 − 今のドリル問題数`（依頼文に書く）。ID は `qd-<略>-01` から連番（<略> はレッスンIDの l- の後ろ。l-hist3 → `qd-hist3-01`）。
+- **すべて、そのレッスンの本文だけで解け、カードだけでも解けること。** 本文にない知識が要る問題は作らない（本文を書き換えるのは今回の作業に含まない）。
+- 本文の言い回しをそのまま問題文にしない。同じ知識を**別の具体例・場面**で問う、**紛らわしい2つの違い**を問う、**「適切でないもの」**（全体の2割まで）を混ぜる。
+- 本文の大事な内容に広く散らす。同じ用語ばかり聞かない。今ある問題が薄い節を優先する。
+- 難易度 difficulty は 2〜3。
+
+## 形式（既存の G検定の問題と同じ）
+```json
+{"id":"qd-hist3-01","question":"…","choices":["…","…","…","…"],"correctAnswers":[2],
+ "explanation":"正解の理由と、紛らわしい点（80〜220字）",
+ "wrongChoiceExplanations":{"0":"…","1":"…","3":"…"},
+ "domain":"<レッスンの domain>","service":"小分類名（6〜14字）","difficulty":3,"tags":["…","…"],"beginnerNote":null}
+```
+- 選択肢は4つ、correctAnswers は0始まり・1つ。**正解の位置は0〜3にほぼ均等に散らす**。
+- 解説は「正解が何か・問題文のどの言葉で決まるか・紛らわしい誤答との違い」を80〜180字で。同じ締めの文を使い回さない。
+- wrongChoiceExplanations は誤答3つすべてに1文（25〜80字）。**選択肢の番号に触れない。×の理由に正解の語を書かない**（2段目のヒントとして表示される）。
+- 誤答は「実在する、でもこの問題には合わない用語・手法・説明」。存在しない手法や無関係な語は使わない。
+- **選択肢だけで答えが分からないこと**：長さ・形・具体性をそろえる、正解だけ問題文の言葉を使わない、括弧書きで補足しない。
+- 定説だけを書く。自信がない人名・年・数値は正解の決め手にしない。「すべての」「必ず」「決して」で断定しない。
+- ヒントは HINT_SPEC.md のとおり（12〜100字・正解の語を含めない・どこに注目するかだけ）。
+
+## 問題の質で特に気をつけること（試作の反省・2026-12-19）
+- **G検定らしい素直な問い方にする。** 「展示で」「図解する」「分類表を作る」のような作り物の場面設定をしない。場面を使うのは、手法を選ぶ・現象を説明する必然があるときだけ（例：「欠損の多いデータで〜」「報酬がまれにしか得られない課題で〜」）。
+- **並べ順だけが違う選択肢を作らない**（「AとB」「BとA」）。年代順の問題は、どの出来事も年代がはっきりしているものだけにする（期間をもつ「ブーム」は並べる対象にしない）。
+- **正解だけが否定形・誤答3つが同じ型の肯定形、のような形の違いで当たる選択肢にしない。**
+- 解説・×の理由に、どの問題にも付けられる締めの文（「問題で示された対象や目的を手掛かりに判断します」「違いを確認することが大切です」など）を足さない。字数が足りなければ、その問題に固有の根拠を足す。check.py は同じ文を4問以上で使うと NG にする。
+
+## 出力
+`design/new_exams/g2024/drill_out/<lessonId>.json`（UTF-8。Pythonで書く。PowerShellで日本語を書かない）
+```json
+{"lessonId":"l-hist3","questions":[ … ],"hints":{"qd-hist3-01":"…", …}}
+```
+
+## 出す前に自分で確かめる
+1. `python -I design/new_exams/g2024/check_drill.py <lessonId>` を実行して OK になるまで直す。
+2. 全問、本文だけで解けるか・カードだけで解けるかを頭の中で解く。
+3. 事実の誤り・断定しすぎがないか読み直す。
+
+終わったら「<lessonId> 完了・問題数・正解位置の分布」を1行で報告。
+
+- 根拠にしてはいけない資料：公式教材（有料の書籍・PDF）を無断で公開している疑いのあるサイトの資料。リンクも書かない。
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'rg --files design/new_exams/g2024' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 126ms:
+design/new_exams/g2024\src\syllabus.txt
+design/new_exams/g2024\src\cov.json
+design/new_exams/g2024\SPEC.md
+design/new_exams/g2024\pipeline.sh
+design/new_exams/g2024\check_drill.py
+design/new_exams/g2024\DRILL_SPEC.md
+design/new_exams/g2024\check.py
+design/new_exams/g2024\drill_pipeline.sh
+design/new_exams/g2024\build_imp5.py
+design/new_exams/g2024\build_imp4_tmp.py
+design/new_exams/g2024\ai_codex.sh
+design/new_exams/g2024\autorun.sh
+design/new_exams/g2024\out\l-dlt5.json
+design/new_exams/g2024\out\l-dlt4.json
+design/new_exams/g2024\out\l-dlb4.json
+design/new_exams/g2024\out\l-dla7.json
+design/new_exams/g2024\out\l-dla6.json
+design/new_exams/g2024\out\l-dla5.json
+design/new_exams/g2024\out\l-dla4.json
+design/new_exams/g2024\LESSONS.md
+design/new_exams/g2024\JUDGE_FINAL.md
+design/new_exams/g2024\JUDGE_DRILL.md
+design/new_exams/g2024\judge.sh
+design/new_exams/g2024\JUDGE.md
+design/new_exams/g2024\out\l-law6.json
+design/new_exams/g2024\out\l-law5.json
+design/new_exams/g2024\out\l-law4.json
+design/new_exams/g2024\out\l-imp5.json
+design/new_exams/g2024\out\l-imp4.json
+design/new_exams/g2024\out\l-hist4.json
+design/new_exams/g2024\out\_build_law4.cjs
+design/new_exams/g2024\out\l-ml5.json
+design/new_exams/g2024\out\l-ml4.json
+design/new_exams/g2024\out\_notes_l-dlt4.md
+design/new_exams/g2024\out\_notes_l-dla4.md
+design/new_exams/g2024\out\_notes_l-dlt5.md
+design/new_exams/g2024\FIX_DRILL.md
+design/new_exams/g2024\FIX.md
+design/new_exams/g2024\integrate.py
+design/new_exams/g2024\base\g_questions.json
+design/new_exams/g2024\base\g_lessons.json
+design/new_exams/g2024\base\g_hints.json
+design/new_exams/g2024\base\g_glossary.json
+design/new_exams/g2024\base\g_cards.json
+design/new_exams/g2024\drill_out\_run_l-dlb1.txt
+design/new_exams/g2024\drill_out\_run_l-dla3.txt
+design/new_exams/g2024\drill_out\_run_l-dla2.txt
+design/new_exams/g2024\drill_out\_run_l-dla1.txt
+design/new_exams/g2024\drill_out\_run_l-dlb3.txt
+design/new_exams/g2024\drill_out\_run_l-dlb2.txt
+design/new_exams/g2024\drill_out\_run_l-dlt1.txt
+design/new_exams/g2024\judge\l-dla4.md
+design/new_exams/g2024\drill_out\_run_l-hist2.txt
+design/new_exams/g2024\drill_out\_run_l-imp3.txt
+design/new_exams/g2024\drill_out\_run_l-hist1.txt
+design/new_exams/g2024\drill_out\_run_l-dlt3.txt
+design/new_exams/g2024\drill_out\_run_l-law1.txt
+design/new_exams/g2024\drill_out\_run_l-imp2.txt
+design/new_exams/g2024\drill_out\_run_l-dlt2.txt
+design/new_exams/g2024\drill_out\_run_l-hist3.txt
+design/new_exams/g2024\drill_out\_run_l-imp1.txt
+design/new_exams/g2024\drill_out\_run_l-ml3.txt
+design/new_exams/g2024\drill_out\_run_l-ml2.txt
+design/new_exams/g2024\drill_out\_run_l-ml1.txt
+design/new_exams/g2024\drill_out\_run_l-law3.txt
+design/new_exams/g2024\drill_out\_run_l-law2.txt
+design/new_exams/g2024\judge\l-dla5_final.md
+design/new_exams/g2024\judge\l-dla5.md
+design/new_exams/g2024\judge\l-dla4_fix.md
+design/new_exams/g2024\judge\l-dla4_final.md
+design/new_exams/g2024\judge\l-dla5_final_fix.md
+design/new_exams/g2024\judge\l-dla5_final2.md
+design/new_exams/g2024\judge\l-dla5_fix.md
+design/new_exams/g2024\judge\l-dla6.md
+design/new_exams/g2024\judge\req_l-ml5_final2.md
+design/new_exams/g2024\judge\req_l-ml5_final.md
+design/new_exams/g2024\judge\req_l-ml5.md
+design/new_exams/g2024\judge\req_l-ml4_final.md
+design/new_exams/g2024\judge\req_l-ml4.md
+design/new_exams/g2024\judge\req_l-law6_final2.md
+design/new_exams/g2024\judge\req_l-law6_final.md
+design/new_exams/g2024\judge\req_l-law6.md
+design/new_exams/g2024\judge\req_l-law5_final.md
+design/new_exams/g2024\judge\req_l-law5.md
+design/new_exams/g2024\judge\req_l-law4_final2.md
+design/new_exams/g2024\judge\req_l-law4_final.md
+design/new_exams/g2024\judge\req_l-law4.md
+design/new_exams/g2024\judge\req_l-imp5_final2.md
+design/new_exams/g2024\judge\req_l-imp5_final.md
+design/new_exams/g2024\judge\req_l-imp5.md
+design/new_exams/g2024\judge\req_l-imp4_final.md
+design/new_exams/g2024\judge\req_l-imp4.md
+design/new_exams/g2024\judge\req_l-hist4_final2.md
+design/new_exams/g2024\judge\req_l-hist4_final.md
+design/new_exams/g2024\judge\req_l-hist4.md
+design/new_exams/g2024\judge\req_l-dlt5_final2.md
+design/new_exams/g2024\judge\req_l-dlt5_final.md
+design/new_exams/g2024\judge\req_l-dlt5.md
+design/new_exams/g2024\judge\req_l-dlt4_final2.md
+design/new_exams/g2024\judge\req_l-dlt4_final.md
+design/new_exams/g2024\judge\req_l-dlt4.md
+design/new_exams/g2024\judge\req_l-dlb4_final.md
+design/new_exams/g2024\judge\req_l-dlb4.md
+design/new_exams/g2024\judge\req_l-dla7_final.md
+design/new_exams/g2024\judge\req_l-dla7.md
+design/new_exams/g2024\judge\req_l-dla6_final2.md
+design/new_exams/g2024\judge\req_l-dla6_final.md
+design/new_exams/g2024\judge\req_l-dla6.md
+design/new_exams/g2024\judge\req_l-dla5_final2.md
+design/new_exams/g2024\judge\req_l-dla5_final.md
+design/new_exams/g2024\judge\req_l-dla5.md
+design/new_exams/g2024\judge\req_l-dla4_final.md
+design/new_exams/g2024\judge\req_l-dla4.md
+design/new_exams/g2024\judge\l-ml5_fix.md
+design/new_exams/g2024\judge\l-ml5_final_fix.md
+design/new_exams/g2024\judge\l-ml5_final2.md
+design/new_exams/g2024\judge\l-ml5_final.md
+design/new_exams/g2024\judge\l-ml5.md
+design/new_exams/g2024\judge\l-ml4_fix.md
+design/new_exams/g2024\judge\l-ml4_final.md
+design/new_exams/g2024\judge\l-ml4.md
+design/new_exams/g2024\judge\l-law6_fix.md
+design/new_exams/g2024\judge\l-law6_final_fix.md
+design/new_exams/g2024\judge\l-law6_final2.md
+design/new_exams/g2024\judge\l-law6_final.md
+design/new_exams/g2024\judge\l-law6.md
+design/new_exams/g2024\judge\l-law5_fix.md
+design/new_exams/g2024\judge\l-law5_final.md
+design/new_exams/g2024\judge\l-law5.md
+design/new_exams/g2024\judge\l-law4_fix.md
+design/new_exams/g2024\judge\l-law4_final_fix.md
+design/new_exams/g2024\judge\l-law4_final2.md
+design/new_exams/g2024\judge\l-law4_final.md
+design/new_exams/g2024\judge\l-law4.md
+design/new_exams/g2024\judge\l-imp5_fix.md
+design/new_exams/g2024\judge\l-imp5_final_fix.md
+design/new_exams/g2024\judge\l-imp5_final2.md
+design/new_exams/g2024\judge\l-imp5_final.md
+design/new_exams/g2024\judge\l-imp5.md
+design/new_exams/g2024\judge\l-imp4_fix.md
+design/new_exams/g2024\judge\l-imp4_final.md
+design/new_exams/g2024\judge\l-imp4.md
+design/new_exams/g2024\judge\l-hist4_fix.md
+design/new_exams/g2024\judge\l-hist4_final_fix.md
+design/new_exams/g2024\judge\l-hist4_final2.md
+design/new_exams/g2024\judge\l-hist4_final.md
+design/new_exams/g2024\judge\l-hist4.md
+design/new_exams/g2024\judge\l-dlt5_fix.md
+design/new_exams/g2024\judge\l-dlt5_final_fix.md
+design/new_exams/g2024\judge\l-dlt5_final2.md
+design/new_exams/g2024\judge\l-dlt5_final.md
+design/new_exams/g2024\judge\l-dlt5.md
+design/new_exams/g2024\judge\l-dlt4_fix.md
+design/new_exams/g2024\judge\l-dlt4_final_fix.md
+design/new_exams/g2024\judge\l-dlt4_final2.md
+design/new_exams/g2024\judge\l-dlt4_final.md
+design/new_exams/g2024\judge\l-dlt4.md
+design/new_exams/g2024\judge\l-dlb4_fix.md
+design/new_exams/g2024\judge\l-dlb4_final.md
+design/new_exams/g2024\judge\l-dlb4.md
+design/new_exams/g2024\judge\l-dla7_fix.md
+design/new_exams/g2024\judge\l-dla7_final.md
+design/new_exams/g2024\judge\l-dla7.md
+design/new_exams/g2024\judge\l-dla6_fix.md
+design/new_exams/g2024\judge\l-dla6_final_fix.md
+design/new_exams/g2024\judge\l-dla6_final2.md
+design/new_exams/g2024\judge\l-dla6_final.md
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw -Encoding UTF8 design/HINT_SPEC.md' in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw -Encoding UTF8 design/leak_audit/prompt_head.md' in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -c \"import json; x=json.load(open('Resources/g_lessons.json',encoding='utf-8')); print(type(x)); print(json.dumps(next(a for a in (x if isinstance(x,list) else x.get('lessons',[])) if a['id']=='l-hist1'),ensure_ascii=False,indent=2))\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n '人工知能の歴史|第一次|探索・推論|ダートマス' design/new_exams/g2024/src/syllabus.txt" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 0ms:
+# ヒント（1段目「考え方」）の書き方
+
+資格note の問題画面で「ヒント」を押すと最初に出る1文。押した人は「答えが分からない・何から考えればいいか分からない」状態。
+
+## 目的
+**読んだ人が、自分の頭で正解にたどり着ける取っかかりを1つ渡す。** 答えは言わない。
+
+## 良いヒントの型（どれか1つ）
+- **何で決まるかを示す**：「“いつ”通知したいかに注目。過去の分析か、超える前の知らせか。」
+- **比べる軸を示す**：「DRAMとSRAMは“速さ”と“値段”が逆。主記憶に大量に使うならどちらか。」
+- **問題文の決め手の語を指す**：「“すぐ洗い出したい”がカギ。機器ごとの使用状況を一覧で持つ仕組みは？」
+- **計算は最初の一手**：「2進数は右から1・2・4・8の重み。1が立つ桁の重みを足す。」
+- **手順・画面問題はどこを見るか**：「ノードの“プロパティ”画面のどのタブか、を思い出す。」
+
+## 決まり
+1. 正解の名前・正解とすぐ分かる言い換えを書かない（例：答えが「AWS Budgets」なら「Budgets」「予算アラートのサービス」も×）。「使ってはいけない語」が書いてあればそれは絶対に入れない。
+2. 「正解は」「答えは」「選択肢A」「①」などの言い回しを使わない。
+3. 「〜の基本を思い出しましょう」のような、どの問題にも言える中身のない文は×。**その問題にしか言えないこと**を書く。
+3b. **問題文の言い換えだけは×**（例：問題「DDoSから守るサービスは？」→「大量アクセスの攻撃から守るサービスです」は役に立たない）。必ず問題文に無い手がかりを1つ入れる：紛らわしい相手との違い（「Webの中身を検査する仕組みとは別物」）、決め手の性質、思い出し方、計算の最初の一手。
+4. 不正解の選択肢を名指しで「これは違う」と言わない（それは2段目の仕事）。
+5. 事実は入力（問題・選択肢・解説）にあるものだけ。自分の知識で足さない。
+6. 15〜90字・1〜2文・改行なし・です/ます か である のどちらでもよいが束の中でそろえる。
+7. 「今のヒント」が良ければ活かしてよいが、答えを言っている・中身がないものは書き直す。
+
+## 出力
+`design/hints_v2/<exam>/<束>.json` に `{"問題ID": "ヒント", ...}` を、その束の**全問ぶん**。
+
+## 第2版の追加ルール（2026-11-17 抜き取り確認で 31% しか良くなかったため）
+抜き取りで多かった失敗は「答えの説明を書く」51%・「問題文の言い換え」18%。次を必ず守る。
+
+8. **正解の選択肢の説明・定義・式・結論を書かない。** ヒントを読んだだけで正解が1つに決まるなら失格。
+   - ×「損益分岐点は固定費を(1−変動費率)で割る」→ ○「損益がゼロ＝売上と費用が等しい点。売上をS、変動費率をvとして S＝固定費＋vS を整理します。」
+   - ×「名前はキーボードのタブキーに由来します」（vbTab）→ ○「特殊文字の定数は『vb』の後に文字の呼び名が続く形。横の区切りに使う文字の呼び名を考えます。」
+9. **名前の由来・頭文字・含まれる語で答えを指さない。**（×「名前に『複数』が付く」「3つの頭文字が名前」「勾配・降下が手がかり」）
+10. **ほかの選択肢を名前や説明で2つ以上消さない。**「Aとは別、Bとも別」で残りが1つになる書き方は2段目の仕事。紛らわしい相手に触れるのは1つまで、しかも違いの“軸”だけ。
+11. **「誤っているもの」を選ぶ問題で、誤りの箇所を指さない。**「どの記述が何の性質を言っているか、1つずつ定義と照らす。特に◯◯の数・時期に注意」程度まで。
+12. **良い型は3つ。** ①計算・手順の最初の一手（式の“立て方”まで、答えの式は書かない）②何で決まるかの軸（過去か未来か・内か外か・誰が設計するか）③どこを見るか（問題文の決め手の語・画面のどの場所）。
+13. 迷ったら「このヒントを読んで、まだ自分で考える一歩が残っているか」で判断する。残っていなければ言いすぎ、何も足していなければ弱すぎ。
+
+
+ succeeded in 0ms:
+あなたは資格問題集（{EXAM}）の校正担当です。日本語で答えてください。ファイルは編集しないでください。
+今回探すのは「その資格の知識がなくても、選択肢の見た目や言葉だけで正解が分かってしまう問題」です。◎が正解です。
+
+# 探すもの
+A. 選択肢の括弧書き・補足が答えをばらしている
+   例：誤答に「（誤った説明）」「（正しい特徴の一つ）」「（CAFの観点の一つ）」と書いてあり、否定問題で残り1つが答えと分かる
+   例：正解の括弧書きが問題文をほぼそのまま言い換えている（問題「〜の指針をまとめた枠組みはどれ」→ 正解「AWS CAF（クラウド導入の指針をまとめた枠組み）」）
+   例：誤答にだけ括弧の説明がある／正解にだけある、など正解だけ形が違う
+B. 正解だけが問題文と同じ言葉をそのまま含み、誤答には含まれない（言葉合わせだけで解ける）
+C. 正解だけ極端に長い・詳しい、または正解だけ文の形が違う
+D. 誤答が全部、分野と無関係な明らかにありえないもの（例：CAFの活用場面に「給与計算」「広告キャンペーン」）で、知識ゼロでも消去法で当たる
+問題文に出てくる用語の略称表記（例「サービスコントロールポリシー（SCP）」）だけなら、答えのヒントになっていなければ対象外。
+確信が持てないものは出さないでください。〔機械チェック〕は参考の印で、誤検知も混ざります。
+
+# 直し方の決まり
+- 正解の番号・正解の意味は変えない。選択肢の数も変えない。
+- まず「括弧書きを消す／全選択肢で形をそろえる」で直せないか考える（いちばん安全）。
+- 問題文から写した言葉は、正解側を言い換えるか、誤答にも同じくらい問題文の言葉を使う。
+- 誤答を差し替えるときは、同じ分野でまぎらわしいが、確実に間違いと言えるものにする（別の正解が生まれないこと）。
+- 長さは全選択肢でだいたいそろえる。
+- 問題文を変えるのは最後の手段。
+
+# 出力形式（これだけ・1件1行のJSON）
+{"id":"<id>","type":"A|B|C|D","why":"<なぜ分かってしまうか40字以内>","choices":["<直した選択肢1>","<2>","<3>","<4>"],"wrong":{"<変えた誤答の0始まり番号>":"<その誤答がなぜ違うか1文>"}}
+- choices は全選択肢を、◎や番号を付けずに元の順番で書く。
+- wrong は誤答の中身を差し替えたときだけ（括弧を消しただけなら {}）。
+- 問題文を変えたときだけ "question":"<新しい問題文>" を足す。
+1件も無ければ「なし」とだけ書く。
+
+
+ exited 1 in 0ms:
+プログラム 'python.exe' の実行に失敗しました: 指定されたログオン セッションは存在しません。そのセッションは既に終了している可能性があります。発生場所 行:2 文字:1
++ python -c "import json; x=json.load(open('Resources/g_lessons.json',e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~。
+発生場所 行:2 文字:1
++ python -c "import json; x=json.load(open('Resources/g_lessons.json',e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+ succeeded in 0ms:
+117:シンギュラリティ, シンボルグラウンディング問題, 身体性, ダートマス会議, トイ・プロブレム, 知識獲得のボト
+121:3. 探索・推論
+122:・探索・推論の具体例を説明できる
+123:・探索・推論を実現する代表的な手法を説明できる
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw -Encoding UTF8 design/new_exams/g2024/drill_out/_run_l-hist1.txt' in C:\Users\user\Desktop\note系アプリ\VBAnote
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "node -e \"const x=require('./Resources/g_lessons.json'); console.log(JSON.stringify((Array.isArray(x)?x:x.lessons).find(a=>a.id==='l-hist1'),null,2))\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command python,py,node -ErrorAction SilentlyContinue | Select-Object Source' in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding UTF8 design/new_exams/g2024/src/syllabus.txt | Select-Object -Skip 80 -First 50' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 0ms:
+
+Source                                                      
+------                                                      
+C:\Users\user\AppData\Local\Microsoft\WindowsApps\python.exe
+C:\Program Files\nodejs\node.exe                            
+
+
+
+ succeeded in 0ms:
+{
+  "id": "l-hist1",
+  "title": "AIの定義と議論",
+  "domain": "hist",
+  "estimatedMinutes": 13,
+  "summary": "AIの定義、チューリングテストと中国語の部屋、強いAI・弱いAI、フレーム問題、シンボルグラウンディング問題、身体性、シンギュラリティを人物とセットで整理します。",
+  "sections": [
+    {
+      "heading": "AIの定義とAI効果",
+      "body": "人工知能（AI）には、研究者や専門家の間で共有された唯一の定義がありません。知能や思考をどう捉えるかに複数の立場があるためです。国際機関（ISOなど）が単一の定義を定めたことも、日本の学会の定義が世界共通になったこともありません。「脳を完全に再現したものだけをAIと呼ぶ」という合意もありません。\nただし「定義がまだ一つに決まっていない」ことと「定義について誰も議論していない」ことは別です。議論は多くの研究者が重ねています。\n試験では、AIを次のように大まかに理解しておけば十分です。\n・人間のように思考・学習・推論する機能をコンピュータで実現する技術の総称\n次のものはAIの一般的な理解ではありません。\n・人間の脳の神経細胞を物理的に再現する技術（脳科学寄りの目標）\n・決められた手順を人間より速く繰り返すだけの計算機（知能の実現とは言えない）\n・力仕事をするロボットや機械全般（機械の話で、知的な機能の実現を指すAIとは別）\nAI効果とは、AIが何かをこなせるようになり原理が分かると、「それは本当の知能ではなく、単なる自動化にすぎない」と見なされてしまう現象です。変わるのはAIの性能ではなく、人間側の評価です。\n例えば、自動音声応答システムが登場した当初は「まるで人間のようだ」と驚かれたのに、普及すると「決まったルールに従うだけの機械的な処理で、知能とは呼べない」と言われる、といった場合です。\n次の現象はAI効果ではありません。\n・開発費用の高騰\n・AI同士が高め合う性能向上\n・AIの判断の根拠を人間が理解できなくなる問題（説明可能性の問題）\n・学習データが増えるほど精度が上がること\n・AI導入を発表した企業の株価の上昇"
+    },
+    {
+      "heading": "チューリングテストと中国語の部屋",
+      "body": "アラン・チューリングは1950年の論文「計算する機械と知性」で、機械に知能があるかを判定する方法を示しました。これが後にチューリングテストと呼ばれます。\n・内容：判定者が、姿の見えない人間とコンピュータの両方と文字で対話する。どちらが機械か見分けられなければ、その機械には知能があるとみなす。この形式を模倣ゲームともいう\n・着目点：意味を理解しているかではなく、対話の受け答えが人間と区別できるかという振る舞い\nチューリングテストは次のものではありません。\n・AI同士を対戦させて勝率を比べる方法\n・脳の神経活動を測る方法\n・問題を解く速さを競う方法\n・チェスの勝敗で判定する方法\n・音声の再現度や顔画像の生成品質を見比べる方法\nこのテストへの反論が、哲学者ジョン・サールが1980年に発表した思考実験「中国語の部屋」です。部屋の中の人物は中国語の意味を全く理解していません。それでもマニュアルに従って記号を変換するだけで、中国語の受け答えができてしまいます。\n・主張：記号操作だけで受け答えできても、それは意味を理解している証明にならない。対話で人間と区別できなくても、内部で理解している保証はない\n・位置づけ：チューリングテストの改良版ではなく、行動だけを基準にする考え方の妥当性への反論\n中国語の部屋が論じていないことも押さえておきます。\n・訓練を積めば記号操作だけで意味理解に届くという話\n・対話速度の話\n・身体の有無の話\n・翻訳の難しさの話\n・会話の速さの話\n・量子コンピュータが必要だという話\n・チューリングテストが実施不可能だという数学的証明\n人物の対応は次の整理になります。\n・チューリング：判定法の考案者。「対話で区別できなければ知能あり」\n・サール：その判定法に反論し、中国語の部屋を示した人\n・ジョン・マッカーシー：「人工知能（Artificial Intelligence）」という言葉を初めて使った人物として知られる。フレーム問題を指摘した研究者の一人でもある\n・マービン・ミンスキー：AI研究の先駆者。パーセプトロンの限界を指摘したことで知られ、これは第1次AIブーム終焉の一因とされる\n・ノーバート・ウィーナー：サイバネティクスの提唱者\nなお、中国語の部屋と、後述のシンボルグラウンディング問題は、どちらも「記号と意味」を扱う話です。ただし前者は理解の有無への反論、後者は記号が実世界とどう結びつくかの問題で、提唱者も異なります。"
+    },
+    {
+      "heading": "強いAIと弱いAI",
+      "body": "ジョン・サールは、AIを心を持つかどうかで2つに分けました。分類の軸は「心や理解の有無」だけです。\n・強いAI：適切にプログラムされたコンピュータそのものが、心や理解、意識を持つとみなされるAI。プログラム次第でそれ自体が心を持ち得るという立場\n・弱いAI：賢く振る舞って見えても、心や理解は持たず、道具として機能するだけのAI。「思考しているかのように振る舞うだけ」と考える立場\n区分の軸ではないものを押さえておきます。次のような分け方は、強い・弱いの意味ではありません。\n・計算速度の速い・遅い、処理能力や性能の優劣\n・ディープラーニングを使うか、ルールベースか（手法による区分）\n・軍事用途か民生用途か（用途による区分）\n・人間そっくりの外見のロボットかどうか\n・脳の構造を忠実に再現したかどうか\n・感情を表現する機能があるかどうか\n弱いAIの立場の例は「感情を表現して見えても、AI自身が感情を体験している証拠にはならず、道具としての機能にすぎない」という考え方です。「プログラムが意識や理解を持つ主体になり得る」という主張は強いAIの側です。\n「脳とコンピュータの動作原理は同一で本質的な違いはない」といった主張は、弱いAIの立場の説明ではありません。\nサールは、強いAIの立場に対して中国語の部屋で反論しました。強いAIと弱いAIは対にして覚えます。\n「超AI」「汎用AI」はサールの分類にある区分ではありません。「汎用AI」は幅広い課題を扱うAIを指す呼び方で、心の有無による区分とは別の話です。"
+    },
+    {
+      "heading": "フレーム問題とシンボルグラウンディング問題",
+      "body": "AIの古典的な問題として、次の2つを混同しないことが大切です。\n・フレーム問題：現実世界には考慮すべき事柄が無数にある。有限の処理能力しかないAIは、今しようとしていることに関係のある事柄だけを切り出すのが難しい、という問題。1969年の論文でジョン・マッカーシーとパトリック・ヘイズが指摘した\n・シンボルグラウンディング問題：コンピュータが扱う記号（シンボル）が、それが指す実世界の対象や意味と結びついていないのではないか、という問題。1990年にスティーブン・ハルナッド（認知科学者）が提唱した\n一言でいえば、フレーム問題は「情報の取捨選択」、シンボルグラウンディング問題は「記号と現実の対応づけ」の問題です。両者を入れ替えた説明は誤りです。\nフレーム問題の例です。\n・家庭用ロボットが「リビングを片付けて」と言われ、床の無数の物のうちゴミと大切な物を全ケース想定してルール化できず、動けなくなる\n・ロボットに「部屋の電球を交換せよ」と指示すると、電球交換と無関係な無数の可能性（天井が崩れるかもしれない等）まで考慮しようとして動けなくなる\nシンボルグラウンディング問題の例です。\n・「シマウマ」を「縞模様」と「馬」の記号の組み合わせとして処理できても、実際の動物の意味を理解しているとは限らない\n名前が似ていても、次は無関係です。\n・フレーム問題は、動画のフレームレートや画像の枠検出の話ではない\n・データベースのテーブル設計の話でもない\n・シンボルグラウンディング問題は、プログラムの変数名の重複や、暗号解読の計算量、著作権表示の話ではない\nほかの問題との区別も整理します。\n・知識獲得のボトルネック：専門家から知識を聞き出してルール化するのに、膨大な労力がかかる問題。どちらの古典的な問題とも別の論点\n・学習データの偏りで判断が偏る問題：これも別の話題\n・探索木のノード数が多すぎてメモリが不足する問題：探索の計算量の話で、記号と意味の話ではない\n・AI効果：AIができることが増えるほど知能と見なされなくなる現象で、この2つの問題とは別物"
+    },
+    {
+      "heading": "身体性とシンギュラリティ",
+      "body": "身体性とは、知能は頭の中の記号処理だけで完結せず、身体を通じた環境との相互作用の中で形成・発揮されるという考え方です。手足やセンサーで外界に働きかけ、反応を得ることが知能に必要だとする立場です。ロドニー・ブルックスらの、身体を重視したロボティクス研究（サブサンプション・アーキテクチャなど）と関連づけて語られます。\n例えば、ロボットが実際に物をつかんで重さや手触りを経験することで「重い」という言葉の意味を学ぶ、という発想は身体性の立場に近いものです。実体験を通じて記号に意味を与えるので、記号が実世界と結びつかないシンボルグラウンディング問題への一つの答え方にもなります。\n身体性の主張ではないものを押さえておきます。\n・ロボットの見た目を人間そっくりにすれば知能が得られるという考え方\n・AIの処理速度がCPUの物理的な大きさに比例するという考え方\n・学習に使うデータが身長や体重のような身体データに限られるという考え方\nシンギュラリティ（技術的特異点）とは、AIが人間の知能を超え、技術的な変化が急激に加速するとされる概念です。レイ・カーツワイル（未来学者）が著書で2045年頃の到来を予測し、広く知られるようになりました。到来時期や定義には諸説があり、世界共通で確定した合意はありません。\n・知能爆発：ある水準を超えて賢くなったAIが、自分より賢いAIを設計できるようになると、知能の向上が再帰的・連鎖的に加速していくという考え方。I.J.グッドが論じたことで知られ、シンギュラリティ論と関連づけて語られる\n次のものはシンギュラリティではありません。\n・学習データが法律で制限される時点\n・全AIの性能が均一になる時点\n・AI開発への投資が世界的に止まる時点\n知能爆発も、複数のAIが同時に誤作動する現象や、データ増加でストレージ費用が高騰する現象のことではありません。\nAIのリスクについて発言した人物としては、スティーブン・ホーキング（物理学者）とイーロン・マスク（実業家）が挙げられます。ニック・ボストロム（哲学者）は超知能のリスクを論じました。いずれも2045年説の提唱者ではありません。"
+    },
+    {
+      "heading": "人物・年代の整理と紛らわしい組み合わせ",
+      "body": "このレッスンの人物と内容の対応を、混同しやすい順に整理します。\n・アラン・チューリング：チューリングテスト（模倣ゲーム）を1950年の論文で提案\n・ジョン・サール：中国語の部屋（1980年）、強いAIと弱いAIの分類\n・ジョン・マッカーシーとパトリック・ヘイズ：フレーム問題を1969年の論文で指摘（マッカーシーは「人工知能」という言葉の使用でも知られる）\n・スティーブン・ハルナッド：シンボルグラウンディング問題（1990年）\n・レイ・カーツワイル：2045年頃のシンギュラリティ到来を予測（著書による普及は2005年）\n・ダグラス・レナート：常識の記述を目指すCycプロジェクトを主導\n・ロドニー・ブルックス：身体性を重視したロボティクス研究\n・ジェフリー・ヒントンとヤン・ルカン：ディープラーニングの発展に貢献した研究者\n・アレン・ニューウェルとハーバート・サイモン：推論・探索の研究者（汎用問題解決器GPSなど）\n・マービン・ミンスキーとシーモア・パパート：パーセプトロンの限界を指摘\n年代の古い順に並べると次のとおりです。\n・1950年：チューリングが後にチューリングテストと呼ばれる考え方を論文で示した\n・1980年：サールが中国語の部屋を発表した\n・1990年：ハルナッドがシンボルグラウンディング問題を提唱した\n・2005年：カーツワイルの著書でシンギュラリティ予測が広く知られた\nつまり、チューリングの提案が最も古く、中国語の部屋はその反論として続き、シンギュラリティ論が最も新しい、という流れです。\n人物の取り違えを防ぐコツは、論点を覚えることです。\n・「対話で区別できなければ知能あり」と考えた人はチューリング\n・それに「記号操作は理解ではない」と反論した人はサール\n・「関係ある事柄を切り出せない」はフレーム問題で、マッカーシーらの指摘\n・「記号が実世界とつながらない」はシンボルグラウンディング問題で、ハルナッド"
+    },
+    {
+      "heading": "出題ポイント（問題で問われる言葉）",
+      "body": "・研究者ごとに立場が異なり：結論、AIの定義は研究者・専門家の間でも統一されていない。\n・対話で人間か機械か区別できなければ知能ありとみなす方法：結論、チューリングテストは対話によって相手が人間か機械か判別できるかどうかで知能の有無を判定する方法。\n・記号操作だけで受け答えできても意味理解の証明にはならない：結論、中国語の部屋は、手順どおりに記号を変換して受け答えできても、それは意味理解の証明にはならないという主張。\n・心を持たず：結論、弱いAIとは、賢く振る舞って見えても心や理解を持たず、道具として機能するだけのAIを指す。\n・関係ある事柄だけを有限の処理能力で切り出せない問題：結論、フレーム問題とは、今しようとしていることに関係のある事柄だけを、有限の処理能力で的確に切り出すのが難しいという問題。\n・記号が指す実世界の意味と結びついていない問題：結論、シンボルグラウンディング問題とは、AIが扱う記号がその指し示す実世界の対象や意味と結びついていないという問題。\n・身体を通じた環境との相互作用を重視する身体性の立場：この発想は身体性の立場に最も近い。\n・AIが人間の知能を超え急激に変化するとされる考え方：結論、シンギュラリティとは、AIが人間の知能を超え、技術的な変化が急激に加速するとされる概念。\n・前者は関係する事柄の切り出し：フレーム問題は有限の処理能力で関係ある事柄だけを切り出す難しさ、シンボルグラウンディング問題は記号が指す実世界の意味と結びついていない問題です。\n・研究者・専門家の間でも人工知能の定義は統一されておらず：結論として、人工知能には研究者・専門家の間で共有された唯一の定義がない。\n・判定者が別室の人間と機械の双方と文字で対話し：模倣ゲームは、判定者が姿の見えない人間とコンピュータの双方と文字で対話し、どちらが機械か見分けられなければ、その機械に知能があるとみなす思考実験である。\n・記号を手順どおりに変換して受け答えできても：記号操作と意味理解は別物だという主張であり、翻訳の難易度や会話の速さ、身体感覚の獲得を論じたものではない。\n・AIが何かをこなせるようになると：AI効果とは、AIが特定の課題を解決できるようになると「それは知能ではなく単なる自動化にすぎない」と評価が下がってしまう現象である。\n・強いAIは心や意識を実際に持つとみなされるAI：サールは、人間の心や意識を実際に持つとみなせるAIを「強いAI」、思考しているかのように振る舞うだけで心を持たない道具としてのAIを「弱いAI」と区別した。\n・適切にプログラムされた計算機は：「強いAI」の立場は、適切にプログラムされたコンピュータそのものが心や理解を持つ存在になり得るという主張であり、サールはこれに中国語の部屋で反論した。\n・有限の処理能力しかないAIが：フレーム問題とは、現実世界には考慮すべき事柄が無数にあるため、今しようとしていることに関連する事柄だけを絞り込むことが、有限の処理能力しかないAIには非常に難しいという問題である。\n・賢いAIが自分より賢いAIを作れるようになり：知能爆発とは、ある水準を超えて賢くなったAIが自らより優れたAIを設計できるようになると、知能の向上が再帰的・連鎖的に加速していくという考え方である。\n・③→①→②→④：③チューリングの論文(1950年)→①中国語の部屋(1980年)→②シンボルグラウンディング問題(1990年)→④カーツワイルの著書によるシンギュラリティ予測の普及(2005年)の順である。\n・研究者や専門家によって定義が異なり：人工知能の定義は、研究者や専門家によって立場が異なり、学術的に統一された唯一の定義は存在しないとされる。\n・チューリングテストという方法：チューリングテスト(模倣ゲーム)は、対話の相手が人間か機械かを判別できるかどうかによって、機械に知能があるとみなせるかを確かめるために考案された方法である。\n・知能は身体を通じた環境との相互作用で形成されるという考え方：身体性の考え方は、知能が記号処理だけで完結するのではなく、身体を通じた環境との相互作用の中で形成・発揮されるとする立場である。\n・到来時期や定義について世界共通の確定した合意が存在する：カーツワイルが2045年頃の到来を予測して広めた概念で、AIが人間の知能を超えて変化が急激に起こるとされ、知能爆発とも関連づけて語られる。"
+    }
+  ],
+  "quizIds": [
+    "q-hist-001",
+    "q-hist-002",
+    "q-hist-003",
+    "q-hist-004",
+    "q-hist-005",
+    "q-hist-006",
+    "q-hist-007",
+    "q-hist-008",
+    "q-hist-009",
+    "q-hist-010",
+    "q-hist-011",
+    "q-hist-012",
+    "q-hist-013",
+    "q-hist-014",
+    "q-hist-015"
+  ],
+  "challengeQuizIds": null,
+  "drillQuizIds": [
+    "q-hist-101",
+    "q-hist-102",
+    "q-hist-103",
+    "q-hist-104",
+    "q-hist-105",
+    "qd-hist-01",
+    "qd-hist-02",
+    "qd-hist-03",
+    "qd-hist-04",
+    "qd-hist-05",
+    "qd-hist-06",
+    "qd-hist-07",
+    "qd-hist-08"
+  ],
+  "basicQuizIds": [
+    "b-hist1-01",
+    "b-hist1-02",
+    "b-hist1-03",
+    "b-hist1-04",
+    "b-hist1-05",
+    "b-hist1-06",
+    "b-hist1-07",
+    "b-hist1-08",
+    "b-hist1-09",
+    "b-hist1-10",
+    "b-hist1-11",
+    "b-hist1-12",
+    "b-hist1-13",
+    "b-hist1-14",
+    "b-hist1-15"
+  ]
+}
+
+ succeeded in 0ms:
+　◆6. ディープラーニング
+　　・生成 AI：変更（変更前 LLM (大規模言語モデル)）
+2025年5月25日
+【機械学習の概要】
+　◆7. 教師あり学習
+　　・Adaboost：削除
+　　・単回帰分析：追加
+　◆9. 強化学習
+　　・SARSA：追加
+　◆10. モデルの選択・評価
+　　・真陽性・真陰性：追加
+【ディープラーニングの概要】
+　◆13. 誤差関数
+　　・平均二乗誤差関数：変更（変更前 平均二乗誤差）
+【ディープラーニングの応用例】
+　◆29. 深層強化学習
+　　・マルチエージェント強化学習 (MARL)：変更（変更前 マルチエージェント, 強化学習）
+1.4 以下のキーワードの一部見直し、および表記内容の変更
+【ディープラーニングの応用例】
+　◆27. 自然言語処理
+　　・ChatGPT、GPT-n：削除
+　◆31. 転移学習・ファインチューニング
+　　・破滅的忘却：変更（変更前 破壊的忘却）
+2026年5月11日
+目標 キーワード
+人工知能とは
+1. 人工知能の定義
+・人工知能とは何か、具体例を用いて説明できる
+・人工知能のレベルを「単純な制御プログラム」「古典的な人工知能」「機械学習」「深層学習」の4つに分類し、そ
+れぞれがどのようなものか説明することができる
+・AI 効果を説明できる
+・人工知能とロボットの違いを説明できる、人工知能とは何か、具体例を用いて説明できる
+AI 効果, エージェント, 人工知能, 機械学習, ディープラーニング
+2. 人工知能分野で議論される問題
+・人工知能分野で議論されている代表的な問題について説明できる
+・汎用的な人工知能の実現可能性について、いくつかの例を取り上げて説明できる
+シンギュラリティ, シンボルグラウンディング問題, 身体性, ダートマス会議, トイ・プロブレム, 知識獲得のボト
+ルネック, チューリングテスト, 中国語の部屋, 強い AI と弱い AI, 統計的機械翻訳, フレーム問題, ルー
+ルベース機械翻訳, ローブナーコンテスト
+人工知能をめぐる動向
+3. 探索・推論
+・探索・推論の具体例を説明できる
+・探索・推論を実現する代表的な手法を説明できる
+αβ 法, Mini-Max 法, SHRDLU, STRIPS, 探索木, ハノイの塔, 幅優先探索, 深さ優先探索, ブ
+ルートフォース, モンテカルロ法
+4. 知識表現とエキスパートシステム
+・知識表現とは何か説明できる
+・エキスパートシステムとは何か説明できる
+・知識表現に係る代表的な研究や手法について理解する
+・エキスパートシステムに係る代表的な研究や手法について理解する
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw -Encoding UTF8 design/new_exams/g2024/check_drill.py' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 160ms:
+# G検定 既存レッスンの追加ドリル（drill_out/<lessonId>.json）の機械チェック
+#   python -I check_drill.py            … 全部
+#   python -I check_drill.py l-hist3    … 1本だけ
+import json, os, re, sys, collections, glob
+sys.stdout.reconfigure(encoding='utf-8')
+D = os.path.dirname(os.path.abspath(__file__))
+R = os.path.join(D, '..', '..', '..', 'Resources')
+TARGET = 20
+
+def norm(s): return re.sub(r'[\s、。「」（）()？?]', '', s)
+L = {l['id']: l for l in json.load(open(os.path.join(R, 'g_lessons.json'), encoding='utf-8'))}
+OLDQ = json.load(open(os.path.join(R, 'g_questions.json'), encoding='utf-8'))
+old_text = {norm(q['question']): q['id'] for q in OLDQ}
+old_ids = {q['id'] for q in OLDQ}
+BAD = re.compile(r'[#*|◎]|\*\*')
+NUMREF = re.compile(r'[0-9０-９]番目?の(選択肢|記述)|[0-9０-９]番[はがのをで、。]|選択肢[0-9０-９ア-エA-D]')
+
+def need(lid): return max(0, TARGET - len(L[lid].get('drillQuizIds') or []))
+
+def filler(Q):
+    """3問以上で同じ文（10字以上）を使い回していたら指摘する"""
+    c = collections.Counter()
+    for q in Q:
+        texts = [q.get('explanation', '')] + list((q.get('wrongChoiceExplanations') or {}).values())
+        for s in set(x.strip() for t in texts for x in re.split(r'(?<=[。．])', t) if len(x.strip()) >= 10):
+            c[s] += 1
+    return [f'定型文の使い回し（{n}問）: {s[:40]}' for s, n in c.items() if n >= 4]
+
+def check(lid):
+    e = []
+    p = os.path.join(D, 'drill_out', lid + '.json')
+    try: d = json.load(open(p, encoding='utf-8'))
+    except Exception as x: return [f'JSONが読めない: {x}'], None
+    Q, H = d.get('questions', []), d.get('hints', {})
+    ab = lid[2:]; n = need(lid)
+    want = [f'qd-{ab}-{i:02d}' for i in range(1, n + 1)]
+    ids = [q.get('id') for q in Q]
+    if ids != want: e.append(f'問題IDが規定と違う（{len(ids)}問・必要{n}問）: 不足{sorted(set(want)-set(ids))[:5]} 余分{sorted(set(ids)-set(want))[:5]}')
+    if set(ids) & old_ids: e.append(f'既存IDと重複: {sorted(set(ids) & old_ids)[:5]}')
+    e += filler(Q)
+    pos = collections.Counter(); seen = set()
+    for q in Q:
+        qi = q.get('id'); ch = q.get('choices', []); ca = q.get('correctAnswers', [])
+        if len(ch) != 4 or len(set(ch)) != 4: e.append(f'{qi} 選択肢が4つでない/重複')
+        if len(ca) != 1 or not (0 <= ca[0] < 4): e.append(f'{qi} 正解番号'); continue
+        pos[ca[0]] += 1
+        w = q.get('wrongChoiceExplanations') or {}
+        if sorted(w) != sorted(str(i) for i in range(4) if i != ca[0]): e.append(f'{qi} ×の理由のキー {sorted(w)}')
+        for k in ['explanation', 'domain', 'service', 'difficulty', 'tags']:
+            if not q.get(k): e.append(f'{qi} {k} が無い')
+        if q.get('domain') != L[lid]['domain']: e.append(f'{qi} domain がレッスンと違う')
+        ex = q.get('explanation', '')
+        if not (60 <= len(ex) <= 260): e.append(f'{qi} 解説 {len(ex)}字')
+        if any(BAD.search(x) for x in ch + [q.get('question', '')]): e.append(f'{qi} 禁止記号')
+        nt = norm(q.get('question', ''))
+        if nt in old_text: e.append(f'{qi} 既存 {old_text[nt]} と同じ問題文')
+        if nt in seen: e.append(f'{qi} 同じ問題文が2つ')
+        seen.add(nt)
+        alltext = q['question'] + ''.join(ch) + ex + ''.join(w.values())
+        mm = NUMREF.search(alltext)
+        if mm: e.append(f'{qi} 選択肢番号: {mm.group(0)}')
+        exq = q.get('explanation', '')
+        if any(len(v) >= 10 and v.strip() in exq for v in (q.get('wrongChoiceExplanations') or {}).values()): e.append(f'{qi} 解説に×の理由の文をそのまま混ぜている（字数合わせ禁止）')
+        lens = [len(c) for c in ch]
+        if lens[ca[0]] == max(lens) and max(lens) > 1.6 * sorted(lens)[-2]: e.append(f'{qi} 正解だけ長い {lens}')
+        if any(re.search(r'[（(][^（）()]+[)）]\s*$', c) for c in ch): e.append(f'{qi} 選択肢末尾の括弧書き')
+        cw = ch[ca[0]] if ch else ''
+        for k, v in w.items():
+            if len(cw) >= 4 and cw in v: e.append(f'{qi} ×の理由に正解の文言')
+        h = H.get(qi, '')
+        if not (12 <= len(h) <= 100): e.append(f'{qi} ヒント {len(h)}字')
+        if h and len(cw) >= 4 and cw in h: e.append(f'{qi} ヒントに正解の文言')
+    if n >= 8 and pos and (max(pos.values()) > n * 0.4 + 1 or min(pos[i] for i in range(4)) < n * 0.15 - 1):
+        e.append(f'正解位置の偏り {dict(sorted(pos.items()))}')
+    if set(H) != set(ids): e.append('ヒントの抜け/余分')
+    return e, dict(sorted(pos.items()))
+
+targets = sys.argv[1:] or list(L)
+allok = True
+for t in targets:
+    if t not in L: print(t, '知らないレッスン'); allok = False; continue
+    if need(t) == 0: print(t, '追加不要'); continue
+    if not os.path.exists(os.path.join(D, 'drill_out', t + '.json')): print(t, 'まだ無い', f'（必要{need(t)}問）'); allok = False; continue
+    e, pos = check(t)
+    print(t, 'OK' if not e else f'NG {len(e)}件', pos)
+    for x in e[:25]: print('  -', x)
+    allok &= not e
+sys.exit(0 if allok else 1)
+
+
+codex
+既存の13問を含む教材を確認中です。すでに問われている内容との重複を避け、レッスン本文とカードの両方を根拠にします。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "node -e \"const l=require('./Resources/g_lessons.json').find(x=>x.id==='l-hist1');const ids=new Set([...l.basicQuizIds,...l.quizIds,...l.drillQuizIds]);console.log(JSON.stringify(require('./Resources/g_questions.json').filter(x=>ids.has(x.id)).map(({id,question,choices,correctAnswers})=>({id,question,choices,correctAnswers})),null,2))\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "node -e \"const c=require('./Resources/g_cards.json');console.log(JSON.stringify(c.filter(x=>JSON.stringify(x).includes('l-hist1')),null,2))\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "where.exe /R C:\\Users\\user\\AppData\\Local\\Programs python.exe" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 0ms:
+[eval]:1
+const c=require('./Resources/g_cards.json');console.log(JSON.stringify(c.filter(x=>JSON.stringify(x).includes('l-hist1')),null,2))
+                                                                         ^
+
+TypeError: c.filter is not a function
+    at [eval]:1:74
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:449:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:447:60)
+    at evalFunction (node:internal/process/execution:87:30)
+    at evalScript (node:internal/process/execution:99:3)
+    at node:internal/main/eval_string:74:3
+
+Node.js v22.17.0
+
+ exited 1 in 0ms:
+ERROR: Access is denied.
+
+ succeeded in 0ms:
+[
+  {
+    "id": "q-hist-001",
+    "question": "人工知能(AI)の定義に関する記述として、最も適切なものはどれか。",
+    "choices": [
+      "研究者・専門家の間でも人工知能の定義は統一されておらず、合意は存在しない",
+      "人工知能とは人間の脳を完全に模倣した計算機だと全専門家が一致して定義している",
+      "人工知能の定義は国際標準化機構(ISO)によって厳密に一つへ定められている",
+      "人工知能という言葉は日本の学会が最初に定義し世界共通の定義になっている"
+    ],
+    "correctAnswers": [
+      0
+    ]
+  },
+  {
+    "id": "q-hist-002",
+    "question": "1950年に「計算する機械と知性」という論文で、機械が知能を持つかどうかを判定する方法として『模倣ゲーム』を提案した人物は誰か。",
+    "choices": [
+      "マービン・ミンスキー",
+      "アラン・チューリング",
+      "ノーバート・ウィーナー",
+      "ジョン・マッカーシー"
+    ],
+    "correctAnswers": [
+      1
+    ]
+  },
+  {
+    "id": "q-hist-003",
+    "question": "チューリングテストにおける『模倣ゲーム』の説明として最も適切なものはどれか。",
+    "choices": [
+      "コンピュータが人間の音声を録音し、本人と聞き分けられないほど再現できるかを見るゲーム",
+      "二台のコンピュータをチェスで対局させ、その勝敗によって知能の有無を判定するゲーム",
+      "判定者が別室の人間と機械の双方と文字で対話し、機械だと見抜けないかを見るゲーム",
+      "判定者が本物の顔写真と生成された顔画像を見比べ、区別できるかを判定するゲーム"
+    ],
+    "correctAnswers": [
+      2
+    ]
+  },
+  {
+    "id": "q-hist-004",
+    "question": "チューリングテストに対する反論として、1980年に『中国語の部屋』という思考実験を発表した哲学者は誰か。",
+    "choices": [
+      "ダグラス・レナート",
+      "スティーブン・ハルナッド",
+      "レイ・カーツワイル",
+      "ジョン・サール"
+    ],
+    "correctAnswers": [
+      3
+    ]
+  },
+  {
+    "id": "q-hist-005",
+    "question": "『中国語の部屋』の思考実験が示そうとした主張として、最も適切なものはどれか。",
+    "choices": [
+      "記号を手順どおりに変換して受け答えできても、それだけで内容の意味を理解したとは言えない",
+      "部屋の中の人物は作業を続けるうちに、中国語を母語話者と同等の速さで話せるようになる",
+      "中国語のように文字数の多い言語は、英語に比べて機械翻訳を行うことが容易である",
+      "十分な計算資源を与えれば、機械はいずれ人間と同じ身体感覚を持てるようになる"
+    ],
+    "correctAnswers": [
+      0
+    ]
+  },
+  {
+    "id": "q-hist-006",
+    "question": "『AI効果』と呼ばれる現象を説明したものとして、最も適切なものはどれか。",
+    "choices": [
+      "AI同士が互いの出力を学習し合い、性能を際限なく高め合っていく現象",
+      "AIが何かをこなせるようになると、それは本当の知能ではないと見なされる現象",
+      "AIの学習データが増えるほど、推論の精度が指数関数的に向上していく現象",
+      "AIの導入を発表した企業の株価が、短期間のうちに急上昇してしまう現象"
+    ],
+    "correctAnswers": [
+      1
+    ]
+  },
+  {
+    "id": "q-hist-007",
+    "question": "ジョン・サールが提唱した『強いAI』と『弱いAI』の区別についての説明として、最も適切なものはどれか。",
+    "choices": [
+      "強いAIは計算速度が速いAI、弱いAIは計算速度が遅いAIを指す区分である",
+      "強いAIはディープラーニングを用いたAI、弱いAIはルールベースのAIを指す",
+      "強いAIは心や意識を実際に持つとみなされるAI、弱いAIは心を持たない道具のAI",
+      "強いAIは軍事用途に使われるAI、弱いAIは民生用途に使われるAIを指す"
+    ],
+    "correctAnswers": [
+      2
+    ]
+  },
+  {
+    "id": "q-hist-008",
+    "question": "サールの区分における『強いAI』の立場に最も近い主張はどれか。",
+    "choices": [
+      "心の存在は科学的に検証できないので、AI研究の対象にすべきではない",
+      "コンピュータの計算能力が将来的に人間の脳を超えることは絶対にない",
+      "コンピュータは人間の思考を模倣する道具にすぎず、心を持つことはない",
+      "適切にプログラムされた計算機は、それ自体が理解や心を持ち得る"
+    ],
+    "correctAnswers": [
+      3
+    ]
+  },
+  {
+    "id": "q-hist-009",
+    "question": "『フレーム問題』を1969年の論文で指摘した研究者の組み合わせとして正しいものはどれか。",
+    "choices": [
+      "ジョン・マッカーシーとパトリック・ヘイズ",
+      "ジェフリー・ヒントンとヤン・ルカン",
+      "マービン・ミンスキーとシーモア・パパート",
+      "アレン・ニューウェルとハーバート・サイモン"
+    ],
+    "correctAnswers": [
+      0
+    ]
+  },
+  {
+    "id": "q-hist-010",
+    "question": "『フレーム問題』の説明として最も適切なものはどれか。",
+    "choices": [
+      "AIが利用するデータベースのテーブル構造を設計することが困難だという問題",
+      "有限の処理能力しかないAIが、関係する事柄だけを選び出せない問題",
+      "動画のフレームレートを一定に保つことが技術的に難しいという問題",
+      "画像の中から枠(フレーム)を検出するタスクが技術的に困難であるという問題"
+    ],
+    "correctAnswers": [
+      1
+    ]
+  },
+  {
+    "id": "q-hist-011",
+    "question": "『シンボルグラウンディング問題』を1990年に提唱した認知科学者は誰か。",
+    "choices": [
+      "ロドニー・ブルックス",
+      "ノーバート・ウィーナー",
+      "スティーブン・ハルナッド",
+      "マービン・ミンスキー"
+    ],
+    "correctAnswers": [
+      2
+    ]
+  },
+  {
+    "id": "q-hist-012",
+    "question": "『シンボルグラウンディング問題』の説明として最も適切なものはどれか。",
+    "choices": [
+      "プログラム中の変数名(シンボル)が重複し、コンパイルエラーが発生する問題",
+      "AIが生成した文章に著作権表示のシンボルを付ける義務があるかという問題",
+      "暗号化された記号列を解読するために、膨大な計算時間がかかる問題",
+      "記号が、それが指す実世界の対象や意味と結びついていないのではないかという問題"
+    ],
+    "correctAnswers": [
+      3
+    ]
+  },
+  {
+    "id": "q-hist-013",
+    "question": "AIやロボット研究における『身体性』の考え方の説明として最も適切なものはどれか。",
+    "choices": [
+      "知能は身体を通じた環境との相互作用によって形成されるという考え方",
+      "AIの処理速度は、搭載するCPUの物理的な大きさに比例するという考え方",
+      "AIの学習に必要なデータは、身長や体重のような身体データに限られるという考え方",
+      "ロボットの外見を人間そっくりにすることが、知能の獲得に不可欠だという考え方"
+    ],
+    "correctAnswers": [
+      0
+    ]
+  },
+  {
+    "id": "q-hist-014",
+    "question": "AIが人間の知能を超え、技術的な変化が急激に加速するとされる『シンギュラリティ(技術的特異点)』の到来を2045年頃と予測し、著書で広めた人物は誰か。",
+    "choices": [
+      "スティーブン・ホーキング",
+      "レイ・カーツワイル",
+      "イーロン・マスク",
+      "ニック・ボストロム"
+    ],
+    "correctAnswers": [
+      1
+    ]
+  },
+  {
+    "id": "q-hist-015",
+    "question": "『知能爆発』という概念の説明として最も適切なものはどれか。",
+    "choices": [
+      "複数のAIが同時に誤作動を起こし、システム全体が停止してしまうという現象",
+      "AIの学習データが爆発的に増加し、ストレージの費用が高騰してしまう現象",
+      "賢いAIが自分より賢いAIを作れるようになり、知能の向上が連鎖的に加速する概念",
+      "AIの推論結果が互いに矛盾し、論理的に破綻(爆発)してしまうという現象"
+    ],
+    "correctAnswers": [
+      2
+    ]
+  },
+  {
+    "id": "q-hist-101",
+    "question": "アラン・チューリングが提案したチューリングテストと、ジョン・サールが提示した『中国語の部屋』の関係についての説明として、最も適切なものはどれか。",
+    "choices": [
+      "対話で人間と区別できなくても、意味を理解している保証にはならないと主張した",
+      "チューリングテストに合格するには量子コンピュータが必須だと示した思考実験である",
+      "チューリングテストは機械には実施不可能であることを数学的に証明した実験である",
+      "チューリングテストの判定精度を高めるための改良版として提案された思考実験である"
+    ],
+    "correctAnswers": [
+      0
+    ]
+  },
+  {
+    "id": "q-hist-102",
+    "question": "家庭用ロボットが『リビングを片付けて』と指示されたとき、床に落ちている無数の物体のうち、どれが片付けるべきゴミで、どれが片付けてはいけない大切な物かを、あらかじめ全てのケースを想定してルール化することができず、身動きが取れなくなってしまった。この状況が最もよく当てはまる問題はどれか。",
+    "choices": [
+      "知識獲得のボトルネック",
+      "フレーム問題",
+      "シンボルグラウンディング問題",
+      "AI効果"
+    ],
+    "correctAnswers": [
+      1
+    ]
+  },
+  {
+    "id": "q-hist-103",
+    "question": "次のうち、ジョン・サールの区分における『弱いAI』の考え方に基づく主張として、最も適切なものはどれか。",
+    "choices": [
+      "人間の脳とコンピュータの動作原理は同一であり、本質的な違いはない",
+      "AIが対話中に感情を表現するなら、それは感情を体験している証拠である",
+      "賢く振る舞って見えても、それは道具としての機能にすぎず心は持たない",
+      "適切に設計されたプログラムは、それ自体が意識や理解を持つ主体になり得る"
+    ],
+    "correctAnswers": [
+      2
+    ]
+  },
+  {
+    "id": "q-hist-104",
+    "question": "AIをめぐる議論に関する次の出来事を、提唱・発表された年代の古い順に並べたものはどれか。\n①ジョン・サールが『中国語の部屋』を発表した\n②スティーブン・ハルナッドが『シンボルグラウンディング問題』を提唱した\n③アラン・チューリングが後にチューリングテストと呼ばれる考え方を論文で示した\n④レイ・カーツワイルが著書で2045年頃のシンギュラリティ到来を予測し広く知られるようになった",
+    "choices": [
+      "③→②→①→④(③が最古で④が最新)",
+      "④→③→①→②(④が最古で②が最も新しい)",
+      "①→③→②→④(①が最古で④が最新)",
+      "③→①→②→④(③が最古で④が最新)"
+    ],
+    "correctAnswers": [
+      3
+    ]
+  },
+  {
+    "id": "q-hist-105",
+    "question": "ある家電メーカーが自動音声応答システムを開発した。当初は『まるで人間のようだ』と驚かれたが、普及するにつれて『所詮は決まったルールに従っているだけの機械的な処理であり、知能とは呼べない』と評価されるようになった。この現象を説明する概念として、最も適切なものはどれか。",
+    "choices": [
+      "AI効果",
+      "知識獲得のボトルネック",
+      "シンボルグラウンディング問題",
+      "知能爆発"
+    ],
+    "correctAnswers": [
+      0
+    ]
+  },
+  {
+    "id": "qd-hist-01",
+    "question": "人工知能(AI)の定義について、【　】というのが実情である。空欄に入る言葉はどれ？",
+    "choices": [
+      "国際機関により単一の定義が法的に定められている",
+      "定義についてはこれまで誰も議論したことがない",
+      "研究者や専門家によって定義が異なり、統一見解が存在しない",
+      "人間の脳を完全に再現したものだけをAIと呼ぶという合意がある"
+    ],
+    "correctAnswers": [
+      2
+    ]
+  },
+  {
+    "id": "qd-hist-02",
+    "question": "対話の相手が人間か機械かを判定させることで、機械に知能があるとみなせるかどうかを確かめる目的で考案された方法はどれ？",
+    "choices": [
+      "中国語の部屋という思考実験",
+      "オントロジーという知識の体系化",
+      "モンテカルロ法という近似手法",
+      "チューリングテストという方法"
+    ],
+    "correctAnswers": [
+      3
+    ]
+  },
+  {
+    "id": "qd-hist-03",
+    "question": "ある言語を理解しない人物が、規則に従い記号を操作して適切に応答する思考実験はどれ？",
+    "choices": [
+      "中国語の部屋",
+      "シンギュラリティ",
+      "知能爆発",
+      "知識獲得のボトルネック"
+    ],
+    "correctAnswers": [
+      0
+    ]
+  },
+  {
+    "id": "qd-hist-04",
+    "question": "ジョン・サールの分類において、特定の作業をこなす道具として振る舞うだけで心や理解を持たないAIは【　】と呼ばれる。空欄に入る言葉はどれ？",
+    "choices": [
+      "強いAI",
+      "弱いAI",
+      "超AI",
+      "汎用AI"
+    ],
+    "correctAnswers": [
+      1
+    ]
+  },
+  {
+    "id": "qd-hist-05",
+    "question": "ロボットに『部屋の電球を交換せよ』と指示したところ、電球交換に関係のない無数の可能性(天井が崩れるかもしれない、床が抜けるかもしれない等)まで際限なく考慮しようとして動けなくなってしまった。この状況が象徴する問題はどれ？",
+    "choices": [
+      "シンボルグラウンディング問題",
+      "AI効果",
+      "フレーム問題",
+      "知識獲得のボトルネック"
+    ],
+    "correctAnswers": [
+      2
+    ]
+  },
+  {
+    "id": "qd-hist-06",
+    "question": "『シンボルグラウンディング問題』の説明として最も適切なものはどれ？",
+    "choices": [
+      "専門家から知識を聞き出すのに、膨大な時間と手間がかかってしまう問題",
+      "プログラムの変数名が重複してコンパイルエラーになる問題",
+      "探索木のノード数が多すぎて、メモリが不足してしまう問題",
+      "記号が、指す実世界の意味と結びついていないのではという問題"
+    ],
+    "correctAnswers": [
+      3
+    ]
+  },
+  {
+    "id": "qd-hist-07",
+    "question": "AI・ロボット研究における『身体性』の考え方として最も適切なものはどれ？",
+    "choices": [
+      "知能は身体を通じた環境との相互作用で形成されるという考え方",
+      "ロボットの見た目を人間そっくりにすれば必ず知能を持つという考え方",
+      "身体データ(身長・体重)のみを学習に使うべきという考え方",
+      "AIの処理速度はCPUのサイズに比例するという考え方"
+    ],
+    "correctAnswers": [
+      0
+    ]
+  },
+  {
+    "id": "qd-hist-08",
+    "question": "『シンギュラリティ(技術的特異点)』に関する説明として誤っているものはどれ？",
+    "choices": [
+      "知能爆発の考え方と関連付けて語られることがある",
+      "到来時期や定義について世界共通の確定した合意が存在する",
+      "レイ・カーツワイルが2045年頃の到来を予測し広めた概念である",
+      "AIが人間の知能を超えることで急激な変化が起こるとされる概念である"
+    ],
+    "correctAnswers": [
+      1
+    ]
+  },
+  {
+    "id": "b-hist1-01",
+    "question": "人工知能(AI)の定義について、最も適切な説明はどれか。",
+    "choices": [
+      "研究者ごとに立場が異なり、統一された定義は存在しない",
+      "国際的な機関によって単一の公式定義が定められている",
+      "人間の脳をそのまま再現したものだけを指すと合意されている",
+      "最初に提唱した研究者の定義がそのまま世界共通となっている"
+    ],
+    "correctAnswers": [
+      0
+    ]
+  },
+  {
+    "id": "b-hist1-02",
+    "question": "『チューリングテスト』の説明として、最も適切なものはどれか。",
+    "choices": [
+      "二つのAI同士を対戦させ、勝率で知能の高さを比較する方法",
+      "対話で人間か機械か区別できなければ知能ありとみなす方法",
+      "脳の神経活動を測定し、知能の有無を判定する方法",
+      "問題を解く速さを競わせて、知能の水準を測る方法"
+    ],
+    "correctAnswers": [
+      1
+    ]
+  },
+  {
+    "id": "b-hist1-03",
+    "question": "『中国語の部屋』の思考実験が示す主張として、最も適切なものはどれか。",
+    "choices": [
+      "十分な訓練を積めば、記号操作だけでも意味理解に到達できる",
+      "対話の速度が十分速ければ、機械にも知能があるとみなせる",
+      "記号操作だけで受け答えできても意味理解の証明にはならない",
+      "機械は身体を持たない限り、記号を扱うことすらできない"
+    ],
+    "correctAnswers": [
+      2
+    ]
+  },
+  {
+    "id": "b-hist1-04",
+    "question": "『AI効果』と呼ばれる現象の説明として、最も適切なものはどれか。",
+    "choices": [
+      "AIの開発費用が年々高騰し続けていく現象のこと",
+      "AI同士が互いに性能を高め合い続けていく現象のこと",
+      "AIの判断の根拠を人間が理解できなくなっていく現象のこと",
+      "AIができることが増えるほど、知能でないと見なされる現象"
+    ],
+    "correctAnswers": [
+      3
+    ]
+  },
+  {
+    "id": "b-hist1-05",
+    "question": "ジョン・サールが分類した『強いAI』の説明として、最も適切なものはどれか。",
+    "choices": [
+      "プログラム次第で、それ自体が心を持つとみなされるAI",
+      "他のAIより計算速度が速く、処理能力が高いだけのAI",
+      "軍事目的など、高度な用途にのみ使われるAI",
+      "人間そっくりの外見を持つ、ロボット型のAI"
+    ],
+    "correctAnswers": [
+      0
+    ]
+  },
+  {
+    "id": "b-hist1-06",
+    "question": "ジョン・サールが分類した『弱いAI』の説明として、最も適切なものはどれか。",
+    "choices": [
+      "他のAIより処理速度が遅く、性能が劣るAI",
+      "心を持たず、道具として振る舞うだけのAI",
+      "人間の脳の構造を忠実に再現したAI",
+      "感情を表現する機能を持たないAI"
+    ],
+    "correctAnswers": [
+      1
+    ]
+  },
+  {
+    "id": "b-hist1-07",
+    "question": "『フレーム問題』の説明として、最も適切なものはどれか。",
+    "choices": [
+      "知識を専門家から聞き出すのに膨大な労力がかかる問題",
+      "記号とその指す実世界の意味が結びついていない問題",
+      "関係ある事柄だけを有限の処理能力で切り出せない問題",
+      "学習データに偏りがあり、判断が偏ってしまう問題"
+    ],
+    "correctAnswers": [
+      2
+    ]
+  },
+  {
+    "id": "b-hist1-08",
+    "question": "『シンボルグラウンディング問題』の説明として、最も適切なものはどれか。",
+    "choices": [
+      "有限の処理能力で関係ある事柄だけを選べない問題",
+      "専門家の知識をルール化する作業に労力がかかる問題",
+      "身体を持たなければ知能を持てないとする問題",
+      "記号が指す実世界の意味と結びついていない問題"
+    ],
+    "correctAnswers": [
+      3
+    ]
+  },
+  {
+    "id": "b-hist1-09",
+    "question": "ロボットが実際に物をつかみ、重さや手触りを経験することで「重い」という言葉の意味を学ぶ。この発想に最も近い考え方はどれか。",
+    "choices": [
+      "身体を通じた環境との相互作用を重視する身体性の立場",
+      "関係ある事柄だけを切り出せないとするフレーム問題",
+      "できるようになると知能と見なされなくなるAI効果",
+      "AIが人間の知能を超えるとするシンギュラリティの議論"
+    ],
+    "correctAnswers": [
+      0
+    ]
+  },
+  {
+    "id": "b-hist1-10",
+    "question": "『シンギュラリティ(技術的特異点)』の説明として、最も適切なものはどれか。",
+    "choices": [
+      "AIの学習データが法律で制限される時点を指す考え方",
+      "AIが人間の知能を超え急激に変化するとされる考え方",
+      "全てのAIの性能が均一に統一される時点を指す考え方",
+      "AI開発への投資が世界的に停止する時点を指す考え方"
+    ],
+    "correctAnswers": [
+      1
+    ]
+  },
+  {
+    "id": "b-hist1-11",
+    "question": "対話で人間と区別できるかで知能を判定する方法を考案した人物は誰か。",
+    "choices": [
+      "ジョン・サール",
+      "ジョン・マッカーシー",
+      "アラン・チューリング",
+      "スティーブン・ハルナッド"
+    ],
+    "correctAnswers": [
+      2
+    ]
+  },
+  {
+    "id": "b-hist1-12",
+    "question": "心を持つAIを強いAI、道具に徹するAIを弱いAIと分類した人物は誰か。",
+    "choices": [
+      "ジョン・サール",
+      "アラン・チューリング",
+      "レイ・カーツワイル",
+      "ダグラス・レナート"
+    ],
+    "correctAnswers": [
+      0
+    ]
+  },
+  {
+    "id": "b-hist1-13",
+    "question": "本レッスンで示された、人工知能の大まかな理解として適切なものはどれか。",
+    "choices": [
+      "人間の脳の神経細胞を物理的にそのまま再現して動かす技術の総称",
+      "あらかじめ決めた手順を人間より高速に繰り返し実行する計算機の総称",
+      "人間の代わりに力仕事をこなすロボットや機械全般を指す技術の総称",
+      "人間のように思考・学習・推論する機能をコンピュータで実現する技術の総称"
+    ],
+    "correctAnswers": [
+      3
+    ]
+  },
+  {
+    "id": "b-hist1-14",
+    "question": "知能が育つには、手足やセンサーで外界に働きかけ反応を得ることが必要だ、という立場を何というか。",
+    "choices": [
+      "強いAIの立場",
+      "身体性の立場",
+      "フレーム問題",
+      "AI効果の議論"
+    ],
+    "correctAnswers": [
+      1
+    ]
+  },
+  {
+    "id": "b-hist1-15",
+    "question": "フレーム問題とシンボルグラウンディング問題の違いとして、最も適切なものはどれか。",
+    "choices": [
+      "前者は記号と実世界の意味の結びつき、後者は関係する事柄の切り出しが課題",
+      "前者は人間を超える知能の到来、後者は心を持つAIの実現の可否が課題",
+      "前者は関係する事柄の切り出し、後者は記号と実世界の意味の結びつきが課題",
+      "前者は専門家の知識の入力負担、後者は大量データを集める手間が課題"
+    ],
+    "correctAnswers": [
+      2
+    ]
+  }
+]
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "where.exe /R C:\\Python python.exe" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 131ms:
+ERROR: The system cannot find the file specified.
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "node -e \"const c=require('./Resources/g_cards.json');console.log(Object.keys(c));console.log(JSON.stringify(c['l-hist1'],null,2))\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem C:\\Users\\user\\AppData\\Local\\Programs, C:\\ProgramData, C:\\tools -Filter python.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 0ms:
+[
+  'l-hist1', 'l-hist2', 'l-hist3',
+  'l-ml1',   'l-ml2',   'l-ml3',
+  'l-dlb1',  'l-dlb2',  'l-dlb3',
+  'l-dlt1',  'l-dlt2',  'l-dlt3',
+  'l-dla1',  'l-dla2',  'l-dla3',
+  'l-imp1',  'l-imp2',  'l-imp3',
+  'l-law1',  'l-law2',  'l-law3'
+]
+{
+  "units": [
+    {
+      "title": "AIの定義と評価",
+      "goal": "AIの大まかな意味とAI効果を説明する",
+      "cards": [
+        {
+          "t": "point",
+          "head": "AIの定義は一つでない",
+          "body": "人工知能（AI）には、専門家の間で共有された唯一の定義がありません。知能や思考の捉え方に複数の立場があるためです。"
+        },
+        {
+          "t": "point",
+          "head": "定義についての合意",
+          "body": "国際機関や特定の研究者の定義が世界共通になったわけではありません。脳の完全再現だけをAIと呼ぶ合意もありません。多くの研究者が定義を議論しています。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist1-01"
+        },
+        {
+          "t": "point",
+          "head": "AIの大まかな意味",
+          "body": "AIは、人間のように思考・学習・推論する機能をコンピュータで実現する技術の総称です。"
+        },
+        {
+          "t": "point",
+          "head": "機械と知的な機能",
+          "body": "脳の神経細胞の物理的再現や、決まった手順の高速な繰り返しは、AIの一般的な理解とは異なります。力仕事をする機械全般も同じではありません。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist1-13"
+        },
+        {
+          "t": "point",
+          "head": "AI効果",
+          "body": "AIが課題をこなし原理が分かると、知能ではなく単なる自動化と見なされる現象をAI効果といいます。変わるのは人間側の評価です。",
+          "ex": "自動音声応答が普及し、人間らしいと驚かれる代わりに機械的な処理と評されます。"
+        },
+        {
+          "t": "point",
+          "head": "説明可能性との違い",
+          "body": "AIの判断根拠を人間が理解できないことは、説明可能性の問題です。AI効果は費用や株価の上昇、データ増加による精度向上でもありません。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist1-04"
+        }
+      ]
+    },
+    {
+      "title": "対話と意味の理解",
+      "goal": "テストとその反論を区別する",
+      "cards": [
+        {
+          "t": "point",
+          "head": "対話による判定",
+          "body": "アラン・チューリングは1950年の論文「計算する機械と知性」で、後にチューリングテストと呼ばれる判定法を示しました。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist1-11"
+        },
+        {
+          "t": "point",
+          "head": "模倣ゲーム",
+          "body": "判定者が姿の見えない人間と機械の両方と文字で対話します。機械を見分けられなければ知能があるとみなす方法で、模倣ゲームとも呼びます。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist1-02"
+        },
+        {
+          "t": "point",
+          "head": "判定するのは振る舞い",
+          "body": "チューリングテストは対話の受け答えに着目します。意味理解、対戦の勝率、脳活動、解答速度、音声や画像の再現度を判定する方法ではありません。"
+        },
+        {
+          "t": "point",
+          "head": "中国語の部屋",
+          "body": "哲学者ジョン・サールは1980年、チューリングテストへの反論として中国語の部屋を発表しました。意味を知らない人が手順書に従って記号を変換し、受け答えする思考実験です。"
+        },
+        {
+          "t": "point",
+          "head": "受け答えと理解",
+          "body": "中国語の部屋は、記号操作で受け答えできても意味を理解した証明にはならないと主張します。人間と区別できない対話も、内部の理解を保証しません。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist1-03"
+        },
+        {
+          "t": "point",
+          "head": "反論の対象",
+          "body": "中国語の部屋は行動だけによる判定への反論で、テストの改良版ではありません。対話速度や翻訳の難しさ、身体の有無を論じる話でもありません。"
+        }
+      ]
+    },
+    {
+      "title": "強いAIと弱いAI",
+      "goal": "心の有無によるサールの分類を説明する",
+      "cards": [
+        {
+          "t": "point",
+          "head": "心の有無で分類",
+          "body": "ジョン・サールはAIを心や理解の有無で、強いAIと弱いAIに分けました。強いAIは、適切なプログラム自体が心や理解を持ち得るという立場です。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist1-12"
+        },
+        {
+          "t": "point",
+          "head": "強さは性能ではない",
+          "body": "強いAIと弱いAIの区分は、速度や性能、軍事・民生などの用途、人間に似た外見で決まりません。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist1-05"
+        },
+        {
+          "t": "point",
+          "head": "弱いAI",
+          "body": "弱いAIは、賢く振る舞って見えても心や理解を持たず、道具として機能するという立場です。感情を表現しても、感情を体験している証拠にはなりません。"
+        },
+        {
+          "t": "point",
+          "head": "分類の軸を間違えない",
+          "body": "脳の再現度や感情表現の有無、ディープラーニングかルールベースかという手法も、強い・弱いの区分の軸ではありません。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist1-06"
+        },
+        {
+          "t": "point",
+          "head": "サールの反論",
+          "body": "サールは中国語の部屋で強いAIの立場に反論しました。脳とコンピュータの動作原理が同一だという主張は、弱いAIの説明ではありません。"
+        },
+        {
+          "t": "point",
+          "head": "汎用AIは別の分類",
+          "body": "汎用AIは幅広い課題を扱うAIの呼び方です。汎用AIや超AIは、サールの心の有無による分類の区分ではありません。"
+        }
+      ]
+    },
+    {
+      "title": "情報を選ぶ難しさ",
+      "goal": "フレーム問題と別の課題を区別する",
+      "cards": [
+        {
+          "t": "point",
+          "head": "フレーム問題",
+          "body": "現実には考慮すべき事柄が無数にあります。フレーム問題は、有限の処理能力で、今の行動に関係する事柄だけを切り出す難しさです。"
+        },
+        {
+          "t": "point",
+          "head": "片付けでの例",
+          "body": "家庭用ロボットは、無数の物をゴミと大切な物に分ける全ケースをルール化できず、動けなくなることがあります。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist1-07"
+        },
+        {
+          "t": "point",
+          "head": "無関係な可能性",
+          "body": "電球交換の際、天井が崩れるなど無関係な可能性まで考え続けて動けなくなるのも、フレーム問題の例です。"
+        },
+        {
+          "t": "point",
+          "head": "知識獲得の負担",
+          "body": "知識獲得のボトルネックは、専門家から知識を聞き出してルール化するのに膨大な労力がかかる問題です。情報の切り出しとは別です。"
+        },
+        {
+          "t": "quiz",
+          "q": "q-hist-102"
+        },
+        {
+          "t": "point",
+          "head": "指摘した研究者",
+          "body": "ジョン・マッカーシーとパトリック・ヘイズは1969年の論文でフレーム問題を指摘しました。マッカーシーは「人工知能」という言葉を初めて使った人物としても知られます。"
+        },
+        {
+          "t": "point",
+          "head": "似た言葉との違い",
+          "body": "フレーム問題は、動画のフレームレート、画像の枠検出、データベースのテーブル設計や学習データの偏りの問題ではありません。"
+        }
+      ]
+    },
+    {
+      "title": "記号と実世界",
+      "goal": "記号の意味づけと情報の選別を区別する",
+      "cards": [
+        {
+          "t": "point",
+          "head": "記号と意味の問題",
+          "body": "シンボルグラウンディング問題は、コンピュータが扱う記号が、指し示す実世界の対象や意味と結びついていないのではないかという問題です。"
+        },
+        {
+          "t": "point",
+          "head": "記号処理だけでは",
+          "body": "「シマウマ」を「縞模様」と「馬」の記号の組み合わせとして処理できても、実際の動物の意味を理解しているとは限りません。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist1-08"
+        },
+        {
+          "t": "point",
+          "head": "二つの問題の焦点",
+          "body": "フレーム問題は関係する情報の選別、シンボルグラウンディング問題は記号と実世界の意味の結びつきが焦点です。"
+        },
+        {
+          "t": "point",
+          "head": "提唱者と別の問題",
+          "body": "認知科学者スティーブン・ハルナッドが1990年に提唱しました。変数名の重複、暗号解読、著作権表示、探索のメモリ不足とは別の問題です。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist1-15"
+        },
+        {
+          "t": "point",
+          "head": "中国語の部屋との違い",
+          "body": "中国語の部屋は記号操作が理解の証明になるかを問います。シンボルグラウンディング問題は記号が実世界とどう結びつくかを問います。"
+        }
+      ]
+    },
+    {
+      "title": "身体から学ぶ",
+      "goal": "身体性と記号の意味づけの関係を説明する",
+      "cards": [
+        {
+          "t": "point",
+          "head": "身体性",
+          "body": "身体性は、知能が頭の中の記号処理だけで完結せず、身体を通じた環境との相互作用で形成・発揮されるという考え方です。"
+        },
+        {
+          "t": "point",
+          "head": "外界とのやり取り",
+          "body": "手足やセンサーで外界に働きかけ、反応を得る経験を重視します。ロドニー・ブルックスらの身体を重視したロボティクス研究と関連します。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist1-14"
+        },
+        {
+          "t": "point",
+          "head": "経験から意味を学ぶ",
+          "body": "ロボットが物をつかみ、重さや手触りを経験して「重い」の意味を学ぶ発想は身体性に近いものです。記号と実世界を結びつける一つの答え方にもなります。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist1-09"
+        },
+        {
+          "t": "point",
+          "head": "身体性の誤解",
+          "body": "身体性は、人間そっくりの外見が必要だという主張ではありません。身長・体重だけを学習に使うことや、CPUの大きさと速度の比例を指すものでもありません。"
+        }
+      ]
+    },
+    {
+      "title": "知能の加速と人物",
+      "goal": "シンギュラリティと知能爆発を区別する",
+      "cards": [
+        {
+          "t": "point",
+          "head": "技術的特異点",
+          "body": "シンギュラリティは、AIが人間の知能を超え、技術的な変化が急激に加速するとされる概念です。技術的特異点とも呼ばれます。"
+        },
+        {
+          "t": "point",
+          "head": "2045年の予測",
+          "body": "未来学者レイ・カーツワイルは2045年頃の到来を予測し、著書で広めました。ただし到来時期や定義には諸説があり、世界共通の確定した合意はありません。"
+        },
+        {
+          "t": "quiz",
+          "q": "b-hist1-10"
+        },
+        {
+          "t": "point",
+          "head": "知能爆発",
+          "body": "知能爆発は、賢いAIが自分より賢いAIを設計し、知能の向上が連鎖的に加速する考え方です。I.J.グッドが論じ、シンギュラリティとも関連づけられます。"
+        },
+        {
+          "t": "point",
+          "head": "リスクを論じた人物",
+          "body": "物理学者ホーキングと実業家マスクはAIのリスクについて発言しました。哲学者ボストロムは超知能のリスクを論じました。2045年説を広めた人物とは異なります。"
+        },
+        {
+          "t": "point",
+          "head": "年代の流れ",
+          "body": "1950年にチューリングが判定法を示し、1980年にサールが中国語の部屋を発表しました。1990年にハルナッドが記号の問題を提唱し、2005年にカーツワイルの著書で予測が広まりました。"
+        },
+        {
+          "t": "quiz",
+          "q": "qd-hist-08"
+        },
+        {
+          "t": "point",
+          "head": "研究者の対応",
+          "body": "レナートは常識の記述を目指すCycを主導しました。ウィーナーはサイバネティクスの提唱者です。"
+        },
+        {
+          "t": "point",
+          "head": "研究者の組み合わせ",
+          "body": "ヒントンとルカンはディープラーニング、ニューウェルとサイモンは推論・探索に貢献しました。ミンスキーとパパートはパーセプトロンの限界を指摘しました。"
+        }
+      ]
+    }
+  ]
+}
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem Env: | Where-Object { $_.Name -match '"'PYTHON|CONDA' }" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 233ms:
+
+Name                           Value                                                                                   
+----                           -----                                                                                   
+PYTHONIOENCODING               utf-8                                                                                   
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem C:\\ -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command uv,python3,conda,git,bash -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 0ms:
+C:\Dell
+C:\etaxSign
+C:\inetpub
+C:\Microsoft
+C:\PerfLogs
+C:\presets
+C:\Program Files
+C:\Program Files (x86)
+C:\root
+C:\tmp
+C:\tmp_h
+C:\Users
+C:\Windows
+C:\YostarGames
+
+ exited 1 in 0ms:
+C:\Users\user\.local\bin\uv.exe
+C:\Users\user\AppData\Local\Microsoft\WindowsApps\python3.exe
+C:\Program Files\Git\mingw64\bin\git.exe
+C:\Program Files\Git\usr\bin\bash.exe
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem C:\\Users\\user\\.cache -Filter python.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 10 -ExpandProperty FullName" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 1037ms:
+C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe
+C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\venv\scripts\nt\python.exe
+
+apply patch
+patch: completed
+C:\Users\user\Desktop\note系アプリ\VBAnote\_write_hist1.py
+diff --git a/_write_hist1.py b/_write_hist1.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..e56a3e5d77b79edaf5eb88cfb90a47e15582703c
+--- /dev/null
++++ b/_write_hist1.py
+@@ -0,0 +1,26 @@
++import json
++from pathlib import Path
++
++data = [
++    ("AIの機能が普及した後、その能力を人々が知能と認めなくなる場合に、主に変化したものは何か。", ["人間による評価", "学習データの量", "計算機の処理速度", "判断根拠の透明性"], 0,
++     "AI効果で変わるのは、人間がその機能を知能と認めるかという評価です。普及後に原理が知られると、同じ機能でも単なる自動化とみなされることがあります。判断根拠の透明性は別の論点です。", {"1":"データの量が増減すること自体は、機能に対する見方の変化を表しません。", "2":"処理速度の向上や低下は計算機の性能に関する変化を表しています。", "3":"判断の根拠が分かるかどうかは、説明可能性に関する別の論点です。"}, ["AI効果", "評価"], "普及前後で変わるのが機械の性質か、受け手の見方かを考えます。"),
++    ("幅広い課題を扱えるAIについて、サールの区分との関係を述べたものはどれか。", ["扱える課題が広ければ、心を持つ側に分類される", "扱える課題の広さだけでは、心の有無は判断できない", "扱える課題が広ければ、心を持たない側に分類される", "扱える課題の広さだけで、心の有無を判定できる"], 1,
++     "汎用AIは扱える課題の幅に着目した呼び方です。一方、サールの強いAIと弱いAIは心や理解を持つかという立場の違いなので、課題の広さだけでどちらかを決めることはできません。", {"0":"課題の範囲は能力についての情報であり、心の存在を直接示しません。", "2":"幅広い課題に対応する能力から、心を持たないと決めることはできません。", "3":"能力の範囲と、内面に理解があるかという問いは異なる分類の軸です。"}, ["強いAI", "汎用AI"], "能力の範囲と、内面に何があるかという二つの観点を比べます。"),
++    ("中国語の部屋とシンボルグラウンディング問題がそれぞれ焦点を当てる問いの組合せはどれか。", ["対話の速度と、計算機の処理速度", "知識の入力負担と、情報の選別", "理解を証明できるかと、記号と現実の結びつき", "身体の外見と、学習データの偏り"], 2,
++     "中国語の部屋は、記号を操作して応答できることが理解の証明になるかを問い直します。シンボルグラウンディング問題は、記号が実世界の対象や意味とどう結びつくかに焦点を当てます。", {"0":"前者の思考実験は速さを論じず、後者も計算速度の課題ではありません。", "1":"知識入力の負担や関連情報の選別は、それぞれ別の課題として扱われます。", "3":"外見やデータの偏りは、二つの議論で中心となる問いではありません。"}, ["中国語の部屋", "記号"], "両者に共通する記号という話題について、何を問うのかに注目します。"),
++    ("身体性を重視する考え方が、記号の意味に関する議論と結びつく理由として適切なものはどれか。", ["外見の類似から、人間と同じ理解を保証できるため", "会話の速度から、記号の意味理解を判定できるため", "計算機の性能から、記号の意味を一意に決定できるため", "環境とのやり取りを、記号に意味を与える手掛かりにできるため"], 3,
++     "身体性では、身体を通じた環境との相互作用を重視します。物に触れるなどの経験を通じて記号に意味を与える発想は、記号と実世界の結びつきという課題への一つの答え方になります。", {"0":"人間に似た外見を備えるだけで、理解が保証されるという立場ではありません。", "1":"会話の速度を測って理解を判定することは、この考え方の中心ではありません。", "2":"処理性能の大きさだけから、言葉の意味が定まるという主張ではありません。"}, ["身体性", "記号"], "見た目の類似ではなく、外界との関係が果たす役割を考えます。"),
++    ("専門家の判断を聞き取り、規則として書き表す作業に多大な手間がかかっている。この難しさに対応するものはどれか。", ["知識獲得のボトルネック", "シンボルグラウンディング問題", "フレーム問題", "説明可能性の問題"], 0,
++     "専門家の判断を聞き出して規則化する負担は、知識獲得のボトルネックに当たります。行動に必要な情報を切り出すフレーム問題や、記号と現実の対応を問う問題とは焦点が異なります。", {"1":"記号が実世界の対象や意味とどう対応するかを問う問題です。", "2":"行動に関連する事柄を、有限の処理能力で絞り込む難しさを指します。", "3":"判断の根拠を人間が理解できるかどうかを扱う別の課題です。"}, ["知識獲得", "フレーム問題"], "知識を利用する場面よりも、知識をどのように用意するかに注目します。"),
++    ("I.J.グッドが論じた知能爆発では、知能の向上が連鎖する仕組みをどのように考えるか。", ["複数のAIの出力を人間が比較し、評価を繰り返す", "より賢いAIを設計できるAIが現れ、改良が続く", "専門家が知識を聞き出し、規則への記述を続ける", "判定者が人間と機械に質問し、対話を繰り返す"], 1,
++     "知能爆発は、ある水準を超えたAIが自分より賢いAIを設計し、その向上が再帰的に加速するという考え方です。シンギュラリティと関連づけられますが、対話による判定とは別の論点です。", {"0":"人間が出力を比較する過程だけでは、知能向上の連鎖を説明していません。", "2":"専門家の知識を規則にする作業は、知識獲得の課題に関わります。", "3":"人間と機械の対話を比べる方法は、振る舞いによる知能の判定に関わります。"}, ["知能爆発", "シンギュラリティ"], "知能が向上する次の段階を、誰が設計するかに注目します。"),
++    ("人工知能の定義に関する議論について、専門家の意見が一つに定まっていないことから言えるのはどれか。", ["定義をめぐる議論は行われていない", "知能についての捉え方は一つに限られる", "複数の立場から定義が議論されている", "脳の完全再現だけが共通の定義である"], 2,
++     "人工知能の定義は、知能や思考をどう捉えるかによって複数の立場から議論されています。唯一の定義について合意がないことは、研究者が定義を議論していないことを意味しません。", {"0":"共通の結論がないことと、議論そのものがないことは別の事柄です。", "1":"知能や思考の捉え方には、研究者によって異なる立場があります。", "3":"脳を完全に再現したものだけを指すという専門家間の合意はありません。"}, ["AIの定義", "合意"], "意見が一致していないことと、話し合いの有無を分けて考えます。"),
++]
++questions = []
++hints = {}
++for i, (question, choices, answer, explanation, wrong, tags, hint) in enumerate(data, 1):
++    qid = f"qd-hist1-{i:02d}"
++    questions.append(dict(id=qid, question=question, choices=choices, correctAnswers=[answer], explanation=explanation, wrongChoiceExplanations=wrong, domain="hist", service="人工知能の基礎", difficulty=2 if i in (1, 5, 7) else 3, tags=tags, beginnerNote=None))
++    hints[qid] = hint
++Path('design/new_exams/g2024/drill_out/l-hist1.json').write_text(json.dumps(dict(lessonId='l-hist1', questions=questions, hints=hints), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 'C:\\Users\\user\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe' -I _write_hist1.py" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 209ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 'C:\\Users\\user\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe' -I design/new_exams/g2024/check_drill.py l-hist1" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 229ms:
+l-hist1 OK {0: 2, 1: 2, 2: 2, 3: 1}
+
+codex
+7問を書き終え、指定の機械チェックは通過しました。解説と誤答理由の文字数、ヒントの表現を最後に確認しています。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 'C:\\Users\\user\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe' -I -c \"import json; d=json.load(open('design/new_exams/g2024/drill_out/l-hist1.json',encoding='utf-8')); [(print(q['id'],len(q['explanation']),[len(v) for v in q['wrongChoiceExplanations'].values()],len(d['hints'][q['id']]))) for q in d['questions']]\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 172ms:
+qd-hist1-01 89 [34, 31, 31] 30
+qd-hist1-02 85 [32, 34, 32] 29
+qd-hist1-03 85 [33, 34, 32] 32
+qd-hist1-04 84 [36, 36, 35] 29
+qd-hist1-05 84 [28, 32, 28] 33
+qd-hist1-06 87 [34, 30, 35] 27
+qd-hist1-07 83 [31, 30, 33] 30
+
+apply patch
+patch: completed
+C:\Users\user\Desktop\note系アプリ\VBAnote\_write_hist1.py
+codex
+l-hist1 完了・7問・正解位置の分布（0始まり）：0＝2問、1＝2問、2＝2問、3＝1問。
+2026-12-19T16:23:07.050877Z ERROR codex_core::session: failed to record rollout items: thread 01a28f1a-2b9c-7d51-9d95-3b77a8ffe33a not found
+tokens used
+38,944
+l-hist1 完了・7問・正解位置の分布（0始まり）：0＝2問、1＝2問、2＝2問、3＝1問。
