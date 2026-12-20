@@ -315,9 +315,12 @@ struct LessonDetailView: View {
                            showLessonLink: false)
         }
         .navigationDestination(isPresented: $showDrill) {
+            // 次のレッスンへ（大きいボタン）はそのまま、「もう一度ランダム問題」を選択肢として足す
             QuizPlayerView(title: "ランダム問題・\(lesson.title)",
                            questions: drillQuestions,
-                           showLessonLink: false)
+                           showLessonLink: false,
+                           nextStep: drillNextStep,
+                           moreSteps: { drillAgainSteps })
         }
     }
 
@@ -378,6 +381,25 @@ struct LessonDetailView: View {
         let n = min(drillIds.count, drillSessionSize)
         return [QuizPlayerView.NextStep(title: "ランダム問題へ（\(n)問）") {
             activeSet = nil
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { startDrill() }
+        }]
+    }
+
+    /// ランダム問題を解き終えたときの一番大きいボタン（次のレッスンへ）
+    private var drillNextStep: QuizPlayerView.NextStep? {
+        guard let next = nextLesson else { return nil }
+        return QuizPlayerView.NextStep(title: "次のレッスンへ：\(next.title)") {
+            showDrill = false
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { goNextLesson(autoStart: true) }
+        }
+    }
+
+    /// ランダム問題を解き終えたときの別の候補：別の組み合わせでもう一度
+    private var drillAgainSteps: [QuizPlayerView.NextStep] {
+        guard !drillIds.isEmpty else { return [] }
+        let n = min(drillIds.count, drillSessionSize)
+        return [QuizPlayerView.NextStep(title: "もう一度ランダム問題（\(n)問・別の組み合わせ）") {
+            showDrill = false
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { startDrill() }
         }]
     }
