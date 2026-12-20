@@ -28,3 +28,8 @@ design/**/_dedupe_*.json
 design/new_exams/_rewrite_res/
 design/new_exams/itil/judge/
 design/new_exams/itil/out/_*
+
+# 公式シラバス等の第三者資料は置かない
+design/new_exams/*/src/*.txt
+design/new_exams/*/src/*.pdf
+design/__pycache__/
