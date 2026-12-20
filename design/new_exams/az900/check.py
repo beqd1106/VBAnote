@@ -2,6 +2,7 @@
 #   python -I check.py            … 全部
 #   python -I check.py l-ps1      … 1本だけ
 import json, os, re, sys, collections, glob
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..')); from tailcheck import bad as _tail
 D = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(D, '..', '..', 'Resources')
 sys.stdout.reconfigure(encoding='utf-8')
@@ -58,6 +59,7 @@ def check(path):
         lens = [len(c) for c in ch]
         if lens[ca[0]] == max(lens) and max(lens) > 1.6 * sorted(lens)[-2]: e.append(f'{qi} 正解だけ長い {lens}')
         if any(re.search(r'[（(][^（）()]+[)）]\s*$', c) for c in ch): e.append(f'{qi} 選択肢末尾の括弧書き')
+        if _tail(q): e.append(f'{qi} ×の理由が同じ節で終わる（選択肢ごとに違う理由を書く）: {_tail(q)}')
         h = H.get(qi, '')
         if not (12 <= len(h) <= 100): e.append(f'{qi} ヒント {len(h)}字')
         if h and ch[ca[0]] and len(ch[ca[0]]) >= 4 and ch[ca[0]] in h: e.append(f'{qi} ヒントに正解の文言')

@@ -2,6 +2,7 @@
 #   python -I check_drill.py            … 全部
 #   python -I check_drill.py l-hist3    … 1本だけ
 import json, os, re, sys, collections, glob
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..')); from tailcheck import bad as _tail
 sys.stdout.reconfigure(encoding='utf-8')
 D = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(D, '..', '..', '..', 'Resources')
@@ -71,6 +72,7 @@ def check(lid):
         cw = ch[ca[0]] if ch else ''
         for k, v in w.items():
             if len(cw) >= 4 and cw in v: e.append(f'{qi} ×の理由に正解の文言')
+        if _tail(q): e.append(f'{qi} ×の理由が同じ節で終わる（選択肢ごとに違う理由を書く）: {_tail(q)}')
         h = H.get(qi, '')
         if not (12 <= len(h) <= 100): e.append(f'{qi} ヒント {len(h)}字')
         if h and len(cw) >= 4 and cw in h: e.append(f'{qi} ヒントに正解の文言')

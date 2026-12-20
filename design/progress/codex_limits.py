@@ -23,6 +23,20 @@ def wait_seconds():
             x = rl.get(k) or {}
             if x.get('used_percent', 0) >= 97 or (blocked and x.get('used_percent', 0) >= 85):
                 w = max(w, int(x.get('resets_at', 0) - now) + 120)
+    # 枠切れのとき、codex は記録を残さず「try again at 5:06 AM」とだけ出すことがある。直近の出力から読む
+    here = os.path.dirname(os.path.abspath(__file__))
+    for f in glob.glob(os.path.join(here, '..', 'new_exams', '*', '**', '_*.txt'), recursive=True) + glob.glob(os.path.join(here, '..', 'new_exams', '*', '**', '_*.md'), recursive=True):
+        try:
+            if now - os.path.getmtime(f) > 3600: continue
+            m = re.search(r'usage limit.*?try again at (\d{1,2}):(\d{2}) ?([AP]M)', open(f, encoding='utf-8', errors='replace').read()[-3000:], re.S)
+        except OSError: continue
+        if not m: continue
+        h, mi, ap = int(m.group(1)) % 12, int(m.group(2)), m.group(3)
+        if ap == 'PM': h += 12
+        lt = time.localtime(os.path.getmtime(f))
+        t = time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday, h, mi, 0, 0, 0, -1))
+        if t < os.path.getmtime(f): t += 86400
+        w = max(w, int(t - now) + 120)
     return max(0, w)
 if __name__ == '__main__':
     if sys.argv[1:] == ['wait']: print(wait_seconds())
