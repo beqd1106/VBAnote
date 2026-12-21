@@ -1,0 +1,1590 @@
+{
+  "lesson": {
+    "id": "l-rs8",
+    "title": "移行と運用ガバナンスの周辺サービス",
+    "domain": "resilient",
+    "estimatedMinutes": 25,
+    "summary": "移行の調査と実行、データ連携、運用統制、監視、開発を支援するAWSサービスの役割を整理し、要件に合う設計を選びます。",
+    "sections": [
+      {
+        "heading": "移行の調査と実行",
+        "body": "AWS Application Discovery Serviceは、移行前のサーバーや依存関係を調査するサービスです。例えば、会社が移行対象の構成や利用状況を把握し、移行順序を計画するときに検討します。調査であり、サーバーをAWSへ複製して起動する工程ではないため、単にクラウドに関係するという理由で選ばず、業務の工程を確かめます。エージェントやエージェントレスの収集方法には対象環境に応じた違いがあるため、収集できる情報を確認します。\n\nAWS Application Migration Serviceは、既存サーバーを継続的に複製しAWS上へリホストするサービスです。複製したサーバーをAmazon EC2インスタンスとして起動し、移行できます。例えば、会社が元のアプリケーションを大きく変更せずに移行先で起動するときに検討します。サーバー間の依存関係を事前に洗い出すための調査サービスではないため、単にクラウドに関係するという理由で選ばず、業務の工程を確かめます。複製後にテスト用インスタンスで動作を確かめ、切り替えを計画します。移行後の運用やアプリケーションの検証は別途必要です。\n\nVMware Cloud on AWSは、AWS上でVMwareの環境を利用するサービスです。vSphereとvCenterはVMwareの仮想化基盤の運用に使う製品であり、その運用スキルやツールを生かせます。例えば、会社が既存のVMwareの運用スキルやツールを生かして環境を移すときに検討します。個々のサーバーを通常のAmazon EC2へリホストする移行サービスとは異なるため、単にクラウドに関係するという理由で選ばず、業務の工程を確かめます。ネットワーク接続やライセンス、提供条件を確認して移行します。AWS上に置けば既存環境の設計課題が自動で消えるわけではありません。\n\n移行作業は、現状を知る段階と実際に切り替える段階を分けて考えます。例えば業務システムの移行では、どのサーバーが互いに通信しているかを把握してから、関連するシステムをまとめて試験する計画を立てます。調査結果だけでは移行先のサービスが自動で動き出すわけではありません。複製後もアプリケーションの接続先や利用者の操作を確かめ、切り替え後に問題が起きた場合の対応を準備します。VMware環境を維持する方式を選ぶときも、移行先の環境や運用責任を確認します。\n\nAWS Application Discovery Serviceは新規顧客の利用受付を終了しています。既存利用者の調査手段として役割を知り、新規設計では利用可能な別の調査手段を確認します。VMware Cloud on AWSはAWSおよびその販売パートナーによる再販売が終了しており、提供元や契約条件を確認します。"
+      },
+      {
+        "heading": "データの処理と連携",
+        "body": "AWS Glueは、データの抽出、変換、ロードをマネージドで行うサービスです。例えば、会社が分析に使うデータの形式や内容を整えて保存先へ渡すときに検討します。ジョブやクローラーを組み合わせるワークフローも構成できます。幅広いAWSサービスのAPIをまたぐ汎用的な処理制御ではStep Functionsを検討します。AWS Data Pipelineは従来のデータ移動や変換のワークフローに使われ、新規顧客の利用受付を終了しています。新規のデータ変換ではGlueを検討します。\n\nAWS Step Functionsは、複数の処理を順序や分岐に従って連携するサービスです。例えば、会社が変換処理と後続処理をつなぎ、失敗時の再試行を含めて制御するときに検討します。データ自体の抽出と変換を実行する専門サービスではないため、単にクラウドに関係するという理由で選ばず、業務の工程を確かめます。ワークフローはGlueのジョブやLambdaの実行、SNSへの通知など、対応するサービスのAPIを呼び出して進めます。変換の中身は別の処理に任せ、全体の順序や失敗時の扱いを設計します。\n\nAmazon AppFlowは、対応するSaaSとAWSサービスの間でデータを連携するサービスです。例えば、会社が営業支援のSaaSからデータを取り出してAWS側へ連携するときに検討します。外部の事業者が販売するデータセットを購読する市場ではないため、単にクラウドに関係するという理由で選ばず、業務の工程を確かめます。コードを書かずに接続と転送を設定できます。Glueも対応SaaSからデータを取り込めるため、連携と変換の要件を比較します。対応コネクタと転送先、認証や実行条件を確認します。連携するデータの所有権やアクセス権も設計に含めます。\n\nAWS Data Exchangeは、外部提供者のデータ製品を探して購読するサービスです。例えば、会社が社外のデータセットを取得して自社の分析に利用するときに検討します。自社が契約しているSaaSとの定期的な連携を構成する機能とは異なるため、単にクラウドに関係するという理由で選ばず、業務の工程を確かめます。データ提供者の条件や利用許諾を確認します。外部データの提供と、自社の業務データを転送することは別の要件です。\n\nデータ処理では、情報の入手、加工、処理順序の制御という工程を分けると選びやすくなります。営業データを対応する業務アプリから取り出すことと、外部企業が提供する市場データを購入することは、どちらもデータの取得ですが出所と契約が異なります。取り出したデータを分析用に整える処理と、その処理に続く別の作業の順序を制御することも別の役割です。必要に応じて組み合わせて使うことができます。"
+      },
+      {
+        "heading": "標準化とライセンス",
+        "body": "AWS Service Catalogは、承認済みのクラウド製品を利用者へ提供するサービスです。例えば、会社が管理者が標準構成を登録し、利用者が許された範囲で起動するときに検討します。利用するソフトウェアのライセンス条件を追跡する機能とは異なるため、単にクラウドに関係するという理由で選ばず、業務の工程を確かめます。管理者が製品やポートフォリオを整え、利用できる人を制御します。利用者は標準化された構成をセルフサービスで起動できます。\n\nAWS License Managerは、ソフトウェアライセンスの使用状況を管理するサービスです。例えば、会社が持ち込みライセンスのルールに照らして利用を把握するときに検討します。承認済みインフラを社内向けの製品一覧として公開する機能ではないため、単にクラウドに関係するという理由で選ばず、業務の工程を確かめます。契約条件そのものの確認は組織の責任です。管理ルールを定め、対象リソースと使用状況を継続的に確認します。\n\n標準化された環境を提供する管理者は、製品の内容と利用できる人を先に決めます。利用者に自由な設定を任せきりにせず、承認した構成を選んでもらうことで、社内で統一した構成を使いやすくなります。一方、ライセンスの使用状況を確認する目的は、ソフトウェアを使う権利の管理です。構成が標準化されていても契約条件を自動で判断できるとは限らないため、契約と実際の使用を照合します。"
+      },
+      {
+        "heading": "運用の状況と設計レビュー",
+        "body": "AWS Health Dashboardは、AWSサービス側のイベントとその影響を確認するサービスです。例えば、会社が利用中のリソースに影響する障害や予定された変更を把握するときに検討します。アプリケーション独自のメトリクスを分析する監視基盤ではないため、単にクラウドに関係するという理由で選ばず、業務の工程を確かめます。アカウントに関係するイベントと一般的なサービスの状態を区別します。通知や対応には権限と利用条件の確認が必要です。\n\nAWS Well-Architected Toolは、設計をAWSの枠組みの柱に沿ってレビューするサービスです。例えば、会社が質問に答えてリスクや改善の優先順位を整理するときに検討します。AWS側の進行中の障害情報を通知するサービスではないため、単にクラウドに関係するという理由で選ばず、業務の工程を確かめます。運用上の優秀性、セキュリティ、信頼性、パフォーマンス効率、コスト最適化、持続可能性の柱を使います。改善項目はチームが実行します。\n\nサービスの状況確認と設計レビューは対象が違います。AWS側でイベントが発生しているかを確認すると、今の運用に関わる事象を把握できます。設計レビューでは、例えば冗長性、権限、費用を異なる柱の問いに沿って見直し、将来の改善につなげます。レビューの結果を得た後は、改善の優先順位を担当者が決め、実際の変更を計画します。障害情報と設計改善の両方が必要なら、それぞれの手段を組み合わせます。"
+      },
+      {
+        "heading": "コンテナの監視",
+        "body": "Prometheusはオープンソースのメトリクス監視システムで、時系列の測定値を収集し、保存や問い合わせに利用します。\n\nAmazon Managed Service for Prometheusは、Prometheus互換のメトリクスを収集し保存して問い合わせるサービスです。例えば、会社がコンテナ環境の時系列メトリクスをマネージドで扱うときに検討します。ダッシュボードを中心に可視化するサービスとは役割が異なるため、単にクラウドに関係するという理由で選ばず、業務の工程を確かめます。時系列データの収集経路と問い合わせの権限を設計します。データの可視化は別のダッシュボードと組み合わせられます。\n\nAmazon Managed Grafanaは、複数のデータソースをダッシュボードで可視化するサービスです。例えば、会社がコンテナのメトリクスをグラフにまとめて運用者が確認するときに検討します。Prometheus互換のメトリクスを保存する基盤そのものではないため、単にクラウドに関係するという理由で選ばず、業務の工程を確かめます。データソースへの接続と利用者の権限を設定します。収集、保存、可視化は別々の役割として考えます。\n\nコンテナの監視では、測定値を集めて保存する仕組みと、担当者がグラフとして見る仕組みを区別します。Prometheus互換の時系列データを保存する基盤を用意しただけでは、チームごとに必要な表示が完成するとは限りません。ダッシュボード側にデータソースを接続し、利用者の権限を整えます。逆に、可視化の画面を用意しても、表示するデータの収集元と保存先の設計が必要です。"
+      },
+      {
+        "heading": "開発と配布の周辺サービス",
+        "body": "AWS Amplifyは、フロントエンドやモバイルアプリの開発とホスティングを支援するサービスです。例えば、会社がソースの変更に合わせてWebフロントエンドを公開するときに検討します。実際の端末でアプリの動作を検証するテスト基盤ではないため、単にクラウドに関係するという理由で選ばず、業務の工程を確かめます。リポジトリとの連携、ビルド、デプロイ、ホスティングを組み合わせられます。公開前にはアプリの認証やアクセス制御も設計します。\n\nAWS Device Farmは、実際のモバイル端末やブラウザーでアプリをテストするサービスです。例えば、会社が異なる端末で表示や操作が正しく動くか確認するときに検討します。Webアプリの継続的なビルドやホスティングを主な目的としないため、単にクラウドに関係するという理由で選ばず、業務の工程を確かめます。端末ごとの実行結果を調べて問題を修正します。テスト実行と本番環境への公開は異なる工程です。\n\nAWS Serverless Application Repositoryは、サーバーレスアプリケーションを検索し共有してデプロイするサービスです。イベントをきっかけに処理を実行する小規模なアプリも、サーバーレスアプリケーションとして構築できます。例えば、会社が公開または共有されたアプリケーションを再利用するときに検討します。コンテナオーケストレーション用のKubernetes配布物ではないため、単にクラウドに関係するという理由で選ばず、業務の工程を確かめます。公開範囲や権限、テンプレートが作成するリソースを確認します。再利用する場合も実行権限や設定をレビューします。\n\nKubernetesはコンテナを管理するための基盤ソフトウェアです。Amazon EKS Distroは、Amazon EKSで使われる技術に基づくKubernetesディストリビューションを提供するサービスです。例えば、会社が自分で管理する環境にKubernetesを用意するときに検討します。サーバーレスアプリケーションを共有するリポジトリではないため、単にクラウドに関係するという理由で選ばず、業務の工程を確かめます。ディストリビューションの利用と、マネージドなコントロールプレーンの利用は同じではありません。運用責任の分担を確認します。\n\n開発の工程でも、公開、試験、再利用、基盤の準備を分けます。画面を公開する仕組みは、様々な端末で動作することの検証そのものではありません。アプリを配布する前に実機で操作を確認し、見つかった不具合を修正します。共有されたサーバーレスアプリを利用する場合は、作成されるリソースと権限を確認します。自分でKubernetes環境を管理する場合は、配布物の導入に加えて、その環境の運用も計画します。"
+      },
+      {
+        "heading": "要件の言葉と選ぶ設計",
+        "body": "・移行対象の構成や利用状況を把握し、移行順序を計画する → AWS Application Discovery Service。調査であり、サーバーをAWSへ複製して起動する工程ではない。\n・元のアプリケーションを大きく変更せずに移行先で起動する → AWS Application Migration Service。サーバー間の依存関係を事前に洗い出すための調査サービスではない。\n・既存のVMwareの運用スキルやツールを生かして環境を移す → VMware Cloud on AWS。個々のサーバーを通常のAmazon EC2へリホストする移行サービスとは異なる。\n・分析に使うデータの形式や内容を整えて保存先へ渡す → AWS Glue。ジョブやクローラーを連携するワークフローも構成できる。\n・複数のAWSサービスのAPIを呼び出し、分岐や再試行を含めて制御する → AWS Step Functions。データ自体の抽出と変換を実行する専門サービスではない。\n・対応する営業支援SaaSとAWS側のデータ転送をコードを書かずに設定する → Amazon AppFlow。外部の事業者が販売するデータセットを購読する市場ではない。\n・社外のデータセットを取得して自社の分析に利用する → AWS Data Exchange。自社が契約しているSaaSとの定期的な連携を構成する機能とは異なる。\n・管理者が標準構成を登録し、利用者が許された範囲で起動する → AWS Service Catalog。利用するソフトウェアのライセンス条件を追跡する機能とは異なる。\n・持ち込みライセンスのルールに照らして利用を把握する → AWS License Manager。承認済みインフラを社内向けの製品一覧として公開する機能ではない。\n・利用中のリソースに影響する障害や予定された変更を把握する → AWS Health Dashboard。アプリケーション独自のメトリクスを分析する監視基盤ではない。\n・質問に答えてリスクや改善の優先順位を整理する → AWS Well-Architected Tool。AWS側の進行中の障害情報を通知するサービスではない。\n・コンテナ環境の時系列メトリクスをマネージドで扱う → Amazon Managed Service for Prometheus。ダッシュボードを中心に可視化するサービスとは役割が異なる。\n・コンテナのメトリクスをグラフにまとめて運用者が確認する → Amazon Managed Grafana。Prometheus互換のメトリクスを保存する基盤そのものではない。\n・ソースの変更に合わせてWebフロントエンドを公開する → AWS Amplify。実際の端末でアプリの動作を検証するテスト基盤ではない。\n・異なる端末で表示や操作が正しく動くか確認する → AWS Device Farm。Webアプリの継続的なビルドやホスティングを主な目的としない。\n・公開または共有されたアプリケーションを再利用する → AWS Serverless Application Repository。コンテナオーケストレーション用のKubernetes配布物ではない。\n・自分で管理する環境にKubernetesを用意する → Amazon EKS Distro。サーバーレスアプリケーションを共有するリポジトリではない。"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "b-rs8-01",
+      "question": "既存サーバーの複製を使い、アプリを大きく作り直さずにAWSへ移すサービスはどれですか。",
+      "choices": [
+        "AWS Application Migration Service",
+        "AWS Application Discovery Service",
+        "VMware Cloud on AWS",
+        "AWS Service Catalog"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "AWS Application Migration Serviceは移行元サーバーを継続的に複製してAWSへリホストします。アプリを大幅に作り直さず移すときに使い、依存関係の調査とは工程が異なります。",
+      "wrongChoiceExplanations": {
+        "1": "移行元の構成や依存関係を調査するサービスで、移行先へのサーバー複製を実行しません。",
+        "2": "VMware環境をAWS上で利用する選択肢で、通常のEC2へのサーバー複製を行う移行サービスではありません。",
+        "3": "管理者が承認したクラウド製品を提供する仕組みで、移行元サーバーを継続的に複製する役割ではありません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Application Migration Service",
+      "difficulty": 1,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": "役割と利用する工程を区別しましょう。"
+    },
+    {
+      "id": "b-rs8-02",
+      "question": "既存サーバーを継続的に複製し、通常のAmazon EC2へリホストするサービスはどれですか。",
+      "choices": [
+        "AWS Application Discovery Service",
+        "AWS Application Migration Service",
+        "VMware Cloud on AWS",
+        "AWS Service Catalog"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "AWS Application Migration Serviceは既存サーバーを継続的に複製しAWS上へリホストするサービスです。この場面では元のアプリケーションを大きく変更せずに移行先で起動するために利用します。サーバー間の依存関係を事前に洗い出すための調査サービスではない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "AWS Application Discovery Serviceは移行前の構成や依存関係を調査します。収集した情報だけではサーバーの複製や起動はできません。",
+        "2": "VMware Cloud on AWSはAWS上でVMware環境を利用する選択肢です。通常のEC2への継続複製を担う移行サービスではありません。",
+        "3": "AWS Service Catalogは承認済みの製品を利用者に提供します。既存サーバーを複製する移行機能は担いません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Application Migration Service",
+      "difficulty": 1,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": "役割と利用する工程を区別しましょう。"
+    },
+    {
+      "id": "b-rs8-03",
+      "question": "既存のvSphereやvCenterによる仮想化基盤の運用をAWS上で続ける選択肢はどれですか。",
+      "choices": [
+        "AWS Application Discovery Service",
+        "AWS Application Migration Service",
+        "VMware Cloud on AWS",
+        "AWS Service Catalog"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "VMware Cloud on AWSはAWS上でVMwareの環境を利用するサービスです。この場面では既存のVMwareの運用スキルやツールを生かして環境を移すために利用します。個々のサーバーを通常のAmazon EC2へリホストする移行サービスとは異なる点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "AWS Application Discovery Serviceは移行元の構成情報を収集します。調査結果からvSphere基盤が自動で提供されるわけではありません。",
+        "1": "AWS Application Migration Serviceはサーバーを複製してEC2へ移行します。vCenterで管理するVMware基盤を提供するものではありません。",
+        "3": "AWS Service Catalogは管理者が承認した製品の提供を管理します。仮想化基盤そのものを用意するサービスではありません。"
+      },
+      "domain": "resilient",
+      "service": "VMware Cloud on AWS",
+      "difficulty": 1,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": "役割と利用する工程を区別しましょう。"
+    },
+    {
+      "id": "b-rs8-04",
+      "question": "分析用データの抽出や変換をマネージドで行うサービスはどれですか。",
+      "choices": [
+        "AWS Step Functions",
+        "Amazon AppFlow",
+        "AWS Data Exchange",
+        "AWS Glue"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "AWS Glueはデータの抽出、変換、ロードをマネージドで行うサービスです。この場面では分析に使うデータの形式や内容を整えて保存先へ渡すために利用します。処理の流れ全体を状態遷移として制御するワークフローとは役割が異なる点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "AWS Step Functionsは処理の順序や分岐を制御します。データ変換の実行はGlueなど別の処理に任せます。",
+        "1": "Amazon AppFlowはSaaSなどとのデータ転送を行い、項目の加工もできます。分析向けETL全般を主目的とするGlueとは役割が異なります。",
+        "2": "AWS Data Exchangeは外部のデータ製品を検索・購読するサービスです。入手後のデータを加工するETL基盤ではありません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Glue",
+      "difficulty": 1,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": "役割と利用する工程を区別しましょう。"
+    },
+    {
+      "id": "b-rs8-05",
+      "question": "複数のAWSサービスのAPIを呼び出し、分岐や再試行を含む汎用ワークフローを管理するサービスはどれですか。",
+      "choices": [
+        "AWS Step Functions",
+        "AWS Glue",
+        "Amazon AppFlow",
+        "AWS Data Exchange"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "AWS Step Functionsは状態遷移で分岐や再試行を定義し、複数のAWSサービスのAPIを呼び出して処理を連携します。Glueにもデータ処理向けのワークフローがありますが、幅広いサービスをまたぐ処理の制御に適しています。",
+      "wrongChoiceExplanations": {
+        "1": "AWS GlueはETLジョブやクローラーを連携できます。幅広いサービスのAPIを組み合わせる汎用的な制御が主用途ではありません。",
+        "2": "Amazon AppFlowはSaaSとAWS間などのデータ転送を管理します。複数サービスをまたぐ任意の処理分岐を組み立てる用途とは異なります。",
+        "3": "AWS Data Exchangeは外部データ製品を探して購読するサービスです。処理の実行順や失敗時の再試行を定義する仕組みではありません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Step Functions",
+      "difficulty": 1,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": "役割と利用する工程を区別しましょう。"
+    },
+    {
+      "id": "b-rs8-06",
+      "question": "対応するSaaSとAWSサービスの間のデータ転送を、コードを書かずに設定できるサービスはどれですか。",
+      "choices": [
+        "AWS Service Catalog",
+        "Amazon AppFlow",
+        "AWS Step Functions",
+        "AWS Data Exchange"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "Amazon AppFlowは対応するSaaSとAWSサービスの間のデータ転送を、接続先や実行条件を指定してコードを書かずに設定できます。外部のデータ製品を購読する用途とは区別します。",
+      "wrongChoiceExplanations": {
+        "0": "AWS Service Catalogは承認済みのクラウド製品を提供する仕組みです。SaaSへの接続やデータ転送を設定する用途ではありません。",
+        "2": "AWS Step Functionsはサービスの処理を順序や分岐に従って連携します。SaaSからの転送を専用コネクタで設定する役割はAppFlowが担います。",
+        "3": "AWS Data Exchangeは外部提供者のデータ製品を購読するサービスです。自社の顧客管理SaaSとの転送設定とは対象が異なります。"
+      },
+      "domain": "resilient",
+      "service": "Amazon AppFlow",
+      "difficulty": 1,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": "役割と利用する工程を区別しましょう。"
+    },
+    {
+      "id": "b-rs8-07",
+      "question": "外部企業が提供するデータ製品を検索して購読するサービスはどれですか。",
+      "choices": [
+        "AWS Glue",
+        "AWS Step Functions",
+        "AWS Data Exchange",
+        "Amazon AppFlow"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "AWS Data Exchangeは外部提供者のデータ製品を探して購読するサービスです。この場面では社外のデータセットを取得して自社の分析に利用するために利用します。自社が契約しているSaaSとの定期的な連携を構成する機能とは異なる点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "AWS Glueはデータの抽出・変換・ロードを支援します。データ製品の提供者や購読条件を探す市場ではありません。",
+        "1": "AWS Step Functionsは複数の処理をワークフローとして制御します。社外データの検索や購読契約を扱うサービスとは異なります。",
+        "3": "Amazon AppFlowは対応するSaaSとAWSなどの間でデータを転送します。公開データ製品を選び購読するための仕組みではありません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Data Exchange",
+      "difficulty": 1,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": "役割と利用する工程を区別しましょう。"
+    },
+    {
+      "id": "b-rs8-08",
+      "question": "管理者が承認したクラウド製品を社内利用者へ提供するサービスはどれですか。",
+      "choices": [
+        "AWS License Manager",
+        "AWS Well-Architected Tool",
+        "AWS Health Dashboard",
+        "AWS Service Catalog"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "AWS Service Catalogは承認済みのクラウド製品を利用者へ提供するサービスです。この場面では管理者が標準構成を登録し、利用者が許された範囲で起動するために利用します。利用するソフトウェアのライセンス条件を追跡する機能とは異なる点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "AWS License Managerはソフトウェアの使用権や利用状況を管理するもので、承認済み構成のセルフサービス提供が目的ではありません。",
+        "1": "AWS Well-Architected Toolは設計を複数の柱に沿って評価するもので、利用者向けの構成を登録して提供する仕組みではありません。",
+        "2": "AWS Health DashboardはAWS側のイベントやリソースへの影響を確認する画面で、標準構成を利用者に提供する仕組みではありません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Service Catalog",
+      "difficulty": 1,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": "役割と利用する工程を区別しましょう。"
+    },
+    {
+      "id": "b-rs8-09",
+      "question": "商用ソフトの使用権や契約条件に照らして利用状況を把握するサービスはどれですか。",
+      "choices": [
+        "AWS License Manager",
+        "AWS Service Catalog",
+        "AWS Health Dashboard",
+        "AWS Well-Architected Tool"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "AWS License Managerはソフトウェアライセンスの使用状況を管理するサービスです。この場面では持ち込みライセンスのルールに照らして利用を把握するために利用します。承認済みインフラを社内向けの製品一覧として公開する機能ではない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "1": "AWS Service Catalogは承認済みのクラウド製品を利用者に提供します。製品一覧の管理はライセンス使用数の追跡とは別の役割です。",
+        "2": "AWS Health DashboardはAWS側のイベントと影響を表示します。障害情報からソフトウェアの使用権や消費量は管理できません。",
+        "3": "AWS Well-Architected Toolは柱に沿って設計をレビューします。契約に基づくライセンスの利用状況を集計する仕組みではありません。"
+      },
+      "domain": "resilient",
+      "service": "AWS License Manager",
+      "difficulty": 1,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": "役割と利用する工程を区別しましょう。"
+    },
+    {
+      "id": "b-rs8-10",
+      "question": "AWS側の障害や予定イベントと利用者への影響を確認するサービスはどれですか。",
+      "choices": [
+        "AWS Service Catalog",
+        "AWS Health Dashboard",
+        "AWS License Manager",
+        "AWS Well-Architected Tool"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "AWS Health DashboardはAWSサービス側のイベントとその影響を確認するサービスです。この場面では利用中のリソースに影響する障害や予定された変更を把握するために利用します。アプリケーション独自のメトリクスを分析する監視基盤ではない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "AWS Service Catalogは承認済みの製品を管理・提供します。製品の一覧からAWS側の障害や予定イベントを把握することはできません。",
+        "2": "AWS License Managerはソフトウェアのライセンス利用を管理します。契約上の使用状況とAWS側の障害情報は別の対象です。",
+        "3": "AWS Well-Architected Toolは設計上のリスクをレビューします。進行中のサービス障害やメンテナンスの通知画面ではありません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Health Dashboard",
+      "difficulty": 1,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": "役割と利用する工程を区別しましょう。"
+    },
+    {
+      "id": "b-rs8-11",
+      "question": "信頼性やコストなど複数の柱に基づき、質問に答えて設計のリスクを見直すサービスはどれですか。",
+      "choices": [
+        "AWS Service Catalog",
+        "AWS License Manager",
+        "AWS Well-Architected Tool",
+        "AWS Health Dashboard"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "AWS Well-Architected Toolは設計をAWSの枠組みの柱に沿ってレビューするサービスです。この場面では質問に答えてリスクや改善の優先順位を整理するために利用します。AWS側の進行中の障害情報を通知するサービスではない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "AWS Service Catalogは承認済みの製品を利用者に提供します。製品の選択画面は設計を柱ごとに評価するレビューではありません。",
+        "1": "AWS License Managerはソフトウェアライセンスの使用状況を管理します。信頼性やコストを含む設計全体の評価には使いません。",
+        "3": "AWS Health DashboardはAWS側のイベントと利用者への影響を表示します。質問への回答から改善項目を整理するツールとは異なります。"
+      },
+      "domain": "resilient",
+      "service": "AWS Well-Architected Tool",
+      "difficulty": 1,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": "役割と利用する工程を区別しましょう。"
+    },
+    {
+      "id": "b-rs8-12",
+      "question": "コンテナのオープンソース互換の時系列メトリクスをマネージドで保存し、問い合わせるサービスはどれですか。",
+      "choices": [
+        "Amazon Managed Grafana",
+        "AWS Health Dashboard",
+        "AWS Well-Architected Tool",
+        "Amazon Managed Service for Prometheus"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon Managed Service for PrometheusはPrometheus互換のメトリクスを収集し保存して問い合わせるサービスです。この場面ではコンテナ環境の時系列メトリクスをマネージドで扱うために利用します。ダッシュボードを中心に可視化するサービスとは役割が異なる点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Managed Grafanaは複数のデータソースを可視化します。Prometheusの指標管理の保存先は別途用意します。",
+        "1": "AWS Health DashboardはAWSサービスのイベントや影響を表示します。コンテナの測定値を時系列で保存する基盤ではありません。",
+        "2": "AWS Well-Architected Toolは設計を柱に沿ってレビューします。ワークロードの構成を評価するもので、メトリクスを問い合わせる用途とは異なります。"
+      },
+      "domain": "resilient",
+      "service": "Amazon Managed Service for Prometheus",
+      "difficulty": 1,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": "役割と利用する工程を区別しましょう。"
+    },
+    {
+      "id": "b-rs8-13",
+      "question": "複数のデータソースをダッシュボードで可視化するサービスはどれですか。",
+      "choices": [
+        "Amazon Managed Grafana",
+        "Amazon Managed Service for Prometheus",
+        "AWS Health Dashboard",
+        "AWS Well-Architected Tool"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "Amazon Managed Grafanaは複数のデータソースをダッシュボードで可視化するサービスです。この場面ではコンテナのメトリクスをグラフにまとめて運用者が確認するために利用します。Prometheus互換のメトリクスを保存する基盤そのものではない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "1": "Amazon Managed Service for Prometheusは互換メトリクスを保存・照会します。可視化にはGrafanaなどを組み合わせます。",
+        "2": "AWS Health DashboardはAWSの障害や予定イベントを確認する画面です。任意のデータソースを統合してグラフ化する用途ではありません。",
+        "3": "AWS Well-Architected Toolは設計上のリスクや改善項目を整理します。監視データを可視化するためのツールとは役割が異なります。"
+      },
+      "domain": "resilient",
+      "service": "Amazon Managed Grafana",
+      "difficulty": 1,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": "役割と利用する工程を区別しましょう。"
+    },
+    {
+      "id": "b-rs8-14",
+      "question": "フロントエンドのビルドとホスティングを支援するサービスはどれですか。",
+      "choices": [
+        "AWS Device Farm",
+        "AWS Amplify",
+        "AWS Serverless Application Repository",
+        "AWS Application Discovery Service"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "AWS Amplifyはフロントエンドやモバイルアプリの開発とホスティングを支援するサービスです。この場面ではソースの変更に合わせてWebフロントエンドを公開するために利用します。実際の端末でアプリの動作を検証するテスト基盤ではない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "AWS Device Farmは実機やブラウザーでアプリをテストします。検証結果を得るサービスであり、Webサイトのホスティングは担いません。",
+        "2": "AWS Serverless Application Repositoryはサーバーレスアプリを共有・デプロイします。フロントエンドの継続的なビルドと公開が主用途ではありません。",
+        "3": "AWS Application Discovery Serviceは移行元サーバーの情報を収集します。既存環境の調査が目的で、Webアプリの配信基盤ではありません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Amplify",
+      "difficulty": 1,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": "役割と利用する工程を区別しましょう。"
+    },
+    {
+      "id": "b-rs8-15",
+      "question": "実際のモバイル端末でアプリをテストするサービスはどれですか。",
+      "choices": [
+        "AWS Amplify",
+        "AWS Serverless Application Repository",
+        "AWS Device Farm",
+        "AWS Application Discovery Service"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "AWS Device Farmは実際のモバイル端末やブラウザーでアプリをテストするサービスです。この場面では異なる端末で表示や操作が正しく動くか確認するために利用します。Webアプリの継続的なビルドやホスティングを主な目的としない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "AWS AmplifyはWebやモバイルアプリの開発・ホスティングを支援します。実機を提供して端末別に操作を試すサービスではありません。",
+        "1": "AWS Serverless Application Repositoryはサーバーレスアプリを共有・再利用します。端末でテストを実行する環境ではありません。",
+        "3": "AWS Application Discovery Serviceは移行前のサーバー構成などを調査します。モバイル端末上の表示や操作の検証には使いません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Device Farm",
+      "difficulty": 1,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": "役割と利用する工程を区別しましょう。"
+    },
+    {
+      "id": "q-rs8-01",
+      "question": "既に移行対象を特定した会社が、既存サーバーの複製先でテストした後にAWSへ切り替えたいと考えています。最も適切なサービスはどれですか。",
+      "choices": [
+        "AWS Application Discovery Service",
+        "VMware Cloud on AWS",
+        "AWS Service Catalog",
+        "AWS Application Migration Service"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "AWS Application Migration Serviceは移行先にサーバーを複製し、テスト用インスタンスで動作を確認してから切り替えを進められます。移行対象を把握する事前調査とは目的が異なります。",
+      "wrongChoiceExplanations": {
+        "0": "移行元の構成や依存関係を調査するサービスで、移行先へのサーバー複製を実行しません。",
+        "1": "VMware環境をAWS上で利用する選択肢で、通常のEC2へのサーバー複製を行う移行サービスではありません。",
+        "2": "管理者が承認したクラウド製品を提供する仕組みで、移行元サーバーを継続的に複製する役割ではありません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Application Migration Service",
+      "difficulty": 2,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-rs8-02",
+      "question": "会社は既存サーバーを継続的に複製し、通常のAmazon EC2で動作確認してから切り替えたいと考えています。最も適切なサービスはどれですか。",
+      "choices": [
+        "AWS Application Migration Service",
+        "AWS Application Discovery Service",
+        "VMware Cloud on AWS",
+        "AWS Service Catalog"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "AWS Application Migration Serviceは既存サーバーを継続的に複製しAWS上へリホストするサービスです。この場面では元のアプリケーションを大きく変更せずに移行先で起動するために利用します。サーバー間の依存関係を事前に洗い出すための調査サービスではない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "1": "AWS Application Discovery Serviceは移行前の構成や依存関係を調査します。収集した情報だけではサーバーの複製や起動はできません。",
+        "2": "VMware Cloud on AWSはAWS上でVMware環境を利用する選択肢です。通常のEC2への継続複製を担う移行サービスではありません。",
+        "3": "AWS Service Catalogは承認済みの製品を利用者に提供します。既存サーバーを複製する移行機能は担いません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Application Migration Service",
+      "difficulty": 2,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-rs8-03",
+      "question": "仮想化基盤の担当者は既存のvSphereやvCenterの運用手順を生かしてAWS上に環境を設けたいと考えています。最も適切な選択肢はどれですか。",
+      "choices": [
+        "AWS Application Discovery Service",
+        "VMware Cloud on AWS",
+        "AWS Application Migration Service",
+        "AWS Service Catalog"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "VMware Cloud on AWSはAWS上でVMwareの環境を利用するサービスです。この場面では既存のVMwareの運用スキルやツールを生かして環境を移すために利用します。個々のサーバーを通常のAmazon EC2へリホストする移行サービスとは異なる点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "AWS Application Discovery Serviceは移行元の構成情報を収集します。調査結果からvSphere基盤が自動で提供されるわけではありません。",
+        "2": "AWS Application Migration Serviceはサーバーを複製してEC2へ移行します。vCenterで管理するVMware基盤を提供するものではありません。",
+        "3": "AWS Service Catalogは管理者が承認した製品の提供を管理します。仮想化基盤そのものを用意するサービスではありません。"
+      },
+      "domain": "resilient",
+      "service": "VMware Cloud on AWS",
+      "difficulty": 2,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-rs8-04",
+      "question": "分析チームは保存したデータを変換し、分析向けの形式に整えるマネージド処理を求めています。最も適切なサービスはどれですか。",
+      "choices": [
+        "AWS Step Functions",
+        "Amazon AppFlow",
+        "AWS Glue",
+        "AWS Data Exchange"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "AWS Glueはデータの抽出、変換、ロードをマネージドで行うサービスです。この場面では分析に使うデータの形式や内容を整えて保存先へ渡すために利用します。処理の流れ全体を状態遷移として制御するワークフローとは役割が異なる点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "AWS Step Functionsは処理の順序や分岐を制御します。データ変換の実行はGlueなど別の処理に任せます。",
+        "1": "Amazon AppFlowはSaaSなどとのデータ転送を行い、項目の加工もできます。分析向けETL全般を主目的とするGlueとは役割が異なります。",
+        "3": "AWS Data Exchangeは外部のデータ製品を検索・購読するサービスです。入手後のデータを加工するETL基盤ではありません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Glue",
+      "difficulty": 2,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-rs8-05",
+      "question": "会社はGlueのデータ処理に加え、Lambdaの実行やSNSへの通知を分岐や再試行を含めてつなぎたいと考えています。複数サービスのAPIを呼び出す処理全体の制御に最も適切なサービスはどれですか。",
+      "choices": [
+        "AWS Glue",
+        "Amazon AppFlow",
+        "AWS Data Exchange",
+        "AWS Step Functions"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "AWS Step FunctionsはGlueのジョブやLambdaの実行、SNSへの通知などを状態遷移でつなぎ、分岐や失敗時の再試行を定義できます。Glueのワークフローはジョブやクローラーを中心としたデータ処理に適しています。",
+      "wrongChoiceExplanations": {
+        "0": "AWS GlueはETLジョブやクローラーを連携できます。幅広いサービスのAPIを組み合わせる汎用的な制御が主用途ではありません。",
+        "1": "Amazon AppFlowはSaaSとAWS間などのデータ転送を管理します。複数サービスをまたぐ任意の処理分岐を組み立てる用途とは異なります。",
+        "2": "AWS Data Exchangeは外部データ製品を探して購読するサービスです。処理の実行順や失敗時の再試行を定義する仕組みではありません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Step Functions",
+      "difficulty": 2,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-rs8-06",
+      "question": "営業チームは対応する顧客管理SaaSのデータをAWSへ連携したいと考えています。コードを書かずに接続と転送を設定するのに最も適切なサービスはどれですか。",
+      "choices": [
+        "Amazon AppFlow",
+        "AWS Service Catalog",
+        "AWS Step Functions",
+        "AWS Data Exchange"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "Amazon AppFlowでは対応する顧客管理SaaSとの接続と転送先を設定し、コードを書かずにデータ連携できます。コネクタの対応状況や認証、転送先への権限を確認して構成します。",
+      "wrongChoiceExplanations": {
+        "1": "AWS Service Catalogは承認済みのクラウド製品を提供する仕組みです。SaaSへの接続やデータ転送を設定する用途ではありません。",
+        "2": "AWS Step Functionsはサービスの処理を順序や分岐に従って連携します。SaaSからの転送を専用コネクタで設定する役割はAppFlowが担います。",
+        "3": "AWS Data Exchangeは外部提供者のデータ製品を購読するサービスです。自社の顧客管理SaaSとの転送設定とは対象が異なります。"
+      },
+      "domain": "resilient",
+      "service": "Amazon AppFlow",
+      "difficulty": 2,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-rs8-07",
+      "question": "分析担当者は社外の提供者が公開するデータ製品を探し、利用条件を確認して購読したいと考えています。最も適切なサービスはどれですか。",
+      "choices": [
+        "AWS Glue",
+        "AWS Data Exchange",
+        "AWS Step Functions",
+        "Amazon AppFlow"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "AWS Data Exchangeは外部提供者のデータ製品を探して購読するサービスです。この場面では社外のデータセットを取得して自社の分析に利用するために利用します。自社が契約しているSaaSとの定期的な連携を構成する機能とは異なる点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "AWS Glueはデータの抽出・変換・ロードを支援します。データ製品の提供者や購読条件を探す市場ではありません。",
+        "2": "AWS Step Functionsは複数の処理をワークフローとして制御します。社外データの検索や購読契約を扱うサービスとは異なります。",
+        "3": "Amazon AppFlowは対応するSaaSとAWSなどの間でデータを転送します。公開データ製品を選び購読するための仕組みではありません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Data Exchange",
+      "difficulty": 2,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-rs8-08",
+      "question": "管理者は承認した構成だけを社員がセルフサービスで起動できるようにしたいと考えています。最も適切なサービスはどれですか。",
+      "choices": [
+        "AWS License Manager",
+        "AWS Well-Architected Tool",
+        "AWS Service Catalog",
+        "AWS Health Dashboard"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "AWS Service Catalogは承認済みのクラウド製品を利用者へ提供するサービスです。この場面では管理者が標準構成を登録し、利用者が許された範囲で起動するために利用します。利用するソフトウェアのライセンス条件を追跡する機能とは異なる点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "AWS License Managerはソフトウェアの使用権や利用状況を管理するもので、承認済み構成のセルフサービス提供が目的ではありません。",
+        "1": "AWS Well-Architected Toolは設計を複数の柱に沿って評価するもので、利用者向けの構成を登録して提供する仕組みではありません。",
+        "3": "AWS Health DashboardはAWS側のイベントやリソースへの影響を確認する画面で、標準構成を利用者に提供する仕組みではありません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Service Catalog",
+      "difficulty": 2,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-rs8-09",
+      "question": "会社は持ち込んだ商用ソフトの使用権や契約条件に照らして利用状況を把握したいと考えています。最も適切なサービスはどれですか。",
+      "choices": [
+        "AWS Service Catalog",
+        "AWS Health Dashboard",
+        "AWS Well-Architected Tool",
+        "AWS License Manager"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "AWS License Managerはソフトウェアライセンスの使用状況を管理するサービスです。この場面では持ち込みライセンスのルールに照らして利用を把握するために利用します。承認済みインフラを社内向けの製品一覧として公開する機能ではない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "AWS Service Catalogは承認済みのクラウド製品を利用者に提供します。製品一覧の管理はライセンス使用数の追跡とは別の役割です。",
+        "1": "AWS Health DashboardはAWS側のイベントと影響を表示します。障害情報からソフトウェアの使用権や消費量は管理できません。",
+        "2": "AWS Well-Architected Toolは柱に沿って設計をレビューします。契約に基づくライセンスの利用状況を集計する仕組みではありません。"
+      },
+      "domain": "resilient",
+      "service": "AWS License Manager",
+      "difficulty": 2,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-rs8-10",
+      "question": "運用者はAWS側で発生したイベントが自社の利用リソースに影響するか確認したいと考えています。最も適切なサービスはどれですか。",
+      "choices": [
+        "AWS Health Dashboard",
+        "AWS Service Catalog",
+        "AWS License Manager",
+        "AWS Well-Architected Tool"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "AWS Health DashboardはAWSサービス側のイベントとその影響を確認するサービスです。この場面では利用中のリソースに影響する障害や予定された変更を把握するために利用します。アプリケーション独自のメトリクスを分析する監視基盤ではない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "1": "AWS Service Catalogは承認済み製品を配布する仕組みです。製品の提供状況からAWS側の障害は分かりません。",
+        "2": "AWS License Managerはソフトウェアのライセンスを管理します。使用権の管理では障害の影響を追跡できません。",
+        "3": "AWS Well-Architected Toolは構成をベストプラクティスに照らして評価します。レビュー結果は進行中のイベント情報ではありません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Health Dashboard",
+      "difficulty": 2,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-rs8-11",
+      "question": "設計チームは信頼性やセキュリティを含む複数の柱で構成を見直し、改善点を整理したいと考えています。最も適切なサービスはどれですか。",
+      "choices": [
+        "AWS Service Catalog",
+        "AWS Well-Architected Tool",
+        "AWS License Manager",
+        "AWS Health Dashboard"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "AWS Well-Architected Toolは設計をAWSの枠組みの柱に沿ってレビューするサービスです。この場面では質問に答えてリスクや改善の優先順位を整理するために利用します。AWS側の進行中の障害情報を通知するサービスではない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "AWS Service Catalogは承認済みの製品を利用者に配布します。カタログの管理だけでは構成の設計課題を評価できません。",
+        "2": "AWS License Managerはライセンスの使用状況や使用権を管理します。ライセンス以外を含む構成全体のレビューは担いません。",
+        "3": "AWS Health DashboardはAWS側のイベントと影響を知らせます。障害情報の確認だけでは各柱に沿った設計の見直しになりません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Well-Architected Tool",
+      "difficulty": 2,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-rs8-12",
+      "question": "コンテナ運用者はオープンソース互換の時系列メトリクスをマネージドで保存して問い合わせたいと考えています。最も適切なサービスはどれですか。",
+      "choices": [
+        "Amazon Managed Grafana",
+        "AWS Health Dashboard",
+        "Amazon Managed Service for Prometheus",
+        "AWS Well-Architected Tool"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "Amazon Managed Service for PrometheusはPrometheus互換のメトリクスを収集し保存して問い合わせるサービスです。この場面ではコンテナ環境の時系列メトリクスをマネージドで扱うために利用します。ダッシュボードを中心に可視化するサービスとは役割が異なる点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Managed Grafanaは複数のデータソースを可視化します。メトリクスの保存先は別途用意する必要があります。",
+        "1": "AWS Health DashboardはAWSのサービスやリソースに関するイベントを表示します。コンテナの時系列データを保存する基盤ではありません。",
+        "3": "AWS Well-Architected Toolは設計上のリスクを質問形式で評価します。メトリクスを取り込んで検索する用途とは異なります。"
+      },
+      "domain": "resilient",
+      "service": "Amazon Managed Service for Prometheus",
+      "difficulty": 2,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-rs8-13",
+      "question": "運用チームは複数のメトリクスソースをグラフにまとめ、ダッシュボードで共有したいと考えています。最も適切なサービスはどれですか。",
+      "choices": [
+        "Amazon Managed Service for Prometheus",
+        "AWS Health Dashboard",
+        "AWS Well-Architected Tool",
+        "Amazon Managed Grafana"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon Managed Grafanaは複数のデータソースをダッシュボードで可視化するサービスです。この場面ではコンテナのメトリクスをグラフにまとめて運用者が確認するために利用します。Prometheus互換のメトリクスを保存する基盤そのものではない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Managed Service for Prometheusは互換メトリクスを保存し問い合わせます。共有用の可視化にはGrafanaなどを組み合わせます。",
+        "1": "AWS Health DashboardはAWS側の障害や変更の情報を提供します。複数の任意のメトリクスを統合するグラフ画面ではありません。",
+        "2": "AWS Well-Architected Toolは構成の設計をレビューするサービスです。回答に基づく改善計画は運用データのグラフとは異なります。"
+      },
+      "domain": "resilient",
+      "service": "Amazon Managed Grafana",
+      "difficulty": 2,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-rs8-14",
+      "question": "開発者はリポジトリの変更からWeb画面をビルドして公開する手間を減らしたいと考えています。最も適切なサービスはどれですか。",
+      "choices": [
+        "AWS Amplify",
+        "AWS Device Farm",
+        "AWS Serverless Application Repository",
+        "AWS Application Discovery Service"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "AWS Amplifyはフロントエンドやモバイルアプリの開発とホスティングを支援するサービスです。この場面ではソースの変更に合わせてWebフロントエンドを公開するために利用します。実際の端末でアプリの動作を検証するテスト基盤ではない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "1": "AWS Device Farmは実機やブラウザーでアプリを試験します。テスト結果を得られてもWeb画面のホスティングは担いません。",
+        "2": "AWS Serverless Application Repositoryはサーバーレスアプリを共有・配布します。リポジトリの変更に連動したWeb公開が主用途ではありません。",
+        "3": "AWS Application Discovery Serviceは移行前のサーバー情報を収集します。構成の調査であり、画面のビルド工程を実行しません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Amplify",
+      "difficulty": 2,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-rs8-15",
+      "question": "モバイル開発チームは多様な実機でアプリの表示と操作を検証したいと考えています。最も適切なサービスはどれですか。",
+      "choices": [
+        "AWS Amplify",
+        "AWS Device Farm",
+        "AWS Serverless Application Repository",
+        "AWS Application Discovery Service"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "AWS Device Farmは実際のモバイル端末やブラウザーでアプリをテストするサービスです。この場面では異なる端末で表示や操作が正しく動くか確認するために利用します。Webアプリの継続的なビルドやホスティングを主な目的としない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "AWS Amplifyはアプリの開発やWebのホスティングを支援します。多様な実機を使った操作試験のためのサービスではありません。",
+        "2": "AWS Serverless Application Repositoryはサーバーレスアプリの共有先です。配布するアプリを探せても端末上の表示は検証できません。",
+        "3": "AWS Application Discovery Serviceは移行計画に向けサーバー情報を集めます。対象は移行元の調査であり、モバイル端末の試験ではありません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Device Farm",
+      "difficulty": 2,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-rs8-01",
+      "question": "開発者はイベント駆動の小規模アプリのテンプレートを検索し、内容を確認して再利用したいと考えています。最も適切なサービスはどれですか。",
+      "choices": [
+        "AWS Amplify",
+        "AWS Well-Architected Tool",
+        "AWS Serverless Application Repository",
+        "AWS Service Catalog"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "AWS Serverless Application Repositoryはサーバーレスアプリケーションを検索し共有してデプロイするサービスです。この場面では公開または共有されたアプリケーションを再利用するために利用します。コンテナオーケストレーション用のKubernetes配布物ではない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "AWS Amplifyはフロントエンドやモバイルアプリの開発とホスティングを支援するためのもので、公開または共有されたアプリケーションを再利用するという目的には適しません。",
+        "1": "AWS Well-Architected Toolは設計上のリスクを評価するもので、共有されたアプリを検索して展開する用途ではありません。",
+        "3": "AWS Service Catalogは管理者が承認したクラウド製品の提供に使い、共有アプリを検索するリポジトリとは用途が異なります。"
+      },
+      "domain": "resilient",
+      "service": "AWS Serverless Application Repository",
+      "difficulty": 3,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-rs8-02",
+      "question": "社内基盤チームは自分たちが管理する環境に、Amazon EKSと同じ技術を基にしたコンテナ基盤ソフトウェアを導入したいと考えています。最も適切な選択肢はどれですか。",
+      "choices": [
+        "Amazon EKS",
+        "AWS Serverless Application Repository",
+        "AWS Service Catalog",
+        "Amazon EKS Distro"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon EKS DistroはAmazon EKSで使われる技術に基づくKubernetesディストリビューションを提供するサービスです。この場面では自分で管理する環境にKubernetesを用意するために利用します。サーバーレスアプリケーションを共有するリポジトリではない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon EKSはマネージドなクラスタを提供するサービスで、自社環境で基盤ソフトウェアを自ら管理する要件とは異なります。",
+        "1": "AWS Serverless Application Repositoryはアプリの共有やデプロイに使い、自己管理するコンテナ基盤を提供するものではありません。",
+        "2": "AWS Service Catalogは承認済みのクラウド製品を提供する仕組みで、コンテナ基盤のソフトウェア自体ではありません。"
+      },
+      "domain": "resilient",
+      "service": "Amazon EKS Distro",
+      "difficulty": 3,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-rs8-03",
+      "question": "企業はオンプレミスのサーバーを、元のアプリケーションを大幅に改修せずにAWS上へ移す予定です。移行先への継続的な複製を行うには、どれが最も適切ですか。",
+      "choices": [
+        "AWS Application Migration Service",
+        "AWS Application Discovery Service",
+        "VMware Cloud on AWS",
+        "AWS Service Catalog"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "AWS Application Migration Serviceを使うと移行元を継続的に複製し、既存アプリを大きく変更せずAWS上で起動できます。仮想化基盤の運用方式を維持する選択肢とは移行先の形が異なります。",
+      "wrongChoiceExplanations": {
+        "1": "移行元の構成や依存関係を調査するサービスで、移行先へのサーバー複製を実行しません。",
+        "2": "VMware環境をAWS上で利用する選択肢で、通常のEC2へのサーバー複製を行う移行サービスではありません。",
+        "3": "管理者が承認したクラウド製品を提供する仕組みで、移行元サーバーを継続的に複製する役割ではありません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Application Migration Service",
+      "difficulty": 3,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-rs8-04",
+      "question": "サーバー移行を進める会社は継続的な複製を行い、通常のAmazon EC2でテストしてから切り替えたいと考えています。実行段階に最も適切なサービスはどれですか。",
+      "choices": [
+        "AWS Application Discovery Service",
+        "AWS Application Migration Service",
+        "VMware Cloud on AWS",
+        "AWS Service Catalog"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "AWS Application Migration Serviceは既存サーバーを継続的に複製しAWS上へリホストするサービスです。この場面では元のアプリケーションを大きく変更せずに移行先で起動するために利用します。サーバー間の依存関係を事前に洗い出すための調査サービスではない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "AWS Application Discovery Serviceは移行元の構成や利用状況を調査します。サーバーの継続複製やEC2への切り替えは行いません。",
+        "2": "VMware Cloud on AWSはAWS上でVMware環境を利用するサービスです。通常のEC2へサーバーを複製する移行方式とは異なります。",
+        "3": "AWS Service Catalogは承認済みクラウド製品を配布する仕組みです。既存サーバーのデータを複製し移行先で起動する役割はありません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Application Migration Service",
+      "difficulty": 3,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-rs8-05",
+      "question": "会社が既に利用する対応業務SaaSのデータをAWSに連携します。外部データを購入するのではなく、コードを書かずに接続と転送を設定する場合、最も適切なサービスはどれですか。",
+      "choices": [
+        "AWS Service Catalog",
+        "AWS Step Functions",
+        "Amazon AppFlow",
+        "AWS Data Exchange"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "Amazon AppFlowは対応する業務SaaSの接続先とAWS側の転送先を指定し、コードを書かずにデータ連携できます。既存の業務データを移す要件なので、社外のデータ製品を購読する場合とは目的が異なります。",
+      "wrongChoiceExplanations": {
+        "0": "AWS Service Catalogは承認されたクラウド製品を提供する仕組みです。製品を配布しても業務SaaSのデータ転送は設定できません。",
+        "1": "AWS Step Functionsは複数の処理をワークフローで制御します。対応SaaSとの接続と転送をAppFlowのように設定するサービスではありません。",
+        "3": "AWS Data Exchangeは提供者のデータ製品を検索・購読するサービスです。自社が利用中のSaaSからデータを取り込む用途とは異なります。"
+      },
+      "domain": "resilient",
+      "service": "Amazon AppFlow",
+      "difficulty": 3,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-rs8-06",
+      "question": "複数チームが標準化された環境を自分で起動できるようにします。管理者が提供可能な製品を制限するには、どれが最も適切ですか。",
+      "choices": [
+        "AWS License Manager",
+        "AWS Well-Architected Tool",
+        "AWS Health Dashboard",
+        "AWS Service Catalog"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "AWS Service Catalogは承認済みのクラウド製品を利用者へ提供するサービスです。この場面では管理者が標準構成を登録し、利用者が許された範囲で起動するために利用します。利用するソフトウェアのライセンス条件を追跡する機能とは異なる点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "AWS License Managerはソフトウェアの使用権や利用状況を管理するもので、承認済み構成のセルフサービス提供が目的ではありません。",
+        "1": "AWS Well-Architected Toolは設計を複数の柱に沿って評価するもので、利用者向けの構成を登録して提供する仕組みではありません。",
+        "2": "AWS Health DashboardはAWS側のイベントやリソースへの影響を確認する画面で、標準構成を利用者に提供する仕組みではありません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Service Catalog",
+      "difficulty": 3,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-rs8-07",
+      "question": "本番構成の課題を運用、信頼性、費用など異なる観点で定期的に洗い出します。最も適切なサービスはどれですか。",
+      "choices": [
+        "AWS Well-Architected Tool",
+        "AWS Service Catalog",
+        "AWS License Manager",
+        "AWS Health Dashboard"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "AWS Well-Architected Toolは設計をAWSの枠組みの柱に沿ってレビューするサービスです。この場面では質問に答えてリスクや改善の優先順位を整理するために利用します。AWS側の進行中の障害情報を通知するサービスではない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "1": "AWS Service Catalogは利用を承認した製品をカタログとして管理します。配布対象の統制は本番構成の多面的な評価とは別の作業です。",
+        "2": "AWS License Managerはソフトウェアのライセンスや使用権を管理します。費用や信頼性を含む設計全体の課題は洗い出せません。",
+        "3": "AWS Health DashboardはAWSのイベントや影響を通知します。個別の障害や予定変更の情報だけでは定期的な構成レビューを代替できません。"
+      },
+      "domain": "resilient",
+      "service": "AWS Well-Architected Tool",
+      "difficulty": 3,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-rs8-08",
+      "question": "コンテナのメトリクス保存先は既にあります。担当者が見やすいグラフを作り共有するために最も適切なサービスはどれですか。",
+      "choices": [
+        "Amazon Managed Service for Prometheus",
+        "Amazon Managed Grafana",
+        "AWS Health Dashboard",
+        "AWS Well-Architected Tool"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "Amazon Managed Grafanaは複数のデータソースをダッシュボードで可視化するサービスです。この場面ではコンテナのメトリクスをグラフにまとめて運用者が確認するために利用します。Prometheus互換のメトリクスを保存する基盤そのものではない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Managed Service for Prometheusは互換メトリクスを保存・検索します。既存の保存先をグラフ化する役割はGrafanaが担います。",
+        "2": "AWS Health DashboardはAWSサービスのイベントを確認する画面です。既存のメトリクス保存先を接続してグラフを作るものではありません。",
+        "3": "AWS Well-Architected Toolは構成を評価し改善点を記録します。レビューの結果を、監視用データの可視化に代用することはできません。"
+      },
+      "domain": "resilient",
+      "service": "Amazon Managed Grafana",
+      "difficulty": 3,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-rs8-09",
+      "question": "アプリチームはイベント駆動の小規模アプリを社内の他のアカウントと共有し、検索して再利用したいと考えています。最も適切なサービスはどれですか。",
+      "choices": [
+        "AWS Amplify",
+        "AWS Well-Architected Tool",
+        "AWS Serverless Application Repository",
+        "AWS Service Catalog"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "AWS Serverless Application Repositoryはサーバーレスアプリケーションを検索し共有してデプロイするサービスです。この場面では公開または共有されたアプリケーションを再利用するために利用します。コンテナオーケストレーション用のKubernetes配布物ではない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "AWS Amplifyはフロントエンドやモバイルアプリの開発とホスティングを支援するためのもので、公開または共有されたアプリケーションを再利用するという目的には適しません。",
+        "1": "AWS Well-Architected Toolは設計上のリスクを評価するもので、共有されたアプリを検索して展開する用途ではありません。",
+        "3": "AWS Service Catalogは管理者が承認したクラウド製品の提供に使い、共有アプリを検索するリポジトリとは用途が異なります。"
+      },
+      "domain": "resilient",
+      "service": "AWS Serverless Application Repository",
+      "difficulty": 3,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-rs8-10",
+      "question": "チームはAmazon EKSと同じ技術を基に、自社環境でコンテナ基盤を自ら管理したいと考えています。必要なソフトウェアを得るには、どれが最も適切ですか。",
+      "choices": [
+        "Amazon EKS",
+        "AWS Serverless Application Repository",
+        "AWS Service Catalog",
+        "Amazon EKS Distro"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon EKS DistroはAmazon EKSで使われる技術に基づくKubernetesディストリビューションを提供するサービスです。この場面では自分で管理する環境にKubernetesを用意するために利用します。サーバーレスアプリケーションを共有するリポジトリではない点が設計を選ぶ際の違いです。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon EKSはマネージドなクラスタを提供するサービスで、自社環境で基盤ソフトウェアを自ら管理する要件とは異なります。",
+        "1": "AWS Serverless Application Repositoryはアプリの共有やデプロイに使い、自己管理するコンテナ基盤を提供するものではありません。",
+        "2": "AWS Service Catalogは承認済みのクラウド製品を提供する仕組みで、コンテナ基盤のソフトウェア自体ではありません。"
+      },
+      "domain": "resilient",
+      "service": "Amazon EKS Distro",
+      "difficulty": 3,
+      "tags": [
+        "運用ガバナンス",
+        "サービス選択"
+      ],
+      "beginnerNote": null
+    }
+  ],
+  "cards": {
+    "id": "l-rs8",
+    "units": [
+      {
+        "title": "サーバーの移行と調査",
+        "goal": "対象の役割と使い分けを理解する",
+        "cards": [
+          {
+            "t": "point",
+            "head": "サーバー移行の実行",
+            "body": "AWS Application Migration Serviceはサーバーを継続的に複製し、AWS上へリホストします。切り替え前に動作確認できます。"
+          },
+          {
+            "t": "point",
+            "head": "移行先のEC2",
+            "body": "AWS Application Migration Serviceでは、複製した既存サーバーをAmazon EC2インスタンスとして起動し、移行できます。"
+          },
+          {
+            "t": "point",
+            "head": "移行前の構成・依存調査",
+            "body": "AWS Application Discovery Serviceは移行前のサーバーや依存関係を調査するサービスです。移行対象の構成や利用状況を把握し、移行順序を計画する場合に使います。"
+          },
+          {
+            "t": "point",
+            "head": "調査サービスの提供状況",
+            "body": "AWS Application Discovery Serviceは新規顧客の利用受付を終了しています。既存利用者の移行前調査に使われます。"
+          },
+          {
+            "t": "point",
+            "head": "調査とサーバー移行の違い",
+            "body": "調査であり、サーバーをAWSへ複製して起動する工程ではない点に注意します。"
+          },
+          {
+            "t": "point",
+            "head": "調査の収集方法",
+            "body": "エージェントやエージェントレスの収集方法には対象環境に応じた違いがあるため、収集できる情報を確認します。"
+          },
+          {
+            "t": "point",
+            "head": "サーバーの複製と移行",
+            "body": "AWS Application Migration Serviceは既存サーバーを継続的に複製しAWS上へリホストするサービスです。元のアプリケーションを大きく変更せずに移行先で起動する場合に使います。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-rs8-01"
+          },
+          {
+            "t": "point",
+            "head": "移行と依存関係調査の違い",
+            "body": "サーバー間の依存関係を事前に洗い出すための調査サービスではない点に注意します。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-rs8-02"
+          },
+          {
+            "t": "point",
+            "head": "複製後のテストと切替",
+            "body": "複製後にテスト用インスタンスで動作を確かめ、切り替えを計画します。移行後の運用やアプリケーションの検証は別途必要です。"
+          }
+        ]
+      },
+      {
+        "title": "VMware移行とデータ変換",
+        "goal": "対象の役割と使い分けを理解する",
+        "cards": [
+          {
+            "t": "point",
+            "head": "VMware環境の移行",
+            "body": "VMware Cloud on AWSはAWS上でVMwareの環境を利用するサービスです。既存のVMwareの運用スキルやツールを生かして環境を移す場合に使います。"
+          },
+          {
+            "t": "point",
+            "head": "EC2への移行との違い",
+            "body": "個々のサーバーを通常のAmazon EC2へリホストする移行サービスとは異なる点に注意します。"
+          },
+          {
+            "t": "point",
+            "head": "VMwareの運用ツール",
+            "body": "vSphereとvCenterはVMwareの仮想化基盤の運用に使う製品です。VMware Cloud on AWSでも、これらの運用スキルやツールを生かせます。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-rs8-03"
+          },
+          {
+            "t": "point",
+            "head": "接続・ライセンスの確認",
+            "body": "ネットワーク接続やライセンス、提供条件を確認して移行します。AWS上に置けば既存環境の設計課題が自動で消えるわけではありません。"
+          },
+          {
+            "t": "point",
+            "head": "Glueによるデータ変換",
+            "body": "AWS Glueはデータの抽出、変換、ロードをマネージドで行うサービスです。分析に使うデータの形式や内容を整えて保存先へ渡す場合に使います。"
+          },
+          {
+            "t": "point",
+            "head": "Glueのワークフロー",
+            "body": "ジョブやクローラーを連携するワークフローも構成できます。幅広いAWSサービスのAPIをまたぐ処理制御とは用途を比べます。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-rs8-04"
+          },
+          {
+            "t": "point",
+            "head": "旧データ移動サービスの受付",
+            "body": "AWS Data Pipelineは従来のデータ移動や変換のワークフローに使われ、新規顧客の利用受付を終了しています。新規のデータ変換ではGlueを検討します。"
+          }
+        ]
+      },
+      {
+        "title": "処理制御とSaaS連携",
+        "goal": "対象の役割と使い分けを理解する",
+        "cards": [
+          {
+            "t": "point",
+            "head": "AWSサービスの処理制御",
+            "body": "AWS Step Functionsは複数のAWSサービスのAPIを呼び出し、分岐や再試行を含む汎用ワークフローを制御します。"
+          },
+          {
+            "t": "point",
+            "head": "データ変換との違い",
+            "body": "データ自体の抽出と変換を実行する専門サービスではない点に注意します。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-rs8-05"
+          },
+          {
+            "t": "point",
+            "head": "処理の順序と失敗時の設計",
+            "body": "ワークフローは個々の処理を呼び出して進めます。変換の中身は別の処理に任せ、全体の順序や失敗時の扱いを設計します。"
+          },
+          {
+            "t": "point",
+            "head": "AppFlowのSaaS連携",
+            "body": "Amazon AppFlowは対応するSaaSとAWSサービスの間のデータ転送をコードを書かずに設定できます。Glueも対応SaaSからデータを取り込めます。"
+          },
+          {
+            "t": "point",
+            "head": "データ購読市場との違い",
+            "body": "外部の事業者が販売するデータセットを購読する市場ではない点に注意します。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-rs8-06"
+          },
+          {
+            "t": "point",
+            "head": "連携先とアクセス権の確認",
+            "body": "対応コネクタと転送先、認証や実行条件を確認します。連携するデータの所有権やアクセス権も設計に含めます。"
+          }
+        ]
+      },
+      {
+        "title": "外部データと標準製品",
+        "goal": "対象の役割と使い分けを理解する",
+        "cards": [
+          {
+            "t": "point",
+            "head": "外部データ製品の購読",
+            "body": "AWS Data Exchangeは外部提供者のデータ製品を探して購読するサービスです。社外のデータセットを取得して自社の分析に利用する場合に使います。"
+          },
+          {
+            "t": "point",
+            "head": "SaaSとの連携との違い",
+            "body": "自社が契約しているSaaSとの定期的な連携を構成する機能とは異なる点に注意します。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-rs8-07"
+          },
+          {
+            "t": "point",
+            "head": "提供条件と利用許諾",
+            "body": "データ提供者の条件や利用許諾を確認します。外部データの提供と、自社の業務データを転送することは別の要件です。"
+          },
+          {
+            "t": "point",
+            "head": "承認済みクラウド製品の提供",
+            "body": "AWS Service Catalogは承認済みのクラウド製品を利用者へ提供するサービスです。管理者が標準構成を登録し、利用者が許された範囲で起動する場合に使います。"
+          },
+          {
+            "t": "point",
+            "head": "ライセンス管理との違い",
+            "body": "利用するソフトウェアのライセンス条件を追跡する機能とは異なる点に注意します。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-rs8-08"
+          },
+          {
+            "t": "point",
+            "head": "製品と利用者の管理",
+            "body": "管理者が製品やポートフォリオを整え、利用できる人を制御します。利用者は標準化された構成をセルフサービスで起動できます。"
+          }
+        ]
+      },
+      {
+        "title": "ライセンスとAWS障害",
+        "goal": "対象の役割と使い分けを理解する",
+        "cards": [
+          {
+            "t": "point",
+            "head": "ライセンス使用状況の管理",
+            "body": "AWS License Managerはソフトウェアライセンスの使用状況を管理するサービスです。持ち込みライセンスのルールに照らして利用を把握する場合に使います。"
+          },
+          {
+            "t": "point",
+            "head": "標準製品の公開との違い",
+            "body": "承認済みインフラを社内向けの製品一覧として公開する機能ではない点に注意します。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-rs8-09"
+          },
+          {
+            "t": "point",
+            "head": "契約条件と使用状況の確認",
+            "body": "契約条件そのものの確認は組織の責任です。管理ルールを定め、対象リソースと使用状況を継続的に確認します。"
+          },
+          {
+            "t": "point",
+            "head": "AWS側の障害・変更の確認",
+            "body": "AWS Health DashboardはAWSサービス側のイベントとその影響を確認するサービスです。利用中のリソースに影響する障害や予定された変更を把握する場合に使います。"
+          },
+          {
+            "t": "point",
+            "head": "アプリ監視基盤との違い",
+            "body": "アプリケーション独自のメトリクスを分析する監視基盤ではない点に注意します。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-rs8-10"
+          },
+          {
+            "t": "point",
+            "head": "イベントの種類と通知条件",
+            "body": "アカウントに関係するイベントと一般的なサービスの状態を区別します。通知や対応には権限と利用条件の確認が必要です。"
+          }
+        ]
+      },
+      {
+        "title": "設計レビューとメトリクス",
+        "goal": "対象の役割と使い分けを理解する",
+        "cards": [
+          {
+            "t": "point",
+            "head": "AWSの枠組みによる設計評価",
+            "body": "AWS Well-Architected Toolは設計をAWSの枠組みの柱に沿ってレビューするサービスです。質問に答えてリスクや改善の優先順位を整理する場合に使います。"
+          },
+          {
+            "t": "point",
+            "head": "障害情報の通知との違い",
+            "body": "AWS側の進行中の障害情報を通知するサービスではない点に注意します。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-rs8-11"
+          },
+          {
+            "t": "point",
+            "head": "設計評価の6つの柱",
+            "body": "運用上の優秀性、セキュリティ、信頼性、パフォーマンス効率、コスト最適化、持続可能性の柱を使います。改善項目はチームが実行します。"
+          },
+          {
+            "t": "point",
+            "head": "Prometheusの指標管理",
+            "body": "Amazon Managed Service for PrometheusはPrometheus互換のメトリクスを収集し保存して問い合わせるサービスです。コンテナ環境の時系列メトリクスをマネージドで扱う場合に使います。"
+          },
+          {
+            "t": "point",
+            "head": "ダッシュボードとの違い",
+            "body": "ダッシュボードを中心に可視化するサービスとは役割が異なる点に注意します。"
+          },
+          {
+            "t": "point",
+            "head": "Prometheusの役割",
+            "body": "Prometheusはオープンソースのメトリクス監視システムです。時系列の測定値を収集し、保存や問い合わせに利用します。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-rs8-12"
+          },
+          {
+            "t": "point",
+            "head": "メトリクスの収集と可視化",
+            "body": "時系列データの収集経路と問い合わせの権限を設計します。データの可視化は別のダッシュボードと組み合わせられます。"
+          }
+        ]
+      },
+      {
+        "title": "可視化とアプリ公開",
+        "goal": "対象の役割と使い分けを理解する",
+        "cards": [
+          {
+            "t": "point",
+            "head": "Grafanaでデータを可視化",
+            "body": "Amazon Managed Grafanaは複数のデータソースをダッシュボードで可視化するサービスです。コンテナのメトリクスをグラフにまとめて運用者が確認する場合に使います。"
+          },
+          {
+            "t": "point",
+            "head": "メトリクス保存基盤との違い",
+            "body": "Prometheus互換のメトリクスを保存する基盤そのものではない点に注意します。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-rs8-13"
+          },
+          {
+            "t": "point",
+            "head": "データソースと権限の設定",
+            "body": "データソースへの接続と利用者の権限を設定します。収集、保存、可視化は別々の役割として考えます。"
+          },
+          {
+            "t": "point",
+            "head": "Amplifyの開発・公開支援",
+            "body": "AWS Amplifyはフロントエンドやモバイルアプリの開発とホスティングを支援するサービスです。ソースの変更に合わせてWebフロントエンドを公開する場合に使います。"
+          },
+          {
+            "t": "point",
+            "head": "実機テスト基盤との違い",
+            "body": "実際の端末でアプリの動作を検証するテスト基盤ではない点に注意します。"
+          },
+          {
+            "t": "point",
+            "head": "ビルドから公開までの設定",
+            "body": "リポジトリとの連携、ビルド、デプロイ、ホスティングを組み合わせられます。公開前にはアプリの認証やアクセス制御も設計します。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-rs8-14"
+          }
+        ]
+      },
+      {
+        "title": "端末テストとアプリ共有",
+        "goal": "対象の役割と使い分けを理解する",
+        "cards": [
+          {
+            "t": "point",
+            "head": "実機とブラウザーでテスト",
+            "body": "AWS Device Farmは実際のモバイル端末やブラウザーでアプリをテストするサービスです。異なる端末で表示や操作が正しく動くか確認する場合に使います。"
+          },
+          {
+            "t": "point",
+            "head": "ビルド・ホスティングとの違い",
+            "body": "Webアプリの継続的なビルドやホスティングを主な目的としない点に注意します。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-rs8-15"
+          },
+          {
+            "t": "point",
+            "head": "テスト結果の確認と修正",
+            "body": "端末ごとの実行結果を調べて問題を修正します。テスト実行と本番環境への公開は異なる工程です。"
+          },
+          {
+            "t": "point",
+            "head": "サーバーレスアプリの共有",
+            "body": "AWS Serverless Application Repositoryはサーバーレスアプリケーションを検索し共有してデプロイするサービスです。公開または共有されたアプリケーションを再利用する場合に使います。"
+          },
+          {
+            "t": "point",
+            "head": "イベント駆動のアプリ",
+            "body": "イベントをきっかけに処理を実行する小規模なアプリは、サーバーレスアプリケーションとして構築できます。"
+          },
+          {
+            "t": "point",
+            "head": "K8s配布物との違い",
+            "body": "コンテナオーケストレーション用のKubernetes配布物ではない点に注意します。"
+          },
+          {
+            "t": "point",
+            "head": "共有範囲と実行権限の確認",
+            "body": "公開範囲や権限、テンプレートが作成するリソースを確認します。再利用する場合も実行権限や設定をレビューします。"
+          }
+        ]
+      },
+      {
+        "title": "Kubernetesの配布物",
+        "goal": "対象の役割と使い分けを理解する",
+        "cards": [
+          {
+            "t": "point",
+            "head": "EKS Distroの提供内容",
+            "body": "Amazon EKS DistroはAmazon EKSで使われる技術に基づくKubernetesディストリビューションを提供するサービスです。自分で管理する環境にKubernetesを用意する場合に使います。"
+          },
+          {
+            "t": "point",
+            "head": "Kubernetesの役割",
+            "body": "Kubernetesはコンテナを管理するための基盤ソフトウェアです。コンテナ化されたアプリの配置や運用を支えます。"
+          },
+          {
+            "t": "point",
+            "head": "アプリ共有リポジトリとの違い",
+            "body": "サーバーレスアプリケーションを共有するリポジトリではない点に注意します。"
+          },
+          {
+            "t": "point",
+            "head": "管理の責任分担",
+            "body": "ディストリビューションの利用と、マネージドなコントロールプレーンの利用は同じではありません。運用責任の分担を確認します。"
+          }
+        ]
+      }
+    ]
+  },
+  "hints": {
+    "b-rs8-01": "移行の前後で、情報収集と実行のどちらが必要か考えます。",
+    "b-rs8-02": "移行の前後で、情報収集と実行のどちらが必要か考えます。",
+    "b-rs8-03": "移行時に元環境の運用方式を維持する必要があるか考えます。",
+    "b-rs8-04": "データを処理する工程と、その順序を制御する工程を分けて考えます。",
+    "b-rs8-05": "データを処理する工程と、その順序を制御する工程を分けて考えます。",
+    "b-rs8-06": "自社が持つ情報を動かすのか、社外の情報を取得するのか考えます。",
+    "b-rs8-07": "自社が持つ情報を動かすのか、社外の情報を取得するのか考えます。",
+    "b-rs8-08": "提供する構成の管理と、利用に伴う権利の管理を区別します。",
+    "b-rs8-09": "提供する構成の管理と、利用に伴う権利の管理を区別します。",
+    "b-rs8-10": "設計を評価するのか、運用中のイベントを確認するのか考えます。",
+    "b-rs8-11": "設計を評価するのか、運用中のイベントを確認するのか考えます。",
+    "b-rs8-12": "時系列情報の保存と、利用者への見せ方を分けて考えます。",
+    "b-rs8-13": "時系列情報の保存と、利用者への見せ方を分けて考えます。",
+    "b-rs8-14": "公開の工程と、異なる環境での検証の工程を区別します。",
+    "b-rs8-15": "公開の工程と、異なる環境での検証の工程を区別します。",
+    "q-rs8-01": "移行の前後で、情報収集と実行のどちらが必要か考えます。",
+    "q-rs8-02": "移行の前後で、情報収集と実行のどちらが必要か考えます。",
+    "q-rs8-03": "移行時に元環境の運用方式を維持する必要があるか考えます。",
+    "q-rs8-04": "データを処理する工程と、その順序を制御する工程を分けて考えます。",
+    "q-rs8-05": "データを処理する工程と、その順序を制御する工程を分けて考えます。",
+    "q-rs8-06": "自社が持つ情報を動かすのか、社外の情報を取得するのか考えます。",
+    "q-rs8-07": "自社が持つ情報を動かすのか、社外の情報を取得するのか考えます。",
+    "q-rs8-08": "提供する構成の管理と、利用に伴う権利の管理を区別します。",
+    "q-rs8-09": "提供する構成の管理と、利用に伴う権利の管理を区別します。",
+    "q-rs8-10": "設計を評価するのか、運用中のイベントを確認するのか考えます。",
+    "q-rs8-11": "設計を評価するのか、運用中のイベントを確認するのか考えます。",
+    "q-rs8-12": "時系列情報の保存と、利用者への見せ方を分けて考えます。",
+    "q-rs8-13": "時系列情報の保存と、利用者への見せ方を分けて考えます。",
+    "q-rs8-14": "公開の工程と、異なる環境での検証の工程を区別します。",
+    "q-rs8-15": "公開の工程と、異なる環境での検証の工程を区別します。",
+    "d-rs8-01": "再利用したい対象がアプリなのか、基盤ソフトウェアなのか考えます。",
+    "d-rs8-02": "再利用したい対象がアプリなのか、基盤ソフトウェアなのか考えます。",
+    "d-rs8-03": "移行の前後で、情報収集と実行のどちらが必要か考えます。",
+    "d-rs8-04": "移行の前後で、情報収集と実行のどちらが必要か考えます。",
+    "d-rs8-05": "自社が持つ情報を動かすのか、社外の情報を取得するのか考えます。",
+    "d-rs8-06": "提供する構成の管理と、利用に伴う権利の管理を区別します。",
+    "d-rs8-07": "設計を評価するのか、運用中のイベントを確認するのか考えます。",
+    "d-rs8-08": "時系列情報の保存と、利用者への見せ方を分けて考えます。",
+    "d-rs8-09": "再利用したい対象がアプリなのか、基盤ソフトウェアなのか考えます。",
+    "d-rs8-10": "再利用したい対象がアプリなのか、基盤ソフトウェアなのか考えます。"
+  },
+  "glossary": [
+    {
+      "term": "リホスト",
+      "explanation": "既存アプリケーションを大きく変更せずに別の環境へ移すこと。"
+    },
+    {
+      "term": "ガバナンス",
+      "explanation": "組織のルールに沿って利用や管理を統制すること。"
+    },
+    {
+      "term": "メトリクス",
+      "explanation": "システムの状態を時系列などで表す測定値。"
+    },
+    {
+      "term": "SaaS",
+      "explanation": "ネットワーク経由で利用するソフトウェアサービス。"
+    }
+  ]
+}

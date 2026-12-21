@@ -1,0 +1,1370 @@
+{
+  "lesson": {
+    "id": "l-pf7",
+    "title": "AI・機械学習のマネージドサービス",
+    "domain": "performance",
+    "estimatedMinutes": 15,
+    "summary": "文章・画像・帳票・音声を扱うAWSのAIサービスと独自モデルの使い分けを、入力と出力、運用負荷、イベント駆動の処理から学びます。",
+    "sections": [
+      {
+        "heading": "既成のAI機能と独自モデル",
+        "body": "機械学習を使った機能をシステムへ組み込むとき、最初に考えるのは、既に用意された機能で目的を満たせるか、それとも独自のモデルを作る必要があるかです。モデルはデータから規則性を学び、入力に対して予測や分類などの結果を返す仕組みです。学習とは例を使ってモデルを調整する工程で、推論とは学習済みのモデルを使って新しい入力を処理する工程です。\nAmazon Comprehend、Amazon Rekognition、Amazon Textract、Amazon Transcribe、Amazon Polly、Amazon Translate は、それぞれ特定の用途に使えるマネージドAIサービスです。利用者は用意された機能をAPIから呼び出し、結果をアプリケーションに取り込めます。例えば小さな会社が問い合わせ文章の傾向を把握したい場合、感情分析用のモデルと実行環境を最初から構築する負担を減らせます。ただし、利用者は入力データの扱い、アクセス権、処理結果の確認、費用の管理などを考えます。マネージドという言葉は業務上の判断まで自動で引き受けるという意味ではありません。\nAmazon SageMaker AI は、独自の機械学習モデルを構築し、学習させ、デプロイして利用する作業を支援します。固有のデータや独自の予測目標があり、既成の機能では要件を満たせない場合に適しています。利用者はデータの準備やモデルの評価、運用方針の決定に関わります。自動化の機能を使える場合もありますが、既成のAPIを呼ぶだけの場合と比べて、モデルの選択や品質管理について検討する範囲が広くなります。\n既成機能を選ぶ際も、対応する言語、入力形式、リージョン、必要な精度を事前に確認します。利用する機能や言語によって対応範囲は異なります。出力は推定であり、曖昧な入力や画質の悪い文書では誤りが生じます。重要な業務判断では結果の検証や人手による確認経路を用意します。独自モデルが必要という条件がないのに一からモデルを学習すると、既成の機能で済む場合より開発と維持の負担が増えます。"
+      },
+      {
+        "heading": "文章の分析と翻訳",
+        "body": "Amazon Comprehend は、自然言語の文章から情報を取り出すサービスです。自然言語とは、人が普段の会話や文章で使う言葉です。文章の感情を肯定的、否定的などに推定したり、人名、組織、場所のようなエンティティを抽出したりできます。エンティティは文章中に現れる人や場所などのまとまりを指します。サービスへの問い合わせや商品の口コミが大量に届く会社では、文章を集計する前に傾向や登場する組織を把握できます。\n個人を識別し得る名前、住所、電話番号などは、個人を特定できる情報、すなわちPIIの例です。Amazon Comprehend は、対応する言語と機能の範囲で、文章中のPIIを検出できます。英語の文章にも対応し、検出した氏名や電話番号などの文章中の開始位置と終了位置を返せます。例えば問い合わせ記録を分析する前に、個人情報が含まれる位置を調べ、適切に処理する設計が考えられます。自動検出の結果は完全ではないため、見逃しや誤検出を考慮し、業務上必要な確認を組み込みます。画像として保存された帳票を対象にする場合は、まず適切な文書処理で文字を取り出すことを検討します。\nAmazon Translate は、対応する言語の文章を別の言語に変換する機械翻訳サービスです。海外の取引先から届いた文章を社員の読める言語に変える場面に使います。翻訳の目的は言語を変えることであり、感情や固有名詞を調べることとは異なります。翻訳結果も原文の専門用語や文脈によって適切でない場合があるので、重要な文書では内容を確認します。\n例えば海外からの録音を別言語の字幕にしたいなら、音声を文字にした後で文章を翻訳します。録音の中身を直接、文章の感情分析や翻訳のAPIに渡すのではなく、入力と出力の形式を工程ごとに合わせます。翻訳された文面を音声で提供したいときは、さらに音声合成の工程を加えられます。どの言語や機能を使えるかは採用前に確認します。\n文章の分析結果を業務に使う際は、元の文章と分析結果を関連付けておくと、誤った分類を後から見直せます。例えば顧客からの要望と苦情を担当部署へ振り分ける場合、感情の推定だけで緊急度まで自動決定するのではなく、必要な業務規則や担当者の確認を組み合わせます。名前の検出とPII検出も同じ意味ではありません。組織名などのエンティティを取り出す目的と、個人を識別し得る情報を検出する目的を分け、各機能で対応している言語を確認して使います。検出されなかったからといって、個人情報が存在しないと断定しないことも大切です。"
+      },
+      {
+        "heading": "画像と帳票を区別する",
+        "body": "Amazon Rekognition は、画像や動画の内容を分析するサービスです。画像の中にある物体や場面などを検出し、ラベルを付ける用途に使えます。動画も対象になり、映像の中で検出した内容に関する情報を利用できます。例えば小売会社が商品写真を整理するとき、写っている物体に基づく分類を助けられます。画像処理用の独自モデルを構築せずに、提供されている分析機能を呼び出せる点が特徴です。\nAmazon Textract は、スキャンされた文書などから文字を検出し、文書の構造に応じた情報を抽出するサービスです。OCRは画像の文字を機械が扱える文字に変える技術です。Amazon Textract は文字の検出だけでなく、表のセルや、フォームの項目名と入力値の対応も扱えます。例えば請求書の画像から取引先名と金額、明細表の行や列を抽出し、後続の社内処理に渡せます。単に文字列が並んでいるだけでは、どの項目にどの値が対応するか、どのセルが同じ行にあるかを復元する処理が別途必要になり得ます。\n画像中の文字を検出できる機能があっても、表とフォームの構造を取り出す帳票処理は、画像に何が写っているかを調べる処理とは目的が違います。商品写真に写った物体を分類するなら画像分析、申込書の項目と記入値の関係を取り出すなら文書分析を選びます。どちらも画像を入力にできる場合があるため、ファイル形式だけでなく、得たい結果を見て選びます。\n文書画像の手書きの入力値も抽出できます。手書きや画像品質、帳票の形式によって抽出の精度は変わります。明細が欠けたり項目の対応が誤ったりすると、後続の処理も誤ります。金額を扱う業務では抽出値を検証し、必要に応じて担当者が原本と照合します。AIが推定した結果をデータベースへ入れることと、その結果が業務上正しいことを保証することは別です。"
+      },
+      {
+        "heading": "音声と文章の変換",
+        "body": "Amazon Transcribe は、音声に含まれる発話を文字列に変換するサービスです。音声認識とも呼ばれるこの処理では、人が話した内容を記録や検索に使える文章にします。例えばコールセンターの録音を文字起こしし、担当者が後からキーワードで探せるようにする設計です。対応する形式や言語は利用する機能について確認します。周囲の騒音、話し方や専門用語により誤認識が起きる場合があるため、重要な記録は確認します。\nAmazon Polly は、文章から合成音声を生成するサービスです。社内のお知らせを読み上げる機能や、画面を読みづらい利用者への音声案内を作る場面で使えます。入力は読み上げたい文章、出力は聞くための音声です。利用可能な音声や言語は機能ごとに確認します。発話を文字にする処理とは入出力の向きが逆であり、音声という単語だけで判断すると取り違えます。\nAmazon Translate は文章から別の言語の文章を作ります。音声の翻訳を伴う業務では、録音をまず文字列にしてから翻訳に渡すと、各工程の入出力が合います。読み上げまで必要なら翻訳後の文章から音声を作ります。一方、録音を検索可能にするだけでよければ、翻訳や読み上げを追加する必要はありません。問い合わせの感情を調べるなら文字起こし後の文章を自然言語分析に渡します。\n各処理の誤りは後続の工程に影響します。例えば、録音の会社名が別の語として認識されれば、その後の翻訳や分析でも誤った文字列が扱われます。失敗した工程と元データを追えるようにし、必要な場合にやり直せるようにします。利用者に結果を返す前に、どの工程で何を受け取り、何を返すかを確認することが設計の基本です。"
+      },
+      {
+        "heading": "イベント駆動でつなぐ",
+        "body": "イベント駆動とは、ファイルの保存など、ある出来事をきっかけに処理を開始する設計です。Amazon S3 に文書がアップロードされたことを通知し、AWS Lambda で後続処理を始める構成を考えます。文書の文字とフォームを Amazon Textract で抽出し、必要な項目を整えて Amazon DynamoDB に保存すれば、社員が入力し直す作業を減らせます。Amazon S3 はファイルの保管場所であり、Amazon DynamoDB は取り出した項目を保存し検索するために利用します。両者はAIの抽出機能そのものではありません。\nAWS Lambda はイベントを受けてコードを実行できます。サーバーを常時管理して処理を待たせる必要がなく、アップロードなどに応じた処理に使えます。コードでは通知された対象を確認し、文書処理の呼び出し、結果の整形、保存などを担当させます。長い文書処理では非同期のジョブを選び、完了を待ってから結果を取得する構成も考えます。開始の要求を受け付けたことと、抽出が完了したことは別です。\nAWS Step Functions は、複数の処理を順に進めたり、結果によって分岐したりするワークフローを管理します。例えば抽出を開始し、完了を待ち、成功なら結果を保存し、失敗なら確認の経路へ送る流れを明示できます。複数工程の状態、再試行、失敗時の分岐を扱いたい場合に役立ちます。ファイルの保存場所や画像の解析エンジンの代わりではありません。\nイベントの再配信や処理の再試行を考慮し、同じ文書を再処理しても意図しない重複登録が起きないようにします。入力ファイルと結果の対応を記録し、失敗や抽出できなかった項目を確認できるようにします。権限は処理に必要な範囲に絞り、保存データへのアクセスを制御します。AIサービスを使うだけでは、再試行や権限、業務上の正確さの管理は自動的に解決しません。\n非同期の処理では、開始を要求した直後に結果が取得できるとは限りません。完了を確認するまで後続の保存を進めず、失敗した場合は原因を確認できる情報を残します。文書を修正して再投入する場合や、同じ通知を再び受け取る場合もあります。文書の識別情報と処理状態をひも付けて、同じ結果の二重登録を避けられるようにします。取り出せなかった項目を空のまま業務データとして確定せず、担当者による確認を挟む設計も有効です。\n権限の設計では、処理役の関数が必要な入力を読み、必要なサービスを呼び、決められた保存先に書くための権限を与えます。社員全員に原本と抽出結果の両方を公開するのではなく、データの機密性と業務上の役割に応じてアクセスを制限します。"
+      },
+      {
+        "heading": "設計の評価と組合せ",
+        "body": "設計では、まず入力が文章、画像、文書、音声のどれかを分け、その後で必要な出力を決めます。同じ文書画像でも、写真に写る物体を知りたいのか、表のセルとフォームの対応を保存したいのかで適切な処理が変わります。同じ文章でも、感情を知りたいのか、別の言語で読みたいのか、読み上げたいのかで選ぶサービスが変わります。\n例えば、英語の申込書画像から個人情報を含む文章を確認する場合、まず文書から文字を取り出し、その文章を対応する個人情報検出機能に渡します。文書画像そのものの処理と、抽出後の文章を調べる処理は別の段階です。請求書の場合はフォームや表の関係を保って抽出し、保存前に金額を検証します。録音から顧客の反応を分析する場合も、発話を文字にした後に感情を分析します。\n独自モデルは、既成機能では満たせない固有の予測や学習が必要な場合に検討します。例として、自社の保守履歴と設備状態を使い、自社が定めた故障予測を実施する場面があります。データ準備、学習、評価、提供後の監視まで必要であり、単にモデルをデプロイしただけで品質が保証されるわけではありません。一方、既成の機能でも出力の点検や入力に対する制約の確認は必要です。\nコストは呼び出しや処理の仕方などによって変わるため、決めつけず見積もります。利用が少なく、既成の機能が必要な品質を満たす場合には、独自の学習基盤を維持する作業を省けます。アクセス制御、保管と削除の方針、業務上の承認、障害時の再処理も合わせて設計します。AIの推定結果に誤りがあることを前提に、人が修正できる経路を用意すると業務に組み込みやすくなります。\n処理の成果を測るには、代表的な入力と正しい結果を用意し、導入前に業務上許容できる精度かを確かめます。帳票の種類や音声の環境が変わると結果も変化し得るため、導入後も担当者の修正状況を確認します。例えば読み取った金額が原本と異なっていた場合、そのまま支払い処理に進めず、元の文書へ戻って確認できるようにします。機械による推定と、人が責任を持つ最終判断の境界を明確にします。"
+      },
+      {
+        "heading": "要件の言葉と選ぶ設計",
+        "body": "要件から選ぶときは、入力と出力、求める管理の範囲、工程の順序を対応させます。\n・既存の問い合わせ文章の感情、組織名、対応言語の個人情報を調べる：Amazon Comprehend。文章の翻訳とは目的が違います。\n・商品写真や映像に写る物体を調べる：Amazon Rekognition。帳票にある項目と値の関係を取り出す仕事とは区別します。\n・申込書や請求書の画像から文字、表、フォームを抽出する：Amazon Textract。単なる文字列だけでなく文書構造が必要なときに適しています。\n・録音の発話を文字にする：Amazon Transcribe。合成音声を作る工程とは入出力が逆です。\n・文章を読み上げ用の音声にする：Amazon Polly。録音を検索可能な文字にする工程とは区別します。\n・文章を他の対応言語に変える：Amazon Translate。文章の意味を判定するだけでは言語は変わりません。\n・自社のデータを使い、固有の予測モデルを構築、学習、デプロイする：Amazon SageMaker AI。既成の機能で十分ならモデル開発の負担を避けられます。\n・文書の保存を契機に抽出して項目を保存する：Amazon S3 の通知と AWS Lambda、Amazon Textract、Amazon DynamoDB を組み合わせます。\n・複数工程の順序、完了待ち、分岐、再試行を管理する：AWS Step Functions。抽出サービスや保存先そのものではありません。\n・録音を別言語の音声にする：発話を文字化し、文章を翻訳し、変換後の文章から音声を作ります。各工程の結果を確認できる構成にします。"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "b-pf7-01",
+      "question": "文章の感情を推定するサービスはどれですか。",
+      "choices": [
+        "Amazon Comprehend",
+        "Amazon Translate",
+        "Amazon Rekognition",
+        "Amazon Transcribe"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "Amazon Comprehendは入力された文章から感情や人名・組織名などを検出し、対応する言語では個人情報の検出も行えますため、文章中の肯定的・否定的な傾向を調べます。感情の判定に対し、Amazon Translateは文章を別の言語へ翻訳するサービスで、発話の文字起こしや感情の判定を行う役割ではありません。",
+      "wrongChoiceExplanations": {
+        "1": "Amazon Translateは文章を別の言語に翻訳する機能で、文章から肯定的か否定的かを判定する処理は担当しません。",
+        "2": "Amazon Rekognitionは画像や動画に写る内容を分析しますが、文章から肯定的か否定的かを判定する用途には適しません。",
+        "3": "Amazon Transcribeは音声の発話を文字にする機能であり、文章から肯定的か否定的かを判定することはできません。"
+      },
+      "domain": "performance",
+      "service": "自然言語分析",
+      "difficulty": 1,
+      "tags": [
+        "自然言語分析",
+        "AIサービス"
+      ],
+      "beginnerNote": "入力と出力の種類から考えます。"
+    },
+    {
+      "id": "b-pf7-02",
+      "question": "文章中の人名や組織名を取り出すサービスはどれですか。",
+      "choices": [
+        "Amazon Textract",
+        "Amazon Comprehend",
+        "Amazon Rekognition",
+        "Amazon Polly"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "Amazon Comprehendは入力された文章から感情や人名・組織名などを検出し、対応する言語では個人情報の検出も行えますため、人や組織など文章中のまとまりを扱います。固有名の抽出に対し、Amazon Textractは文書から文字と帳票構造を取り出すサービスで、音声や文章の感情を扱う用途ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Textractは文書画像の文字や帳票構造を抽出するため、文章を使って人名や組織名を抽出する役割ではありません。",
+        "2": "Amazon Rekognitionは画像や動画に写る内容を分析しますが、文章から人名や組織名を抽出する用途には適しません。",
+        "3": "Amazon Pollyは文章から合成音声を作るサービスで、文章を使って人名や組織名を抽出する機能ではありません。"
+      },
+      "domain": "performance",
+      "service": "自然言語分析",
+      "difficulty": 1,
+      "tags": [
+        "自然言語分析",
+        "AIサービス"
+      ],
+      "beginnerNote": "入力と出力の種類から考えます。"
+    },
+    {
+      "id": "b-pf7-03",
+      "question": "対応する言語の文章からPIIを検出するサービスはどれですか。",
+      "choices": [
+        "Amazon Translate",
+        "Amazon Rekognition",
+        "Amazon Comprehend",
+        "Amazon Textract"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "Amazon Comprehendは入力された文章から感情や人名・組織名などを検出し、対応する言語では個人情報の検出も行えますため、個人を識別し得る文字列の位置を確認できます。個人情報の識別に対し、Amazon Translateは文章を別の言語へ翻訳するサービスで、発話の文字起こしや感情の判定を行う役割ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Translateは文章を別の言語に翻訳する機能で、文章から個人を識別し得る箇所を検出する処理は担当しません。",
+        "1": "Amazon Rekognitionは画像や動画に写る内容を分析しますが、文章から個人を識別し得る箇所を検出する用途には適しません。",
+        "3": "Amazon Textractは文書画像の文字や帳票構造を抽出するため、文章を使って個人を識別し得る箇所を検出する役割ではありません。"
+      },
+      "domain": "performance",
+      "service": "自然言語分析",
+      "difficulty": 1,
+      "tags": [
+        "自然言語分析",
+        "AIサービス"
+      ],
+      "beginnerNote": "入力と出力の種類から考えます。"
+    },
+    {
+      "id": "b-pf7-04",
+      "question": "商品写真に写る物体を検出するサービスはどれですか。",
+      "choices": [
+        "Amazon Textract",
+        "Amazon Comprehend",
+        "Amazon Translate",
+        "Amazon Rekognition"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon Rekognitionは画像や動画に写る物体などを検出し、内容に応じたラベルを付けられますため、写っている対象に応じたラベルを扱います。商品写真の整理に対し、Amazon Textractは文書から文字と帳票構造を取り出すサービスで、音声や文章の感情を扱う用途ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Textractは文書画像の文字や帳票構造を抽出するため、商品写真を使って写っている物体を分類する役割ではありません。",
+        "1": "Amazon Comprehendは文章の感情や固有名などを分析しますが、商品写真から写っている物体を分類する機能ではありません。",
+        "2": "Amazon Translateは文章を別の言語に翻訳する機能で、商品写真から写っている物体を分類する処理は担当しません。"
+      },
+      "domain": "performance",
+      "service": "画像と動画分析",
+      "difficulty": 1,
+      "tags": [
+        "画像と動画分析",
+        "AIサービス"
+      ],
+      "beginnerNote": "入力と出力の種類から考えます。"
+    },
+    {
+      "id": "b-pf7-05",
+      "question": "映像に含まれる物体を分析するサービスはどれですか。",
+      "choices": [
+        "Amazon Rekognition",
+        "Amazon Textract",
+        "Amazon Transcribe",
+        "Amazon Comprehend"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "Amazon Rekognitionは画像や動画に写る物体などを検出し、内容に応じたラベルを付けられますため、動画中の視覚的な内容を分析できます。映像の解析に対し、Amazon Textractは文書から文字と帳票構造を取り出すサービスで、音声や文章の感情を扱う用途ではありません。",
+      "wrongChoiceExplanations": {
+        "1": "Amazon Textractは文書画像の文字や帳票構造を抽出するため、映像を使って写っている物体を分類する役割ではありません。",
+        "2": "Amazon Transcribeは音声の発話を文字にする機能であり、映像から写っている物体を分類することはできません。",
+        "3": "Amazon Comprehendは文章の感情や固有名などを分析しますが、映像から写っている物体を分類する機能ではありません。"
+      },
+      "domain": "performance",
+      "service": "画像と動画分析",
+      "difficulty": 1,
+      "tags": [
+        "画像と動画分析",
+        "AIサービス"
+      ],
+      "beginnerNote": "入力と出力の種類から考えます。"
+    },
+    {
+      "id": "b-pf7-06",
+      "question": "帳票画像からフォームの項目名と値を抽出するサービスはどれですか。",
+      "choices": [
+        "Amazon Rekognition",
+        "Amazon Textract",
+        "Amazon Comprehend",
+        "Amazon Transcribe"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "Amazon Textractは文書画像から文字に加え、表のセルやフォームの項目と値の関係を抽出できますため、項目と記入値の関係を構造として扱います。申込書の登録に対し、Amazon Rekognitionは画像や動画の内容を分析するサービスで、文章の感情や帳票の構造を主に調べる用途ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Rekognitionは画像や動画に写る内容を分析しますが、帳票画像から項目名と記入値の関係を抽出する用途には適しません。",
+        "2": "Amazon Comprehendは文章の感情や固有名などを分析しますが、帳票画像から項目名と記入値の関係を抽出する機能ではありません。",
+        "3": "Amazon Transcribeは音声の発話を文字にする機能であり、帳票画像から項目名と記入値の関係を抽出することはできません。"
+      },
+      "domain": "performance",
+      "service": "文書構造の抽出",
+      "difficulty": 1,
+      "tags": [
+        "文書構造の抽出",
+        "AIサービス"
+      ],
+      "beginnerNote": "入力と出力の種類から考えます。"
+    },
+    {
+      "id": "b-pf7-07",
+      "question": "文書画像から表の行や列の情報を取り出すサービスはどれですか。",
+      "choices": [
+        "Amazon Rekognition",
+        "Amazon Translate",
+        "Amazon Textract",
+        "Amazon Comprehend"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "Amazon Textractは文書画像から文字に加え、表のセルやフォームの項目と値の関係を抽出できますため、表のセルを文書の構造とともに取得できます。表のデータ化に対し、Amazon Rekognitionは画像や動画の内容を分析するサービスで、文章の感情や帳票の構造を主に調べる用途ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Rekognitionは画像や動画に写る内容を分析しますが、文書画像から行や列の構造を抽出する用途には適しません。",
+        "1": "Amazon Translateは文章を別の言語に翻訳する機能で、文書画像から行や列の構造を抽出する処理は担当しません。",
+        "3": "Amazon Comprehendは文章の感情や固有名などを分析しますが、文書画像から行や列の構造を抽出する機能ではありません。"
+      },
+      "domain": "performance",
+      "service": "文書構造の抽出",
+      "difficulty": 1,
+      "tags": [
+        "文書構造の抽出",
+        "AIサービス"
+      ],
+      "beginnerNote": "入力と出力の種類から考えます。"
+    },
+    {
+      "id": "b-pf7-08",
+      "question": "録音された発話を文字に変換するサービスはどれですか。",
+      "choices": [
+        "Amazon Polly",
+        "Amazon Translate",
+        "Amazon Comprehend",
+        "Amazon Transcribe"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon Transcribeは録音などの発話を文字列に変換でき、既存の音声から検索可能な文章を作れますため、音声を検索可能な文字列へ変換します。録音の活用に対し、Amazon Pollyは入力文章から音声を合成するサービスで、録音された発話を文字に直す役割ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Pollyは文章から合成音声を作るサービスで、録音を使って発話を文字列に変換する機能ではありません。",
+        "1": "Amazon Translateは文章を別の言語に翻訳する機能で、録音から発話を文字列に変換する処理は担当しません。",
+        "2": "Amazon Comprehendは文章の感情や固有名などを分析しますが、録音から発話を文字列に変換する機能ではありません。"
+      },
+      "domain": "performance",
+      "service": "音声の文字化",
+      "difficulty": 1,
+      "tags": [
+        "音声の文字化",
+        "AIサービス"
+      ],
+      "beginnerNote": "入力と出力の種類から考えます。"
+    },
+    {
+      "id": "b-pf7-09",
+      "question": "文章から読み上げ用の音声を生成するサービスはどれですか。",
+      "choices": [
+        "Amazon Polly",
+        "Amazon Transcribe",
+        "Amazon Translate",
+        "Amazon Comprehend"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "Amazon Pollyは入力した文章を人が聞ける合成音声に変換し、読み上げ機能を提供できますため、読み上げる文章を入力として合成音声を作ります。案内の提供に対し、Amazon Transcribeは発話を文字列に変えるサービスで、文章を読み上げる音声の生成には使いません。",
+      "wrongChoiceExplanations": {
+        "1": "Amazon Transcribeは音声の発話を文字にする機能であり、案内文から聞ける音声を生成することはできません。",
+        "2": "Amazon Translateは文章を別の言語に翻訳する機能で、案内文から聞ける音声を生成する処理は担当しません。",
+        "3": "Amazon Comprehendは文章の感情や固有名などを分析しますが、案内文から聞ける音声を生成する機能ではありません。"
+      },
+      "domain": "performance",
+      "service": "音声の合成",
+      "difficulty": 1,
+      "tags": [
+        "音声の合成",
+        "AIサービス"
+      ],
+      "beginnerNote": "入力と出力の種類から考えます。"
+    },
+    {
+      "id": "b-pf7-10",
+      "question": "ある言語の文章を別の言語に変換するサービスはどれですか。",
+      "choices": [
+        "Amazon Comprehend",
+        "Amazon Translate",
+        "Amazon Polly",
+        "Amazon Transcribe"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "Amazon Translateは対応する言語の文章を別の言語の文章に変換する機械翻訳を利用できますため、文章の言語を変換する機能を提供します。外国語への変換に対し、Amazon Comprehendは文章の意味や表現を分析するサービスで、画像や音声の入力をそのまま扱う用途ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Comprehendは文章の感情や固有名などを分析しますが、文章から別言語の文章を生成する機能ではありません。",
+        "2": "Amazon Pollyは文章から合成音声を作るサービスで、文章を使って別言語の文章を生成する機能ではありません。",
+        "3": "Amazon Transcribeは音声の発話を文字にする機能であり、文章から別言語の文章を生成することはできません。"
+      },
+      "domain": "performance",
+      "service": "文章の翻訳",
+      "difficulty": 1,
+      "tags": [
+        "文章の翻訳",
+        "AIサービス"
+      ],
+      "beginnerNote": "入力と出力の種類から考えます。"
+    },
+    {
+      "id": "b-pf7-11",
+      "question": "独自データからモデルを構築し学習させるサービスはどれですか。",
+      "choices": [
+        "Amazon Comprehend",
+        "Amazon Textract",
+        "Amazon SageMaker AI",
+        "Amazon Rekognition"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "Amazon SageMaker AIは独自データを使う機械学習モデルの構築、学習、デプロイを支援しますため、利用者のデータによる学習とモデルの提供を支援します。自社の予測に対し、Amazon Comprehendは文章の意味や表現を分析するサービスで、画像や音声の入力をそのまま扱う用途ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Comprehendは文章の感情や固有名などを分析しますが、独自データから独自の予測モデルを学習する機能ではありません。",
+        "1": "Amazon Textractは文書画像の文字や帳票構造を抽出するため、独自データを使って独自の予測モデルを学習する役割ではありません。",
+        "3": "Amazon Rekognitionは画像や動画に写る内容を分析しますが、独自データから独自の予測モデルを学習する用途には適しません。"
+      },
+      "domain": "performance",
+      "service": "独自モデルの構築",
+      "difficulty": 1,
+      "tags": [
+        "独自モデルの構築",
+        "AIサービス"
+      ],
+      "beginnerNote": "入力と出力の種類から考えます。"
+    },
+    {
+      "id": "b-pf7-12",
+      "question": "文字だけでなく帳票の表構造を抽出するサービスはどれですか。",
+      "choices": [
+        "Amazon Rekognition",
+        "Amazon Comprehend",
+        "Amazon Translate",
+        "Amazon Textract"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon Textractは文書画像から文字に加え、表のセルやフォームの項目と値の関係を抽出できますため、文字認識に加えて表のセルの関係も抽出できます。帳票の整理に対し、Amazon Rekognitionは画像や動画の内容を分析するサービスで、文章の感情や帳票の構造を主に調べる用途ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Rekognitionは画像や動画に写る内容を分析しますが、帳票から行や列の構造を抽出する用途には適しません。",
+        "1": "Amazon Comprehendは文章の感情や固有名などを分析しますが、帳票から行や列の構造を抽出する機能ではありません。",
+        "2": "Amazon Translateは文章を別の言語に翻訳する機能で、帳票から行や列の構造を抽出する処理は担当しません。"
+      },
+      "domain": "performance",
+      "service": "文書構造の抽出",
+      "difficulty": 1,
+      "tags": [
+        "文書構造の抽出",
+        "AIサービス"
+      ],
+      "beginnerNote": "入力と出力の種類から考えます。"
+    },
+    {
+      "id": "b-pf7-13",
+      "question": "対応する文章から個人を識別し得る情報を見つけるサービスはどれですか。",
+      "choices": [
+        "Amazon Comprehend",
+        "Amazon Translate",
+        "Amazon Polly",
+        "Amazon Transcribe"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "Amazon Comprehendは入力された文章から感情や人名・組織名などを検出し、対応する言語では個人情報の検出も行えますため、氏名や住所などを検出する機能を利用できます。機微情報の確認に対し、Amazon Translateは文章を別の言語へ翻訳するサービスで、発話の文字起こしや感情の判定を行う役割ではありません。",
+      "wrongChoiceExplanations": {
+        "1": "Amazon Translateは文章を別の言語に翻訳する機能で、対象文書から個人を識別し得る箇所を検出する処理は担当しません。",
+        "2": "Amazon Pollyは文章から合成音声を作るサービスで、対象文書を使って個人を識別し得る箇所を検出する機能ではありません。",
+        "3": "Amazon Transcribeは音声の発話を文字にする機能であり、対象文書から個人を識別し得る箇所を検出することはできません。"
+      },
+      "domain": "performance",
+      "service": "自然言語分析",
+      "difficulty": 1,
+      "tags": [
+        "自然言語分析",
+        "AIサービス"
+      ],
+      "beginnerNote": "入力と出力の種類から考えます。"
+    },
+    {
+      "id": "b-pf7-14",
+      "question": "会議の録音を検索可能な文章にするサービスはどれですか。",
+      "choices": [
+        "Amazon Polly",
+        "Amazon Transcribe",
+        "Amazon Rekognition",
+        "Amazon Translate"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "Amazon Transcribeは録音などの発話を文字列に変換でき、既存の音声から検索可能な文章を作れますため、会議の発話を文字列として利用できるようにします。議事録の検索に対し、Amazon Pollyは入力文章から音声を合成するサービスで、録音された発話を文字に直す役割ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Pollyは文章から合成音声を作るサービスで、会議録音を使って発話を文字列に変換する機能ではありません。",
+        "2": "Amazon Rekognitionは画像や動画に写る内容を分析しますが、会議録音から発話を文字列に変換する用途には適しません。",
+        "3": "Amazon Translateは文章を別の言語に翻訳する機能で、会議録音から発話を文字列に変換する処理は担当しません。"
+      },
+      "domain": "performance",
+      "service": "音声の文字化",
+      "difficulty": 1,
+      "tags": [
+        "音声の文字化",
+        "AIサービス"
+      ],
+      "beginnerNote": "入力と出力の種類から考えます。"
+    },
+    {
+      "id": "b-pf7-15",
+      "question": "社内通知の文章を音声で案内するサービスはどれですか。",
+      "choices": [
+        "Amazon Transcribe",
+        "Amazon Translate",
+        "Amazon Polly",
+        "Amazon Comprehend"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "Amazon Pollyは入力した文章を人が聞ける合成音声に変換し、読み上げ機能を提供できますため、文字列から合成音声を作って案内できます。社内通知の提供に対し、Amazon Transcribeは発話を文字列に変えるサービスで、文章を読み上げる音声の生成には使いません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Transcribeは音声の発話を文字にする機能であり、社内通知から聞ける音声を生成することはできません。",
+        "1": "Amazon Translateは文章を別の言語に翻訳する機能で、社内通知から聞ける音声を生成する処理は担当しません。",
+        "3": "Amazon Comprehendは文章の感情や固有名などを分析しますが、社内通知から聞ける音声を生成する機能ではありません。"
+      },
+      "domain": "performance",
+      "service": "音声の合成",
+      "difficulty": 1,
+      "tags": [
+        "音声の合成",
+        "AIサービス"
+      ],
+      "beginnerNote": "入力と出力の種類から考えます。"
+    },
+    {
+      "id": "q-pf7-01",
+      "question": "小売会社に文章の口コミが多数届きます。担当者は肯定的か否定的かを把握したいと考えています。モデル構築の手間が少ない選択はどれですか。",
+      "choices": [
+        "Amazon Translate",
+        "Amazon Rekognition",
+        "Amazon Textract",
+        "Amazon Comprehend"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon Comprehendは入力された文章から感情や人名・組織名などを検出し、対応する言語では個人情報の検出も行えますため、既成機能で口コミの感情傾向を推定でき、独自学習を前提にしません。口コミの集計に対し、Amazon Translateは文章を別の言語へ翻訳するサービスで、発話の文字起こしや感情の判定を行う役割ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Translateは文章を別の言語に翻訳する機能で、口コミから肯定的か否定的かを判定する処理は担当しません。",
+        "1": "Amazon Rekognitionは画像や動画に写る内容を分析しますが、口コミから肯定的か否定的かを判定する用途には適しません。",
+        "2": "Amazon Textractは文書画像の文字や帳票構造を抽出するため、口コミを使って肯定的か否定的かを判定する役割ではありません。"
+      },
+      "domain": "performance",
+      "service": "自然言語分析",
+      "difficulty": 2,
+      "tags": [
+        "自然言語分析",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf7-02",
+      "question": "企業は英語の問い合わせ記録を共有する前に、氏名や電話番号の位置を検出したいと考えています。既成機能を用いる設計として最も適切なものはどれですか。",
+      "choices": [
+        "Amazon Comprehend",
+        "Amazon Translate",
+        "Amazon Rekognition",
+        "Amazon Transcribe"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "Amazon Comprehendは入力された文章から感情や人名・組織名などを検出し、対応する言語では個人情報の検出も行えますため、英語のテキストから個人情報に該当する箇所を検出できます。記録の共有前確認に対し、Amazon Translateは文章を別の言語へ翻訳するサービスで、発話の文字起こしや感情の判定を行う役割ではありません。",
+      "wrongChoiceExplanations": {
+        "1": "Amazon Translateは文章を別の言語に翻訳する機能で、問い合わせ記録から個人を識別し得る箇所を検出する処理は担当しません。",
+        "2": "Amazon Rekognitionは画像や動画に写る内容を分析しますが、問い合わせ記録から個人を識別し得る箇所を検出する用途には適しません。",
+        "3": "Amazon Transcribeは音声の発話を文字にする機能であり、問い合わせ記録から個人を識別し得る箇所を検出することはできません。"
+      },
+      "domain": "performance",
+      "service": "自然言語分析",
+      "difficulty": 2,
+      "tags": [
+        "自然言語分析",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf7-03",
+      "question": "通販会社は商品写真を整理するため、写っている物体を検出したいと考えています。独自モデルを管理せずに始めるにはどれが最も適切ですか。",
+      "choices": [
+        "Amazon Textract",
+        "Amazon Rekognition",
+        "Amazon Comprehend",
+        "Amazon Translate"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "Amazon Rekognitionは画像や動画に写る物体などを検出し、内容に応じたラベルを付けられますため、画像に含まれる物体の検出を既成機能として利用できます。商品の整理に対し、Amazon Textractは文書から文字と帳票構造を取り出すサービスで、音声や文章の感情を扱う用途ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Textractは文書画像の文字や帳票構造を抽出するため、商品写真の整理を使って写っている物体を分類する役割ではありません。",
+        "2": "Amazon Comprehendは文章の感情や固有名などを分析しますが、商品写真の整理から写っている物体を分類する機能ではありません。",
+        "3": "Amazon Translateは文章を別の言語に翻訳する機能で、商品写真の整理から写っている物体を分類する処理は担当しません。"
+      },
+      "domain": "performance",
+      "service": "画像と動画分析",
+      "difficulty": 2,
+      "tags": [
+        "画像と動画分析",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf7-04",
+      "question": "経理部は請求書の画像から明細の行と列を取り出します。項目と値の関係を保ちつつ手入力を減らすには、どれが最も適切ですか。",
+      "choices": [
+        "Amazon Rekognition",
+        "Amazon Comprehend",
+        "Amazon Textract",
+        "Amazon Translate"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "Amazon Textractは文書画像から文字に加え、表のセルやフォームの項目と値の関係を抽出できますため、帳票内の表やフォームを文字と関係づけて抽出できます。経理の入力に対し、Amazon Rekognitionは画像や動画の内容を分析するサービスで、文章の感情や帳票の構造を主に調べる用途ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Rekognitionは画像や動画に写る内容を分析しますが、請求書画像から行や列の構造を抽出する用途には適しません。",
+        "1": "Amazon Comprehendは文章の感情や固有名などを分析しますが、請求書画像から行や列の構造を抽出する機能ではありません。",
+        "3": "Amazon Translateは文章を別の言語に翻訳する機能で、請求書画像から行や列の構造を抽出する処理は担当しません。"
+      },
+      "domain": "performance",
+      "service": "文書構造の抽出",
+      "difficulty": 2,
+      "tags": [
+        "文書構造の抽出",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf7-05",
+      "question": "サポート会社は録音された問い合わせを検索できる形で保存したいと考えています。発話を文字にする運用負荷の少ない選択はどれですか。",
+      "choices": [
+        "Amazon Polly",
+        "Amazon Translate",
+        "Amazon Comprehend",
+        "Amazon Transcribe"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon Transcribeは録音などの発話を文字列に変換でき、既存の音声から検索可能な文章を作れますため、録音の発話をテキストに変え、検索用のデータにできます。問い合わせの検索に対し、Amazon Pollyは入力文章から音声を合成するサービスで、録音された発話を文字に直す役割ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Pollyは文章から合成音声を作るサービスで、問い合わせ録音を使って発話を文字列に変換する機能ではありません。",
+        "1": "Amazon Translateは文章を別の言語に翻訳する機能で、問い合わせ録音から発話を文字列に変換する処理は担当しません。",
+        "2": "Amazon Comprehendは文章の感情や固有名などを分析しますが、問い合わせ録音から発話を文字列に変換する機能ではありません。"
+      },
+      "domain": "performance",
+      "service": "音声の文字化",
+      "difficulty": 2,
+      "tags": [
+        "音声の文字化",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf7-06",
+      "question": "社内ポータルに掲載した文章を、利用者が耳で聞ける機能を追加します。既成機能を利用する設計で最も適切なものはどれですか。",
+      "choices": [
+        "Amazon Polly",
+        "Amazon Transcribe",
+        "Amazon Translate",
+        "Amazon Comprehend"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "Amazon Pollyは入力した文章を人が聞ける合成音声に変換し、読み上げ機能を提供できますため、表示用の文章から聞くための音声を合成できます。ポータルの案内に対し、Amazon Transcribeは発話を文字列に変えるサービスで、文章を読み上げる音声の生成には使いません。",
+      "wrongChoiceExplanations": {
+        "1": "Amazon Transcribeは音声の発話を文字にする機能であり、ポータルの掲載文から聞ける音声を生成することはできません。",
+        "2": "Amazon Translateは文章を別の言語に翻訳する機能で、ポータルの掲載文から聞ける音声を生成する処理は担当しません。",
+        "3": "Amazon Comprehendは文章の感情や固有名などを分析しますが、ポータルの掲載文から聞ける音声を生成する機能ではありません。"
+      },
+      "domain": "performance",
+      "service": "音声の合成",
+      "difficulty": 2,
+      "tags": [
+        "音声の合成",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf7-07",
+      "question": "企業は海外支社から届く文章を社員が使う別の言語に変換したいと考えています。独自モデルを管理しない方法として最も適切なものはどれですか。",
+      "choices": [
+        "Amazon Comprehend",
+        "Amazon Translate",
+        "Amazon Polly",
+        "Amazon Transcribe"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "Amazon Translateは対応する言語の文章を別の言語の文章に変換する機械翻訳を利用できますため、対応する言語間で文章を翻訳する既成機能を利用できます。海外拠点との連絡に対し、Amazon Comprehendは文章の意味や表現を分析するサービスで、画像や音声の入力をそのまま扱う用途ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Comprehendは文章の感情や固有名などを分析しますが、海外支社の文章から別言語の文章を生成する機能ではありません。",
+        "2": "Amazon Pollyは文章から合成音声を作るサービスで、海外支社の文章を使って別言語の文章を生成する機能ではありません。",
+        "3": "Amazon Transcribeは音声の発話を文字にする機能であり、海外支社の文章から別言語の文章を生成することはできません。"
+      },
+      "domain": "performance",
+      "service": "文章の翻訳",
+      "difficulty": 2,
+      "tags": [
+        "文章の翻訳",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf7-08",
+      "question": "製造会社は自社の設備データと保守履歴を使い、独自の故障予測モデルを学習して提供します。適切な基盤はどれですか。",
+      "choices": [
+        "Amazon Comprehend",
+        "Amazon Rekognition",
+        "Amazon SageMaker AI",
+        "Amazon Textract"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "Amazon SageMaker AIは独自データを使う機械学習モデルの構築、学習、デプロイを支援しますため、固有データに基づく学習と推論用モデルの配置を支援します。設備保守の予測に対し、Amazon Comprehendは文章の意味や表現を分析するサービスで、画像や音声の入力をそのまま扱う用途ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Comprehendは文章の感情や固有名などを分析しますが、設備データと保守履歴から独自の予測モデルを学習する機能ではありません。",
+        "1": "Amazon Rekognitionは画像や動画に写る内容を分析しますが、設備データと保守履歴から独自の予測モデルを学習する用途には適しません。",
+        "3": "Amazon Textractは文書画像の文字や帳票構造を抽出するため、設備データと保守履歴を使って独自の予測モデルを学習する役割ではありません。"
+      },
+      "domain": "performance",
+      "service": "独自モデルの構築",
+      "difficulty": 2,
+      "tags": [
+        "独自モデルの構築",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf7-09",
+      "question": "会社は対応する言語の顧客アンケートから企業名を抽出します。独自のモデルを作らず文章を分析するには、どれが最も適切ですか。",
+      "choices": [
+        "Amazon Translate",
+        "Amazon Rekognition",
+        "Amazon Transcribe",
+        "Amazon Comprehend"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon Comprehendは入力された文章から感情や人名・組織名などを検出し、対応する言語では個人情報の検出も行えますため、企業名のようなエンティティを文章から検出できます。アンケートの整理に対し、Amazon Translateは文章を別の言語へ翻訳するサービスで、発話の文字起こしや感情の判定を行う役割ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Translateは文章を別の言語に翻訳する機能で、顧客アンケートから人名や組織名を抽出する処理は担当しません。",
+        "1": "Amazon Rekognitionは画像や動画に写る内容を分析しますが、顧客アンケートから人名や組織名を抽出する用途には適しません。",
+        "2": "Amazon Transcribeは音声の発話を文字にする機能であり、顧客アンケートから人名や組織名を抽出することはできません。"
+      },
+      "domain": "performance",
+      "service": "自然言語分析",
+      "difficulty": 2,
+      "tags": [
+        "自然言語分析",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf7-10",
+      "question": "管理会社は点検映像に写る物体を整理したいと考えています。既成の画像・動画分析機能を利用する選択はどれですか。",
+      "choices": [
+        "Amazon Rekognition",
+        "Amazon Textract",
+        "Amazon Transcribe",
+        "Amazon Comprehend"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "Amazon Rekognitionは画像や動画に写る物体などを検出し、内容に応じたラベルを付けられますため、動画に写る対象を検出し、整理の手掛かりを得られます。点検結果の整理に対し、Amazon Textractは文書から文字と帳票構造を取り出すサービスで、音声や文章の感情を扱う用途ではありません。",
+      "wrongChoiceExplanations": {
+        "1": "Amazon Textractは文書画像の文字や帳票構造を抽出するため、点検映像を使って写っている物体を分類する役割ではありません。",
+        "2": "Amazon Transcribeは音声の発話を文字にする機能であり、点検映像から写っている物体を分類することはできません。",
+        "3": "Amazon Comprehendは文章の感情や固有名などを分析しますが、点検映像から写っている物体を分類する機能ではありません。"
+      },
+      "domain": "performance",
+      "service": "画像と動画分析",
+      "difficulty": 2,
+      "tags": [
+        "画像と動画分析",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf7-11",
+      "question": "物流会社はスキャンした申込書の項目名と手書きの入力値を取り出します。抽出結果を担当者が確認する前提で最も適切なサービスはどれですか。",
+      "choices": [
+        "Amazon Rekognition",
+        "Amazon Textract",
+        "Amazon Comprehend",
+        "Amazon Translate"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "Amazon Textractは文書画像から文字に加え、表のセルやフォームの項目と値の関係を抽出できますため、フォームの項目と値の関係を文書から取得でき、担当者が結果を確認できます。申込書の確認に対し、Amazon Rekognitionは画像や動画の内容を分析するサービスで、文章の感情や帳票の構造を主に調べる用途ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Rekognitionは画像や動画に写る内容を分析しますが、スキャンした申込書から項目名と記入値の関係を抽出する用途には適しません。",
+        "2": "Amazon Comprehendは文章の感情や固有名などを分析しますが、スキャンした申込書から項目名と記入値の関係を抽出する機能ではありません。",
+        "3": "Amazon Translateは文章を別の言語に翻訳する機能で、スキャンした申込書から項目名と記入値の関係を抽出する処理は担当しません。"
+      },
+      "domain": "performance",
+      "service": "文書構造の抽出",
+      "difficulty": 2,
+      "tags": [
+        "文書構造の抽出",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf7-12",
+      "question": "会社は議事録の作成を支援するため会議の録音から文章を得たいと考えています。独自モデルの学習を避けるにはどれが最も適切ですか。",
+      "choices": [
+        "Amazon Polly",
+        "Amazon Translate",
+        "Amazon Transcribe",
+        "Amazon Comprehend"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "Amazon Transcribeは録音などの発話を文字列に変換でき、既存の音声から検索可能な文章を作れますため、録音された発話を文字に変える既成の機能を使えます。会議の記録に対し、Amazon Pollyは入力文章から音声を合成するサービスで、録音された発話を文字に直す役割ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Pollyは文章から合成音声を作るサービスで、会議の録音を使って発話を文字列に変換する機能ではありません。",
+        "1": "Amazon Translateは文章を別の言語に翻訳する機能で、会議の録音から発話を文字列に変換する処理は担当しません。",
+        "3": "Amazon Comprehendは文章の感情や固有名などを分析しますが、会議の録音から発話を文字列に変換する機能ではありません。"
+      },
+      "domain": "performance",
+      "service": "音声の文字化",
+      "difficulty": 2,
+      "tags": [
+        "音声の文字化",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf7-13",
+      "question": "海外拠点の担当者から届いた文章を別言語で読みたいと考えています。内容を音声化せず、既成のサービスで処理するにはどれが適切ですか。",
+      "choices": [
+        "Amazon Comprehend",
+        "Amazon Polly",
+        "Amazon Transcribe",
+        "Amazon Translate"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon Translateは対応する言語の文章を別の言語の文章に変換する機械翻訳を利用できますため、文章を対応する別の言語の文章として利用できます。海外拠点の文書に対し、Amazon Comprehendは文章の意味や表現を分析するサービスで、画像や音声の入力をそのまま扱う用途ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Comprehendは文章の感情や固有名などを分析しますが、海外拠点の文書から別言語の文章を生成する機能ではありません。",
+        "1": "Amazon Pollyは文章から合成音声を作るサービスで、海外拠点の文書を使って別言語の文章を生成する機能ではありません。",
+        "2": "Amazon Transcribeは音声の発話を文字にする機能であり、海外拠点の文書から別言語の文章を生成することはできません。"
+      },
+      "domain": "performance",
+      "service": "文章の翻訳",
+      "difficulty": 2,
+      "tags": [
+        "文章の翻訳",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf7-14",
+      "question": "企業は既成の分析では業務固有の予測を満たせません。独自データによる学習からデプロイまでを支援するサービスはどれですか。",
+      "choices": [
+        "Amazon SageMaker AI",
+        "Amazon Comprehend",
+        "Amazon Rekognition",
+        "Amazon Textract"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "Amazon SageMaker AIは独自データを使う機械学習モデルの構築、学習、デプロイを支援しますため、固有の予測に向け、データを用いた学習とデプロイを支援します。業務固有の予測に対し、Amazon Comprehendは文章の意味や表現を分析するサービスで、画像や音声の入力をそのまま扱う用途ではありません。",
+      "wrongChoiceExplanations": {
+        "1": "Amazon Comprehendは文章の感情や固有名などを分析しますが、業務固有のデータから独自の予測モデルを学習する機能ではありません。",
+        "2": "Amazon Rekognitionは画像や動画に写る内容を分析しますが、業務固有のデータから独自の予測モデルを学習する用途には適しません。",
+        "3": "Amazon Textractは文書画像の文字や帳票構造を抽出するため、業務固有のデータを使って独自の予測モデルを学習する役割ではありません。"
+      },
+      "domain": "performance",
+      "service": "独自モデルの構築",
+      "difficulty": 2,
+      "tags": [
+        "独自モデルの構築",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "q-pf7-15",
+      "question": "企業は顧客の意見から製品への反応を把握したいと考えています。文章の感情を既成機能で分析する場合、最も適切な選択はどれですか。",
+      "choices": [
+        "Amazon Translate",
+        "Amazon Comprehend",
+        "Amazon Rekognition",
+        "Amazon Textract"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "Amazon Comprehendは入力された文章から感情や人名・組織名などを検出し、対応する言語では個人情報の検出も行えますため、顧客が書いた文章について感情の傾向を推定できます。顧客の意見集計に対し、Amazon Translateは文章を別の言語へ翻訳するサービスで、発話の文字起こしや感情の判定を行う役割ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Translateは文章を別の言語に翻訳する機能で、顧客の意見から肯定的か否定的かを判定する処理は担当しません。",
+        "2": "Amazon Rekognitionは画像や動画に写る内容を分析しますが、顧客の意見から肯定的か否定的かを判定する用途には適しません。",
+        "3": "Amazon Textractは文書画像の文字や帳票構造を抽出するため、顧客の意見を使って肯定的か否定的かを判定する役割ではありません。"
+      },
+      "domain": "performance",
+      "service": "自然言語分析",
+      "difficulty": 2,
+      "tags": [
+        "自然言語分析",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-pf7-01",
+      "question": "社内の紙の申請書をデジタル化します。文字の位置だけでなく記入欄と値の組合せを扱いたい場合、最も適切なものはどれですか。",
+      "choices": [
+        "Amazon Rekognition",
+        "Amazon Comprehend",
+        "Amazon Textract",
+        "Amazon Translate"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "Amazon Textractは文書画像から文字に加え、表のセルやフォームの項目と値の関係を抽出できますため、フォームのキーと値の関係を抽出でき、後続の登録に利用できます。申請の登録に対し、Amazon Rekognitionは画像や動画の内容を分析するサービスで、文章の感情や帳票の構造を主に調べる用途ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Rekognitionは画像や動画に写る内容を分析しますが、紙の申請書から項目名と記入値の関係を抽出する用途には適しません。",
+        "1": "Amazon Comprehendは文章の感情や固有名などを分析しますが、紙の申請書から項目名と記入値の関係を抽出する機能ではありません。",
+        "3": "Amazon Translateは文章を別の言語に翻訳する機能で、紙の申請書から項目名と記入値の関係を抽出する処理は担当しません。"
+      },
+      "domain": "performance",
+      "service": "文書構造の抽出",
+      "difficulty": 3,
+      "tags": [
+        "文書構造の抽出",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-pf7-02",
+      "question": "映像を管理する会社は、動画に写る対象の種類を使って検索を助けたいと考えています。独自学習を避ける場合の最も適切な選択はどれですか。",
+      "choices": [
+        "Amazon Textract",
+        "Amazon Comprehend",
+        "Amazon Translate",
+        "Amazon Rekognition"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon Rekognitionは画像や動画に写る物体などを検出し、内容に応じたラベルを付けられますため、映像中の物体を分析する既成の機能を利用できます。映像の整理に対し、Amazon Textractは文書から文字と帳票構造を取り出すサービスで、音声や文章の感情を扱う用途ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Textractは文書画像の文字や帳票構造を抽出するため、検索対象の動画を使って写っている物体を分類する役割ではありません。",
+        "1": "Amazon Comprehendは文章の感情や固有名などを分析しますが、検索対象の動画から写っている物体を分類する機能ではありません。",
+        "2": "Amazon Translateは文章を別の言語に翻訳する機能で、検索対象の動画から写っている物体を分類する処理は担当しません。"
+      },
+      "domain": "performance",
+      "service": "画像と動画分析",
+      "difficulty": 3,
+      "tags": [
+        "画像と動画分析",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-pf7-03",
+      "question": "Webサービスは表示中の案内文を音声で提供します。録音を用意せず生成する場合、運用負荷が少ない選択はどれですか。",
+      "choices": [
+        "Amazon Polly",
+        "Amazon Transcribe",
+        "Amazon Translate",
+        "Amazon Comprehend"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "Amazon Pollyは入力した文章を人が聞ける合成音声に変換し、読み上げ機能を提供できますため、案内文から再生可能な合成音声を作る機能を利用できます。Webでの案内に対し、Amazon Transcribeは発話を文字列に変えるサービスで、文章を読み上げる音声の生成には使いません。",
+      "wrongChoiceExplanations": {
+        "1": "Amazon Transcribeは音声の発話を文字にする機能であり、Webの案内文から聞ける音声を生成することはできません。",
+        "2": "Amazon Translateは文章を別の言語に翻訳する機能で、Webの案内文から聞ける音声を生成する処理は担当しません。",
+        "3": "Amazon Comprehendは文章の感情や固有名などを分析しますが、Webの案内文から聞ける音声を生成する機能ではありません。"
+      },
+      "domain": "performance",
+      "service": "音声の合成",
+      "difficulty": 3,
+      "tags": [
+        "音声の合成",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-pf7-04",
+      "question": "電話窓口は録音を文章として保存し、担当者が後で内容を検索できるようにします。最も適切なサービスはどれですか。",
+      "choices": [
+        "Amazon Polly",
+        "Amazon Transcribe",
+        "Amazon Translate",
+        "Amazon Comprehend"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "Amazon Transcribeは録音などの発話を文字列に変換でき、既存の音声から検索可能な文章を作れますため、発話の内容を文字に変換し、検索の対象として保存できます。電話記録の検索に対し、Amazon Pollyは入力文章から音声を合成するサービスで、録音された発話を文字に直す役割ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Pollyは文章から合成音声を作るサービスで、電話窓口の録音を使って発話を文字列に変換する機能ではありません。",
+        "2": "Amazon Translateは文章を別の言語に翻訳する機能で、電話窓口の録音から発話を文字列に変換する処理は担当しません。",
+        "3": "Amazon Comprehendは文章の感情や固有名などを分析しますが、電話窓口の録音から発話を文字列に変換する機能ではありません。"
+      },
+      "domain": "performance",
+      "service": "音声の文字化",
+      "difficulty": 3,
+      "tags": [
+        "音声の文字化",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-pf7-05",
+      "question": "企業は海外向け案内の原文を対応言語に変え、担当者が訳文を点検します。既成機能を使う場合の最も適切な選択はどれですか。",
+      "choices": [
+        "Amazon Comprehend",
+        "Amazon Polly",
+        "Amazon Translate",
+        "Amazon Transcribe"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "Amazon Translateは対応する言語の文章を別の言語の文章に変換する機械翻訳を利用できますため、原文を別の言語に変換し、担当者が意味を点検できます。海外向け文書に対し、Amazon Comprehendは文章の意味や表現を分析するサービスで、画像や音声の入力をそのまま扱う用途ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Comprehendは文章の感情や固有名などを分析しますが、海外向けの原文から別言語の文章を生成する機能ではありません。",
+        "1": "Amazon Pollyは文章から合成音声を作るサービスで、海外向けの原文を使って別言語の文章を生成する機能ではありません。",
+        "3": "Amazon Transcribeは音声の発話を文字にする機能であり、海外向けの原文から別言語の文章を生成することはできません。"
+      },
+      "domain": "performance",
+      "service": "文章の翻訳",
+      "difficulty": 3,
+      "tags": [
+        "文章の翻訳",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-pf7-06",
+      "question": "会社は自社の保守記録を用いた故障予測モデルを開発し、推論に利用します。既成の文章分析では目的を満たせません。最も適切な選択はどれですか。",
+      "choices": [
+        "Amazon Comprehend",
+        "Amazon Rekognition",
+        "Amazon Textract",
+        "Amazon SageMaker AI"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon SageMaker AIは独自データを使う機械学習モデルの構築、学習、デプロイを支援しますため、独自の予測に向けたモデルの学習と利用を支援する基盤です。設備の保守に対し、Amazon Comprehendは文章の意味や表現を分析するサービスで、画像や音声の入力をそのまま扱う用途ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Comprehendは文章の感情や固有名などを分析しますが、自社の保守記録から独自の予測モデルを学習する機能ではありません。",
+        "1": "Amazon Rekognitionは画像や動画に写る内容を分析しますが、自社の保守記録から独自の予測モデルを学習する用途には適しません。",
+        "2": "Amazon Textractは文書画像の文字や帳票構造を抽出するため、自社の保守記録を使って独自の予測モデルを学習する役割ではありません。"
+      },
+      "domain": "performance",
+      "service": "独自モデルの構築",
+      "difficulty": 3,
+      "tags": [
+        "独自モデルの構築",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-pf7-07",
+      "question": "英語の社内メモを共有する前に電話番号などを検出します。モデルを新規に学習せず既成のテキスト分析を使うにはどれが最も適切ですか。",
+      "choices": [
+        "Amazon Comprehend",
+        "Amazon Translate",
+        "Amazon Rekognition",
+        "Amazon Transcribe"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "Amazon Comprehendは入力された文章から感情や人名・組織名などを検出し、対応する言語では個人情報の検出も行えますため、英語の文章に含まれる個人情報の位置を検出できます。メモの共有に対し、Amazon Translateは文章を別の言語へ翻訳するサービスで、発話の文字起こしや感情の判定を行う役割ではありません。",
+      "wrongChoiceExplanations": {
+        "1": "Amazon Translateは文章を別の言語に翻訳する機能で、英語の社内メモから個人を識別し得る箇所を検出する処理は担当しません。",
+        "2": "Amazon Rekognitionは画像や動画に写る内容を分析しますが、英語の社内メモから個人を識別し得る箇所を検出する用途には適しません。",
+        "3": "Amazon Transcribeは音声の発話を文字にする機能であり、英語の社内メモから個人を識別し得る箇所を検出することはできません。"
+      },
+      "domain": "performance",
+      "service": "自然言語分析",
+      "difficulty": 3,
+      "tags": [
+        "自然言語分析",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-pf7-08",
+      "question": "海外拠点から届く録音を別の言語で聞けるようにします。既成機能を組み合わせて処理する設計として最も適切なものはどれですか。",
+      "choices": [
+        "Amazon Pollyで文字化し、Amazon Translateで翻訳してAmazon Transcribeで読み上げる",
+        "Amazon Transcribeで文字化し、Amazon Translateで翻訳してAmazon Pollyで読み上げる",
+        "Amazon Rekognitionで文字化し、Amazon Comprehendで翻訳してAmazon Pollyで読み上げる",
+        "Amazon Textractで文字化し、Amazon Translateで翻訳してAmazon Rekognitionで読み上げる"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "Amazon Transcribeで録音の発話を文字に変え、Amazon Translateで別言語に翻訳し、Amazon Pollyで音声にします。各工程の出力が次の工程の入力に合う構成です。",
+      "wrongChoiceExplanations": {
+        "0": "音声を作る機能を最初に使い、発話を文字にする機能を最後に使う構成では、両端の入出力の向きが合いません。",
+        "2": "Amazon Rekognitionは画像・動画の分析、Amazon Comprehendは文章の分析を行い、録音の文字化や翻訳には使えません。",
+        "3": "Amazon Textractは文書を解析し、Amazon Rekognitionは画像や動画を分析するため、録音の文字化や読み上げに使えません。"
+      },
+      "domain": "performance",
+      "service": "音声と翻訳の連携",
+      "difficulty": 3,
+      "tags": [
+        "音声",
+        "翻訳"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-pf7-09",
+      "question": "経理部は申込書を保管するたびに、フォームの項目を抽出して検索用のデータベースへ登録したいと考えています。サーバーを常時管理せず処理を開始する設計はどれですか。",
+      "choices": [
+        "Amazon S3の通知でAWS Lambdaを起動し、Amazon Textractで項目を抽出してAmazon DynamoDBに保存する",
+        "Amazon S3の通知でAWS Lambdaを起動し、Amazon Rekognitionで項目を抽出してAmazon DynamoDBに保存する",
+        "Amazon S3の通知でAWS Lambdaを起動し、Amazon Translateで項目を抽出してAmazon DynamoDBに保存する",
+        "Amazon S3の通知でAWS Lambdaを起動し、Amazon Pollyで項目を抽出してAmazon DynamoDBに保存する"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "Amazon S3への保存をきっかけにAWS Lambdaを実行し、Amazon Textractでフォームを抽出してAmazon DynamoDBに保存します。保存時の処理開始と帳票の項目抽出の双方を満たせます。",
+      "wrongChoiceExplanations": {
+        "1": "Amazon Rekognitionは映像や画像の内容を分析しますが、申込書の項目と値の構造を取り出す目的には適しません。",
+        "2": "Amazon Translateは文章を別言語へ変換する機能で、画像に記載されたフォームの項目と値を抽出しません。",
+        "3": "Amazon Pollyは文章から音声を合成する機能であり、申込書の項目をデータベースに登録するための抽出には使えません。"
+      },
+      "domain": "performance",
+      "service": "イベント駆動処理",
+      "difficulty": 3,
+      "tags": [
+        "帳票",
+        "イベント駆動"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "d-pf7-10",
+      "question": "会社は文書抽出の開始後に処理完了を待ち、成功時は保存、失敗時は確認へ分岐させたいと考えています。複数工程の状態や再試行を管理する選択はどれですか。",
+      "choices": [
+        "Amazon S3",
+        "Amazon DynamoDB",
+        "Amazon Textract",
+        "AWS Step Functions"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "AWS Step Functionsは複数の工程をワークフローとして管理し、完了待ち、成功と失敗の分岐、再試行を扱えます。文書を解析する機能や結果を保存する場所とは別の役割です。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon S3はファイルを保管するストレージであり、抽出ジョブの完了待ちや分岐の進行管理は担当しません。",
+        "1": "Amazon DynamoDBは項目を保存するデータベースで、複数の処理の順序や再試行を組み立てる役割ではありません。",
+        "2": "Amazon Textractは文書から文字や構造を抽出するサービスで、全工程の分岐や失敗時の進行を管理しません。"
+      },
+      "domain": "performance",
+      "service": "ワークフロー管理",
+      "difficulty": 3,
+      "tags": [
+        "状態管理",
+        "イベント駆動"
+      ],
+      "beginnerNote": null
+    }
+  ],
+  "cards": {
+    "id": "l-pf7",
+    "units": [
+      {
+        "title": "文章の分析",
+        "goal": "文章の意味と翻訳を区別する",
+        "cards": [
+          {
+            "t": "point",
+            "head": "Comprehend",
+            "body": "Amazon Comprehendは入力された文章から感情や人名・組織名などを検出し、対応する言語では個人情報の検出も行えます。"
+          },
+          {
+            "t": "point",
+            "head": "文章中の個人情報",
+            "body": "Amazon Comprehendは、対応言語の文章から氏名や電話番号などの個人情報を検出できます。言語や機能の対応範囲を確認し、結果を点検します。"
+          },
+          {
+            "t": "point",
+            "head": "英語の個人情報検出",
+            "body": "Amazon Comprehendの個人情報検出は英語にも対応します。検出した氏名や電話番号などについて、文章中の開始位置と終了位置を返せます。"
+          },
+          {
+            "t": "point",
+            "head": "Translate",
+            "body": "Amazon Translateは対応する言語の文章を別の言語の文章に変換する機械翻訳を利用できます。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf7-01"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf7-02"
+          },
+          {
+            "t": "point",
+            "head": "PIIとは",
+            "body": "PIIは個人を識別し得る情報を指し、氏名や住所、電話番号などが例です。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf7-03"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf7-10"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf7-13"
+          }
+        ]
+      },
+      {
+        "title": "画像と帳票",
+        "goal": "画像の対象と帳票構造を区別する",
+        "cards": [
+          {
+            "t": "point",
+            "head": "Rekognition",
+            "body": "Amazon Rekognitionは画像や動画に写る物体などを検出し、内容に応じたラベルを付けられます。"
+          },
+          {
+            "t": "point",
+            "head": "Textract",
+            "body": "Amazon Textractは文書画像から文字に加え、表のセルやフォームの項目と値の関係を抽出できます。"
+          },
+          {
+            "t": "point",
+            "head": "手書きの入力値",
+            "body": "Amazon Textractは文書画像にある手書きの入力値も抽出できます。手書きや画像の状態によって精度は変わるため、結果を確認します。"
+          },
+          {
+            "t": "point",
+            "head": "OCRと帳票",
+            "body": "OCRは画像の文字を文字列に変える技術です。Amazon Textractは文字に加えて表のセルやフォームの項目と値の関係も抽出できます。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf7-04"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf7-05"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf7-06"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf7-07"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf7-12"
+          }
+        ]
+      },
+      {
+        "title": "音声の入出力",
+        "goal": "音声と文字の変換方向を区別する",
+        "cards": [
+          {
+            "t": "point",
+            "head": "Transcribe",
+            "body": "Amazon Transcribeは録音などの発話を文字列に変換でき、既存の音声から検索可能な文章を作れます。"
+          },
+          {
+            "t": "point",
+            "head": "Polly",
+            "body": "Amazon Pollyは入力した文章を人が聞ける合成音声に変換し、読み上げ機能を提供できます。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf7-08"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf7-09"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf7-14"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf7-15"
+          }
+        ]
+      },
+      {
+        "title": "独自モデル",
+        "goal": "既成機能と独自学習を区別する",
+        "cards": [
+          {
+            "t": "point",
+            "head": "SageMaker AI",
+            "body": "Amazon SageMaker AIは独自データを使う機械学習モデルの構築、学習、デプロイを支援します。"
+          },
+          {
+            "t": "point",
+            "head": "運用と品質",
+            "body": "既成機能が目的を満たす場合、独自モデルを作る作業を省けます。どちらも精度、アクセス権、費用を確認し、重要な結果は人が点検します。"
+          },
+          {
+            "t": "quiz",
+            "q": "b-pf7-11"
+          }
+        ]
+      },
+      {
+        "title": "処理をつなぐ",
+        "goal": "イベント駆動と工程の役割が分かる",
+        "cards": [
+          {
+            "t": "point",
+            "head": "保存から処理",
+            "body": "Amazon S3への文書保存をきっかけにAWS Lambdaを起動し、Amazon Textractで抽出した項目をAmazon DynamoDBに保存できます。"
+          },
+          {
+            "t": "point",
+            "head": "通知で処理を開始",
+            "body": "Amazon S3のイベント通知でAWS Lambdaを起動できます。保存などをきっかけにコードを実行でき、サーバーを常時管理する必要はありません。"
+          },
+          {
+            "t": "point",
+            "head": "工程の管理",
+            "body": "AWS Step Functionsは、処理の順序、完了待ち、分岐や再試行を管理します。抽出や保存を行うサービスとは役割が違います。"
+          },
+          {
+            "t": "point",
+            "head": "複数の変換",
+            "body": "録音を翻訳して読み上げるなら、Amazon Transcribeで文字化し、Amazon Translateで翻訳し、Amazon Pollyで音声を作ります。"
+          },
+          {
+            "t": "point",
+            "head": "失敗と再処理",
+            "body": "抽出の誤りを点検し、失敗時に再処理できるようにします。再試行やイベントの再配信で重複登録しない設計も必要です。"
+          }
+        ]
+      }
+    ]
+  },
+  "hints": {
+    "b-pf7-01": "入力が文章か音声か、出力が感情か別言語かを比べます。",
+    "b-pf7-02": "対象が文書の見た目か、文章の中の意味かを考えます。",
+    "b-pf7-03": "個人情報を含む入力が画像そのものか文章かに注目します。",
+    "b-pf7-04": "同じ画像入力でも、調べたいのが内容か帳票構造かを比べます。",
+    "b-pf7-05": "入力が映像か、発話の記録かを分けて考えます。",
+    "b-pf7-06": "単なる画像分類と、文書の構造を扱う処理を比べます。",
+    "b-pf7-07": "文字を認識した後、行と列の関係が必要かを考えます。",
+    "b-pf7-08": "音声と文字のどちらが入力で、どちらが出力かを確かめます。",
+    "b-pf7-09": "音声と文字の変換方向が録音の書き起こしと逆かを考えます。",
+    "b-pf7-10": "出力も文章であることと、変えたい性質に注目します。",
+    "b-pf7-11": "既に用意された用途を使うか、自社で学習するかで比べます。",
+    "b-pf7-12": "必要な結果が文字の並びだけか、セル間の関係も含むかを見ます。",
+    "b-pf7-13": "文章中の情報の種類を調べる操作と、言語変換を分けて考えます。",
+    "b-pf7-14": "音を聞くための出力か、検索に使う出力かを比べます。",
+    "b-pf7-15": "利用者が最終的に読むのか聞くのかを出発点に考えます。",
+    "q-pf7-01": "モデルを自社で作る必要があるか、入力が何かを確認します。",
+    "q-pf7-02": "共有前に調べる対象が、ファイルの見た目か文字の中身かを考えます。",
+    "q-pf7-03": "写真から得たいのが物体の種類か、文字の構造かを比べます。",
+    "q-pf7-04": "必要なのが文字の存在だけか、行や値のつながりかを考えます。",
+    "q-pf7-05": "検索対象となる形式と、現時点の入力形式を比べます。",
+    "q-pf7-06": "出力側に必要な媒体が、文字か音かに注目します。",
+    "q-pf7-07": "入力と出力は同じ媒体で、変えたいのは何かを考えます。",
+    "q-pf7-08": "目的に合う既成機能の呼び出しか、独自学習かを区別します。",
+    "q-pf7-09": "文章の言語自体を変更する必要があるかを確認します。",
+    "q-pf7-10": "映像に写る内容と、そこに含まれる発話を分けて考えます。",
+    "q-pf7-11": "画像から取り出すべきものが、物体の分類か項目と値かを考えます。",
+    "q-pf7-12": "会議後に残る媒体と、議事録として必要な媒体を比べます。",
+    "q-pf7-13": "結果を読むのか聞くのかを確認し、変更する対象を考えます。",
+    "q-pf7-14": "既成の分析結果を使うだけで要件を満たすかを考えます。",
+    "q-pf7-15": "出力として別言語の文章が必要か、評価の傾向が必要かを比べます。",
+    "d-pf7-01": "画像から得る結果に、項目同士の関係が必要かを考えます。",
+    "d-pf7-02": "映像の中から探すのが視覚的な対象か、帳票の欄かを考えます。",
+    "d-pf7-03": "元の文章を残したまま、利用者に渡す媒体を考えます。",
+    "d-pf7-04": "録音済みの音から検索対象を得る向きを確認します。",
+    "d-pf7-05": "原文と結果の媒体は同じで、言葉だけが変わる場合を考えます。",
+    "d-pf7-06": "既成の機能では満たせない要件と、必要な開発作業を見ます。",
+    "d-pf7-07": "入力が既に文字であることと、調べたい情報の種類に注目します。",
+    "d-pf7-08": "各工程の入力と出力を、音声と文字のどちらかに分けてつなぎます。",
+    "d-pf7-09": "保管のきっかけと、データベースに保存する前に必要な処理を分けて考えます。",
+    "d-pf7-10": "処理を実行する役割と、その実行順序や失敗時の流れを管理する役割を分けます。"
+  },
+  "glossary": [
+    {
+      "term": "機械学習モデル",
+      "explanation": "データから規則性を学び、入力に対して予測や分類などを行う仕組み。"
+    },
+    {
+      "term": "PII",
+      "explanation": "氏名や電話番号など、個人を識別し得る情報。"
+    },
+    {
+      "term": "OCR",
+      "explanation": "画像内の文字を検出し、機械が扱える文字に変換する技術。"
+    },
+    {
+      "term": "エンティティ",
+      "explanation": "文章中に現れる人、組織、場所などのまとまり。"
+    },
+    {
+      "term": "イベント駆動",
+      "explanation": "ファイルの保存などの出来事をきっかけに処理を始める設計。"
+    }
+  ]
+}

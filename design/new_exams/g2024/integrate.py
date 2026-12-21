@@ -37,6 +37,7 @@ nd = 0
 for lid, l in byid.items():
     p = os.path.join(D, 'drill_out', lid + '.json')
     if not os.path.exists(p) or (ONLY and lid not in ONLY): continue
+    if not os.path.exists(os.path.join(D, 'drill_judge', lid + '.md')): continue  # 採点まで済んだものだけ
     d = load(p); qs = d['questions']
     Q += qs; H.update(d['hints']); l['drillQuizIds'] = (l.get('drillQuizIds') or []) + [q['id'] for q in qs]; nd += len(qs)
 
