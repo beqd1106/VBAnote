@@ -1,0 +1,1737 @@
+Reading additional input from stdin...
+OpenAI Codex v0.164.0
+--------
+workdir: C:\Users\user\Desktop\note系アプリ\VBAnote
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2995b-75b0-75e3-be56-92b7668e81ed
+--------
+user
+design/new_exams/itp2026/FIX_DRILL.md を読み、その指示どおりにレッスン l-te3 の追加ドリルを直してください。日本語で。
+codex
+指示書と関連する既存実装を確認し、l-te3 の追加ドリルを修正して動作を検証します。まず、作業に適用されるルールと対象ファイルを調べます。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw 'design/new_exams/itp2026/FIX_DRILL.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw 'C:/Users/user/.agents/rules/ai-common-rules.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files -g 'AGENTS.md' -g '*l-te3*' -g '*drill*' -g '*DRILL*'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 0ms:
+# 謗｡轤ｹ邨先棡繧貞女縺代※霑ｽ蜉繝峨Μ繝ｫ繧堤峩縺呻ｼ・T繝代せ繝昴・繝郁ｩｦ鬨難ｼ・
+蟇ｾ雎｡・啻design/new_exams/itp2026/drill_out/<lessonId>.json`縲∵治轤ｹ邨先棡・啻design/new_exams/itp2026/drill_judge/<lessonId>.md`
+縺ｾ縺・`design/new_exams/itp2026/DRILL_SPEC.md` 縺ｨ `design/HINT_SPEC.md`・育ｬｬ2迚医Ν繝ｼ繝ｫ8縲・3・峨ｒ隱ｭ縺ｿ逶ｴ縺吶・
+- 謖・遭縺ｯ1莉ｶ縺壹▽閾ｪ蛻・〒遒ｺ縺九ａ縲∵ｭ｣縺励＞繧ゅ・縺縺醍峩縺吶・
+- C・井ｺ句ｮ滂ｼ峨ｒ譛蜆ｪ蜈医よｪ縺励￠繧後・驕ｸ謚櫁い縺斐→遒ｺ縺九↑繧ゅ・縺ｫ譖ｿ縺医ｋ縲・
+- A繝ｻE繝ｻ譛ｬ譁・〒隗｣縺代↑縺・ｼ壼ｿ・★逶ｴ縺吶よ悽譁・↓譬ｹ諡縺後↑縺・撫鬘後・縲∵悽譁・〒隗｣縺代ｋ蛻･縺ｮ蝠城｡後↓菴懊ｊ譖ｿ縺医ｋ・域悽譁・・譖ｸ縺肴鋤縺医↑縺・ｼ峨・
+- D・壹ヲ繝ｳ繝医・豕ｨ逶ｮ轤ｹ縺縺代↓縺吶ｋ縲・・夊ｪ､遲斐ｒ蜷後§蛻・㍽縺ｮ縺ゅｊ縺昴≧縺ｪ險倩ｿｰ縺ｫ縺励・聞縺輔・蜈ｷ菴捺ｧ繧偵◎繧阪∴繧九・
+- 蝠城｡栗D縺ｨ蝠城｡梧焚縺ｯ螟峨∴縺ｪ縺・る∈謚櫁い繧貞・繧梧崛縺医◆繧・correctAnswers 縺ｨ ﾃ励・逅・罰縺ｮ繧ｭ繝ｼ繧ょ粋繧上○繧九・
+邨ゅｏ縺｣縺溘ｉ `python -I design/new_exams/itp2026/check_drill.py <lessonId>` 縺・OK 縺ｫ縺ｪ繧九％縺ｨ繧堤｢ｺ縺九ａ縲√・lessonId> 菫ｮ豁｣螳御ｺ・・逶ｴ縺励◆莉ｶ謨ｰ縲阪ｒ1陦後〒蝣ｱ蜻翫・
+
+
+ succeeded in 0ms:
+# AI蜈ｱ騾壹Ν繝ｼ繝ｫ
+
+譖ｴ譁ｰ譌･・・026-10-28・丞ｯｾ雎｡・夂浹莠募蕪螟ｪ縺輔ｓ縺ｨ縺ｮ菴懈･ｭ
+驕主悉縺ｮ繝ｦ繝ｼ繧ｶ繝ｼ謖・､ｺ繝ｻ險俶・縺九ｉ謨ｴ逅・＠縺溷・迚医ょ・螻･豁ｴ縺ｮ螳悟・縺ｪ譖ｸ縺榊・縺励〒縺ｯ縺ｪ縺・・迴ｾ蝨ｨ縺ｮ萓晞ｼ縺ｨ遏帷崟縺吶ｋ縺ｨ縺阪・迴ｾ蝨ｨ縺ｮ譏守､ｺ謖・､ｺ繧貞━蜈医☆繧九ょ推繧ｵ繝ｼ繝薙せ縺ｮ荳贋ｽ崎ｦ丞援縺ｮ遽・峇縺ｧ驕ｩ逕ｨ縺吶ｋ縲・
+## 蟇ｾ隧ｱ
+- 譌･譛ｬ隱槭〒縲∝・蠢・・↓繧ら炊隗｣縺ｧ縺阪ｋ蜈ｷ菴鍋噪縺ｪ隱ｬ譏弱ｒ縺吶ｋ縲・- 髻ｳ螢ｰ縺ｧ縺ｯ隧ｱ繧帝・繧峨★縲√Θ繝ｼ繧ｶ繝ｼ縺瑚ｩｱ縺礼ｵゅ∴繧九∪縺ｧ蠕・▽縲ゑｼ・026-10-19縺ｮ蟶梧悍・・- 荳肴・縺ｪ莠句ｮ溘ｒ陬懊▲縺ｦ譁ｭ螳壹＠縺ｪ縺・ゆｸ崎ｶｳ諠・ｱ縺ｯ縲御ｻｮ螳壹阪瑚ｦ∫｢ｺ隱阪阪↑縺ｩ縺ｨ譏手ｨ倥☆繧九・
+## 隱ｿ譟ｻ縺ｨ菴懈･ｭ
+- 縺・″縺ｪ繧雁ｮ溯｣・○縺壹∬ｪｿ譟ｻ竊定ｦ∽ｻｶ謨ｴ逅・・MVP遽・峇竊呈ｧ区・竊貞ｮ溯｣・・讀懆ｨｼ縺ｮ鬆・↓騾ｲ繧√ｋ縲ゑｼ・026-06-12・・- 譛蛻昴°繧牙ｮ檎挑繧堤漁繧上★縲∝娼縺榊床繧剃ｽ懊▲縺ｦ蟇ｾ隧ｱ縺ｧ謾ｹ蝟・☆繧九・- 蜈ｬ蠑上・荳谺｡諠・ｱ繧貞━蜈医＠縲∝・蜈ｸ繝ｻ譌･莉倥・譚｡莉ｶ繝ｻ蛻ｩ逕ｨ蜿ｯ蜷ｦ繧堤｢ｺ隱阪☆繧九よ悴遒ｺ隱阪・讖溯・繧・｣謳ｺ繧貞茜逕ｨ蜿ｯ閭ｽ縺ｨ譁ｭ螳壹＠縺ｪ縺・・- 騾比ｸｭ縺ｧ霑ｽ蜉謖・､ｺ縺梧擂縺ｦ繧ゅ∵里蟄倥・萓晞ｼ繧剃ｿ晄戟縺励∵欠遉ｺ縺輔ｌ縺溯ｦ∫ｴ繧呈ｼ上ｉ縺輔★謇ｱ縺・ゆｸｭ豁｢繝ｻ螟画峩縺ｮ譏守､ｺ縺後≠繧後・蜿肴丐縺吶ｋ縲・- 蟇ｾ雎｡遽・峇縲∵ｨｩ髯舌∝・蜉帛ｽ｢蠑上∫ｦ∵ｭ｢謫堺ｽ懊∝ｮ梧・譚｡莉ｶ繧貞・菴灘喧縺吶ｋ縲・- 螟夜Κ縺ｸ縺ｮ騾∽ｿ｡繧・･ｭ蜍吩ｸ翫・讓ｩ髯先桃菴懊・縲∵悽莠ｺ縺ｮ蜷梧э繝ｻ蠢・ｦ√↑邂｡逅・・価隱阪ｒ雕上∪縺医ｋ縲ら┌譁ｭ繝｡繝ｼ繝ｫ髢ｲ隕ｧ繧・・蜍暮∽ｿ｡繧貞匡繧√↑縺・・
+## 隕∽ｻｶ繧偵・繝ｭ繝ｳ繝励ヨ縺ｫ謨ｴ逅・☆繧句ｽ｢蠑・谺｡縺ｮ鬆・岼縺ｫ謨ｴ逅・＠縲∵悴遒ｺ螳壻ｺ矩・・莉ｮ螳壹→蛹ｺ蛻･縺吶ｋ縲ゑｼ・026-06-12・・縲舌ち繝ｼ繧ｲ繝・ヨ縲代千岼逧・代先・譫懃黄縲代舌ざ繝ｼ繝ｫ繧､繝｡繝ｼ繧ｸ縲代舌ョ繧ｶ繧､繝ｳ譁ｹ蜷第ｧ縲代仙盾閠・代宣∩縺代◆縺・ｂ縺ｮ縲代仙ｿ・郁ｦ∫ｴ縲代仙━蜈磯・ｽ阪代先ュ蝣ｱ險ｭ險医代先枚菴薙・繝医・繝ｳ縲代仙ｮ溯｣・擅莉ｶ縲代仙・蜉帛ｽ｢蠑上代仙ｮ梧・譚｡莉ｶ縲代宣ｲ繧∵婿縲・
+## 雉・侭繝ｻ繝・じ繧､繝ｳ
+- 繧ｳ繝ｳ繧ｵ繝ｫ雉・侭縺ｯ縲・繧ｹ繝ｩ繧､繝・繝｡繝・そ繝ｼ繧ｸ縲阪ｒ蝓ｺ譛ｬ縺ｨ縺吶ｋ縲ゑｼ・026-09-26・・- 謨ｰ蛟､繧・ｮ溽ｸｾ繧貞卸菴懊＠縺ｪ縺・・- UI蛻ｶ菴懊〒縺ｯ縲∵ｴ礼ｷｴ繝ｻ繝｢繝繝ｳ繝ｻ繧ｷ繝ｳ繝励Ν繝ｻ繝昴ャ繝励・讌ｽ縺励＆繧貞･ｽ繧縲ょ商縺・ｺｻ髮繧｢繝励Μ鬚ｨ縺ｮ隕九◆逶ｮ縺ｯ驕ｿ縺代ｋ縲ゑｼ・026-06-12縺ｮ蛻ｶ菴懈凾縺ｮ蟶梧悍縲よ｡井ｻｶ縺ｮ謖・ｮ壹ｒ蜆ｪ蜈茨ｼ・- HTML蜊倅ｽ薙・繝ｬ繧ｹ繝昴Φ繧ｷ繝悶↑雉・侭繧呈ｱゅａ縺溷ｮ溽ｸｾ縺後≠繧九′縲∝・譯井ｻｶ縺ｧ蠑ｷ蛻ｶ縺励↑縺・・
+## 驕主悉縺ｮ髢狗匱髢｢騾｣雉・侭縺九ｉ謚ｽ蜃ｺ縺励◆譚｡莉ｶ
+莉･荳九・驕主悉雉・侭縺ｫ險倩ｼ峨＆繧後◆譚｡莉ｶ縺ｧ縺ゅｊ縲∝・譯井ｻｶ縺ｸ縺ｮ諱貞ｸｸ逧・←逕ｨ縺ｯ譛ｪ遒ｺ隱阪る幕逋ｺ譯井ｻｶ縺ｮ蛻晄悄譁ｹ驥昴→縺励※蜿ら・縺吶ｋ縲・- 萓晞ｼ遽・峇螟悶・讖溯・霑ｽ蜉繧・Μ繝輔ぃ繧ｯ繧ｿ繧定｡後ｏ縺ｪ縺・・- 譌｢蟄倥さ繝ｳ繝昴・繝阪Φ繝医・蜻ｽ蜷崎ｦ丞援繧貞━蜈医＠縲∵眠繝ｩ繧､繝悶Λ繝ｪ縺ｮ霑ｽ蜉縺ｯ譏守､ｺ險ｱ蜿ｯ繧貞ｾ励ｋ縲・- 繝・せ繝医√ン繝ｫ繝峨∫判髱｢遒ｺ隱阪↑縺ｩ縲∝､画峩縺ｫ蜷医▲縺滓婿豕輔〒讀懆ｨｼ縺吶ｋ縲・- 螳御ｺ・ｱ蜻翫・縲∝､画峩轤ｹ繝ｻ讀懆ｨｼ邨先棡繝ｻ谿玖ｪｲ鬘後ｒ邁｡貎斐↓遉ｺ縺吶・- 繧ｳ繝溘ャ繝医ｄ驟堺ｿ｡縺ｾ縺ｧ豎ゅａ繧峨ｌ縺滓｡井ｻｶ縺ｧ縺ｯ縲∵欠遉ｺ縺輔ｌ縺溷ｮ御ｺ・ｯ・峇縺ｾ縺ｧ騾ｲ繧√ｋ縲ょ・譯井ｻｶ縺ｮ閾ｪ蜍暮・菫｡險ｱ蜿ｯ縺ｨ縺ｯ謇ｱ繧上↑縺・・
+## 譬ｹ諡縺ｨ謇ｱ縺・繝ｦ繝ｼ繧ｶ繝ｼ縺ｮ驕主悉謖・､ｺ・井ｸｻ縺ｫ2026-06-12縲・6-17縲・9-26縲・0-19・峨→縲・℃蜴ｻ雉・侭縲粂ouserule_謖・､ｺ荳隕ｧ.txt縲阪靴laude_Code_Fable5_Tips.pdf縲阪・讀懃ｴ｢邨先棡縺九ｉ謨ｴ逅・る℃蜴ｻAI縺梧署譯医＠縺溘□縺代・譁・擇縺ｯ縲∵価隱肴ｸ医∩繝ｫ繝ｼ繝ｫ縺ｨ縺励※霑ｽ蜉縺励※縺・↑縺・ょ次雉・侭蜈ｨ譁・→縺ｮ騾占ｪ樒・蜷医・譛ｪ螳滓命縲・
+
+ succeeded in 0ms:
+design\lesson_pack\itp\l-te3.md
+design\order_judge\after_pass1\itp__l-te3.json
+design\order_judge\after_pass1\fe__l-te3.json
+design\order_judge\pass1\itp__l-te3.json
+design\order_judge\pass1\fe__l-te3.json
+design\cards_v1\itp\l-te3.json
+design\lesson_pack\fe\l-te3.md
+design\cards_v1\fe\l-te3.json
+design\lesson_v2\itp\l-te3.json
+design\card_pack\_runs\itp\l-te3.fixcheck0.md
+design\card_pack\_runs\itp\l-te3.fixcheck0.log
+design\card_pack\_runs\itp\l-te3.convert.md
+design\card_pack\_runs\itp\l-te3.convert.log
+design\lesson_v2\fe\l-te3.json
+design\cards_old\itp_l-te3_20261209.json
+design\order_judge\out_after\fe__l-te3.json
+design\order_judge\out_after\itp__l-te3.json
+design\new_exams\tailfix\g_drill_patch01.json
+design\card_pack\_runs\fe\l-te3.fixcheck0.md
+design\card_pack\_runs\fe\l-te3.fixcheck0.log
+design\card_pack\_runs\fe\l-te3.convert.md
+design\card_pack\_runs\fe\l-te3.convert.log
+design\new_exams\saa\_build_sc7\__pycache__\p4_drill.cpython-311.pyc
+design\new_exams\saa\_build_sc7\p4_drill.py
+design\order_judge\out\itp__l-te3.raw
+design\order_judge\out\itp__l-te3.json
+design\order_judge\out\fe__l-te3.raw
+design\order_judge\out\fe__l-te3.json
+design\new_exams\itp2026\DRILL_SPEC.md
+design\new_exams\itp2026\drill_pipeline.sh
+design\new_exams\itp2026\drill_pipeline.log
+design\card_judge\fe\l-te3.result.json
+design\card_judge\fe\l-te3.judge_out.md
+design\card_judge\fe\l-te3.judge_out.log
+design\card_judge\fe\l-te3.md
+design\card_judge\fe\l-te3.key.json
+design\new_exams\itp2026\drill_judge\_fixrun_l-te3.txt
+design\new_exams\itp2026\drill_judge\req_l-te3.md
+design\new_exams\itp2026\drill_judge\l-te3.md
+design\new_exams\itp2026\check_drill.py
+design\new_exams\itp2026\out\_parts_l-te8\__pycache__\q_drill.cpython-311.pyc
+design\new_exams\itp2026\out\_parts_l-te8\q_drill.py
+design\card_judge\itp\l-te3.result.json
+design\card_judge\itp\l-te3.md
+design\card_judge\itp\l-te3.key.json
+design\card_judge\itp\l-te3.judge_out.md
+design\card_judge\itp\l-te3.judge_out.log
+design\new_exams\itp2026\drill_out\_agy_l-te3.txt
+design\new_exams\itp2026\drill_out\l-te3.json
+design\new_exams\itp2026\drill_out\_log_l-te3.md
+design\new_exams\itp2026\drill_out\_run_l-te3.txt
+design\new_exams\itp2026\FIX_DRILL.md
+design\new_exams\saa2026\JUDGE_DRILL.md
+design\card_pack\itp\l-te3.md
+design\new_exams\itp2026\out\_parts_l-te6\__pycache__\q_drill.cpython-311.pyc
+design\new_exams\itp2026\out\_parts_l-te6\q_drill.py
+design\new_exams\saa2026\FIX_DRILL.md
+design\new_exams\saa2026\DRILL_SPEC.md
+design\new_exams\saa2026\drill_pipeline.sh
+design\new_exams\saa2026\drill_pipeline.log
+design\new_exams\itp2026\out\_parts_l-tb5\__pycache__\q_drill.cpython-311.pyc
+design\new_exams\itp2026\out\_parts_l-tb5\q_drill.py
+design\new_exams\itp2026\out\_parts_l-te5\__pycache__\q_drill.cpython-311.pyc
+design\new_exams\itp2026\out\_parts_l-te5\q_drill.py
+design\new_exams\saa2026\drill_new.log
+design\card_pack\fe\l-te3.md
+design\new_exams\itp2026\out\_parts_l-te4\q_drill.py
+design\new_exams\itp2026\JUDGE_DRILL.md
+design\new_exams\itp2026\out\_parts_l-tb4\__pycache__\q_drill.cpython-311.pyc
+design\new_exams\itp2026\out\_parts_l-tb4\q_drill.py
+design\new_exams\itp2026\out\_parts_l-tb6\q_drill.py
+design\new_exams\itp2026\out\_parts_l-tb6\__pycache__\q_drill.cpython-311.pyc
+design\new_exams\itp2026\out\_parts_l-md4\q_drill.py
+design\new_exams\itp2026\out\_parts_l-cs5\q_drill.py
+design\new_exams\itp2026\out\_parts_l-sv4\q_drill.py
+design\new_exams\itp2026\out\_parts_l-sv4\__pycache__\q_drill.cpython-311.pyc
+design\new_exams\saa2026\check_drill.py
+design\new_exams\g2024\drill_pipeline.log
+design\new_exams\g2024\drill_pilot.log
+design\new_exams\fe2026\DRILL_SPEC.md
+design\new_exams\fe2026\drill_pipeline.sh
+design\new_exams\fe2026\drill_pipeline.log
+design\new_exams\itp2026\out\_parts_l-cs4\__pycache__\q_drill.cpython-311.pyc
+design\new_exams\itp2026\out\_parts_l-cs4\q_drill.py
+design\new_exams\itp2026\out\_parts_l-cs5\__pycache__\q_drill.cpython-312.pyc
+design\new_exams\itp2026\out\_parts_l-cs5\__pycache__\q_drill.cpython-311.pyc
+design\new_exams\fe2026\BRIEF_drill_curio.md
+design\new_exams\fe2026\BRIEF_drillG_curio.md
+design\new_exams\fe2026\check_drill.py
+design\new_exams\g2024\check_drill.py
+design\new_exams\g2024\BRIEF_drill_curio.md
+design\new_exams\g2024\drill_agy.log
+design\new_exams\fe2026\FIX_DRILL.md
+design\new_exams\fe2026\out\_verify_l-th9_drill.py
+design\new_exams\fe2026\out\_verify_l-th8_drill.py
+design\new_exams\fe2026\out\_verify_l-th7_drill.py
+design\new_exams\fe2026\out\_verify_l-th10_drill.py
+design\new_exams\fe2026\out\_verify_l-te6_drill.py
+design\new_exams\fe2026\out\_verify_l-mg4_drill.py
+design\new_exams\fe2026\out\_verify_l-dv4_drill.py
+design\new_exams\fe2026\out\_verify_l-cs5_drill.py
+design\new_exams\fe2026\out\_verify_l-cs4_drill.py
+design\new_exams\fe2026\drill_out\l-te3.json
+design\new_exams\g2024\JUDGE_DRILL.md
+design\new_exams\fe2026\out\_parts_l-st7\__pycache__\p4_drill.cpython-311.pyc
+design\new_exams\fe2026\out\_parts_l-st7\p4_drill.py
+design\new_exams\fe2026\drill_out\_run_l-te3.txt
+design\new_exams\fe2026\out\_parts_l-te8\__pycache__\p4_drill.cpython-311.pyc
+design\new_exams\fe2026\out\_parts_l-te8\p4_drill.py
+design\new_exams\fe2026\out\_parts_l-dv5\__pycache__\q_drill.cpython-311.pyc
+design\new_exams\fe2026\out\_parts_l-dv5\q_drill.py
+design\new_exams\fe2026\drill_judge\l-te3.md
+design\new_exams\fe2026\drill_out\_log_l-te3.md
+design\new_exams\fe2026\drill_out\_agy_l-te3.txt
+design\new_exams\fe2026\out\_parts_l-dv4\p6_drill.py
+design\new_exams\fe2026\out\_parts_l-te7\p6_drill.py
+design\new_exams\fe2026\drill_judge\req_l-te3.md
+design\new_exams\fe2026\out\_parts_l-st5\__pycache__\p4_drill.cpython-311.pyc
+design\new_exams\fe2026\out\_parts_l-st5\p4_drill.py
+design\new_exams\g2024\drill_pipeline_agy.sh
+design\new_exams\g2024\drill_pipeline.sh
+design\new_exams\g2024\DRILL_SPEC.md
+design\new_exams\g2024\FIX_DRILL.md
+design\new_exams\fe2026\JUDGE_DRILL.md
+design\new_exams\fe2026\out\_parts_l-st8\q_drill.py
+design\new_exams\fe2026\out\_parts_l-st8\__pycache__\q_drill.cpython-311.pyc
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 138ms:
+ M design/new_exams/itp2026/drill_judge/_fixrun_l-te1.txt
+ M design/new_exams/itp2026/drill_out/l-te1.json
+?? _fix_st6_tmp.py
+?? build_cs2.py
+?? design/card_judge/
+?? design/card_pack/
+?? design/card_run.log
+?? design/card_run_status.json
+?? design/fe_audit/jobs/
+?? design/fe_audit/src/
+?? design/fe_audit/verify_out_0.jsonl
+?? design/fe_audit/verify_out_1.jsonl
+?? design/heading_fix/
+?? design/hint_leak/flagged.json
+?? design/hint_leak/held.json
+?? design/hint_leak/jobs/jobs.txt
+?? design/hint_leak/jobs/log_aip_00.txt
+?? design/hint_leak/jobs/log_aip_01.txt
+?? design/hint_leak/jobs/log_aip_02.txt
+?? design/hint_leak/jobs/log_aip_03.txt
+?? design/hint_leak/jobs/log_aip_04.txt
+?? design/hint_leak/jobs/log_aip_05.txt
+?? design/hint_leak/jobs/log_aip_06.txt
+?? design/hint_leak/jobs/log_aip_07.txt
+?? design/hint_leak/jobs/log_aip_08.txt
+?? design/hint_leak/jobs/log_aip_09.txt
+?? design/hint_leak/jobs/log_aip_10.txt
+?? design/hint_leak/jobs/log_aws_00.txt
+?? design/hint_leak/jobs/log_aws_01.txt
+?? design/hint_leak/jobs/log_aws_02.txt
+?? design/hint_leak/jobs/log_aws_03.txt
+?? design/hint_leak/jobs/log_aws_04.txt
+?? design/hint_leak/jobs/log_aws_05.txt
+?? design/hint_leak/jobs/log_aws_06.txt
+?? design/hint_leak/jobs/log_aws_07.txt
+?? design/hint_leak/jobs/log_aws_08.txt
+?? design/hint_leak/jobs/log_aws_09.txt
+?? design/hint_leak/jobs/log_aws_10.txt
+?? design/hint_leak/jobs/log_aws_11.txt
+?? design/hint_leak/jobs/log_aws_12.txt
+?? design/hint_leak/jobs/log_aws_13.txt
+?? design/hint_leak/jobs/log_aws_14.txt
+?? design/hint_leak/jobs/log_aws_15.txt
+?? design/hint_leak/jobs/log_aws_16.txt
+?? design/hint_leak/jobs/log_aws_17.txt
+?? design/hint_leak/jobs/log_aws_18.txt
+?? design/hint_leak/jobs/log_aws_19.txt
+?? design/hint_leak/jobs/log_aws_20.txt
+?? design/hint_leak/jobs/log_aws_21.txt
+?? design/hint_leak/jobs/log_aws_22.txt
+?? design/hint_leak/jobs/log_dify_00.txt
+?? design/hint_leak/jobs/log_dify_01.txt
+?? design/hint_leak/jobs/log_fe_00.txt
+?? design/hint_leak/jobs/log_fe_01.txt
+?? design/hint_leak/jobs/log_fe_02.txt
+?? design/hint_leak/jobs/log_fe_03.txt
+?? design/hint_leak/jobs/log_fe_04.txt
+?? design/hint_leak/jobs/log_fe_05.txt
+?? design/hint_leak/jobs/log_fe_06.txt
+?? design/hint_leak/jobs/log_fe_07.txt
+?? design/hint_leak/jobs/log_fe_08.txt
+?? design/hint_leak/jobs/log_fe_09.txt
+?? design/hint_leak/jobs/log_g_00.txt
+?? design/hint_leak/jobs/log_g_01.txt
+?? design/hint_leak/jobs/log_g_02.txt
+?? design/hint_leak/jobs/log_g_03.txt
+?? design/hint_leak/jobs/log_g_04.txt
+?? design/hint_leak/jobs/log_g_05.txt
+?? design/hint_leak/jobs/log_g_06.txt
+?? design/hint_leak/jobs/log_g_07.txt
+?? design/hint_leak/jobs/log_itp_00.txt
+?? design/hint_leak/jobs/log_itp_01.txt
+?? design/hint_leak/jobs/log_itp_02.txt
+?? design/hint_leak/jobs/log_itp_03.txt
+?? design/hint_leak/jobs/log_itp_04.txt
+?? design/hint_leak/jobs/log_itp_05.txt
+?? design/hint_leak/jobs/log_itp_06.txt
+?? design/hint_leak/jobs/log_itp_07.txt
+?? design/hint_leak/jobs/log_itp_08.txt
+?? design/hint_leak/jobs/log_mos_00.txt
+?? design/hint_leak/jobs/log_mos_01.txt
+?? design/hint_leak/jobs/log_mos_02.txt
+?? design/hint_leak/jobs/log_mos_03.txt
+?? design/hint_leak/jobs/log_mos_04.txt
+?? design/hint_leak/jobs/log_mos_05.txt
+?? design/hint_leak/jobs/log_mos_06.txt
+?? design/hint_leak/jobs/log_mos_07.txt
+?? design/hint_leak/jobs/log_mos_08.txt
+?? design/hint_leak/jobs/log_pmos_00.txt
+?? design/hint_leak/jobs/log_pmos_01.txt
+?? design/hint_leak/jobs/log_pmos_02.txt
+?? design/hint_leak/jobs/log_pmos_03.txt
+?? design/hint_leak/jobs/log_pmos_04.txt
+?? design/hint_leak/jobs/log_pmos_05.txt
+?? design/hint_leak/jobs/log_vba_00.txt
+?? design/hint_leak/jobs/log_vba_01.txt
+?? design/hint_leak/jobs/log_vba_02.txt
+?? design/hint_leak/jobs/log_vba_03.txt
+?? design/hint_leak/jobs/log_vba_04.txt
+?? design/hint_leak/jobs/log_vba_05.txt
+?? design/hint_leak/jobs/log_wia_00.txt
+?? design/hint_leak/jobs/log_wia_01.txt
+?? design/hint_leak/jobs/log_wia_02.txt
+?? design/hint_leak/jobs/log_wia_03.txt
+?? design/hint_leak/jobs/log_wia_04.txt
+?? design/hint_leak/jobs/log_wia_05.txt
+?? design/hint_leak/jobs/log_wia_06.txt
+?? design/hint_leak/jobs/log_wia_07.txt
+?? design/hint_leak/jobs/log_wia_08.txt
+?? design/hint_leak/jobs/log_wia_09.txt
+?? design/hint_leak/jobs/log_wia_10.txt
+?? design/hint_leak/jobs/log_wia_11.txt
+?? design/hint_leak/jobs/out_aip_00.md
+?? design/hint_leak/jobs/out_aip_01.md
+?? design/hint_leak/jobs/out_aip_02.md
+?? design/hint_leak/jobs/out_aip_03.md
+?? design/hint_leak/jobs/out_aip_04.md
+?? design/hint_leak/jobs/out_aip_05.md
+?? design/hint_leak/jobs/out_aip_06.md
+?? design/hint_leak/jobs/out_aip_07.md
+?? design/hint_leak/jobs/out_aip_08.md
+?? design/hint_leak/jobs/out_aip_09.md
+?? design/hint_leak/jobs/out_aip_10.md
+?? design/hint_leak/jobs/out_aws_00.md
+?? design/hint_leak/jobs/out_aws_01.md
+?? design/hint_leak/jobs/out_aws_02.md
+?? design/hint_leak/jobs/out_aws_03.md
+?? design/hint_leak/jobs/out_aws_04.md
+?? design/hint_leak/jobs/out_aws_05.md
+?? design/hint_leak/jobs/out_aws_06.md
+?? design/hint_leak/jobs/out_aws_07.md
+?? design/hint_leak/jobs/out_aws_08.md
+?? design/hint_leak/jobs/out_aws_09.md
+?? design/hint_leak/jobs/out_aws_10.md
+?? design/hint_leak/jobs/out_aws_11.md
+?? design/hint_leak/jobs/out_aws_12.md
+?? design/hint_leak/jobs/out_aws_13.md
+?? design/hint_leak/jobs/out_aws_14.md
+?? design/hint_leak/jobs/out_aws_15.md
+?? design/hint_leak/jobs/out_aws_16.md
+?? design/hint_leak/jobs/out_aws_17.md
+?? design/hint_leak/jobs/out_aws_18.md
+?? design/hint_leak/jobs/out_aws_19.md
+?? design/hint_leak/jobs/out_aws_20.md
+?? design/hint_leak/jobs/out_aws_21.md
+?? design/hint_leak/jobs/out_aws_22.md
+?? design/hint_leak/jobs/out_dify_00.md
+?? design/hint_leak/jobs/out_dify_01.md
+?? design/hint_leak/jobs/out_fe_00.md
+?? design/hint_leak/jobs/out_fe_01.md
+?? design/hint_leak/jobs/out_fe_02.md
+?? design/hint_leak/jobs/out_fe_03.md
+?? design/hint_leak/jobs/out_fe_04.md
+?? design/hint_leak/jobs/out_fe_05.md
+?? design/hint_leak/jobs/out_fe_06.md
+?? design/hint_leak/jobs/out_fe_07.md
+?? design/hint_leak/jobs/out_fe_08.md
+?? design/hint_leak/jobs/out_fe_09.md
+?? design/hint_leak/jobs/out_g_00.md
+?? design/hint_leak/jobs/out_g_01.md
+?? design/hint_leak/jobs/out_g_02.md
+?? design/hint_leak/jobs/out_g_03.md
+?? design/hint_leak/jobs/out_g_04.md
+?? design/hint_leak/jobs/out_g_05.md
+?? design/hint_leak/jobs/out_g_06.md
+?? design/hint_leak/jobs/out_g_07.md
+?? design/hint_leak/jobs/out_itp_00.md
+?? design/hint_leak/jobs/out_itp_01.md
+?? design/hint_leak/jobs/out_itp_02.md
+?? design/hint_leak/jobs/out_itp_03.md
+?? design/hint_leak/jobs/out_itp_04.md
+?? design/hint_leak/jobs/out_itp_05.md
+?? design/hint_leak/jobs/out_itp_06.md
+?? design/hint_leak/jobs/out_itp_07.md
+?? design/hint_leak/jobs/out_itp_08.md
+?? design/hint_leak/jobs/out_mos_00.md
+?? design/hint_leak/jobs/out_mos_01.md
+?? design/hint_leak/jobs/out_mos_02.md
+?? design/hint_leak/jobs/out_mos_03.md
+?? design/hint_leak/jobs/out_mos_04.md
+?? design/hint_leak/jobs/out_mos_05.md
+?? design/hint_leak/jobs/out_mos_06.md
+?? design/hint_leak/jobs/out_mos_07.md
+?? design/hint_leak/jobs/out_mos_08.md
+?? design/hint_leak/jobs/out_pmos_00.md
+?? design/hint_leak/jobs/out_pmos_01.md
+?? design/hint_leak/jobs/out_pmos_02.md
+?? design/hint_leak/jobs/out_pmos_03.md
+?? design/hint_leak/jobs/out_pmos_04.md
+?? design/hint_leak/jobs/out_pmos_05.md
+?? design/hint_leak/jobs/out_vba_00.md
+?? design/hint_leak/jobs/out_vba_01.md
+?? design/hint_leak/jobs/out_vba_02.md
+?? design/hint_leak/jobs/out_vba_03.md
+?? design/hint_leak/jobs/out_vba_04.md
+?? design/hint_leak/jobs/out_vba_05.md
+?? design/hint_leak/jobs/out_wia_00.md
+?? design/hint_leak/jobs/out_wia_01.md
+?? design/hint_leak/jobs/out_wia_02.md
+?? design/hint_leak/jobs/out_wia_03.md
+?? design/hint_leak/jobs/out_wia_04.md
+?? design/hint_leak/jobs/out_wia_05.md
+?? design/hint_leak/jobs/out_wia_06.md
+?? design/hint_leak/jobs/out_wia_07.md
+?? design/hint_leak/jobs/out_wia_08.md
+?? design/hint_leak/jobs/out_wia_09.md
+?? design/hint_leak/jobs/out_wia_10.md
+?? design/hint_leak/jobs/out_wia_11.md
+?? design/hint_leak/jobs/req_aip_00.md
+?? design/hint_leak/jobs/req_aip_01.md
+?? design/hint_leak/jobs/req_aip_02.md
+?? design/hint_leak/jobs/req_aip_03.md
+?? design/hint_leak/jobs/req_aip_04.md
+?? design/hint_leak/jobs/req_aip_05.md
+?? design/hint_leak/jobs/req_aip_06.md
+?? design/hint_leak/jobs/req_aip_07.md
+?? design/hint_leak/jobs/req_aip_08.md
+?? design/hint_leak/jobs/req_aip_09.md
+?? design/hint_leak/jobs/req_aip_10.md
+?? design/hint_leak/jobs/req_aws_00.md
+?? design/hint_leak/jobs/req_aws_01.md
+?? design/hint_leak/jobs/req_aws_02.md
+?? design/hint_leak/jobs/req_aws_03.md
+?? design/hint_leak/jobs/req_aws_04.md
+?? design/hint_leak/jobs/req_aws_05.md
+?? design/hint_leak/jobs/req_aws_06.md
+?? design/hint_leak/jobs/req_aws_07.md
+?? design/hint_leak/jobs/req_aws_08.md
+?? design/hint_leak/jobs/req_aws_09.md
+?? design/hint_leak/jobs/req_aws_10.md
+?? design/hint_leak/jobs/req_aws_11.md
+?? design/hint_leak/jobs/req_aws_12.md
+?? design/hint_leak/jobs/req_aws_13.md
+?? design/hint_leak/jobs/req_aws_14.md
+?? design/hint_leak/jobs/req_aws_15.md
+?? design/hint_leak/jobs/req_aws_16.md
+?? design/hint_leak/jobs/req_aws_17.md
+?? design/hint_leak/jobs/req_aws_18.md
+?? design/hint_leak/jobs/req_aws_19.md
+?? design/hint_leak/jobs/req_aws_20.md
+?? design/hint_leak/jobs/req_aws_21.md
+?? design/hint_leak/jobs/req_aws_22.md
+?? design/hint_leak/jobs/req_dify_00.md
+?? design/hint_leak/jobs/req_dify_01.md
+?? design/hint_leak/jobs/req_fe_00.md
+?? design/hint_leak/jobs/req_fe_01.md
+?? design/hint_leak/jobs/req_fe_02.md
+?? design/hint_leak/jobs/req_fe_03.md
+?? design/hint_leak/jobs/req_fe_04.md
+?? design/hint_leak/jobs/req_fe_05.md
+?? design/hint_leak/jobs/req_fe_06.md
+?? design/hint_leak/jobs/req_fe_07.md
+?? design/hint_leak/jobs/req_fe_08.md
+?? design/hint_leak/jobs/req_fe_09.md
+?? design/hint_leak/jobs/req_g_00.md
+?? design/hint_leak/jobs/req_g_01.md
+?? design/hint_leak/jobs/req_g_02.md
+?? design/hint_leak/jobs/req_g_03.md
+?? design/hint_leak/jobs/req_g_04.md
+?? design/hint_leak/jobs/req_g_05.md
+?? design/hint_leak/jobs/req_g_06.md
+?? design/hint_leak/jobs/req_g_07.md
+?? design/hint_leak/jobs/req_itp_00.md
+?? design/hint_leak/jobs/req_itp_01.md
+?? design/hint_leak/jobs/req_itp_02.md
+?? design/hint_leak/jobs/req_itp_03.md
+?? design/hint_leak/jobs/req_itp_04.md
+?? design/hint_leak/jobs/req_itp_05.md
+?? design/hint_leak/jobs/req_itp_06.md
+?? design/hint_leak/jobs/req_itp_07.md
+?? design/hint_leak/jobs/req_itp_08.md
+?? design/hint_leak/jobs/req_mos_00.md
+?? design/hint_leak/jobs/req_mos_01.md
+?? design/hint_leak/jobs/req_mos_02.md
+?? design/hint_leak/jobs/req_mos_03.md
+?? design/hint_leak/jobs/req_mos_04.md
+?? design/hint_leak/jobs/req_mos_05.md
+?? design/hint_leak/jobs/req_mos_06.md
+?? design/hint_leak/jobs/req_mos_07.md
+?? design/hint_leak/jobs/req_mos_08.md
+?? design/hint_leak/jobs/req_pmos_00.md
+?? design/hint_leak/jobs/req_pmos_01.md
+?? design/hint_leak/jobs/req_pmos_02.md
+?? design/hint_leak/jobs/req_pmos_03.md
+?? design/hint_leak/jobs/req_pmos_04.md
+?? design/hint_leak/jobs/req_pmos_05.md
+?? design/hint_leak/jobs/req_vba_00.md
+?? design/hint_leak/jobs/req_vba_01.md
+?? design/hint_leak/jobs/req_vba_02.md
+?? design/hint_leak/jobs/req_vba_03.md
+?? design/hint_leak/jobs/req_vba_04.md
+?? design/hint_leak/jobs/req_vba_05.md
+?? design/hint_leak/jobs/req_wia_00.md
+?? design/hint_leak/jobs/req_wia_01.md
+?? design/hint_leak/jobs/req_wia_02.md
+?? design/hint_leak/jobs/req_wia_03.md
+?? design/hint_leak/jobs/req_wia_04.md
+?? design/hint_leak/jobs/req_wia_05.md
+?? design/hint_leak/jobs/req_wia_06.md
+?? design/hint_leak/jobs/req_wia_07.md
+?? design/hint_leak/jobs/req_wia_08.md
+?? design/hint_leak/jobs/req_wia_09.md
+?? design/hint_leak/jobs/req_wia_10.md
+?? design/hint_leak/jobs/req_wia_11.md
+?? design/hint_leak/jobs/run.sh
+?? design/hint_leak/jobs2/
+?? design/hint_leak/shift_suspects.json
+?? design/hint_pack/aip/
+?? design/hint_pack/aws/
+?? design/hint_pack/dify/
+?? design/hint_pack/fe/
+?? design/hint_pack/g/
+?? design/hint_pack/itp/
+?? design/hint_pack/mos/
+?? design/hint_pack/pmos/
+?? design/hint_pack/vba/
+?? design/hint_pack/wia/
+?? design/judge/_old_itp/
+?? design/judge/_old_wia/
+?? design/judge/aip/
+?? design/judge/aws/
+?? design/judge/fe/
+?? design/judge/g/
+?? design/judge/itp/
+?? design/judge/mos/
+?? design/judge/wia/
+?? design/leak_audit/applied.json
+?? design/leak_audit/flagged.json
+?? design/leak_audit/held.json
+?? design/leak_audit/jobs/
+?? design/leak_audit/jobs2/
+?? design/lesson_pack/aip/
+?? design/lesson_pack/aws/
+?? design/lesson_pack/dify/
+?? design/lesson_pack/fe/
+?? design/lesson_pack/g/
+?? design/lesson_pack/itp/
+?? design/lesson_pack/mos/
+?? design/lesson_pack/pmos/
+?? design/lesson_pack/vba/
+?? design/lesson_pack/wia/
+?? design/new_exams/HANDOFF2_curio_claude.md
+?? design/new_exams/HANDOFF3_curio_claude.md
+?? design/new_exams/HANDOFF4_curio_claude.md
+?? design/new_exams/__pycache__/
+?? design/new_exams/_bak_tail/
+?? design/new_exams/fe2026/BRIEF_drillG_curio.md
+?? design/new_exams/fe2026/BRIEF_judgeG_curio.md
+?? design/new_exams/fe2026/drill_judge/l-cs4.md
+?? design/new_exams/fe2026/drill_judge/l-cs4_fix.md
+?? design/new_exams/fe2026/drill_judge/l-cs5.md
+?? design/new_exams/fe2026/drill_judge/l-cs5_fix.md
+?? design/new_exams/fe2026/drill_judge/l-te6.md
+?? design/new_exams/fe2026/drill_judge/l-te6_fix.md
+?? design/new_exams/fe2026/drill_judge/l-th10.md
+?? design/new_exams/fe2026/drill_judge/l-th7.md
+?? design/new_exams/fe2026/drill_judge/l-th7_fix.md
+?? design/new_exams/fe2026/drill_judge/l-th8.md
+?? design/new_exams/fe2026/drill_judge/l-th9.md
+?? design/new_exams/fe2026/drill_judge/l-th9_fix.md
+?? design/new_exams/fe2026/drill_out/_parts_l-cs4/
+?? design/new_exams/fe2026/drill_out/_parts_l-cs5/
+?? design/new_exams/fe2026/drill_out/_parts_l-te8/
+?? design/new_exams/fe2026/drill_out/_parts_l-th10/
+?? design/new_exams/fe2026/drill_out/_parts_l-th9/
+?? design/new_exams/fe2026/drill_out/l-cs4.json
+?? design/new_exams/fe2026/drill_out/l-cs5.json
+?? design/new_exams/fe2026/drill_out/l-dv5.json
+?? design/new_exams/fe2026/drill_out/l-se6.json
+?? design/new_exams/fe2026/drill_out/l-te6.json
+?? design/new_exams/fe2026/drill_out/l-th10.json
+?? design/new_exams/fe2026/drill_out/l-th7.json
+?? design/new_exams/fe2026/drill_out/l-th8.json
+?? design/new_exams/fe2026/drill_out/l-th9.json
+?? design/new_exams/fe2026/out/_verify_l-cs4_drill.py
+?? design/new_exams/fe2026/out/_verify_l-cs5_drill.py
+?? design/new_exams/fe2026/out/_verify_l-dv4_drill.py
+?? design/new_exams/fe2026/out/_verify_l-mg4_drill.py
+?? design/new_exams/fe2026/out/_verify_l-te6_drill.py
+?? design/new_exams/fe2026/out/_verify_l-th10_drill.py
+?? design/new_exams/fe2026/out/_verify_l-th7_drill.py
+?? design/new_exams/fe2026/out/_verify_l-th8_drill.py
+?? design/new_exams/fe2026/out/_verify_l-th9_drill.py
+?? design/new_exams/itp2026/drill_judge/_fixrun_l-te3.txt
+?? design/new_exams/itp2026/drill_judge/l-te1_fix.md
+?? design/new_exams/itp2026/drill_judge/l-te3.md
+?? design/new_exams/itp2026/drill_judge/req_l-te3.md
+?? design/new_exams/itp2026/drill_out/_agy_l-cs1.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-cs2.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-cs3.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-md1.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-md2.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-md3.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-pm1.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-pm2.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-pm3.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-sb1.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-sb2.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-sb3.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-sc1.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-sc2.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-sc3.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-ss1.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-ss2.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-ss3.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-sv1.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-sv2.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-sv3.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-tb1.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-tb2.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-tb3.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-te1.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-te2.txt
+?? design/new_exams/itp2026/drill_out/_agy_l-te3.txt
+?? design/new_exams/itp2026/drill_out/_log_l-te3.md
+?? design/new_exams/itp2026/drill_out/_repair_l-sc2_write_1.txt
+?? design/new_exams/itp2026/drill_out/_repair_l-sc2_write_2.txt
+?? design/new_exams/itp2026/drill_out/_repair_l-sc2_write_3.txt
+?? design/new_exams/itp2026/drill_out/_run_l-cs1.txt
+?? design/new_exams/itp2026/drill_out/_run_l-cs2.txt
+?? design/new_exams/itp2026/drill_out/_run_l-cs3.txt
+?? design/new_exams/itp2026/drill_out/_run_l-md1.txt
+?? design/new_exams/itp2026/drill_out/_run_l-md2.txt
+?? design/new_exams/itp2026/drill_out/_run_l-md3.txt
+?? design/new_exams/itp2026/drill_out/_run_l-pm1.txt
+?? design/new_exams/itp2026/drill_out/_run_l-pm2.txt
+?? design/new_exams/itp2026/drill_out/_run_l-pm3.txt
+?? design/new_exams/itp2026/drill_out/_run_l-sb1.txt
+?? design/new_exams/itp2026/drill_out/_run_l-sb2.txt
+?? design/new_exams/itp2026/drill_out/_run_l-sb3.txt
+?? design/new_exams/itp2026/drill_out/_run_l-ss1.txt
+?? design/new_exams/itp2026/drill_out/_run_l-ss2.txt
+?? design/new_exams/itp2026/drill_out/_run_l-ss3.txt
+?? design/new_exams/itp2026/drill_out/_run_l-sv1.txt
+?? design/new_exams/itp2026/drill_out/_run_l-sv2.txt
+?? design/new_exams/itp2026/drill_out/_run_l-sv3.txt
+?? design/new_exams/itp2026/drill_out/_run_l-tb1.txt
+?? design/new_exams/itp2026/drill_out/_run_l-tb2.txt
+?? design/new_exams/itp2026/drill_out/_run_l-tb3.txt
+?? design/new_exams/itp2026/drill_out/_run_l-te1.txt
+?? design/new_exams/itp2026/drill_out/_run_l-te2.txt
+?? design/new_exams/itp2026/drill_out/_run_l-te3.txt
+?? design/new_exams/itp2026/drill_out/l-te2.json
+?? design/new_exams/itp2026/drill_out/l-te3.json
+?? design/new_exams/python/judge/
+?? design/new_exams/python/out/
+?? design/new_exams/saa/_build_sc6/
+?? design/new_exams/saa/_build_sc7/
+?? design/new_exams/saa/judge/l-pf3_fix3.md
+?? design/new_exams/saa/judge/l-rs1_fix3.md
+?? design/new_exams/saa/judge/l-rs2_fix3.md
+?? design/new_exams/saa/judge/l-rs3_fix3.md
+?? design/new_exams/saa/judge/l-rs4_fix3.md
+?? design/new_exams/saa/judge/l-rs5_fix3.md
+?? design/new_exams/saa/judge/l-rs7_fix3.md
+?? design/new_exams/saa/judge/l-sc1_fix3.md
+?? design/new_exams/saa/judge/l-sc2_fix3.md
+?? design/new_exams/saa/judge/l-sc3_fix3.md
+?? design/new_exams/saa/judge/l-sc5_fix3.md
+?? design/new_exams/saa/out/_notes_l-sc6.md
+?? design/new_exams/saa/out/_notes_l-sc7.md
+?? design/new_exams/tailfix/
+?? design/order_judge/__pycache__/
+?? design/order_judge/add_pass1/
+?? design/order_judge/after_pass1/
+?? design/order_judge/after_pass2/
+?? design/order_judge/after_pass3/
+?? design/order_judge/g_add.log
+?? design/order_judge/missing.json
+?? design/order_judge/order_itp.txt
+?? design/order_judge/out_add_done/
+?? design/order_judge/pass1/
+?? design/order_judge/run.log
+?? design/order_judge/run2.log
+?? design/order_judge/run3.log
+?? design/order_judge/run_add.log
+?? design/order_judge/run_add2.log
+?? design/order_judge/run_after.log
+?? design/order_judge/run_after2.log
+?? design/order_judge/run_after3.log
+?? design/order_judge/run_after4.log
+?? design/order_judge/run_after5.log
+?? design/order_judge/run_after_fe.log
+?? design/order_judge/run_after_g.log
+?? design/order_judge/run_after_itp.log
+?? design/order_judge/run_fe.log
+?? design/order_judge/run_g.log
+?? design/order_judge/run_itp.log
+?? design/pmos_new/judge/log_l-cs1.txt
+?? design/pmos_new/judge/log_l-pr1.txt
+?? design/pmos_new/judge/log_l-ps1.txt
+?? design/pmos_new/judge/log_l-ps2.txt
+?? design/pmos_new/judge/log_l-ps3.txt
+?? design/pmos_new/judge/log_l-ps4.txt
+?? design/remake_batch.log
+?? fix_ex6_tmp.py
+?? make_dlt2_tmp.py
+?? make_te5.py
+?? store/appeal_4.3a.txt
+?? store/reply_4.0_design.txt
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -X utf8 -c \"from pathlib import Path; files=['design/new_exams/itp2026/FIX_DRILL.md','design/new_exams/itp2026/DRILL_SPEC.md','design/HINT_SPEC.md','design/new_exams/itp2026/drill_judge/l-te3.md','design/new_exams/itp2026/drill_out/l-te3.json']; [(print('\\n### '+f),print(Path(f).read_text(encoding='utf-8'))) for f in files]\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 299ms:
+プログラム 'python.exe' の実行に失敗しました: 指定されたログオン セッションは存在しません。そのセッションは既に終了している可能性があります。発生場所 行:2 文字:1
++ python -X utf8 -c "from pathlib import Path; files=['design/new_exams ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~。
+発生場所 行:2 文字:1
++ python -X utf8 -c "from pathlib import Path; files=['design/new_exams ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; Get-Content -Encoding UTF8 -Raw 'design/new_exams/itp2026/FIX_DRILL.md','design/new_exams/itp2026/DRILL_SPEC.md','design/HINT_SPEC.md','design/new_exams/itp2026/drill_judge/l-te3.md','design/new_exams/itp2026/drill_out/l-te3.json'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 639ms:
+# 採点結果を受けて追加ドリルを直す（ITパスポート試験）
+対象：`design/new_exams/itp2026/drill_out/<lessonId>.json`、採点結果：`design/new_exams/itp2026/drill_judge/<lessonId>.md`
+まず `design/new_exams/itp2026/DRILL_SPEC.md` と `design/HINT_SPEC.md`（第2版ルール8〜13）を読み直す。
+- 指摘は1件ずつ自分で確かめ、正しいものだけ直す。
+- C（事実）を最優先。怪しければ選択肢ごと確かなものに替える。
+- A・E・本文で解けない：必ず直す。本文に根拠がない問題は、本文で解ける別の問題に作り替える（本文は書き換えない）。
+- D：ヒントは注目点だけにする。B：誤答を同じ分野のありそうな記述にし、長さ・具体性をそろえる。
+- 問題IDと問題数は変えない。選択肢を入れ替えたら correctAnswers と ×の理由のキーも合わせる。
+終わったら `python -I design/new_exams/itp2026/check_drill.py <lessonId>` が OK になることを確かめ、「<lessonId> 修正完了・直した件数」を1行で報告。
+
+# ITパスポート試験 既存レッスンのランダム問題（ドリル）を増やす（資格note・2026-12-21）
+
+非公式の学習アプリ「資格note」の ITパスポート試験。各レッスンの「ランダム問題」は、そのレッスンのドリル問題（drillQuizIds）からシャッフルで出る。今は1レッスン0〜13問と少なく偏っているので、**1レッスン20問**になるように新しいドリル問題を書き足す。読者は社内の新入社員中心。**正確さが最優先。**
+**あなたの担当は1レッスン。**
+
+## 必ず読むもの
+- `Resources/itp_lessons.json` の担当レッスン（title・summary・sections の本文）
+- `Resources/itp_cards.json` の担当レッスンのカード
+- `Resources/itp_questions.json` のうち、担当レッスンの basicQuizIds・quizIds・drillQuizIds の問題（**これらと同じことを同じ形で聞かない**）
+- `design/new_exams/itp2026/src/syllabus.txt`（IPA「ITパスポート試験 シラバス Ver.6.5」（2026年1月）。担当レッスンに当たる項目）
+- `design/HINT_SPEC.md`（ヒント・第2版ルール8〜13まで全部）、`design/leak_audit/prompt_head.md`（「選択肢だけで答えが分かる」の型A〜D。**これを作らない**）
+
+## 作るもの
+- 問題数：`20 − 今のドリル問題数`（依頼文に書く）。ID は `qd-<略>-01` から連番（<略> はレッスンIDの l- の後ろ。l-hist3 → `qd-hist3-01`）。
+- **すべて、そのレッスンの本文だけで解け、カードだけでも解けること。** 本文にない知識が要る問題は作らない（本文を書き換えるのは今回の作業に含まない）。
+- 本文の言い回しをそのまま問題文にしない。同じ知識を**別の具体例・場面**で問う、**紛らわしい2つの違い**を問う、**「適切でないもの」**（全体の2割まで）を混ぜる。
+- 本文の大事な内容に広く散らす。同じ用語ばかり聞かない。今ある問題が薄い節を優先する。
+- 難易度 difficulty は 2〜3。
+
+## 形式（既存の ITパスポート試験の問題と同じ）
+```json
+{"id":"qd-hist3-01","question":"…","choices":["…","…","…","…"],"correctAnswers":[2],
+ "explanation":"正解の理由と、紛らわしい点（80〜220字）",
+ "wrongChoiceExplanations":{"0":"…","1":"…","3":"…"},
+ "domain":"<レッスンの domain>","service":"小分類名（6〜14字）","difficulty":3,"tags":["…","…"],"beginnerNote":null}
+```
+- 選択肢は4つ、correctAnswers は0始まり・1つ。**正解の位置は0〜3にほぼ均等に散らす**。
+- 解説は「正解が何か・問題文のどの言葉で決まるか・紛らわしい誤答との違い」を80〜180字で。同じ締めの文を使い回さない。
+- wrongChoiceExplanations は誤答3つすべてに1文（25〜80字）。**選択肢の番号に触れない。×の理由に正解の語を書かない**（2段目のヒントとして表示される）。
+- 誤答は「実在する、でもこの問題には合わない用語・手法・説明」。存在しない手法や無関係な語は使わない。
+- **選択肢だけで答えが分からないこと**：長さ・形・具体性をそろえる、正解だけ問題文の言葉を使わない、括弧書きで補足しない。
+- 定説だけを書く。自信がない人名・年・数値は正解の決め手にしない。「すべての」「必ず」「決して」で断定しない。
+- ヒントは HINT_SPEC.md のとおり（12〜100字・正解の語を含めない・どこに注目するかだけ）。
+
+## 問題の質で特に気をつけること（試作の反省・2026-12-19）
+- **本番に近い素直な問い方にする。** 場面は「会社・業務の状況（1〜3文）」。作り物の場面設定をしない。計算問題は答えを自分で検算する。
+- **並べ順だけが違う選択肢を作らない**（「AとB」「BとA」）。年代順の問題は、どの出来事も年代がはっきりしているものだけにする（期間をもつ「ブーム」は並べる対象にしない）。
+- **正解だけが否定形・誤答3つが同じ型の肯定形、のような形の違いで当たる選択肢にしない。**
+- 解説・×の理由に、どの問題にも付けられる締めの文（「問題で示された対象や目的を手掛かりに判断します」「違いを確認することが大切です」など）を足さない。字数が足りなければ、その問題に固有の根拠を足す。check.py は同じ文を4問以上で使うと NG にする。
+
+## 出力
+`design/new_exams/itp2026/drill_out/<lessonId>.json`（UTF-8。Pythonで書く。PowerShellで日本語を書かない）
+```json
+{"lessonId":"l-hist3","questions":[ … ],"hints":{"qd-hist3-01":"…", …}}
+```
+
+## 出す前に自分で確かめる
+1. `python -I design/new_exams/itp2026/check_drill.py <lessonId>` を実行して OK になるまで直す。
+2. 全問、本文だけで解けるか・カードだけで解けるかを頭の中で解く。
+3. 事実の誤り・断定しすぎがないか読み直す。
+
+終わったら「<lessonId> 完了・問題数・正解位置の分布」を1行で報告。
+
+- 根拠にしてはいけない資料：公式教材（有料の書籍・PDF）を無断で公開している疑いのあるサイトの資料。リンクも書かない。
+
+- 解説・×の理由で問題文を「」で引用して当てはめるだけの文（「〜という条件には合いません」）を書かない。
+
+# ヒント（1段目「考え方」）の書き方
+
+資格note の問題画面で「ヒント」を押すと最初に出る1文。押した人は「答えが分からない・何から考えればいいか分からない」状態。
+
+## 目的
+**読んだ人が、自分の頭で正解にたどり着ける取っかかりを1つ渡す。** 答えは言わない。
+
+## 良いヒントの型（どれか1つ）
+- **何で決まるかを示す**：「“いつ”通知したいかに注目。過去の分析か、超える前の知らせか。」
+- **比べる軸を示す**：「DRAMとSRAMは“速さ”と“値段”が逆。主記憶に大量に使うならどちらか。」
+- **問題文の決め手の語を指す**：「“すぐ洗い出したい”がカギ。機器ごとの使用状況を一覧で持つ仕組みは？」
+- **計算は最初の一手**：「2進数は右から1・2・4・8の重み。1が立つ桁の重みを足す。」
+- **手順・画面問題はどこを見るか**：「ノードの“プロパティ”画面のどのタブか、を思い出す。」
+
+## 決まり
+1. 正解の名前・正解とすぐ分かる言い換えを書かない（例：答えが「AWS Budgets」なら「Budgets」「予算アラートのサービス」も×）。「使ってはいけない語」が書いてあればそれは絶対に入れない。
+2. 「正解は」「答えは」「選択肢A」「①」などの言い回しを使わない。
+3. 「〜の基本を思い出しましょう」のような、どの問題にも言える中身のない文は×。**その問題にしか言えないこと**を書く。
+3b. **問題文の言い換えだけは×**（例：問題「DDoSから守るサービスは？」→「大量アクセスの攻撃から守るサービスです」は役に立たない）。必ず問題文に無い手がかりを1つ入れる：紛らわしい相手との違い（「Webの中身を検査する仕組みとは別物」）、決め手の性質、思い出し方、計算の最初の一手。
+4. 不正解の選択肢を名指しで「これは違う」と言わない（それは2段目の仕事）。
+5. 事実は入力（問題・選択肢・解説）にあるものだけ。自分の知識で足さない。
+6. 15〜90字・1〜2文・改行なし・です/ます か である のどちらでもよいが束の中でそろえる。
+7. 「今のヒント」が良ければ活かしてよいが、答えを言っている・中身がないものは書き直す。
+
+## 出力
+`design/hints_v2/<exam>/<束>.json` に `{"問題ID": "ヒント", ...}` を、その束の**全問ぶん**。
+
+## 第2版の追加ルール（2026-11-17 抜き取り確認で 31% しか良くなかったため）
+抜き取りで多かった失敗は「答えの説明を書く」51%・「問題文の言い換え」18%。次を必ず守る。
+
+8. **正解の選択肢の説明・定義・式・結論を書かない。** ヒントを読んだだけで正解が1つに決まるなら失格。
+   - ×「損益分岐点は固定費を(1−変動費率)で割る」→ ○「損益がゼロ＝売上と費用が等しい点。売上をS、変動費率をvとして S＝固定費＋vS を整理します。」
+   - ×「名前はキーボードのタブキーに由来します」（vbTab）→ ○「特殊文字の定数は『vb』の後に文字の呼び名が続く形。横の区切りに使う文字の呼び名を考えます。」
+9. **名前の由来・頭文字・含まれる語で答えを指さない。**（×「名前に『複数』が付く」「3つの頭文字が名前」「勾配・降下が手がかり」）
+10. **ほかの選択肢を名前や説明で2つ以上消さない。**「Aとは別、Bとも別」で残りが1つになる書き方は2段目の仕事。紛らわしい相手に触れるのは1つまで、しかも違いの“軸”だけ。
+11. **「誤っているもの」を選ぶ問題で、誤りの箇所を指さない。**「どの記述が何の性質を言っているか、1つずつ定義と照らす。特に◯◯の数・時期に注意」程度まで。
+12. **良い型は3つ。** ①計算・手順の最初の一手（式の“立て方”まで、答えの式は書かない）②何で決まるかの軸（過去か未来か・内か外か・誰が設計するか）③どこを見るか（問題文の決め手の語・画面のどの場所）。
+13. 迷ったら「このヒントを読んで、まだ自分で考える一歩が残っているか」で判断する。残っていなければ言いすぎ、何も足していなければ弱すぎ。
+
+本文だけで解けた: 19/20
+qd-te3-20 | A | 主キーは必ず複数列で構成すると読め、2つ誤りになる | 「複数の列を組み合わせて構成することもできる」に直す
+{
+  "lessonId": "l-te3",
+  "questions": [
+    {
+      "id": "qd-te3-01",
+      "question": "明細表では、注文番号だけでも商品番号だけでも行を特定できませんが、両方の組合せなら重複しません。この2列を主キーとして使う方式はどれですか。",
+      "choices": [
+        "複合キー",
+        "外部キー",
+        "候補キー",
+        "インデックス"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "複合キーは複数の列を組み合わせて行を識別する主キーです。注文番号だけでは同じ注文の明細が複数あり、商品番号だけでも別の注文と重なります。組合せで一意にできる点が決め手です。",
+      "wrongChoiceExplanations": {
+        "1": "別の表の主キーの値を保持し、表同士を関連付ける項目です。",
+        "2": "行を一意に識別できる、主キーの候補となる項目です。",
+        "3": "データの検索を速くするために用意する索引です。"
+      },
+      "domain": "techElement",
+      "service": "データベース設計",
+      "difficulty": 2,
+      "tags": [
+        "ドリル",
+        "表のキー"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te3-02",
+      "question": "社員表で社員番号と社内メールアドレスはいずれも行を一意に識別でき、社員番号を主キーに選びました。社内メールアドレスの位置付けはどれですか。",
+      "choices": [
+        "外部キー",
+        "候補キー",
+        "インデックス",
+        "ビュー"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "候補キーは行を一意に識別できる主キーの候補です。社員番号が実際に主キーに選ばれていても、別の一意な項目は候補になります。外部キーは他の表との関連付けに用いる項目です。",
+      "wrongChoiceExplanations": {
+        "0": "他の表の主キーの値を入れ、表同士の関連を表す項目です。",
+        "2": "検索を高速化するために表に設ける索引のことです。",
+        "3": "実際の表から作る仮想的な表で、識別項目そのものではありません。"
+      },
+      "domain": "techElement",
+      "service": "データベース設計",
+      "difficulty": 2,
+      "tags": [
+        "ドリル",
+        "表のキー"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te3-03",
+      "question": "商品表の検索に時間がかかるため、データを探すための索引を設けます。利用するものはどれですか。",
+      "choices": [
+        "ビュー",
+        "外部キー",
+        "インデックス",
+        "候補キー"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "インデックスは表のデータを探しやすくするための索引で、検索の高速化に役立ちます。ビューは実表を基にした仮想的な表であり、検索用の索引とは役割が異なります。表自体を分割する作業でもありません。",
+      "wrongChoiceExplanations": {
+        "0": "実際の表を基に作る仮想的な表で、索引そのものではありません。",
+        "1": "別の表の主キーの値を持ち、表同士を関連付ける項目です。",
+        "3": "行を一意に識別でき、主キーとして選ぶ候補となる項目です。"
+      },
+      "domain": "techElement",
+      "service": "データベース設計",
+      "difficulty": 3,
+      "tags": [
+        "ドリル",
+        "データベース設計"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te3-04",
+      "question": "実際に保存された社員表から、必要な情報を表示するための仮想的な表を作ります。これを何といいますか。",
+      "choices": [
+        "候補キー",
+        "外部キー",
+        "インデックス",
+        "ビュー"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "ビューは実表から作る仮想的な表です。社員表の内容を基にした表示用の表として扱えます。インデックスはデータの検索を速くする索引であり、仮想的な表とは目的が異なります。",
+      "wrongChoiceExplanations": {
+        "0": "各行を一意に識別でき、主キーの候補になる項目を指します。",
+        "1": "他の表を参照する値を持ち、表の関連付けに利用する項目です。",
+        "2": "データを効率よく探せるように設ける、検索のための索引です。"
+      },
+      "domain": "techElement",
+      "service": "データベース設計",
+      "difficulty": 2,
+      "tags": [
+        "ドリル",
+        "データベース設計"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te3-05",
+      "question": "社員表を部署コードの順に表示したところ、対象外の部署の行も表示されました。行を絞らず順序を変える句はどれですか。",
+      "choices": [
+        "ORDER BY",
+        "WHERE",
+        "SELECT",
+        "FROM"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "ORDER BYは指定した列を基準に表示順を変える句です。部署コードを指定しても行を絞り込まないので、対象外の部署も残ります。行の条件を指定する場合はWHERE句を使います。",
+      "wrongChoiceExplanations": {
+        "1": "条件を指定して、取り出す行を絞り込むための句です。",
+        "2": "表から行や列を取り出す際に使う、SQLの基本コマンドです。",
+        "3": "データを取り出す対象となる表を指定するための句です。"
+      },
+      "domain": "techElement",
+      "service": "SQLの基本操作",
+      "difficulty": 2,
+      "tags": [
+        "ドリル",
+        "SQLの基本操作"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te3-06",
+      "question": "社員表のデータを消す際、表自体も削除する必要があります。行だけを削除する文と区別して、適切な文はどれですか。",
+      "choices": [
+        "DELETE FROM 社員",
+        "DROP TABLE 社員",
+        "SELECT 社員番号 FROM 社員",
+        "UPDATE 社員 SET 部署コード = 'A1'"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "DROP TABLE 社員は社員表そのものを削除します。DELETE FROM 社員は表の行を削除する文なので、表自体を取り除く目的とは異なります。取り出しや値の更新を行う文でもありません。",
+      "wrongChoiceExplanations": {
+        "0": "社員表の行を削除する文であり、表自体を削除する文ではありません。",
+        "2": "社員表からデータを取り出す文で、表を削除する操作ではありません。",
+        "3": "社員表の既存の行の値を変更する文であり、表を削除しません。"
+      },
+      "domain": "techElement",
+      "service": "SQLの基本操作",
+      "difficulty": 3,
+      "tags": [
+        "ドリル",
+        "SQLの基本操作"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te3-07",
+      "question": "商品表から価格が一定額以上の商品だけを取り出します。必要な関係データベースの操作はどれですか。",
+      "choices": [
+        "射影",
+        "結合",
+        "選択",
+        "和"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "選択は条件に合う行を取り出す操作です。価格の条件に該当する商品だけを残すため、商品ごとの行を絞ります。射影は必要な列を残す操作で、行に対する条件付けとは異なります。",
+      "wrongChoiceExplanations": {
+        "0": "表から必要な列を取り出す操作で、商品ごとの行を条件で絞りません。",
+        "1": "共通の列の値を使って、複数の表を横につなぐ操作です。",
+        "3": "二つの表の行をまとめて一つの表にする関係データベースの操作です。"
+      },
+      "domain": "techElement",
+      "service": "データベース操作",
+      "difficulty": 2,
+      "tags": [
+        "ドリル",
+        "データ操作"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te3-08",
+      "question": "同じ項目構成の東支店と西支店の売上表について、両方の行をまとめて一覧にします。対応する操作はどれですか。",
+      "choices": [
+        "射影",
+        "選択",
+        "結合",
+        "和"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "和は二つの表の行をまとめて一つの表にする操作です。支店ごとの売上を同じ項目構成のまま一覧にする場面に当たります。結合は共通する列を使って関連する行を横に結び付けます。",
+      "wrongChoiceExplanations": {
+        "0": "必要な項目だけを残すため、表から列を取り出す操作です。",
+        "1": "条件を満たす行を表から取り出し、対象の行を絞る操作です。",
+        "2": "共通する列の値を使い、別々の表の関連する行を横につなぐ操作です。"
+      },
+      "domain": "techElement",
+      "service": "データベース操作",
+      "difficulty": 2,
+      "tags": [
+        "ドリル",
+        "データ操作"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te3-09",
+      "question": "受注処理が正常に終了したので、更新結果をデータベースに確定します。実行する操作はどれですか。",
+      "choices": [
+        "コミット",
+        "ロールバック",
+        "バックアップ",
+        "排他制御"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "コミットはトランザクションの処理結果を確定し、データベースに反映する操作です。処理途中の更新を取り消して開始前に戻すロールバックとは逆の役割で、確定後は取り消せません。",
+      "wrongChoiceExplanations": {
+        "1": "処理途中の更新を取り消し、開始前の状態へ戻すための操作です。",
+        "2": "障害に備えてデータの複製を別の場所に保存する作業です。",
+        "3": "複数の処理による同時更新を制御し、データの矛盾を防ぐ仕組みです。"
+      },
+      "domain": "techElement",
+      "service": "トランザクション",
+      "difficulty": 3,
+      "tags": [
+        "ドリル",
+        "トランザクション"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te3-10",
+      "question": "二つの処理が互いのロックの解除を待ち続けています。この状態と、印刷データを一時的にためる仕組みとの組合せはどれですか。",
+      "choices": [
+        "排他制御と正規化",
+        "デッドロックとスプーリング",
+        "ロールバックと負荷分散",
+        "コミットとバックアップ"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "デッドロックは互いに相手のロック解除を待って処理が進まない状態です。一方、スプーリングは印刷データなどを一時的にためて処理を効率化する仕組みで、待ち合いの障害ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "一方は同時更新を制御し、他方は表を分割して整理する作業です。",
+        "2": "一方は更新の取り消しで、他方はサーバ間に処理を振り分けます。",
+        "3": "一方は処理結果の確定で、他方はデータの複製を保存する作業です。"
+      },
+      "domain": "techElement",
+      "service": "トランザクション",
+      "difficulty": 2,
+      "tags": [
+        "ドリル",
+        "トランザクション"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te3-11",
+      "question": "社内LANの端末からインターネットへ通信するとき、ルータが内部用と外部用のIPアドレスを変換します。この技術はどれですか。",
+      "choices": [
+        "DNS",
+        "DHCP",
+        "NAT",
+        "VPN"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "NATはプライベートIPアドレスとグローバルIPアドレスを相互に変換する技術です。内部の番号をそのまま外部向けに使うのではなく変換します。DHCPは機器への設定情報の自動割当てを担います。",
+      "wrongChoiceExplanations": {
+        "0": "ドメイン名とIPアドレスを対応付け、相互に変換する仕組みです。",
+        "1": "接続機器にIPアドレスなどの設定情報を自動で割り当てる仕組みです。",
+        "3": "公衆回線上に暗号化などを用いて仮想的な専用回線を構築する技術です。"
+      },
+      "domain": "techElement",
+      "service": "ネットワーク基礎",
+      "difficulty": 2,
+      "tags": [
+        "ドリル",
+        "ネットワーク基礎"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te3-12",
+      "question": "IPアドレスのどこまでがネットワーク部で、どこからがホスト部かを判断したいときに用いる値はどれですか。",
+      "choices": [
+        "ポート番号",
+        "MACアドレス",
+        "ドメイン名",
+        "サブネットマスク"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "サブネットマスクはIPアドレスをネットワーク部とホスト部に分けるための値です。機器に付いた識別番号やサービスを区別する番号とは異なり、アドレスの構成を判別するために使います。",
+      "wrongChoiceExplanations": {
+        "0": "同じコンピュータで動く複数のサービスの通信を区別する番号です。",
+        "1": "ネットワークインタフェースに製造時に割り当てられる識別番号です。",
+        "2": "IPアドレスの代わりに利用できる、人が覚えやすい名前です。"
+      },
+      "domain": "techElement",
+      "service": "ネットワーク基礎",
+      "difficulty": 3,
+      "tags": [
+        "ドリル",
+        "ネットワーク基礎"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te3-13",
+      "question": "同じコンピュータ上のWebサービスと別のサービスへの通信を区別します。宛先のIPアドレスに加えて使う番号はどれですか。",
+      "choices": [
+        "ポート番号",
+        "MACアドレス",
+        "サブネットマスク",
+        "ホスト名"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "ポート番号は同じコンピュータで動くサービスごとの通信を区別する番号です。IPアドレスが機器の宛先を示すのに対し、どのサービスに届けるかを区別します。MACアドレスは機器側の識別に使います。",
+      "wrongChoiceExplanations": {
+        "1": "ネットワークインタフェースに割り当てられる、機器側の識別番号です。",
+        "2": "IPアドレスをネットワーク部とホスト部に分けるための値です。",
+        "3": "ネットワーク上のコンピュータに付けられる識別用の名前です。"
+      },
+      "domain": "techElement",
+      "service": "ネットワーク基礎",
+      "difficulty": 2,
+      "tags": [
+        "ドリル",
+        "ネットワーク基礎"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te3-14",
+      "question": "社外から社内へ接続する際、公衆回線上に暗号化などを用いた仮想的な専用回線を設けます。利用する技術はどれですか。",
+      "choices": [
+        "NAT",
+        "VPN",
+        "DNS",
+        "DHCP"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "VPNはインターネットなどの公衆回線上に、暗号化などを用いて仮想的な専用回線を構築する技術です。アドレスを変換するNATとは役割が異なり、社外からの通信経路を構成する場面で使います。",
+      "wrongChoiceExplanations": {
+        "0": "内部用と外部用のIPアドレスを相互に変換して使う技術です。",
+        "2": "ドメイン名とIPアドレスを対応付けて相互に変換する仕組みです。",
+        "3": "接続する機器へIPアドレスなどの設定情報を自動で配る仕組みです。"
+      },
+      "domain": "techElement",
+      "service": "ネットワーク応用",
+      "difficulty": 2,
+      "tags": [
+        "ドリル",
+        "ネットワーク応用"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te3-15",
+      "question": "社内のWebページを表示するとき、ブラウザとサーバ間の通信に暗号化を加えたいと考えています。適切なプロトコルはどれですか。",
+      "choices": [
+        "FTP",
+        "SMTP",
+        "HTTPS",
+        "POP3"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "HTTPSはWebページのやり取りに使うHTTPに暗号化を加えたものです。ブラウザとWebサーバ間の通信を対象とする点が手掛かりです。FTPはサーバとの間でファイルを転送する用途に使います。",
+      "wrongChoiceExplanations": {
+        "0": "サーバとの間でファイルを転送するためのプロトコルです。",
+        "1": "電子メールの送信やメールサーバ間の転送に使うプロトコルです。",
+        "3": "メールサーバに届いたメールをソフトに取り込むためのプロトコルです。"
+      },
+      "domain": "techElement",
+      "service": "通信プロトコル",
+      "difficulty": 3,
+      "tags": [
+        "ドリル",
+        "通信プロトコル"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te3-16",
+      "question": "確実なデータの送受信を行うための転送制御を担うプロトコルはどれですか。",
+      "choices": [
+        "FTP",
+        "SMTP",
+        "HTTP",
+        "TCP"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "TCPはデータの送受信を確実に行うための転送制御のプロトコルです。Webページのやり取りに使うHTTPや、メールの送信に使うSMTPとは、担当する通信上の役割が異なります。",
+      "wrongChoiceExplanations": {
+        "0": "サーバとの間でファイルを転送する際に利用するプロトコルです。",
+        "1": "メールの送信やサーバ間での転送に使われるプロトコルです。",
+        "2": "ブラウザとサーバの間でWebページのデータをやり取りする決まりです。"
+      },
+      "domain": "techElement",
+      "service": "通信プロトコル",
+      "difficulty": 2,
+      "tags": [
+        "ドリル",
+        "通信プロトコル"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te3-17",
+      "question": "接続機器の設定を自動化する仕組みと、人が覚えやすい名前からIPアドレスを調べる仕組みの組合せはどれですか。",
+      "choices": [
+        "DHCPとDNS",
+        "NATとVPN",
+        "HTTPとFTP",
+        "SMTPとPOP3"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "DHCPは接続機器にIPアドレスなどを自動で割り当てます。DNSはドメイン名とIPアドレスを相互に変換します。設定の配布と名前の解決は別の役割であり、通信開始時にそれぞれ利用されます。",
+      "wrongChoiceExplanations": {
+        "1": "一方はIPアドレスの変換、他方は仮想的な専用回線の構築に使います。",
+        "2": "一方はWebページの通信、他方はファイルの転送に使う決まりです。",
+        "3": "一方はメールの送信、他方は受信に使われる通信の決まりです。"
+      },
+      "domain": "techElement",
+      "service": "ネットワーク基礎",
+      "difficulty": 2,
+      "tags": [
+        "ドリル",
+        "ネットワーク基礎"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te3-18",
+      "question": "利用効率100％の40Mbpsの回線で、60MBのデータを送ります。1バイトを8ビットとすると転送時間は何秒ですか。",
+      "choices": [
+        "1.5秒",
+        "12秒",
+        "48秒",
+        "480秒"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "60MBは8倍して480Mbです。これを毎秒40Mbの回線速度で割ると12秒になります。バイトとビットをそろえず60を40で割ると1.5秒となり、単位の違いを見落とします。",
+      "wrongChoiceExplanations": {
+        "0": "バイトをビットに直さず、60を40で割った場合の値です。",
+        "2": "480Mbを回線速度で割った値ではなく、転送時間より大きい値です。",
+        "3": "データ量をビットに換算した数値で、回線速度による除算が抜けています。"
+      },
+      "domain": "techElement",
+      "service": "通信時間の計算",
+      "difficulty": 3,
+      "tags": [
+        "ドリル",
+        "通信時間の計算"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te3-19",
+      "question": "社内向けWeb画面の設計で、画面の幅に合わせてレイアウトが変わる手法を採用します。この手法はどれですか。",
+      "choices": [
+        "フラットデザイン",
+        "マテリアルデザイン",
+        "レスポンシブデザイン",
+        "ユニバーサルデザイン"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "レスポンシブデザインは画面サイズに応じてWebページのレイアウトを調整する手法です。ユニバーサルデザインは年齢や能力などの違いにかかわらず、幅広い人が利用しやすいことを目指す考え方です。",
+      "wrongChoiceExplanations": {
+        "0": "影や立体感を抑えた、シンプルな見た目を作るデザイン手法です。",
+        "1": "現実の素材感を意識した、Googleが提唱したデザイン様式です。",
+        "3": "年齢や能力などの違いに配慮し、多くの人の利用しやすさを目指す考え方です。"
+      },
+      "domain": "techElement",
+      "service": "情報デザイン",
+      "difficulty": 2,
+      "tags": [
+        "ドリル",
+        "情報デザイン"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te3-20",
+      "question": "関係データベースにおける主キーの性質として、適切でないものはどれですか。",
+      "choices": [
+        "各行を識別するために利用する",
+        "複数の列を組み合わせて構成する",
+        "候補キーから選んで設定する",
+        "同じ表の複数行に重複値を設定する"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "主キーには重複した値を設定できません。各行を一意に識別するため、空値も認められません。複数の列を組み合わせた複合キーも主キーとして扱えるため、列数だけで誤りとは判断できません。",
+      "wrongChoiceExplanations": {
+        "0": "各行を一意に識別することは、表に設ける主な目的に含まれます。",
+        "1": "複数列を組み合わせる構成は、複合キーとして扱えます。",
+        "2": "一意に識別できる項目は、選定の候補として利用できます。"
+      },
+      "domain": "techElement",
+      "service": "データベース設計",
+      "difficulty": 2,
+      "tags": [
+        "ドリル",
+        "表のキー"
+      ],
+      "beginnerNote": null
+    }
+  ],
+  "hints": {
+    "qd-te3-01": "どの列を単独で使えるか、組み合わせる必要があるかに注目します。",
+    "qd-te3-02": "実際に選ばれた項目と、選ぶことができる項目を区別します。",
+    "qd-te3-03": "表の見せ方ではなく、検索のために設けるものに注目します。",
+    "qd-te3-04": "データを探すための索引と、実表を基にした表を区別します。",
+    "qd-te3-05": "行数を減らす処理と、表示順だけを変える処理の違いを考えます。",
+    "qd-te3-06": "削除の対象が表の中の行なのか、表自体なのかを見分けます。",
+    "qd-te3-07": "商品ごとに対象を判断するのか、表示する項目を選ぶのか考えます。",
+    "qd-te3-08": "複数の表を縦にまとめるのか、関連する行を横につなぐのか考えます。",
+    "qd-te3-09": "処理結果を確定する操作と、途中の変更を取り消す操作を区別します。",
+    "qd-te3-10": "進めなくなる状態と、印刷の処理を効率化する仕組みをそれぞれ考えます。",
+    "qd-te3-11": "アドレスを新たに割り当てる処理と、種類を変換する処理を比べます。",
+    "qd-te3-12": "機器やサービスの識別ではなく、アドレスの構成を見るための値を考えます。",
+    "qd-te3-13": "宛先の機器を示す情報と、機器内のサービスを区別する情報を比べます。",
+    "qd-te3-14": "番号の割当てや変換ではなく、通信する経路の作り方に注目します。",
+    "qd-te3-15": "Webページの通信に使う決まりと、暗号化の有無に注目します。",
+    "qd-te3-16": "Webやメールの用途と、送受信を制御する役割の違いを考えます。",
+    "qd-te3-17": "機器に設定を配る役割と、名前を番号に対応付ける役割を比べます。",
+    "qd-te3-18": "まずデータ量の単位を回線速度と合わせ、1バイトを8ビットに直します。",
+    "qd-te3-19": "画面の大きさへの対応と、見た目の様式や利用者への配慮を区別します。",
+    "qd-te3-20": "各記述を定義と照らし、識別に必要な値の制約と列の構成を確認します。"
+  }
+}
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '[Console]::OutputEncoding=[Text.Encoding]::UTF8; $x=Get-Content -Raw -Encoding UTF8 '"'Resources/itp_lessons.json' | ConvertFrom-Json; "'$x | Get-Member -MemberType NoteProperty | Select-Object -First 20' in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command python,python3,py -All | Format-List Name,Source,CommandType' in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -C 3 '複合キー|主キー' design/lesson_pack/itp/l-te3.md design/cards_v1/itp/l-te3.json" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 0ms:
+
+
+   TypeName: System.Management.Automation.PSCustomObject
+
+Name             MemberType   Definition                                                                  
+----             ----------   ----------                                                                  
+basicQuizIds     NoteProperty Object[] basicQuizIds=System.Object[]                                       
+challengeQuizIds NoteProperty object challengeQuizIds=null                                                
+domain           NoteProperty string domain=strategyCorp                                                  
+drillQuizIds     NoteProperty Object[] drillQuizIds=System.Object[]                                       
+estimatedMinutes NoteProperty int estimatedMinutes=11                                                     
+id               NoteProperty string id=l-sc1                                                             
+quizIds          NoteProperty Object[] quizIds=System.Object[]                                            
+sections         NoteProperty Object[] sections=System.Object[]                                           
+summary          NoteProperty string summary=PDCA、企業の責任と統治、人材育成、QC七つ道具、ABC分析、在庫の発注方式を、似た用語との違いまで整理して説明します。
+title            NoteProperty string title=企業活動とマネジメント                                                    
+
+
+
+ exited 1 in 0ms:
+Get-Command : 用語 'py' は、コマンドレット、関数、スクリプト ファイル、または操作可能なプログラムの名前として認識されません。名前が正しく記述されていることを確認し、パスが含まれている場合はそのパスが正しいことを確認し
+てから、再試行してください。
+発生場所 行:2 文字:1
++ Get-Command python,python3,py -All | Format-List Name,Source,CommandT ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (py:String) [Get-Command], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException,Microsoft.PowerShell.Commands.GetCommandCommand
+ 
+
+
+Name        : python.exe
+Source      : C:\Users\user\AppData\Local\Microsoft\WindowsApps\python.exe
+CommandType : Application
+
+Name        : python3.exe
+Source      : C:\Users\user\AppData\Local\Microsoft\WindowsApps\python3.exe
+CommandType : Application
+
+
+
+
+ succeeded in 0ms:
+design/cards_v1/itp/l-te3.json-6-      "goal": "表のキーと正規化の役割を区別する",
+design/cards_v1/itp/l-te3.json-7-      "cards": [
+design/cards_v1/itp/l-te3.json-8-        {"t":"point","head":"関係データベース","body":"関係データベースは、データを行と列からなる表で管理します。行はレコードとも呼びます。"},
+design/cards_v1/itp/l-te3.json:9:        {"t":"point","head":"主キー","body":"主キーは、表の各行を一意に識別する列です。重複や空値（NULL）は許されません。"},
+design/cards_v1/itp/l-te3.json:10:        {"t":"point","head":"表を結び付ける","body":"結合は複数の表を共通の列の値で結び付ける操作です。外部キーと主キーの対応を使い、関連する行を横に並べます。"},
+design/cards_v1/itp/l-te3.json-11-        {"t":"quiz","q":"b-te3-09"},
+design/cards_v1/itp/l-te3.json:12:        {"t":"point","head":"外部キー","body":"外部キーは、別の表の主キーの値を持つ列です。2つの表を関連付ける役割があります。"},
+design/cards_v1/itp/l-te3.json:13:        {"t":"point","head":"複合キーと候補キー","body":"複合キーは複数の列を組み合わせた主キーです。候補キーは行を一意に識別でき、主キーの候補になります。"},
+design/cards_v1/itp/l-te3.json-14-        {"t":"point","head":"表の正規化","body":"正規化は、重複による更新時の矛盾を防ぐため、表を分割して整理する設計作業です。注文表と顧客表を分け、顧客番号でつなぐ例があります。"},
+design/cards_v1/itp/l-te3.json-15-        {"t":"point","head":"索引と仮想の表","body":"インデックスは検索を速くする索引です。ビューは実表から作る仮想的な表です。"}
+design/cards_v1/itp/l-te3.json-16-      ]
+--
+design/cards_v1/itp/l-te3.json-39-        {"t":"point","head":"絞り込みの例","body":"SELECTとWHEREを組み合わせると、条件に合う行を取り出せます。FROMには対象の表を指定します。","ex":"SELECT * FROM 社員 WHERE 部署コード = 'A1'"},
+design/cards_v1/itp/l-te3.json-40-        {"t":"point","head":"並べ替え","body":"ORDER BYは指定した列の順に行を並べ替えます。条件に合う行だけを選ぶ機能ではありません。"},
+design/cards_v1/itp/l-te3.json-41-        {"t":"point","head":"取り出さない文","body":"INSERT INTOは行の追加、UPDATEは既存の値の書き換えです。どちらもデータを取り出す文ではありません。"},
+design/cards_v1/itp/l-te3.json:42:        {"t":"point","head":"キーの呼び方","body":"主キーはプライマリキーとも呼びます。「一次キー」は一般的なデータベース用語としては使われない、混同しやすい言葉です。"}
+design/cards_v1/itp/l-te3.json-43-      ]
+design/cards_v1/itp/l-te3.json-44-    },
+design/cards_v1/itp/l-te3.json-45-    {
+--
+design/cards_v1/itp/l-te3.json-51-        {"t":"quiz","q":"b-te3-08"},
+design/cards_v1/itp/l-te3.json-52-        {"t":"point","head":"行をまとめる和","body":"和は2つの表の行をまとめて1つの表にする操作です。必要な列を残す射影とは目的が違います。"},
+design/cards_v1/itp/l-te3.json-53-        {"t":"point","head":"共通列で結合","body":"結合は複数の表を共通の列の値で結び付け、1つの表として扱う操作です。対応する行を横に並べます。"},
+design/cards_v1/itp/l-te3.json:54:        {"t":"point","head":"結合の例","body":"注文表と顧客表は顧客番号を使って結合できます。外部キーと主キーの対応で、関連する行をつなぎます。"},
+design/cards_v1/itp/l-te3.json-55-        {"t":"point","head":"分割と結合","body":"正規化は重複を防ぐために表を分割します。結合は分割した表を必要に応じて再びつなぐ操作です。"}
+design/cards_v1/itp/l-te3.json-56-      ]
+design/cards_v1/itp/l-te3.json-57-    },
+--
+design/lesson_pack/itp/l-te3.md-4-要点: データベースの正規化・SQLと、ネットワークの基礎を学びます。
+design/lesson_pack/itp/l-te3.md-5-
+design/lesson_pack/itp/l-te3.md-6-### データベース
+design/lesson_pack/itp/l-te3.md:7:行を一意に識別する主キー、表を関連付ける外部キー。重複を避ける正規化、SQLでの操作、トランザクションのACID特性を押さえます。
+design/lesson_pack/itp/l-te3.md-8-
+design/lesson_pack/itp/l-te3.md-9-### ネットワーク
+design/lesson_pack/itp/l-te3.md-10-インターネットの共通ルールがTCP/IP。ドメイン名をIPに変換するDNS、IPを自動割当てするDHCP、HTTP/SMTPなどのプロトコルやIPアドレスを理解します。
+--
+design/lesson_pack/itp/l-te3.md-113-  ×2. 選択
+design/lesson_pack/itp/l-te3.md-114-  ◎3. 結合
+design/lesson_pack/itp/l-te3.md-115-  ×4. 正規化
+design/lesson_pack/itp/l-te3.md:116:解説: 正解は結合です。「注文」表と「顧客」表を顧客番号で結び付けるように、外部キーと主キーの対応を使って関連する行を横に並べます。正規化で分割した表を、必要に応じて再びつなぎ合わせる操作とも言え、列を絞る射影とは目的が異なります。
+design/lesson_pack/itp/l-te3.md-117-  ×1の理由: 表から必要な列だけを取り出す操作です。
+design/lesson_pack/itp/l-te3.md-118-  ×2の理由: 表から条件に合う行だけを取り出す操作です。
+design/lesson_pack/itp/l-te3.md-119-  ×4の理由: データの重複を防ぐために表を分割する設計作業です。
+--
+design/lesson_pack/itp/l-te3.md-193-
+design/lesson_pack/itp/l-te3.md-194-### q-te-007
+design/lesson_pack/itp/l-te3.md-195-問: 関係データベースで、各行（レコード）を一意に識別するために設定する項目はどれですか。
+design/lesson_pack/itp/l-te3.md:196:  ◎1. 主キー
+design/lesson_pack/itp/l-te3.md-197-  ×2. ビュー
+design/lesson_pack/itp/l-te3.md-198-  ×3. インデックス
+design/lesson_pack/itp/l-te3.md-199-  ×4. 外部キー
+design/lesson_pack/itp/l-te3.md:200:解説: 主キー（プライマリキー）は、表の中で行を一意に識別する列で、重複や空値（NULL）が許されません。
+design/lesson_pack/itp/l-te3.md-201-  ×2の理由: ビューは実表から作る仮想的な表です。
+design/lesson_pack/itp/l-te3.md-202-  ×3の理由: インデックスは検索を高速化するための索引です。
+design/lesson_pack/itp/l-te3.md:203:  ×4の理由: 外部キーは他の表の主キーを参照して関連付ける列です。
+design/lesson_pack/itp/l-te3.md-204-
+design/lesson_pack/itp/l-te3.md-205-### q-te-008
+design/lesson_pack/itp/l-te3.md-206-問: TCP/IPネットワークで、ドメイン名（例：example.com）をIPアドレスに変換する仕組みはどれですか。
+--
+design/lesson_pack/itp/l-te3.md-238-ひとこと: 同じ情報をあちこちに重複して持たないよう、表を整理整頓するイメージです。
+design/lesson_pack/itp/l-te3.md-239-
+design/lesson_pack/itp/l-te3.md-240-### q-te-011
+design/lesson_pack/itp/l-te3.md:241:問: 関係データベースにおいて、ある表の列が、別の表の主キーを参照することで、2つの表の間の関連付けを表すために設定する項目を何といいますか。
+design/lesson_pack/itp/l-te3.md-242-  ×1. 一次キー
+design/lesson_pack/itp/l-te3.md-243-  ◎2. 外部キー
+design/lesson_pack/itp/l-te3.md:244:  ×3. 複合キー
+design/lesson_pack/itp/l-te3.md-245-  ×4. 候補キー
+design/lesson_pack/itp/l-te3.md:246:解説: 外部キーは、ある表の列に別の表の主キーの値を格納することで、2つの表の間にデータの関連(結びつき)を持たせるために設定する項目です。
+design/lesson_pack/itp/l-te3.md:247:  ×1の理由: 一次キーは一般的なデータベース用語としては使われず、主キーと混同しやすい誤った選択肢です。
+design/lesson_pack/itp/l-te3.md:248:  ×3の理由: 複合キーは、複数の列を組み合わせて1つの主キーとして扱うもののことであり、他の表との関連付けを表す外部キーとは異なる概念です。
+design/lesson_pack/itp/l-te3.md:249:  ×4の理由: 候補キーは、主キーの候補となりうる、行を一意に識別できる項目(列)のことであり、他の表を参照するための項目ではありません。
+design/lesson_pack/itp/l-te3.md-250-ひとこと: 外部キーは、他の表とのつながりを示す「のりしろ」のような役割を果たします。
+design/lesson_pack/itp/l-te3.md-251-
+design/lesson_pack/itp/l-te3.md-252-### q-te-012
+--
+design/lesson_pack/itp/l-te3.md-354-  ×1. 外部キー
+design/lesson_pack/itp/l-te3.md-355-  ×2. インデックス
+design/lesson_pack/itp/l-te3.md-356-  ×3. トランザクション
+design/lesson_pack/itp/l-te3.md:357:  ◎4. 主キー
+design/lesson_pack/itp/l-te3.md:358:解説: 主キーは、表の中で行を一意に識別するために設定する項目です。
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'rg --files -g AGENTS.md design' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 181ms:
+codex
+採点指摘の1件を確認しました。主キーは単一列でも複数列でも構成できるため、選択肢の表現を修正します。
+apply patch
+patch: completed
+C:\Users\user\Desktop\note系アプリ\VBAnote\design\new_exams\itp2026\drill_out\l-te3.json
+diff --git a/design/new_exams/itp2026/drill_out/l-te3.json b/design/new_exams/itp2026/drill_out/l-te3.json
+index d56573390caec2ec7033fd815c85274c99862aa8..d0fcc83a342edc967245c41d847b0219ae0a2f4c
+--- a/design/new_exams/itp2026/drill_out/l-te3.json
++++ b/design/new_exams/itp2026/drill_out/l-te3.json
+@@ -519,7 +519,7 @@
+       "question": "関係データベースにおける主キーの性質として、適切でないものはどれですか。",
+       "choices": [
+         "各行を識別するために利用する",
+-        "複数の列を組み合わせて構成する",
++        "複数の列を組み合わせて構成することもできる",
+         "候補キーから選んで設定する",
+         "同じ表の複数行に重複値を設定する"
+       ],
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding UTF8 -Raw 'design/new_exams/itp2026/check_drill.py'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "where.exe /R C:\\Users\\user python.exe" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 150ms:
+INFO: Could not find files for the given pattern(s).
+
+ succeeded in 178ms:
+# G検定 既存レッスンの追加ドリル（drill_out/<lessonId>.json）の機械チェック
+#   python -I check_drill.py            … 全部
+#   python -I check_drill.py l-hist3    … 1本だけ
+import json, os, re, sys, collections, glob
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..')); from tailcheck import bad as _tail
+sys.stdout.reconfigure(encoding='utf-8')
+D = os.path.dirname(os.path.abspath(__file__))
+R = os.path.join(D, '..', '..', '..', 'Resources')
+TARGET = 20
+
+def norm(s): return re.sub(r'[\s、。「」（）()？?]', '', s)
+L = {l['id']: l for l in json.load(open(os.path.join(R, 'itp_lessons.json'), encoding='utf-8'))}
+OLDQ = json.load(open(os.path.join(R, 'itp_questions.json'), encoding='utf-8'))
+old_text = {norm(q['question']): q['id'] for q in OLDQ}
+old_ids = {q['id'] for q in OLDQ}
+BAD = re.compile(r'[#*|◎]|\*\*')
+NUMREF = re.compile(r'[0-9０-９]番目?の(選択肢|記述)|[0-9０-９]番[はがのをで、。]|選択肢[0-9０-９ア-エA-D]')
+
+def need(lid): return max(0, TARGET - len(L[lid].get('drillQuizIds') or []))
+
+def filler(Q):
+    """3問以上で同じ文（10字以上）を使い回していたら指摘する"""
+    c = collections.Counter()
+    for q in Q:
+        texts = [q.get('explanation', '')] + list((q.get('wrongChoiceExplanations') or {}).values())
+        for s in set(x.strip() for t in texts for x in re.split(r'(?<=[。．])', t) if len(x.strip()) >= 10):
+            c[s] += 1
+    return [f'定型文の使い回し（{n}問）: {s[:40]}' for s, n in c.items() if n >= 4]
+
+def check(lid):
+    e = []
+    p = os.path.join(D, 'drill_out', lid + '.json')
+    try: d = json.load(open(p, encoding='utf-8'))
+    except Exception as x: return [f'JSONが読めない: {x}'], None
+    Q, H = d.get('questions', []), d.get('hints', {})
+    ab = lid[2:]; n = need(lid)
+    want = [f'qd-{ab}-{i:02d}' for i in range(1, n + 1)]
+    ids = [q.get('id') for q in Q]
+    if ids != want: e.append(f'問題IDが規定と違う（{len(ids)}問・必要{n}問）: 不足{sorted(set(want)-set(ids))[:5]} 余分{sorted(set(ids)-set(want))[:5]}')
+    if set(ids) & old_ids: e.append(f'既存IDと重複: {sorted(set(ids) & old_ids)[:5]}')
+    e += filler(Q)
+    pos = collections.Counter(); seen = set()
+    for q in Q:
+        qi = q.get('id'); ch = q.get('choices', []); ca = q.get('correctAnswers', [])
+        if len(ch) != 4 or len(set(ch)) != 4: e.append(f'{qi} 選択肢が4つでない/重複')
+        if len(ca) != 1 or not (0 <= ca[0] < 4): e.append(f'{qi} 正解番号'); continue
+        pos[ca[0]] += 1
+        w = q.get('wrongChoiceExplanations') or {}
+        if sorted(w) != sorted(str(i) for i in range(4) if i != ca[0]): e.append(f'{qi} ×の理由のキー {sorted(w)}')
+        for k in ['explanation', 'domain', 'service', 'difficulty', 'tags']:
+            if not q.get(k): e.append(f'{qi} {k} が無い')
+        if q.get('domain') != L[lid]['domain']: e.append(f'{qi} domain がレッスンと違う')
+        ex = q.get('explanation', '')
+        if not (60 <= len(ex) <= 260): e.append(f'{qi} 解説 {len(ex)}字')
+        if any(BAD.search(x) for x in ch + [q.get('question', '')]): e.append(f'{qi} 禁止記号')
+        nt = norm(q.get('question', ''))
+        if nt in old_text: e.append(f'{qi} 既存 {old_text[nt]} と同じ問題文')
+        if nt in seen: e.append(f'{qi} 同じ問題文が2つ')
+        seen.add(nt)
+        alltext = q['question'] + ''.join(ch) + ex + ''.join(w.values())
+        mm = NUMREF.search(alltext)
+        if mm: e.append(f'{qi} 選択肢番号: {mm.group(0)}')
+        exq = q.get('explanation', '')
+        if any(len(v) >= 10 and v.strip() in exq for v in (q.get('wrongChoiceExplanations') or {}).values()): e.append(f'{qi} 解説に×の理由の文をそのまま混ぜている（字数合わせ禁止）')
+        stem = re.sub(r'(はどれ.*|として.*適切.*)$', '', q.get('question', ''))
+        texts = list((q.get('wrongChoiceExplanations') or {}).values()) + [q.get('explanation', '')]
+        if (len(stem) >= 12 and sum(stem[:12] in t for t in texts) >= 2) or sum(('条件には合いません' in t or '条件に合います' in t) for t in texts) >= 2:
+            e.append(f'{qi} 解説・×の理由が問題文を引用して当てはめるだけの型（「〜という条件には合いません」）。その選択肢が何で、なぜ合わないかを自分の言葉で書く')
+        lens = [len(c) for c in ch]
+        if lens[ca[0]] == max(lens) and max(lens) > 1.6 * sorted(lens)[-2]: e.append(f'{qi} 正解だけ長い {lens}')
+        if any(re.search(r'[（(][^（）()]+[)）]\s*$', c) for c in ch): e.append(f'{qi} 選択肢末尾の括弧書き')
+        cw = ch[ca[0]] if ch else ''
+        for k, v in w.items():
+            if len(cw) >= 4 and cw in v: e.append(f'{qi} ×の理由に正解の文言')
+        if _tail(q): e.append(f'{qi} ×の理由が同じ節で終わる（選択肢ごとに違う理由を書く）: {_tail(q)}')
+        h = H.get(qi, '')
+        if not (12 <= len(h) <= 100): e.append(f'{qi} ヒント {len(h)}字')
+        if h and len(cw) >= 4 and cw in h: e.append(f'{qi} ヒントに正解の文言')
+    if n >= 8 and pos and (max(pos.values()) > n * 0.4 + 1 or min(pos[i] for i in range(4)) < n * 0.15 - 1):
+        e.append(f'正解位置の偏り {dict(sorted(pos.items()))}')
+    if set(H) != set(ids): e.append('ヒントの抜け/余分')
+    return e, dict(sorted(pos.items()))
+
+targets = sys.argv[1:] or list(L)
+allok = True
+for t in targets:
+    if t not in L: print(t, '知らないレッスン'); allok = False; continue
+    if need(t) == 0: print(t, '追加不要'); continue
+    if not os.path.exists(os.path.join(D, 'drill_out', t + '.json')): print(t, 'まだ無い', f'（必要{need(t)}問）'); allok = False; continue
+    e, pos = check(t)
+    print(t, 'OK' if not e else f'NG {len(e)}件', pos)
+    for x in e[:25]: print('  -', x)
+    allok &= not e
+sys.exit(0 if allok else 1)
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem C:\\ -Filter python.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 15 -ExpandProperty FullName" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command uv, conda, node, docker -ErrorAction SilentlyContinue | Select-Object Name,Source' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 0ms:
+
+Name     Source                          
+----     ------                          
+uv.exe   C:\Users\user\.local\bin\uv.exe 
+node.exe C:\Program Files\nodejs\node.exe
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '[Console]::OutputEncoding=[Text.Encoding]::UTF8; $x=Get-Content -Raw -Encoding UTF8 '"'Resources/itp_lessons.json' | ConvertFrom-Json; "'$x | Where-Object id -eq '"'l-te3' | ConvertTo-Json -Depth 10" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 266ms:
+{
+    "id":  "l-te3",
+    "title":  "データベースとネットワーク",
+    "domain":  "techElement",
+    "estimatedMinutes":  12,
+    "summary":  "主キー・外部キー・正規化、SQLの基本コマンド、関係データベースの操作、トランザクションのACID特性、ネットワークのアドレス・プロトコル・通信時間の計算を整理します。",
+    "sections":  [
+                     {
+                         "heading":  "表を設計するキーと正規化",
+                         "body":  "関係データベースは、データを表（行と列）の形で管理します。表の設計で使う言葉を区別しましょう。\n・主キー（プライマリキー）：表の中で、行（レコード）を一意に識別する列。重複や空値（NULL）が許されない\n・外部キー：ある表の列に、別の表の主キーの値を入れることで、2つの表の間に関連付けを持たせる項目。他の表とのつながりを示す「のりしろ」のような役割\n・複合キー：複数の列を組み合わせて1つの主キーとして扱うもの\n・候補キー：主キーの候補となりうる、行を一意に識別できる項目\n・インデックス：検索を高速化するための索引\n・ビュー：実表から作る仮想的な表\n・正規化：1つの表にデータが重複して入っていると、更新のときに矛盾（不整合）が起きる。これを防ぐために、表を複数に分割して整理していく設計作業\n・マイニング：大量のデータから有用な規則性や傾向を発見する分析手法（表の整理ではない）\n「一次キー」という用語は一般的なデータベース用語としては使われず、主キーと混同しやすい誤りの言葉です。\n例：注文表に顧客の住所を毎回書くと、住所が変わったときに直し忘れて矛盾が出ます。顧客表を分け、注文表には顧客番号（外部キー）だけを持たせるのが正規化の考え方です。"
+                     },
+                     {
+                         "heading":  "SQLの基本コマンド",
+                         "body":  "SQLは、関係データベースを操作するための言語です。基本のコマンドは役割が決まっています。\n・SELECT：表から条件に合う行や列を取り出す\n・INSERT：表に新しい行を追加する。INSERT INTO 表名 VALUES (...) の形\n・UPDATE：表の既存の行の値を書き換える。UPDATE 表名 SET 列名 = 値 WHERE 条件 の形。行の数は変わらず、中身だけが変わる\n・DELETE：表の行を削除する\n取り出しの文の書き方です。\n・SELECT * FROM 社員：社員表のすべての列（すべての行）を取り出す\n・SELECT * FROM 社員 WHERE 部署コード = \u0027A1\u0027：WHERE句で条件を指定し、部署コードがA1の行だけに絞り込む\n・ORDER BY 部署コード：指定した列の順に並べ替えるだけで、条件に合う行だけを取り出す絞り込みはしない\n見分け方は次のとおりです。\n・「行を1件追加する」ならINSERT\n・「すでにある社員の部署コードを書き換える」ならUPDATE\n・「条件に合う行だけを取り出す」ならSELECTにWHERE\n・UPDATEやINSERT INTOは、データを取り出す文ではない\n・DELETE FROM 社員 は行の削除、DROP TABLE 社員 は表の削除で、取り出しではない"
+                     },
+                     {
+                         "heading":  "選択・射影・結合",
+                         "body":  "関係データベースの表から目的の表を得る操作は、方向と目的で区別します。\n・選択：表から条件に合う行だけを取り出す（行の方向＝横で絞り込む）\n・射影：表から必要な列だけを取り出す（列の方向＝縦で絞り込む）。例えば「氏名」と「部署」の列だけを残す\n・結合：複数の表を、共通の列の値をもとに結び付けて、1つの表として扱う。例えば「注文」表と「顧客」表を顧客番号で結び付ける。外部キーと主キーの対応を使って、関連する行を横に並べる\n・和：2つの表の行をまとめて1つの表にする\n結合は、正規化で分割した表を必要に応じて再びつなぎ合わせる操作とも言えます。列を絞る射影とは目的が異なります。\n覚え方：射影は縦に切り出す、選択は横（行）で絞る、結合は別々の表を共通項目でつなぎ合わせる。"
+                     },
+                     {
+                         "heading":  "トランザクションとACID特性",
+                         "body":  "トランザクションは、データベースに対する一連の処理をひとまとまりとして扱う単位です。トランザクション処理が満たすべき性質を、頭文字をとってACID特性といいます。\n・原子性（Atomicity）：一連の処理が、すべて実行されるか、全く実行されないかのどちらかになる性質。銀行の振込で「引き出しだけ成功して入金が失敗する」という中途半端な状態を防ぐ\n・一貫性（Consistency）：処理の前後で、データの内容に矛盾がない正しい状態を保つ性質\n・独立性（Isolation）：複数の処理が同時に動いても、互いに干渉せず、1つずつ順に実行したのと同じ結果になる性質。途中経過が他の処理に見えない。排他制御などで実現する\n・耐久性・永続性（Durability）：完了（コミット）して確定した結果が、その後に停電やサーバ故障などの障害が起きても失われない性質。ログなどを使って復元する\n似た性質が並ぶので、キーワードで見分けます。\n・「全部か全くなしか」＝原子性\n・「前後で矛盾がない」＝一貫性\n・「同時に動いても干渉しない」＝独立性\n・「確定した結果が残り続ける」＝耐久性（永続性）\n可用性（Availability）は、システムが継続して利用できる度合いを表す指標で、ACID特性の1つではありません。"
+                     },
+                     {
+                         "heading":  "コミット・ロールバック・排他制御",
+                         "body":  "トランザクションを扱う操作と仕組みです。\n・コミット：トランザクションの処理結果を確定して、データベースに反映する操作。確定後はロールバックで戻せなくなる\n・ロールバック：処理の途中でエラーが起きたときに、それまでの更新を取り消して、処理開始前の状態に戻す操作。「巻き戻す」イメージで、確定の反対。原子性を守る\n・排他制御：複数の利用者が同じデータを同時に更新して矛盾が生じるのを防ぐため、更新中のデータにロックをかけ、一方の処理中は他方を待たせる仕組み\n・デッドロック：複数のトランザクションが互いに相手が確保しているデータのロックの解放を待ち続け、どちらも先に進めなくなる状態。排他制御を行う際に注意すべき問題。お互いに道を譲り合って動けなくなるイメージ\n別の用語との違いも押さえます。\n・バックアップ：障害に備えてデータの複製を別の場所に保存すること（更新の取り消しではない）\n・負荷分散：処理を複数のサーバに振り分けて負荷を均等にする仕組み\n・データ圧縮：データの大きさを小さくして保存や転送を効率化する技術\n・スプーリング：印刷データなどを一時的にためて処理を効率化する仕組み。処理が待ち合って止まる現象とは別"
+                     },
+                     {
+                         "heading":  "ネットワークの住所：IPアドレスとMACアドレス",
+                         "body":  "ネットワーク上で機器を区別する番号や名前を整理します。\n・IPアドレス：ネットワーク上で機器を識別するために割り当てる論理的な番号。接続先のネットワークに応じて変わる\n・グローバルIPアドレス：インターネット上で重複しないよう一意に割り当てられるアドレス。外部から直接通信するために使われる\n・プライベートIPアドレス：家庭内LANや社内ネットワークなど、組織内部だけで自由に割り当てて使えるアドレス。別の組織で同じ番号を使っても問題にならない。インターネットへ出るときはルータなどで変換され、グローバルIPアドレスが使われる\n・NAT：プライベートIPアドレスとグローバルIPアドレスを相互に変換する技術。アドレスの数を増やすのではなく、変換して使い回す\n・IPv6：IPv4のアドレス不足を解消するため、桁数を増やしてアドレス空間を大幅に拡張した新しい版\n・MACアドレス：LANカードなどのネットワークインタフェースに製造時に割り当てられる、機器固有の識別番号。原則として世界中で重複しない。機器そのものに結び付いている点が、IPアドレスとの違い\n・サブネットマスク：IPアドレスを、ネットワーク部とホスト部に分けるための値。アドレスそのものではない\n・ドメイン名：IPアドレスの代わりに使う、人が覚えやすい名前（例：example.com）\n・ホスト名：ネットワーク上のコンピュータに付けられる名前\n例えるなら、プライベートIPアドレスは家の中だけの内線番号、グローバルIPアドレスは外部と直接つながる電話番号です。メールアドレスは電子メールの宛先を表す文字列で、機器の識別番号ではありません。"
+                     },
+                     {
+                         "heading":  "通信を支える仕組みとプロトコル",
+                         "body":  "ネットワークの通信ルール（プロトコル）と仕組みを、役割で区別します。\n・HTTP：WebブラウザとWebサーバの間で、Webページのデータ（HTMLや画像など）をやり取りする。暗号化を加えたものがHTTPS\n・SMTP：電子メールをメールサーバへ送信したり、メールサーバ間で転送したりする（送る側）\n・POP3：メールサーバに届いている自分宛てのメールを、メールソフトに取り込んで受信する（受け取る側）\n・FTP：サーバとの間でファイルを転送する\n・DNS：人間が読みやすいドメイン名とIPアドレスを相互変換する仕組み\n・DHCP：ネットワークに接続した機器に、IPアドレスやサブネットマスクなどの設定情報を自動で割り当てる仕組み。Wi-Fiにつなぐだけで自動的にIPアドレスがもらえる\n・TCP：データの送受信を確実に行うための転送制御のプロトコル\n・VPN：インターネットなどの公衆回線上に、暗号化などによって仮想的な専用回線を構築する技術\n・ファイアウォール：社内ネットワークとインターネットの境界に設置し、不正な通信を検知・遮断する仕組み\n・ディジタル署名はこれらとは別の技術で、境界を守る仕組みではない\n・ポート番号：同じコンピュータ内で動く複数のアプリケーション（サービス）の通信を区別するための番号。HTTPは80番、HTTPSは443番のように、代表的なサービスにはあらかじめ番号が割り当てられている。IPアドレスが建物の住所なら、ポート番号は部屋番号\n似た組合せの違い：送信はSMTP、受信はPOP3（向きが逆）。ドメイン名からIPアドレスへの変換はDNS、IPアドレスの自動割り当てはDHCP。"
+                     },
+                     {
+                         "heading":  "通信時間の計算とユニバーサルデザイン",
+                         "body":  "通信にかかる時間は、「データ量÷回線速度」で求めます。ここで必ず単位をそろえます。\n・1バイト（B）＝8ビット（b）\n・回線速度のMbpsは、メガビット毎秒（ビットが単位）\n・ファイルサイズのMBは、メガバイト（バイトが単位）\n例：100Mbpsの回線で200MBのファイルを転送する時間（利用効率100%）\n①ファイルサイズをビットに変換する：200MB×8＝1,600Mb\n②回線速度で割る：1,600Mb÷100Mbps＝16秒\n間違いの例です。\n・×8を忘れて200MBと100Mbpsをそのまま扱うと、2秒になる\n・ファイルサイズの数値をそのまま秒数にすると、200秒になる\nまず「B」と「b」を見分け、ビットにそろえてから計算します。\nなお、「年齢や身体的な能力、言語の違いなどにかかわらず、できるだけ多くの人が利用しやすいように製品や施設、情報をデザインする考え方」はユニバーサルデザインです。自動ドアや多目的トイレが身近な例です。似た言葉との違いは次のとおりです。\n・マテリアルデザイン：Googleが提唱した、現実の素材感を意識したデザイン様式\n・フラットデザイン：影や立体感を抑えたシンプルな見た目のデザイン手法\n・レスポンシブデザイン：画面サイズに応じてWebページのレイアウトを最適化するデザイン手法\nこれらは、多様な利用者への配慮を目的とした考え方ではありません。"
+                     }
+                 ],
+    "quizIds":  [
+                    "q-te-007",
+                    "q-te-008",
+                    "q-te-009",
+                    "q-te-010",
+                    "q-te-011",
+                    "q-te-012",
+                    "q-te-013",
+                    "q-te-014",
+                    "q-te-015",
+                    "q-te-016",
+                    "q-te-017",
+                    "q-te-018",
+                    "d-te-012",
+                    "d-te-011",
+                    "d-te-010"
+                ],
+    "challengeQuizIds":  null,
+    "drillQuizIds":  [
+
+                     ],
+    "basicQuizIds":  [
+                         "b-te3-01",
+                         "b-te3-02",
+                         "b-te3-03",
+                         "b-te3-04",
+                         "b-te3-05",
+                         "b-te3-06",
+                         "b-te3-07",
+                         "b-te3-08",
+                         "b-te3-09",
+                         "b-te3-10",
+                         "b-te3-11",
+                         "b-te3-12",
+                         "b-te3-13",
+                         "b-te3-14",
+                         "b-te3-15"
+                     ]
+}
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 'C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\python\\bin\\python.exe' -I design/new_exams/itp2026/check_drill.py l-te3" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 300ms:
+l-te3 OK {0: 5, 1: 5, 2: 5, 3: 5}
+
+codex
+l-te3 修正完了・直した件数：1件（チェック OK）
+tokens used
+38,007
+l-te3 修正完了・直した件数：1件（チェック OK）

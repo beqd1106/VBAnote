@@ -1,0 +1,1 @@
+l-te3 完了・20問・正解位置の分布：0〜3に各5問（検証OK）。[l-te3.json](<C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/itp2026/drill_out/l-te3.json>)
