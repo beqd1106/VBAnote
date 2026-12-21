@@ -134,7 +134,7 @@
    },
    {
     "heading": "AWSの学習・料金関連サービスの区別",
-    "body": "名前が似ていて混同しやすいAWSのサービスと用途を整理します。\n料金・コスト関連の公式ツール：\n・AWS TCO Calculator：自社データセンターを運用し続けた場合の総所有コストと、AWS移行後のコストを比較する。オンプレミスとクラウドの総コストを比べ、導入の経済的な妥当性を経営層に説明するときに使う。\n・AWS Pricing Calculator：AWS利用料金そのものの見積もり。\n・AWS Cost Explorer：過去のAWS利用実績の可視化・分析。\n・AWS Budgets：予算に対する利用状況を監視し、超過を通知する（予算アラート）。\n学習・サポート関連：\n・AWS Skill Builder：AWSが提供する無料コンテンツを含むオンライン学習プラットフォーム。AWSの利用を学ぶ。\n・AWS re:Post：AWSやパートナー、他の利用者が技術的な疑問に答え合う無料のQ&Aコミュニティ。サポートやナレッジ共有に特化している。\nその他の取り違えやすいサービス：\n・AWS Trusted Advisor：アカウントの構成をチェックして改善点を推奨する。学習教材は提供しない。\n・AWS Systems Manager：サーバーの運用管理を行う。\n・Amazon CloudWatch：リソースの監視とログ収集を行う。\n・Amazon S3：ストレージ。\n・AWS KMS：暗号鍵の管理。\n「オンプレとクラウドのどちらが総額で安いか」ならTCO Calculator、「無料の学習」ならSkill Builder、「Q&Aコミュニティ」ならre:Post、と目的で結び付けて覚えます。"
+    "body": "名前が似ていて混同しやすいAWSのサービスと用途を整理します。\n料金・コスト関連の公式ツール：\n・Migration Evaluator（以前のTCO Calculatorの後継）：自社データセンターを運用し続けた場合の総所有コストと、AWS移行後のコストを比較する。オンプレミスとクラウドの総コストを比べ、導入の経済的な妥当性を経営層に説明するときに使う。\n・AWS Pricing Calculator：AWS利用料金そのものの見積もり。\n・AWS Cost Explorer：過去のAWS利用実績の可視化・分析。\n・AWS Budgets：予算に対する利用状況を監視し、超過を通知する（予算アラート）。\n学習・サポート関連：\n・AWS Skill Builder：AWSが提供する無料コンテンツを含むオンライン学習プラットフォーム。AWSの利用を学ぶ。\n・AWS re:Post：AWSやパートナー、他の利用者が技術的な疑問に答え合う無料のQ&Aコミュニティ。サポートやナレッジ共有に特化している。\nその他の取り違えやすいサービス：\n・AWS Trusted Advisor：アカウントの構成をチェックして改善点を推奨する。学習教材は提供しない。\n・AWS Systems Manager：サーバーの運用管理を行う。\n・Amazon CloudWatch：リソースの監視とログ収集を行う。\n・Amazon S3：ストレージ。\n・AWS KMS：暗号鍵の管理。\n「オンプレとクラウドのどちらが総額で安いか」ならMigration Evaluator、「無料の学習」ならSkill Builder、「Q&Aコミュニティ」ならre:Post、と目的で結び付けて覚えます。"
    },
    {
     "heading": "出題ポイント（問題で問われる言葉）",

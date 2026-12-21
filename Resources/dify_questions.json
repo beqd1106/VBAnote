@@ -3968,9 +3968,9 @@
   ],
   "explanation": "Webアプリをサイトに埋め込むときに渡せる入力(inputs)の型は、text-input・paragraph・number・options の4種類で、アプリの入力欄の種類と同じです。embed.jsでiframeを作るとき、各値はGZIPで圧縮されbase64でエンコードされてURLに付きます。",
   "wrongChoiceExplanations": {
-   "1": "string・int・bool・list は一般的なプログラミングの型名で、inputs の型名ではありません。",
-   "3": "short・long・digit・choice は inputs の型名ではありません。入力欄の種類に対応する名前は text-input・paragraph・number・options です。",
-   "0": "json・xml・csv・yaml はデータ形式の名前で、inputs の型名ではありません。"
+   "1": "string・int・bool・list は多くのプログラミング言語で値の種類を表す一般的な型名で、Difyの埋め込み用の入力欄の種類としては使われません。",
+   "3": "short・long・digit・choice は、もっともらしく並べただけの名前で、Difyの公式ドキュメントに入力欄の種類として載っているものではありません。",
+   "0": "json・xml・csv・yaml はデータを書き表すファイル形式の名前で、アプリの入力欄がどんな種類の値を受け付けるかを表すものではありません。"
   },
   "source": "Dify公式ドキュメント「Web アプリの埋め込み」",
   "beginnerNote": "入力欄の種類と同じ4つ。",
