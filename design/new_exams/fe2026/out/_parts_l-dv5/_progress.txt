@@ -1,0 +1,5 @@
+l-dv5 進み具合
+- sections.py 本文6節 済
+- q_basic.py 基礎15問 済
+- 次: q_confirm.py（確認15）→ q_drill.py（ドリル10）→ cards.py → build.py → check.py
+- 基礎・確認・ドリル・カード・ヒント済。build→check OK（01:18）。残り: 読み直し・notes・lock削除

@@ -1,0 +1,1 @@
+2026-12-21 l-se6: 完了。check.py OK・lock 削除済

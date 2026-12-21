@@ -1,0 +1,5 @@
+l-mg4: 本文7節 保存済み（_parts_l-mg4/sections.py）。次は基礎問題 qb.py
+qb.py（基礎15）保存済み。次は qq.py（確認15）
+qq.py（確認15）保存済み。次は qd.py（ドリル10）
+完了：check.py OK・lock削除済み
+2026-12-21 修正：ドリル5問の入れ替え誤答を差し替え、check OK・lock削除

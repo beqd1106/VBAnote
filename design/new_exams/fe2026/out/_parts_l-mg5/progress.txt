@@ -1,0 +1,5 @@
+sections.py 保存済み（7節）。次は qb.py（基礎15）
+qb.py（基礎15）保存済み。次は qq.py（確認15）
+qq.py（確認15）・qd.py（ドリル10）保存済み。次は cards.py・hints.py・build
+cards.py・hints.py・_build 保存済み。check 中
+check.py OK → lock 削除済み（完了）
