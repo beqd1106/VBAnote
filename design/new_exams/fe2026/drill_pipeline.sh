@@ -17,6 +17,7 @@ one() {
   id=$1; cd "$ROOT/design/new_exams/fe2026"
   n=$(python -I -c "import json;L={l['id']:l for l in json.load(open('../../../Resources/fe_lessons.json',encoding='utf-8'))};print(max(0,20-len(L['$id'].get('drillQuizIds') or [])))")
   [ "$n" = 0 ] && { echo "$id 追加不要"; return; }
+  [ -e "drill_out/_claude_$id.lock" ] && { echo "$id キュリオ側が担当中"; return; }
   # まず Gemini（Agy）に書いてもらい、書けなかったら Codex で書く（Codex の枠を節約）
   if [ ! -s "drill_out/$id.json" ]; then
     (cd "$ROOT" && agy -p "design/new_exams/fe2026/DRILL_SPEC.md を読み、その指示どおりに、レッスン $id の追加ドリル問題を $n 問（qd-${id#l-}-01 〜 qd-${id#l-}-$(printf %02d $n)）書いて design/new_exams/fe2026/drill_out/$id.json に保存してください。コマンドは実行できないので、ファイルの読み書きだけで、形式・問題数・正解位置の偏りなしを自分で数えて満たすこと。途中でやめず最後まで書き切ること。日本語で。" --mode accept-edits --add-dir "$ROOT" > "design/new_exams/fe2026/drill_out/_agy_$id.txt" 2>&1)

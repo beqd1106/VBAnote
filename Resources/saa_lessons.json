@@ -1952,7 +1952,7 @@
    },
    {
     "heading": "出題ポイント（問題で問われる言葉）",
-    "body": "・Amazon Transcribeで文字化し：Amazon Transcribeで録音の発話を文字に変え、Amazon Translateで別言語に翻訳し、Amazon Pollyで音声にします。\n・Amazon S3の通知でAWS Lambdaを起動し：Amazon S3への保存をきっかけにAWS Lambdaを実行し、Amazon Textractでフォームを抽出してAmazon DynamoDBに保存します。"
+    "body": "・Amazon Transcribeで文字化し：Amazon Transcribeで録音の発話を文字に変え、Amazon Translateで別言語に翻訳し、Amazon Pollyで音声にします。\n・Amazon S3の通知でAWS Lambdaを起動し：Amazon S3への保存をきっかけにAWS Lambdaを実行し、Amazon Textractでフォームを抽出してAmazon DynamoDBに保存します。\n・Amazon Transcribe で録音を文章へ変換し：通話の音声データから感情や組織名を調べるには、まず Amazon Transcribe で発話を文字列へ変換し、その文章を Amazon Comprehend へ渡して自然言語を分析します。\n・Amazon Textract で画像から文字を取り出し：画像として保存された帳票から個人情報を調べるには、先に Amazon Textract で文字を抽出し、その英語文章を Amazon Comprehend へ渡して開始位置と終了位置を検出します。\n・手書き項目や表・フォームの構造を抽出し：Amazon Textract は文書画像から手書きの入力値や表のセル、フォームの項目と値の関係を抽出できますが、手書きの状態や画質によって精度が変わります。\n・写る物体のラベル付けは Amazon Rekognition：画像を入力にできる点は共通していますが、Amazon Rekognition は画像や動画に写る物体や場面を検出してラベルを付ける用途、Amazon Textract は文書画像から文字に加えて表のセルやフォームの項目と値の関係を取り出…\n・既成機能を利用し：問い合わせ文章の感情分析のように既成のマネージドAIサービスで目的を満たせる場合は、独自モデルの構築や学習の負担を避けられます。\n・Amazon Transcribe で発話を文字に変換し：録音された音声から別言語の字幕テキストを作るには、まず Amazon Transcribe で発話を文字列へ変換し、その文章を Amazon Translate へ渡して翻訳します。\n・英語の文章をそのまま検出し：Amazon Comprehend の個人情報検出は英語の文章にも対応しており、氏名や電話番号などの文章中の開始位置と終了位置を返せます。\n・失敗時に再処理し：イベント駆動の文書処理では、抽出結果に誤りが生じる可能性や、処理の再試行およびイベント通知の再配信が起きる前提で設計します。"
    }
   ],
   "basicQuizIds": [
@@ -2000,7 +2000,17 @@
    "d-pf7-07",
    "d-pf7-08",
    "d-pf7-09",
-   "d-pf7-10"
+   "d-pf7-10",
+   "qd-pf7-01",
+   "qd-pf7-02",
+   "qd-pf7-03",
+   "qd-pf7-04",
+   "qd-pf7-05",
+   "qd-pf7-06",
+   "qd-pf7-07",
+   "qd-pf7-08",
+   "qd-pf7-09",
+   "qd-pf7-10"
   ]
  },
  {
@@ -2515,6 +2525,10 @@
    {
     "heading": "要件の言葉と選ぶ設計",
     "body": "・移行対象の構成や利用状況を把握し、移行順序を計画する → AWS Application Discovery Service。調査であり、サーバーをAWSへ複製して起動する工程ではない。\n・元のアプリケーションを大きく変更せずに移行先で起動する → AWS Application Migration Service。サーバー間の依存関係を事前に洗い出すための調査サービスではない。\n・既存のVMwareの運用スキルやツールを生かして環境を移す → VMware Cloud on AWS。個々のサーバーを通常のAmazon EC2へリホストする移行サービスとは異なる。\n・分析に使うデータの形式や内容を整えて保存先へ渡す → AWS Glue。ジョブやクローラーを連携するワークフローも構成できる。\n・複数のAWSサービスのAPIを呼び出し、分岐や再試行を含めて制御する → AWS Step Functions。データ自体の抽出と変換を実行する専門サービスではない。\n・対応する営業支援SaaSとAWS側のデータ転送をコードを書かずに設定する → Amazon AppFlow。外部の事業者が販売するデータセットを購読する市場ではない。\n・社外のデータセットを取得して自社の分析に利用する → AWS Data Exchange。自社が契約しているSaaSとの定期的な連携を構成する機能とは異なる。\n・管理者が標準構成を登録し、利用者が許された範囲で起動する → AWS Service Catalog。利用するソフトウェアのライセンス条件を追跡する機能とは異なる。\n・持ち込みライセンスのルールに照らして利用を把握する → AWS License Manager。承認済みインフラを社内向けの製品一覧として公開する機能ではない。\n・利用中のリソースに影響する障害や予定された変更を把握する → AWS Health Dashboard。アプリケーション独自のメトリクスを分析する監視基盤ではない。\n・質問に答えてリスクや改善の優先順位を整理する → AWS Well-Architected Tool。AWS側の進行中の障害情報を通知するサービスではない。\n・コンテナ環境の時系列メトリクスをマネージドで扱う → Amazon Managed Service for Prometheus。ダッシュボードを中心に可視化するサービスとは役割が異なる。\n・コンテナのメトリクスをグラフにまとめて運用者が確認する → Amazon Managed Grafana。Prometheus互換のメトリクスを保存する基盤そのものではない。\n・ソースの変更に合わせてWebフロントエンドを公開する → AWS Amplify。実際の端末でアプリの動作を検証するテスト基盤ではない。\n・異なる端末で表示や操作が正しく動くか確認する → AWS Device Farm。Webアプリの継続的なビルドやホスティングを主な目的としない。\n・公開または共有されたアプリケーションを再利用する → AWS Serverless Application Repository。コンテナオーケストレーション用のKubernetes配布物ではない。\n・自分で管理する環境にKubernetesを用意する → Amazon EKS Distro。サーバーレスアプリケーションを共有するリポジトリではない。"
+   },
+   {
+    "heading": "出題ポイント（問題で問われる言葉）",
+    "body": "・AWS Glue と AWS Step Functions：新規顧客の利用受付を終了した AWS Data Pipeline の代わりに分析用データの抽出・変換・ロードをマネージドで行うには AWS Glue を選びます。\n・AWS サービス側のイベントと自社リソースへの影響を把握し：AWS Health Dashboard は利用中のリソースに影響する AWS サービス側の障害や予定された変更を把握するサービスで、アカウントに関係するイベントと一般的なサービスの状態を区別して確認し、通知や対応には権限や利用条件も確…\n・時系列メトリクスの収集・保存と問い合わせを担い：Amazon Managed Service for Prometheus は Prometheus 互換の時系列メトリクスをマネージドで収集・保存して問い合わせるサービスであり、導入時はデータの収集経路と問い合わせの権限を設計します。\n・AWS Amplify と AWS Device Farm：フロントエンドのリポジトリ連携やビルド、デプロイ、ホスティングをまとめて支援するのは AWS Amplify であり、実際のモバイル端末やブラウザーで表示や操作の動作を検証するのは AWS Device Farm です。"
    }
   ],
   "basicQuizIds": [
@@ -2562,7 +2576,17 @@
    "d-rs8-07",
    "d-rs8-08",
    "d-rs8-09",
-   "d-rs8-10"
+   "d-rs8-10",
+   "qd-rs8-01",
+   "qd-rs8-02",
+   "qd-rs8-03",
+   "qd-rs8-04",
+   "qd-rs8-05",
+   "qd-rs8-06",
+   "qd-rs8-07",
+   "qd-rs8-08",
+   "qd-rs8-09",
+   "qd-rs8-10"
   ]
  }
 ]

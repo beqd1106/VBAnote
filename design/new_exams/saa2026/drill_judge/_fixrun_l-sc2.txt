@@ -1,0 +1,581 @@
+Reading additional input from stdin...
+OpenAI Codex v0.164.0
+--------
+workdir: C:\Users\user\Desktop\note系アプリ\VBAnote
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2941d-08fa-7c60-881e-c321b74d26a8
+--------
+user
+design/new_exams/saa2026/FIX_DRILL.md を読み、その指示どおりにレッスン l-sc2 の追加ドリルを直してください。日本語で。
+codex
+指示書と既存のレッスン・ドリルの構成を確認し、対象箇所を修正して検証します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw 'design/new_exams/saa2026/FIX_DRILL.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 637ms:
+# 謗｡轤ｹ邨先棡繧貞女縺代※霑ｽ蜉繝峨Μ繝ｫ繧堤峩縺呻ｼ・AA-C03・・蟇ｾ雎｡・啻design/new_exams/saa2026/drill_out/<lessonId>.json`縲∵治轤ｹ邨先棡・啻design/new_exams/saa2026/drill_judge/<lessonId>.md`
+縺ｾ縺・`design/new_exams/saa2026/DRILL_SPEC.md` 縺ｨ `design/HINT_SPEC.md`・育ｬｬ2迚医Ν繝ｼ繝ｫ8縲・3・峨ｒ隱ｭ縺ｿ逶ｴ縺吶・- 謖・遭縺ｯ1莉ｶ縺壹▽閾ｪ蛻・〒遒ｺ縺九ａ縲∵ｭ｣縺励＞繧ゅ・縺縺醍峩縺吶・- C・井ｺ句ｮ滂ｼ峨ｒ譛蜆ｪ蜈医よｪ縺励￠繧後・驕ｸ謚櫁い縺斐→遒ｺ縺九↑繧ゅ・縺ｫ譖ｿ縺医ｋ縲・- A繝ｻE繝ｻ譛ｬ譁・〒隗｣縺代↑縺・ｼ壼ｿ・★逶ｴ縺吶よ悽譁・↓譬ｹ諡縺後↑縺・撫鬘後・縲∵悽譁・〒隗｣縺代ｋ蛻･縺ｮ蝠城｡後↓菴懊ｊ譖ｿ縺医ｋ・域悽譁・・譖ｸ縺肴鋤縺医↑縺・ｼ峨・- D・壹ヲ繝ｳ繝医・豕ｨ逶ｮ轤ｹ縺縺代↓縺吶ｋ縲・・夊ｪ､遲斐ｒ蜷後§蛻・㍽縺ｮ縺ゅｊ縺昴≧縺ｪ險倩ｿｰ縺ｫ縺励・聞縺輔・蜈ｷ菴捺ｧ繧偵◎繧阪∴繧九・- 蝠城｡栗D縺ｨ蝠城｡梧焚縺ｯ螟峨∴縺ｪ縺・る∈謚櫁い繧貞・繧梧崛縺医◆繧・correctAnswers 縺ｨ ﾃ励・逅・罰縺ｮ繧ｭ繝ｼ繧ょ粋繧上○繧九・邨ゅｏ縺｣縺溘ｉ `python -I design/new_exams/saa2026/check_drill.py <lessonId>` 縺・OK 縺ｫ縺ｪ繧九％縺ｨ繧堤｢ｺ縺九ａ縲√・lessonId> 菫ｮ豁｣螳御ｺ・・逶ｴ縺励◆莉ｶ謨ｰ縲阪ｒ1陦後〒蝣ｱ蜻翫・
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new(); Get-Content -Raw -Encoding UTF8 '"'design/new_exams/saa2026/FIX_DRILL.md','design/new_exams/saa2026/DRILL_SPEC.md','design/HINT_SPEC.md','design/new_exams/saa2026/drill_judge/l-sc2.md','C:/Users/user/.agents/rules/ai-common-rules.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 370ms:
+# 採点結果を受けて追加ドリルを直す（SAA-C03）
+対象：`design/new_exams/saa2026/drill_out/<lessonId>.json`、採点結果：`design/new_exams/saa2026/drill_judge/<lessonId>.md`
+まず `design/new_exams/saa2026/DRILL_SPEC.md` と `design/HINT_SPEC.md`（第2版ルール8〜13）を読み直す。
+- 指摘は1件ずつ自分で確かめ、正しいものだけ直す。
+- C（事実）を最優先。怪しければ選択肢ごと確かなものに替える。
+- A・E・本文で解けない：必ず直す。本文に根拠がない問題は、本文で解ける別の問題に作り替える（本文は書き換えない）。
+- D：ヒントは注目点だけにする。B：誤答を同じ分野のありそうな記述にし、長さ・具体性をそろえる。
+- 問題IDと問題数は変えない。選択肢を入れ替えたら correctAnswers と ×の理由のキーも合わせる。
+終わったら `python -I design/new_exams/saa2026/check_drill.py <lessonId>` が OK になることを確かめ、「<lessonId> 修正完了・直した件数」を1行で報告。
+
+# SAA-C03 既存レッスンのランダム問題（ドリル）を増やす（資格note・2026-12-19）
+
+非公式の学習アプリ「資格note」の SAA-C03。各レッスンの「ランダム問題」は、そのレッスンのドリル問題（drillQuizIds）からシャッフルで出る。今は1レッスン0〜13問と少なく偏っているので、**1レッスン20問**になるように新しいドリル問題を書き足す。読者は社内の新入社員中心。**正確さが最優先。**
+**あなたの担当は1レッスン。**
+
+## 必ず読むもの
+- `Resources/saa_lessons.json` の担当レッスン（title・summary・sections の本文）
+- `Resources/saa_cards.json` の担当レッスンのカード
+- `Resources/saa_questions.json` のうち、担当レッスンの basicQuizIds・quizIds・drillQuizIds の問題（**これらと同じことを同じ形で聞かない**）
+- `design/new_exams/saa/OUTLINE.md`（公式の出題範囲と対象外サービス）
+- `design/HINT_SPEC.md`（ヒント・第2版ルール8〜13まで全部）、`design/leak_audit/prompt_head.md`（「選択肢だけで答えが分かる」の型A〜D。**これを作らない**）
+
+## 作るもの
+- 問題数：`20 − 今のドリル問題数`（依頼文に書く）。ID は `qd-<略>-01` から連番（<略> はレッスンIDの l- の後ろ。l-hist3 → `qd-hist3-01`）。
+- **すべて、そのレッスンの本文だけで解け、カードだけでも解けること。** 本文にない知識が要る問題は作らない（本文を書き換えるのは今回の作業に含まない）。
+- 本文の言い回しをそのまま問題文にしない。同じ知識を**別の具体例・場面**で問う、**紛らわしい2つの違い**を問う、**「適切でないもの」**（全体の2割まで）を混ぜる。
+- 本文の大事な内容に広く散らす。同じ用語ばかり聞かない。今ある問題が薄い節を優先する。
+- 難易度 difficulty は 2〜3。
+
+## 形式（既存の SAA-C03の問題と同じ）
+```json
+{"id":"qd-hist3-01","question":"…","choices":["…","…","…","…"],"correctAnswers":[2],
+ "explanation":"正解の理由と、紛らわしい点（80〜220字）",
+ "wrongChoiceExplanations":{"0":"…","1":"…","3":"…"},
+ "domain":"<レッスンの domain>","service":"小分類名（6〜14字）","difficulty":3,"tags":["…","…"],"beginnerNote":null}
+```
+- 選択肢は4つ、correctAnswers は0始まり・1つ。**正解の位置は0〜3にほぼ均等に散らす**。
+- 解説は「正解が何か・問題文のどの言葉で決まるか・紛らわしい誤答との違い」を80〜180字で。同じ締めの文を使い回さない。
+- wrongChoiceExplanations は誤答3つすべてに1文（25〜80字）。**選択肢の番号に触れない。×の理由に正解の語を書かない**（2段目のヒントとして表示される）。
+- 誤答は「実在する、でもこの問題には合わない用語・手法・説明」。存在しない手法や無関係な語は使わない。
+- **選択肢だけで答えが分からないこと**：長さ・形・具体性をそろえる、正解だけ問題文の言葉を使わない、括弧書きで補足しない。
+- 現行の名称で書く（旧名は「（旧〜）」で1回だけ）。廃止・新規受付終了のサービスを正解にしない。料金・SLA・上限値などの具体的な数値を出さない（check_drill.py が検出する）。「すべての」「必ず」「決して」で断定しない。
+- ヒントは HINT_SPEC.md のとおり（12〜100字・正解の語を含めない・どこに注目するかだけ）。
+
+## 問題の質で特に気をつけること（試作の反省・2026-12-19）
+- **SAA-C03らしい素直な問い方にする。** 「展示で」「図解する」「分類表を作る」のような作り物の場面設定をしない。場面を使うのは、手法を選ぶ・現象を説明する必然があるときだけ（例：「欠損の多いデータで〜」「報酬がまれにしか得られない課題で〜」）。
+- **並べ順だけが違う選択肢を作らない**（「AとB」「BとA」）。年代順の問題は、どの出来事も年代がはっきりしているものだけにする（期間をもつ「ブーム」は並べる対象にしない）。
+- **正解だけが否定形・誤答3つが同じ型の肯定形、のような形の違いで当たる選択肢にしない。**
+- 解説・×の理由に、どの問題にも付けられる締めの文（「問題で示された対象や目的を手掛かりに判断します」「違いを確認することが大切です」など）を足さない。字数が足りなければ、その問題に固有の根拠を足す。check.py は同じ文を4問以上で使うと NG にする。
+
+## 出力
+`design/new_exams/saa2026/drill_out/<lessonId>.json`（UTF-8。Pythonで書く。PowerShellで日本語を書かない）
+```json
+{"lessonId":"l-hist3","questions":[ … ],"hints":{"qd-hist3-01":"…", …}}
+```
+
+## 出す前に自分で確かめる
+1. `python -I design/new_exams/saa2026/check_drill.py <lessonId>` を実行して OK になるまで直す。
+2. 全問、本文だけで解けるか・カードだけで解けるかを頭の中で解く。
+3. 事実の誤り・断定しすぎがないか読み直す。
+
+終わったら「<lessonId> 完了・問題数・正解位置の分布」を1行で報告。
+
+- 根拠にしてはいけない資料：公式教材（有料の書籍・PDF）を無断で公開している疑いのあるサイトの資料。リンクも書かない。
+
+- 解説・×の理由で問題文を「」で引用して当てはめるだけの文（「〜という条件には合いません」）を書かない。
+
+# ヒント（1段目「考え方」）の書き方
+
+資格note の問題画面で「ヒント」を押すと最初に出る1文。押した人は「答えが分からない・何から考えればいいか分からない」状態。
+
+## 目的
+**読んだ人が、自分の頭で正解にたどり着ける取っかかりを1つ渡す。** 答えは言わない。
+
+## 良いヒントの型（どれか1つ）
+- **何で決まるかを示す**：「“いつ”通知したいかに注目。過去の分析か、超える前の知らせか。」
+- **比べる軸を示す**：「DRAMとSRAMは“速さ”と“値段”が逆。主記憶に大量に使うならどちらか。」
+- **問題文の決め手の語を指す**：「“すぐ洗い出したい”がカギ。機器ごとの使用状況を一覧で持つ仕組みは？」
+- **計算は最初の一手**：「2進数は右から1・2・4・8の重み。1が立つ桁の重みを足す。」
+- **手順・画面問題はどこを見るか**：「ノードの“プロパティ”画面のどのタブか、を思い出す。」
+
+## 決まり
+1. 正解の名前・正解とすぐ分かる言い換えを書かない（例：答えが「AWS Budgets」なら「Budgets」「予算アラートのサービス」も×）。「使ってはいけない語」が書いてあればそれは絶対に入れない。
+2. 「正解は」「答えは」「選択肢A」「①」などの言い回しを使わない。
+3. 「〜の基本を思い出しましょう」のような、どの問題にも言える中身のない文は×。**その問題にしか言えないこと**を書く。
+3b. **問題文の言い換えだけは×**（例：問題「DDoSから守るサービスは？」→「大量アクセスの攻撃から守るサービスです」は役に立たない）。必ず問題文に無い手がかりを1つ入れる：紛らわしい相手との違い（「Webの中身を検査する仕組みとは別物」）、決め手の性質、思い出し方、計算の最初の一手。
+4. 不正解の選択肢を名指しで「これは違う」と言わない（それは2段目の仕事）。
+5. 事実は入力（問題・選択肢・解説）にあるものだけ。自分の知識で足さない。
+6. 15〜90字・1〜2文・改行なし・です/ます か である のどちらでもよいが束の中でそろえる。
+7. 「今のヒント」が良ければ活かしてよいが、答えを言っている・中身がないものは書き直す。
+
+## 出力
+`design/hints_v2/<exam>/<束>.json` に `{"問題ID": "ヒント", ...}` を、その束の**全問ぶん**。
+
+## 第2版の追加ルール（2026-11-17 抜き取り確認で 31% しか良くなかったため）
+抜き取りで多かった失敗は「答えの説明を書く」51%・「問題文の言い換え」18%。次を必ず守る。
+
+8. **正解の選択肢の説明・定義・式・結論を書かない。** ヒントを読んだだけで正解が1つに決まるなら失格。
+   - ×「損益分岐点は固定費を(1−変動費率)で割る」→ ○「損益がゼロ＝売上と費用が等しい点。売上をS、変動費率をvとして S＝固定費＋vS を整理します。」
+   - ×「名前はキーボードのタブキーに由来します」（vbTab）→ ○「特殊文字の定数は『vb』の後に文字の呼び名が続く形。横の区切りに使う文字の呼び名を考えます。」
+9. **名前の由来・頭文字・含まれる語で答えを指さない。**（×「名前に『複数』が付く」「3つの頭文字が名前」「勾配・降下が手がかり」）
+10. **ほかの選択肢を名前や説明で2つ以上消さない。**「Aとは別、Bとも別」で残りが1つになる書き方は2段目の仕事。紛らわしい相手に触れるのは1つまで、しかも違いの“軸”だけ。
+11. **「誤っているもの」を選ぶ問題で、誤りの箇所を指さない。**「どの記述が何の性質を言っているか、1つずつ定義と照らす。特に◯◯の数・時期に注意」程度まで。
+12. **良い型は3つ。** ①計算・手順の最初の一手（式の“立て方”まで、答えの式は書かない）②何で決まるかの軸（過去か未来か・内か外か・誰が設計するか）③どこを見るか（問題文の決め手の語・画面のどの場所）。
+13. 迷ったら「このヒントを読んで、まだ自分で考える一歩が残っているか」で判断する。残っていなければ言いすぎ、何も足していなければ弱すぎ。
+
+本文だけで解けた: 10/10
+qd-sc2-03 | B | 新規アカウント払い出しの問いに対し、アカウント発行に答えている選択肢が正解1つのみ。 | 誤答の文末も「標準設定済みの新規アカウントを自動発行する」など問いに噛み合う形へそろえ、機能の違いで選ばせる。
+qd-sc2-04 | B | 問題文の「検出的コントロール」に対し、選択肢の中で「検知」と書くのが正解のみで言葉合わせで解ける。 | 誤答にも「CloudTrail等で違反を検知する」等を含めるか、問題文で「検出的」の語を伏せて要件から仕組みを選ばせる。
+qd-sc2-04 | C | ヒントが「Control Towerの2種類の統制」と断定しているが、公式・本文とも3種類ある。 | ヒントの「2種類の統制」を「予防的と検出的の2つの統制」または「予防と検出の違い」へ改める。
+qd-sc2-07 | B | 共有データ側は設定済みと明記され、開発アカウント側の設定を挙げた選択肢が正解の1つだけ。 | 誤答のうち1〜2個も「開発アカウント側のSCPで権限付与」や「開発側の長期キー発行」など開発アカウント側の設定に変える。
+qd-sc2-08 | B | 正解肢が「単一アカウント内で」「アカウント単位の」と日本語だけで自己矛盾しており知識不要で分かる。 | 選択肢3から「アカウント単位の」を削り、「単一アカウント内でVPCを複数に分ければ、サービスクォータも環境ごとに分離できる」に直す。
+
+# AI共通ルール
+
+更新日：2026-10-28／対象：石井啓太さんとの作業
+過去のユーザー指示・記憶から整理した初版。全履歴の完全な書き出しではない。
+現在の依頼と矛盾するときは現在の明示指示を優先する。各サービスの上位規則の範囲で適用する。
+
+## 対話
+- 日本語で、初心者にも理解できる具体的な説明をする。
+- 音声では話を遮らず、ユーザーが話し終えるまで待つ。（2026-10-19の希望）
+- 不明な事実を補って断定しない。不足情報は「仮定」「要確認」などと明記する。
+
+## 調査と作業
+- いきなり実装せず、調査→要件整理→MVP範囲→構成→実装→検証の順に進める。（2026-06-12）
+- 最初から完璧を狙わず、叩き台を作って対話で改善する。
+- 公式・一次情報を優先し、出典・日付・条件・利用可否を確認する。未確認の機能や連携を利用可能と断定しない。
+- 途中で追加指示が来ても、既存の依頼を保持し、指示された要素を漏らさず扱う。中止・変更の明示があれば反映する。
+- 対象範囲、権限、出力形式、禁止操作、完成条件を具体化する。
+- 外部への送信や業務上の権限操作は、本人の同意・必要な管理者承認を踏まえる。無断メール閲覧や自動送信を勧めない。
+
+## 要件をプロンプトに整理する形式
+次の項目に整理し、未確定事項は仮定と区別する。（2026-06-12）
+【ターゲット】【目的】【成果物】【ゴールイメージ】【デザイン方向性】【参考】【避けたいもの】【必須要素】【優先順位】【情報設計】【文体・トーン】【実装条件】【出力形式】【完成条件】【進め方】
+
+## 資料・デザイン
+- コンサル資料は「1スライド1メッセージ」を基本とする。（2026-09-26）
+- 数値や実績を創作しない。
+- UI制作では、洗練・モダン・シンプル・ポップ・楽しさを好む。古い麻雀アプリ風の見た目は避ける。（2026-06-12の制作時の希望。案件の指定を優先）
+- HTML単体・レスポンシブな資料を求めた実績があるが、全案件で強制しない。
+
+## 過去の開発関連資料から抽出した条件
+以下は過去資料に記載された条件であり、全案件への恒常的適用は未確認。開発案件の初期方針として参照する。
+- 依頼範囲外の機能追加やリファクタを行わない。
+- 既存コンポーネント・命名規則を優先し、新ライブラリの追加は明示許可を得る。
+- テスト、ビルド、画面確認など、変更に合った方法で検証する。
+- 完了報告は、変更点・検証結果・残課題を簡潔に示す。
+- コミットや配信まで求められた案件では、指示された完了範囲まで進める。全案件の自動配信許可とは扱わない。
+
+## 根拠と扱い
+ユーザーの過去指示（主に2026-06-12、06-17、09-26、10-19）と、過去資料「Houserule_指示一覧.txt」「Claude_Code_Fable5_Tips.pdf」の検索結果から整理。過去AIが提案しただけの文面は、承認済みルールとして追加していない。原資料全文との逐語照合は未実施。
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -X utf8 -c \"import json; from pathlib import Path; p=Path('design/new_exams/saa2026/drill_out/l-sc2.json'); print(p.read_text(encoding='utf-8')); d=json.loads(Path('Resources/saa_lessons.json').read_text(encoding='utf-8')); print('LESSON',json.dumps(d,ensure_ascii=False)[:500] if not isinstance(d,list) else next((json.dumps(x,ensure_ascii=False,indent=2) for x in d if x.get('id')=='l-sc2'),'not found'))\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 611ms:
+プログラム 'python.exe' の実行に失敗しました: 指定されたログオン セッションは存在しません。そのセッションは既に終了している可能性があります。発生場所 行:2 文字:1
++ python -X utf8 -c "import json; from pathlib import Path; p=Path('des ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~。
+発生場所 行:2 文字:1
++ python -X utf8 -c "import json; from pathlib import Path; p=Path('des ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new(); Get-Content -Raw -Encoding UTF8 '"'design/new_exams/saa2026/drill_out/l-sc2.json'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command python,py,python3 -All | Select-Object Name,Source; where.exe python' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 0ms:
+{
+  "lessonId": "l-sc2",
+  "questions": [
+    {
+      "id": "qd-sc2-01",
+      "question": "AWS Organizationsで特定OUに操作制限のSCPを適用した。このOU配下のメンバーアカウント内で、SCPによる制限の対象外となるものはどれか。",
+      "choices": [
+        "メンバーアカウントのルートユーザー",
+        "メンバーアカウントの通常のIAMロール",
+        "サービスにリンクされたロール",
+        "子OUに属するメンバーのIAMユーザー"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "SCPはメンバーアカウント内のルートユーザーや通常のIAMユーザー、IAMロールに適用され、親OUの制限は子OUへも継承されます。一方、AWSのサービスが代理操作に用いるサービスにリンクされたロールや管理アカウント自身は対象外です。",
+      "wrongChoiceExplanations": {
+        "0": "メンバーアカウントのルートユーザーも組織のSCPによる上限管理の対象に含まれます。",
+        "1": "配下のアカウントに作成された通常のIAMロールは、適用されたSCPの制限を受けます。",
+        "3": "親OUに割り当てたSCPは子OUへ継承されるため、配下のIAMユーザーにも効力が及びます。"
+      },
+      "domain": "secure",
+      "service": "SCPの適用例外",
+      "difficulty": 2,
+      "tags": [
+        "SCP",
+        "例外"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-sc2-02",
+      "question": "単一のAWSアカウント内で、特定の開発用IAMロールに付与できる権限の上限だけを絞り込みたい。同じアカウント内の他ロールや別アカウントには影響を与えない方法として最も適切なものはどれか。",
+      "choices": [
+        "対象のIAMロールにIAM権限の境界を設定して上限を絞る",
+        "アカウントが属するOUにSCPを適用して上限を絞る",
+        "AWS Control Towerの検出的コントロールで上限を絞る",
+        "対象のIAMロールの信頼ポリシーに外部IDを設定する"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "特定のIAMロールだけの上限を絞るにはIAM権限の境界を使います。複数アカウント全体やメンバーアカウントのルートユーザーまで一括で制限するSCPとは適用範囲が異なり、他ロールへ影響させずに個別のエンティティの上限を定められます。",
+      "wrongChoiceExplanations": {
+        "1": "OUに適用したSCPは配下のメンバーアカウント全体へ及ぶため、特定ロールだけを個別に絞る用途とは範囲が異なります。",
+        "2": "検出的コントロールは設定違反を事後に検知して可視化する機能であり、特定ロールの権限上限を制御する仕組みではありません。",
+        "3": "信頼ポリシーの外部IDは第三者からのロール引き受け時になりすましを防ぐ条件であり、付与権限の上限は制御しません。"
+      },
+      "domain": "secure",
+      "service": "権限上限の使い分け",
+      "difficulty": 2,
+      "tags": [
+        "権限の境界",
+        "SCP"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-sc2-03",
+      "question": "AWS Control Towerでマルチアカウント環境を運用している企業で、事業部ごとに新しいAWSアカウントの発行依頼が頻繁に発生する。承認済みのネットワークやセキュリティ設定をそろえ、手作業のばらつきを抑えて新規アカウントを払い出したい。最も適切な方法はどれか。",
+      "choices": [
+        "検出的コントロールのルールで初期のネットワーク構成を自動構築する",
+        "Account Factoryを用いて標準化された構成でアカウントを自動発行する",
+        "組織のSCPを用いて標準化されたセキュリティ設定をアカウントへ自動構築する",
+        "AWS RAMを用いて既存のアカウント設定テンプレートを新規側へ自動複製する"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "承認済みのネットワークやセキュリティ設定をそろえて新規アカウントを自動発行するには、Control TowerのAccount Factoryを使います。テンプレートに基づき標準化して払い出せるため、手作業による初期設定のばらつきや手間をなくせます。",
+      "wrongChoiceExplanations": {
+        "0": "検出的コントロールは設定違反を事後に検知・可視化する機能であり、新規アカウントの初期構成を構築する仕組みではありません。",
+        "2": "SCPはアカウントで利用できる権限の上限を定めるポリシーであり、ネットワーク構成や新規アカウントの自動作成は行いません。",
+        "3": "AWS RAMは既存リソースを複製せずに他アカウントと共有するサービスであり、アカウント設定を複製して発行する機能ではありません。"
+      },
+      "domain": "secure",
+      "service": "新規アカウント払い出し",
+      "difficulty": 2,
+      "tags": [
+        "Control Tower",
+        "Account Factory"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-sc2-04",
+      "question": "AWS Control Towerで検出的コントロールを有効にし、暗号化されていないAmazon EBSボリュームを監視している。このコントロールの動作として最も適切な説明はどれか。",
+      "choices": [
+        "SCPを用いて未暗号化ボリュームの作成操作そのものを事前にブロックする",
+        "違反リソースが見つかったメンバーアカウントのルートユーザーを自動停止する",
+        "新しいメンバーアカウントを標準テンプレートで自動発行して暗号化を強制する",
+        "AWS Configルールを用いてポリシー違反のリソースを事後に検知し可視化する"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "検出的コントロールはAWS Configルールを使い、暗号化漏れなどのポリシー違反リソースが存在するかを事後に検知してダッシュボードで可視化します。違反操作そのものを事前にブロックする役割は、SCPなどを使う予防的コントロールが担います。",
+      "wrongChoiceExplanations": {
+        "0": "SCPを使って違反操作そのものを事前にブロックするのは、予防的コントロールの役割です。",
+        "1": "アカウントのルートユーザーを自動停止する仕組みではなく、対象リソースの準拠状態を監視する統制です。",
+        "2": "標準テンプレートから新規アカウントを自動払い出しするのはAccount Factoryの機能です。"
+      },
+      "domain": "secure",
+      "service": "検出的コントロール",
+      "difficulty": 2,
+      "tags": [
+        "Control Tower",
+        "AWS Config"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-sc2-05",
+      "question": "AWS IAM Identity CenterをMicrosoft Entra IDなどの外部IDプロバイダーと連携し、複数AWSアカウントへのSSOを運用している。退職者のアクセスを即時に遮断するため、外部IDプロバイダー側で対象ユーザーを無効化した。追加で行うべき対応として最も適切なものはどれか。",
+      "choices": [
+        "既存セッションの停止や発行済みロール認証情報の権限失効を併せて行う",
+        "外部IdPの無効化で進行中の操作も即座に止まるため追加作業は行わない",
+        "各メンバーアカウントにある個別IAMユーザーの長期アクセスキーを削除する",
+        "該当するメンバーアカウントを組織のOUから外して認証経路を切り離す"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "外部IdP側でユーザーを無効化すると新規サインインは一括で止められますが、開始済みのアクティブなセッションや有効期限内の発行済みIAMロール認証情報は直ちに失効しません。即時遮断には、既存セッションの停止や明示的拒否などによる権限失効を併せて実施します。",
+      "wrongChoiceExplanations": {
+        "1": "外部IdPでの無効化で止められるのは新規サインインであり、すでに発行された有効期限内の認証情報までは直ちに切れません。",
+        "2": "IAM Identity CenterのSSO構成では一時認証情報を使うため、各アカウントに個別のIAMユーザーや長期キーを置く前提ではありません。",
+        "3": "メンバーアカウントをOUから外しても組織の階層が変わるだけで、退職者個人の認証情報を狙って無効化する対応にはなりません。"
+      },
+      "domain": "secure",
+      "service": "退職時の即時遮断",
+      "difficulty": 3,
+      "tags": [
+        "IAM Identity Center",
+        "外部IdP"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-sc2-06",
+      "question": "AWS IAM Identity Centerで開発者グループに複数のAWSアカウントへのアクセスを提供する。開発アカウントでは変更操作まで認め、本番アカウントでは参照だけに絞る制御を中央から一括管理したい。最も適切な設計はどれか。",
+      "choices": [
+        "開発と本番の各アカウントに開発者ごとのIAMユーザーを作成して権限を分ける",
+        "本番アカウントのOUへ参照権限を付与するSCPを設定して操作範囲を定める",
+        "開発用と本番用の権限セットを用意し、グループと各アカウントへ割り当てる",
+        "Amazon Cognitoのグループ機能を使い、アカウントごとのコンソール権限を分ける"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "IAM Identity Centerでは許可操作をまとめた権限セットをユーザーやグループと各AWSアカウントの組み合わせに割り当てます。開発用と本番用で別の権限セットを中央から割り当てれば、個別ユーザーを作らず環境ごとに操作範囲を切り替えられます。",
+      "wrongChoiceExplanations": {
+        "0": "各アカウントに個別のIAMユーザーを重複作成すると管理負担が増え、異動や退職時の削除漏れリスクも高まります。",
+        "1": "SCPは権限の上限を制限する仕組みであり、単独では参照権限などの操作権限を付与できません。",
+        "3": "Amazon CognitoはWebやモバイルアプリの一般顧客向け認証基盤であり、従業員のAWSアカウント管理権限の制御には使いません。"
+      },
+      "domain": "secure",
+      "service": "環境別の権限割り当て",
+      "difficulty": 2,
+      "tags": [
+        "IAM Identity Center",
+        "権限セット"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-sc2-07",
+      "question": "開発アカウントで動くバッチ処理用のIAMロールから、共有データアカウントにある読み取り専用IAMロールを引き受けようとしている。共有データアカウント側では必要な権限ポリシーと開発アカウントを認める信頼ポリシーを設定済みだが、引き受けに失敗する。まず確認すべき不足設定はどれか。",
+      "choices": [
+        "共有データアカウントのSCPで開発アカウントへ読み取り権限を付与しているか",
+        "開発アカウント側のIAMロールにsts:AssumeRoleの実行許可があるか",
+        "共有データアカウント側にバッチ処理用の長期アクセスキーを発行しているか",
+        "AWS RAMで共有データアカウントのIAMロールを開発アカウントへ共有しているか"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "クロスアカウントでIAMロールを引き受けるには、アクセス先の信頼ポリシーだけでなく、アクセス元でもsts:AssumeRoleの実行を許可するIAMポリシーが必要です。共有データ側の設定が済んでいるため、開発側の引き受け許可の不足をまず確認します。",
+      "wrongChoiceExplanations": {
+        "0": "SCPは権限の上限を制限するものであり、別アカウントへ読み取り権限を付与する用途には使えません。",
+        "2": "IAMロールの引き受けではAWS STSが一時認証情報を発行するため、長期アクセスキーの作成は不要です。",
+        "3": "AWS RAMはVPCサブネットなどのリソース共有に使うサービスであり、IAMロールの引き受け設定には使いません。"
+      },
+      "domain": "secure",
+      "service": "ロール引き受けの切り分け",
+      "difficulty": 3,
+      "tags": [
+        "STS",
+        "クロスアカウント"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-sc2-08",
+      "question": "AWS Organizationsを用いたマルチアカウント構成の基本設計に関する記述として、適切でないものはどれか。",
+      "choices": [
+        "本番用や開発用のように役割ごとのOUを作成し、複数のメンバーアカウントを階層化して管理する",
+        "影響範囲や監査対象を明確に切り分けたいシステムは、アカウント自体を分けてOUで管理する",
+        "管理アカウントは組織全体の統制専用とし、業務アプリや検証環境はメンバーアカウントへ配置する",
+        "単一アカウント内でVPCを複数に分ければ、アカウント単位のサービスクォータも環境ごとに分離できる"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "1つのAWSアカウント内でVPCやIAMグループを分けても、アカウント単位のサービスクォータは共有されるため強い分離にはなりません。検証環境の大量処理による上限圧迫や障害の影響範囲を確実に切り分けるには、アカウント自体を分離する設計が適しています。",
+      "wrongChoiceExplanations": {
+        "0": "役割ごとのOUでメンバーアカウントを束ねて階層管理するのは、組織設計の基本に沿った正しい内容です。",
+        "1": "影響範囲や監査対象を明確に切り分けるためアカウント自体を分ける考え方は、強い分離境界を活かす適切な設計です。",
+        "2": "管理アカウントには業務ワークロードを置かず、メンバーアカウントへ配置するのが運用上の原則です。"
+      },
+      "domain": "secure",
+      "service": "アカウント分離の原則",
+      "difficulty": 2,
+      "tags": [
+        "Organizations",
+        "否定問題"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-sc2-09",
+      "question": "AWS Directory Serviceの3つの選択肢の特徴と使い分けに関する記述として、適切でないものはどれか。",
+      "choices": [
+        "AWS Managed Microsoft ADはマネージドなADを提供し、オンプレミスADと信頼関係を結べる",
+        "AD ConnectorはオンプレミスADへ認証を中継する仕組みで、AWS側に情報を保存しない",
+        "Simple ADは簡易型のディレクトリであり、オンプレミスADとの信頼関係を構成できる",
+        "AWS Managed Microsoft ADは、Amazon RDSやAmazon FSxとの連携にも使える"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "Simple ADは小規模環境向けの簡易型スタンドアロンディレクトリであり、オンプレミスのActive Directoryとの信頼関係は結べません。オンプレミスADとの信頼関係が必要な場合はAWS Managed Microsoft ADを、情報非保存の認証中継ならAD Connectorを選びます。",
+      "wrongChoiceExplanations": {
+        "0": "AWS Managed Microsoft ADはフルマネージドなADとして稼働し、オンプレミスADとの信頼関係に対応しています。",
+        "1": "AD ConnectorはオンプレミスADへ認証リクエストを中継するプロキシであり、AWS側にディレクトリ情報を保存しないのが特徴です。",
+        "3": "AWS Managed Microsoft ADはWindows認証が必要なRDSやFSxなどとの統合に対応した適切な説明です。"
+      },
+      "domain": "secure",
+      "service": "ディレクトリ連携比較",
+      "difficulty": 3,
+      "tags": [
+        "Directory Service",
+        "否定問題"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-sc2-10",
+      "question": "分析アカウントのIAMロールから、別アカウントにあるAmazon S3バケットのデータをロール切り替えなしで読み取りたい。バケット側のバケットポリシーで分析アカウントのロールを許可したが、読み取りが拒否される。原因と対応として最も適切なものはどれか。",
+      "choices": [
+        "分析アカウント側のIAMロールにも対象バケットの読み取りを許可するIAMポリシーを付ける",
+        "バケット側のアカウントでAWS RAMを使い、対象バケットを分析アカウントへ共有する",
+        "分析アカウントが属するOUに対して対象バケットの読み取りを許可するSCPを追加する",
+        "バケット側のアカウントで信頼ポリシーを作成し、分析アカウント向けの外部IDを追加する"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "S3バケットポリシーを使えばロール切り替えなしで別アカウントへアクセスできますが、別アカウントからの操作は原則として、バケット側の許可に加えてアクセス元のIAMポリシーでも同じ操作を許可する必要があります。両側の許可がそろって初めて読み取れます。",
+      "wrongChoiceExplanations": {
+        "1": "AWS RAMはVPCサブネットやTransit Gatewayなどのリソース共有向けであり、S3バケットのクロスアカウント権限不足の解決には使いません。",
+        "2": "SCPは権限の上限を制限するコントロールであり、単独ではバケットの読み取り権限を付与できません。",
+        "3": "信頼ポリシーと外部IDは第三者にIAMロールを引き受けさせる際の設定であり、ロール切り替えなしのバケット参照とは別の仕組みです。"
+      },
+      "domain": "secure",
+      "service": "別アカウントS3の許可",
+      "difficulty": 3,
+      "tags": [
+        "クロスアカウント",
+        "リソースポリシー"
+      ],
+      "beginnerNote": null
+    }
+  ],
+  "hints": {
+    "qd-sc2-01": "管理アカウント以外に制限が及ばない例外があるか、そして親OUの設定が子OUや配下アカウントのどの主体まで継承されるかを整理します。",
+    "qd-sc2-02": "複数アカウント全体へ一括で上限をかける仕組みと、アカウント内の個別エンティティだけの上限を絞る仕組みの違いに注目します。",
+    "qd-sc2-03": "違反の監視や権限の上限設定ではなく、標準テンプレートから新しいアカウントを自動で生み出す専用機能に注目します。",
+    "qd-sc2-04": "Control Towerの2種類の統制について、操作の実行前と実行後のどちらのタイミングで働き、裏側でどのサービスが使われるかを比べます。",
+    "qd-sc2-05": "外部IdPの無効化が効く範囲について、これから行われる新規サインインと、すでに開始済みの利用状態との違いに注目します。",
+    "qd-sc2-06": "アカウントごとに異なる操作範囲を中央のSSO画面で完結させたい点がカギです。上限の制限ではなく、操作を許可する側の仕組みを選びます。",
+    "qd-sc2-07": "別アカウントのロールを引き受けるときは、アクセス先とアクセス元の両側に設定が要ります。すでに完了している側と残っている側を切り分けます。",
+    "qd-sc2-08": "各記述について、アカウント単位で分離される要素と、単一アカウント内の分割では分離できない要素の境目に注目して見比べます。",
+    "qd-sc2-09": "3種類のディレクトリについて、オンプレミスADと信頼関係を結べるか、AWS側に情報を保存するかの2つの軸で見比べます。",
+    "qd-sc2-10": "リソースベースポリシーだけで別アカウントからアクセスできるか、アクセス先とアクセス元の両側で許可が要るかを確かめます。"
+  }
+}
+
+
+ exited 1 in 0ms:
+Get-Command : 用語 'py' は、コマンドレット、関数、スクリプト ファイル、または操作可能なプログラムの名前として認識されません。名前が正しく記述されていることを確認し、パスが含まれている場合はそのパスが正しいことを確認し
+てから、再試行してください。
+発生場所 行:2 文字:1
++ Get-Command python,py,python3 -All | Select-Object Name,Source; where ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (py:String) [Get-Command], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException,Microsoft.PowerShell.Commands.GetCommandCommand
+ 
+
+INFO: Could not find files for the given pattern(s).
+Name        Source                                                       
+----        ------                                                       
+python.exe  C:\Users\user\AppData\Local\Microsoft\WindowsApps\python.exe 
+python3.exe C:\Users\user\AppData\Local\Microsoft\WindowsApps\python3.exe
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -C 3 '\"id\"\\s*:\\s*\"l-sc2\"' Resources/saa_lessons.json" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 330ms:
+codex
+採点指摘のうち、選択肢の形による手掛かりとヒントの誤記を確認しました。問題数とIDを維持しながら、該当する4問を修正します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 'C:/Users/user' -Filter python.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 15 -ExpandProperty FullName" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 467ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n 'l-sc2|Account Factory|検出的コントロール' Resources/saa_lessons.json" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem C:/ -Filter python.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 20 -ExpandProperty FullName' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 0ms:
+87:  "id": "l-sc2",
+103:    "body": "AWS Organizationsを使えば複数アカウントを管理できますが、実務で安全なマルチアカウント環境を立ち上げるには、OUの設計、ログ集約用アカウントと監査用アカウントの作成、SCPの設定、AWS CloudTrailやAWS Configの全アカウント有効化、シングルサインオンの連携など、多くの設計と構築作業が必要です。これを手作業で組み立てて維持し続けると、運用負荷が非常に大きくなります。\nそこで使うのがAWS Control Towerです。AWS Control Towerは、AWS Organizationsの上に構築されるマネージドサービスで、AWSのベストプラクティスに沿った安全なマルチアカウント環境（ランディングゾーン）を短期間で自動構築し、継続的に管理できます。\nたとえば、これから全社的にクラウド移行を進める会社が、セキュリティ基準を満たしたマルチアカウント基盤を少ない運用担当者の手で素早く立ち上げたい場面を考えます。AWS Control Towerを導入すると、ログアーカイブ用や監査用の基盤アカウント、集約された監査ログ、統一されたコントロールが自動的に整います。\nAWS Control Towerが提供するコントロール（旧称ガードレール）には、予防的・検出的・プロアクティブの3種類があります。ここでは予防と検出を扱います。\n・予防的コントロール：SCPなどを使って、ポリシー違反となる操作そのものを事前にブロックします。たとえば、指定したリージョン以外でのリソース作成を禁止したり、監査ログの削除を禁止したりする用途に使います。\n・検出的コントロール：AWS Configのルールを使って、ポリシーに違反したリソースが存在するかどうかを検知し、管理ダッシュボードで可視化します。たとえば、暗号化されていないAmazon EBSボリュームや、パブリック公開になっているAmazon S3バケットを検出する用途に使います。\nさらに、AWS Control TowerにはAccount Factoryという機能があります。Account Factoryを使うと、あらかじめ承認されたネットワーク構成やセキュリティ設定のテンプレートに基づき、新しいAWSアカウントを標準化された形で自動払い出しできます。事業部から新しいアカウントの作成依頼が来るたびに手作業で初期設定を行う必要がなくなります。\n紛らわしい点として、AWS Organizations単体との使い分けがあります。AWS Organizationsはアカウントの階層管理やSCPの基盤を提供しますが、ログ集約の仕組みや検出ルール、アカウント自動作成の仕組みまでは自動で用意されません。要件に「運用負荷を最小にしてマルチアカウントのガバナンス基盤を素早く整えたい」「標準化されたアカウントを自動発行したい」とある場合は、AWS Control Towerを選ぶのが適切です。"
+119:    "body": "SAAの試験では、問題文に含まれる要件の言葉から最適なサービスと設計を1つに絞り込みます。このレッスンで扱った範囲の代表的な対応を整理します。\n・本番・開発・部署ごとに障害やセキュリティ侵害の影響範囲やクォータを分離し、複数アカウントを一元管理したい：AWS OrganizationsとOUによるマルチアカウント構成\n・組織全体や特定OUで、特定リージョンの利用禁止や監査ログの無効化禁止など権限の上限を強制したい：AWS OrganizationsのSCPで明示的な拒否を設定\n・SCPで許可したのに操作できない、または管理アカウントにSCPが効かない：SCPは権限を付与しないためIAMポリシーの許可も必要であり、管理アカウントにはSCPが適用されないため業務ワークロードはメンバーアカウントに配置する\n・最小の運用負荷でベストプラクティスに沿ったマルチアカウント基盤、コントロール、標準化されたアカウント自動発行を整えたい：AWS Control Tower（予防的コントロール・検出的コントロール・Account Factory）\n・暗号化忘れなどの違反リソースを事後検知して一覧化したい：AWS Control Towerの検出的コントロール（AWS Configルール）\n・従業員や運用者が既存IdPや社内IDで複数AWSアカウントへシングルサインオンし、長期アクセスキーをなくしたい：AWS IAM Identity Centerと権限セット\n・別アカウントのAWSリソースへ長期アクセスキーや重複IAMユーザーなしでアクセスしたい：AWS STS（AssumeRole）を使ったクロスアカウントのIAMロール切り替え\n・外部の第三者SaaSベンダーに自社アカウントのIAMロールを引き受けさせ、混乱した代理問題を防ぎたい：IAMロールの信頼ポリシーに外部ID（External ID）の条件を設定\n・自アカウントの権限を保ったまま、ロール切り替えなしで別アカウントのAmazon S3バケット等へアクセスしたい：対象リソースのリソースベースポリシー（バケットポリシー等）で許可し、アクセス元アカウントのIAMポリシーでもその操作を許可する（別アカウントからのアクセスは両方の許可が必要）\n・オンプレミスADへ認証を中継し、AWS側にユーザー情報やパスワードを保存したくない：AD Connector\n・AWS上でマネージドなActive Directoryを動かし、オンプレミスADと信頼関係を結びたい：AWS Managed Microsoft AD\n・既存のSAML 2.0対応IdPを使い、IAMユーザーを作成せず一時認証情報で単一AWSアカウントへアクセスしたい：SAML 2.0フェデレーションとAWS STS\n・Webアプリやモバイルアプリの一般顧客にサインインやSNSアカウント連携を提供したい：Amazon Cognito\n・VPCサブネットやAWS Transit Gatewayなどを各アカウントに複製せず、複数アカウントで安全に共有したい：AWS RAM"
+123:    "body": "・組織やOU配下のアカウントで利用できる権限の上限を制限する：SCPは権限を付与するのではなく、組織やOU、メンバーアカウントで利用可能なサービスや操作の上限（コントロール）を定めます。\n・管理アカウントには適用されず：SCPはメンバーアカウント内のルートユーザーや通常のIAMユーザー・IAMロールに適用されますが、管理アカウント自身やサービスにリンクされたロールには適用されません。\n・予防的コントロールはSCP：予防的コントロールにはSCPを使うものがあり、検出的コントロールはAWS Configルールを使って違反状態を検知・可視化します。\n・アカウントBのロールの信頼ポリシーでアカウントAを許可し：クロスアカウントでロールを切り替えるには、アクセス先（アカウントB）のIAMロールの信頼ポリシーでアクセス元（アカウントA）を信頼し、アクセス元側でもsts:AssumeRoleの実行を許可する両側の設定が必要です。\n・別顧客によるなりすましを招く混乱した代理問題を防ぐため：外部IDは、複数の顧客アカウントにアクセスする第三者ベンダーに対し、悪意ある他顧客が自社アカウントIDを指定して不正アクセスさせる「混乱した代理問題」を防ぐための識別子です。\n・外部IdPで認証してSAMLアサーションを受け取り：SAML 2.0フェデレーションでは、既存の外部IdPで認証された結果としてSAMLアサーションが発行され、それをAWS STSに渡して一時的な認証情報を取得し、IAMロールでAWSへアクセスします。\n・本番・検証・開発ごとにAWSアカウントを分離し：AWSアカウントは最も強い分離境界であり、本番・検証・開発を別アカウントに分けることで設定ミスの影響範囲を限定し、アカウント単位のサービスクォータの圧迫も防げます。\n・AWS OrganizationsでSCPを作成し：SCPで明示的な拒否を設定してOUや組織ルートに適用すれば、各メンバーアカウントの管理者やルートユーザーであっても、禁止されたリージョンでの操作やCloudTrailの無効化を実行できなくなります。\n・SCPだけでは権限が付与されないため：SCPは権限の上限を定義するものであり、単独では権限を付与しません。\n・リージョン制限に予防的コントロール：指定外リージョンでの操作を防ぐ予防的コントロールと、暗号化されていないボリュームを検知する検出的コントロールを組み合わせます。\n・AWS IAM Identity Centerを有効化し：AWS IAM Identity Centerを既存の外部IDプロバイダーと連携させれば、従業員は普段の社内IDで複数AWSアカウントへシングルサインオンでき、運用負荷も最小になります。\n・本番側に監査側を信頼する読み取り専用ロールを作り：本番アカウントに最小特権の読み取り専用IAMロールを作成し、信頼ポリシーで監査アカウントを許可すれば、監査担当者はAWS STS経由で一時認証情報を取得して安全にアクセスできます。\n・読み取り専用ロールを作成し：外部の第三者ベンダーにIAMロールを引き受けさせる場合は、信頼ポリシーにベンダーのAWSアカウントに加えて「外部ID（External ID）」を条件として設定します。\n・AD ConnectorをAWS上に配置し：AD ConnectorはオンプレミスのActive Directoryへ認証リクエストを中継するプロキシであり、AWS側にディレクトリ情報を保存しません。\n・AWS Managed Microsoft ADを構築し：AWS Managed Microsoft ADはAWSがパッチ適用やバックアップを担うフルマネージドなActive Directoryであり、オンプレミスのADとの信頼関係も結べます。\n・ネットワーク管理アカウントでVPCとサブネットを作成し：AWS RAMを使って中央のネットワーク管理アカウントのサブネットを各開発アカウントやOUへ共有すれば、VPCを複製せずに各チームが自分のアカウント内でEC2を起動でき、ネットワーク設計とIP管理を一元化できます。\n・SCPは管理アカウントに適用されないため：SCPはメンバーアカウントに適用されますが、管理アカウント自身には適用されません。\n・バケットポリシーとアプリ側のIAMポリシーで：Amazon S3のバケットポリシーのようなリソースベースポリシーで別アカウントからのアクセスを許可すれば、利用者はロールの切り替えを行わず、自アカウントの権限を保ったまま別アカウントのバケットへ直接書き込めます。\n・SCPでサービスの利用を明示的に許可すれば：SCPは権限の上限を定めるコントロールであり、単独では権限を付与しません。\n・AWS Managed Microsoft ADを配置し：AWS Managed Microsoft ADはフルマネージドなActive DirectoryをAWS上で提供し、オンプレミスADとの信頼関係や、Windows EC2・Amazon FSx for Windows File Ser…\n・中央のネットワーク管理アカウントで対象リソースを作成し：AWS Transit GatewayやVPCサブネットはAWS RAMで共有できる代表的なリソースです。\n・最小特権の監視用IAMロールを作成し：外部ベンダーからのアクセスには、最小特権のIAMロールをAWS STSで引き受けさせることで長期認証情報を排除し、さらに信頼ポリシーにベンダー指定の外部IDを条件として加えることで混乱した代理問題を防ぎます。\n・外部IdPをIAM Identity Centerに接続し：単一アカウントであればSAML IDプロバイダーの個別設定も可能ですが、複数アカウントが継続的に増える環境では、AWS IAM Identity Centerを外部IdPと中央で連携させ、権限セットを中央から割り当てる設計が最も運用負荷…\n・AWS RAMでサブネットを共有すると：AWS RAMはリソースを各アカウントへ複製するのではなく、元のアカウントにあるリソースをそのまま複数アカウントで共有する仕組みです。"
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command node,uv,conda,docker -ErrorAction SilentlyContinue | Select-Object Name,Source' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 720ms:
+
+Name     Source                          
+----     ------                          
+node.exe C:\Program Files\nodejs\node.exe
+uv.exe   C:\Users\user\.local\bin\uv.exe 
+
+
+
+apply patch
+patch: completed
+C:\Users\user\Desktop\note系アプリ\VBAnote\fix_sc2_temp.py
+diff --git a/fix_sc2_temp.py b/fix_sc2_temp.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..62a04421b23e22f2dfc43d3efeade3304b3c5dd7
+--- /dev/null
++++ b/fix_sc2_temp.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++
++path = Path('design/new_exams/saa2026/drill_out/l-sc2.json')
++data = json.loads(path.read_text(encoding='utf-8'))
++q = {item['id']: item for item in data['questions']}
++q['qd-sc2-03']['choices'][0] = '検出的コントロールを用いて標準化された構成でアカウントを自動発行する'
++q['qd-sc2-03']['choices'][2] = '組織のSCPを用いて標準化された構成でアカウントを自動発行する'
++q['qd-sc2-03']['choices'][3] = 'AWS RAMを用いて標準化された構成でアカウントを自動発行する'
++q['qd-sc2-03']['wrongChoiceExplanations']['3'] = 'AWS RAMは既存リソースを複製せずに他アカウントと共有するサービスであり、新規アカウントの発行は行いません。'
++data['hints']['qd-sc2-03'] = '運用中の違反を監視する仕組みと、新しい環境を用意する仕組みの役割の違いに注目します。'
++q['qd-sc2-04']['question'] = 'AWS Control Towerで、暗号化されていないAmazon EBSボリュームを事後に見つけて管理画面で確認したい。この要件に合うコントロールの動作として最も適切な説明はどれか。'
++data['hints']['qd-sc2-04'] = '予防と検出では、操作の実行前と実行後のどちらのタイミングで働くかを比べます。'
++q['qd-sc2-07']['choices'][0] = '開発アカウント側のSCPで対象ロールを引き受ける権限を付与しているか'
++q['qd-sc2-07']['choices'][2] = '開発アカウント側でバッチ処理用の長期アクセスキーを発行しているか'
++q['qd-sc2-07']['wrongChoiceExplanations']['0'] = 'SCPは権限の上限を制限するものであり、ロールの引き受け権限を単独で付与することはできません。'
++q['qd-sc2-08']['choices'][3] = '単一アカウント内でVPCを複数に分ければ、サービスクォータも環境ごとに分離できる'
++path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 'C:/Program Files/Blender Foundation/Blender 5.2/5.2/python/bin/python.exe' -I fix_sc2_temp.py" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 604ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 'C:/Program Files/Blender Foundation/Blender 5.2/5.2/python/bin/python.exe' -I design/new_exams/saa2026/check_drill.py l-sc2" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git diff -- design/new_exams/saa2026/drill_out/l-sc2.json' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 502ms:
+ succeeded in 820ms:
+l-sc2 OK {0: 3, 1: 2, 2: 3, 3: 2}
+
+apply patch
+patch: completed
+C:\Users\user\Desktop\note系アプリ\VBAnote\fix_sc2_temp.py
+codex
+l-sc2 修正完了・直した件数：4問（検証OK）
+2026-12-20T15:44:04.887195Z ERROR codex_core::session: failed to record rollout items: thread 01a2941d-08fa-7c60-881e-c321b74d26a8 not found
+tokens used
+20,484
+l-sc2 修正完了・直した件数：4問（検証OK）

@@ -1,0 +1,940 @@
+Reading additional input from stdin...
+OpenAI Codex v0.164.0
+--------
+workdir: C:\Users\user\Desktop\note系アプリ\VBAnote
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a295d1-d5d9-7a73-864b-7989fe873695
+--------
+user
+design/new_exams/saa2026/DRILL_SPEC.md を読み直し、design/new_exams/saa2026/drill_out/l-rs1.json の機械チェックの指摘をすべて直してください。問題IDと問題数は保つこと。日本語で。
+指摘：
+l-rs1 NG 1件 {0: 3, 1: 2, 2: 3, 3: 2}
+  - qd-rs1-08 ×の理由が同じ節で終わる（選択肢ごとに違う理由を書く）: Amazon EventBridge の正しい特徴です。
+codex
+仕様と対象 JSON を確認し、問題 ID・問題数を維持したまま指摘箇所を修正して、機械チェックを再実行します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 'design/new_exams/saa2026/drill_out/l-rs1.json'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 'design/new_exams/saa2026/DRILL_SPEC.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 'C:/Users/user/.agents/rules/ai-common-rules.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 0ms:
+{
+ "lessonId": "l-rs1",
+ "questions": [
+  {
+   "id": "qd-rs1-01",
+   "question": "アクセスが急増する業務システムにおいて、ロードバランサーとメッセージキューの役割の違いを正しく説明しているものはどれか。",
+   "choices": [
+    "ロードバランサーは処理を一時保管して時間差で吸収し、メッセージキューは届いた通信を即座に複数サーバーへ振り分ける",
+    "ロードバランサーは届いた通信を即座に複数サーバーへ振り分け、メッセージキューは処理を一時保管して時間差で吸収する",
+    "ロードバランサーは複数システムへ通知を一斉配信し、メッセージキューは通信を暗号化して経路を保護する",
+    "ロードバランサーは待機中の依頼数を監視して自動拡張し、メッセージキューは異常なサーバーを自動で交換する"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "ロードバランサーは届いたリクエストを即座に複数のサーバーへ分ける同期の分散を担います。一方、メッセージキューは急増した処理を一時保管して時間差で吸収する非同期の疎結合の緩衝材として働き、後段の過負荷を防ぎます。",
+   "wrongChoiceExplanations": {
+    "0": "同期の振り分けと非同期の一時保管という2つの仕組みの役割が逆になっています。",
+    "2": "複数先への一斉通知は pub/sub 型のサービス、通信保護は暗号化の役割であり、この2つの主な違いではありません。",
+    "3": "待機量に応じた台数調整や異常時の交換は Auto Scaling などの役割であり、2つの本来の分担とは異なります。"
+   },
+   "domain": "resilient",
+   "service": "疎結合と負荷分散",
+   "difficulty": 2,
+   "tags": [
+    "疎結合",
+    "負荷平準化",
+    "SQS"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "qd-rs1-02",
+   "question": "Amazon SQS の FIFO キューを使った設計に関する説明として、適切でないものはどれか。",
+   "choices": [
+    "キューを作成するときは、キュー名の末尾に「.fifo」を付ける必要がある",
+    "同じメッセージグループID内では送信順を保ち、別のグループID同士は並列に処理できる",
+    "重複排除の仕組みにより再実行が起こらなくなるため、受信側ではべき等な設計を省略できる",
+    "標準キューと比べるとスループットの上限は抑えられるため、用途に応じて使い分ける"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "FIFO キューは重複排除により重複送信を抑えますが、処理失敗や障害に伴う再配信・再実行は起こりえます。残高計算など二重実行を避けたい業務では、FIFO キューであっても受信側をべき等に設計することが不可欠です。",
+   "wrongChoiceExplanations": {
+    "0": "FIFO キューを作成する際は、標準キューと区別するため末尾に「.fifo」を付けるのが正しい仕様です。",
+    "1": "同一グループ内で順序を守りつつ、別グループ同士を並列処理して性能を高めるのは正しい設計です。",
+    "3": "順序維持や重複排除を行う分、標準キューよりスループット上限が抑えられるのは正しい特徴です。"
+   },
+   "domain": "resilient",
+   "service": "FIFOキューの仕様",
+   "difficulty": 3,
+   "tags": [
+    "SQS",
+    "FIFO",
+    "べき等性"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "qd-rs1-03",
+   "question": "Amazon SQS キューからメッセージを取得して処理する EC2 インスタンスが、処理の途中で異常終了した。メッセージを取りこぼさず別のインスタンスで自動再処理される仕組みとして、最も適切なものはどれか。",
+   "choices": [
+    "受信時点では削除されず、可視性タイムアウト後に再表示されて別インスタンスが取得する",
+    "受信時点で一度削除されるが、異常終了を検知したキュー側が自動で元に戻して再配信する",
+    "異常終了した瞬間にデッドレターキューへ即座に移され、別インスタンスがそこから処理する",
+    "ロングポーリングの待機時間が過ぎると、送信側アプリへ自動で戻されて再投入される"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "Amazon SQS は取得した時点でメッセージを自動削除せず、可視性タイムアウトの間だけ他から隠します。正常終了後に明示的な削除要求を送らないまま異常終了すると、タイムアウト経過後に再び見えるようになり、別のインスタンスが自動で再処理します。",
+   "wrongChoiceExplanations": {
+    "1": "キュー側がコンシューマーの異常終了を検知して削除済みデータを復元する仕組みではありません。",
+    "2": "デッドレターキューは最大受信回数を超えて失敗し続けた異常メッセージを隔離する場所であり、通常の再処理先ではありません。",
+    "3": "ロングポーリングはキューが空のときに待機して空応答を減らす方式であり、処理失敗時に送信側へ戻す機能ではありません。"
+   },
+   "domain": "resilient",
+   "service": "SQSの障害復旧",
+   "difficulty": 2,
+   "tags": [
+    "SQS",
+    "可視性タイムアウト",
+    "耐障害性"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "qd-rs1-04",
+   "question": "顧客の口座入出金を Amazon SQS FIFO キューで処理している。顧客IDをメッセージグループIDに指定して別顧客同士は並列処理しつつ、同じ顧客の入出金順序を確実に守るために、受信側アプリケーションで組み合わせるべき設計はどれか。",
+   "choices": [
+    "同一グループのメッセージを複数件まとめて受け取った場合、受信側で並列スレッドに振り分けて同時実行する",
+    "全顧客の入出金メッセージに共通の固定グループIDを割り当て、受信側のスレッドを1つだけに制限する",
+    "受信した時点で直ちにメッセージを削除してから処理を始め、後続の入出金を先に取り出せるようにする",
+    "同一グループで複数件を一括受信した場合でも、受信側で受け取った順に処理して削除するよう制御する"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "FIFO キューでは同じメッセージグループIDのメッセージが送信順に配信されますが、1回の取得で同一グループの複数件が一括受信されることがあります。受信側で並列実行したり完了前に削除したりすると順序が崩れるため、受け取った順に処理・削除する制御が必要です。",
+   "wrongChoiceExplanations": {
+    "0": "同じ顧客の複数件を並列スレッドで同時実行すると、後の出金が先の入金より先に完了して順序が逆転する恐れがあります。",
+    "1": "全顧客に固定のグループIDを付けると別顧客同士の並列処理ができなくなり、全体の処理速度が低下します。",
+    "2": "処理完了前に削除すると順序が崩れるうえ、処理途中で異常終了した際にメッセージが失われて再処理できなくなります。"
+   },
+   "domain": "resilient",
+   "service": "FIFOの順序制御",
+   "difficulty": 3,
+   "tags": [
+    "SQS",
+    "FIFO",
+    "メッセージグループID"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "qd-rs1-05",
+   "question": "動画変換サービスでは、利用者が依頼した変換ジョブを複数台の変換サーバーで手分けして処理したい。1件のジョブは原則1台のサーバーだけで担当させ、各サーバーが自分の処理余力に合わせて取りに行く構成を、サーバー管理不要で実現したい。既存プロトコルとの互換性要件はない。最も適切なサービスはどれか。",
+   "choices": [
+    "Amazon SQS",
+    "Amazon SNS",
+    "Amazon EventBridge",
+    "Amazon MQ"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "Amazon SQS は受信側が自分のペースでキューからメッセージを取りに行くプル型のサーバーレスサービスであり、複数の処理サーバーで作業を分担する1対1のタスク分散に適しています。既存プロトコル制約がないためブローカー管理も不要です。",
+   "wrongChoiceExplanations": {
+    "1": "トピックへ届いた通知を登録済みの複数先へ同時にプッシュ配信する1対多の仕組みであり、1件ずつ分担して取り出す用途とは異なります。",
+    "2": "イベントをルールで判定してターゲットへ振り分けるイベントバスであり、処理サーバーが空き余力に応じて取りに行く待機キューではありません。",
+    "3": "既存プロトコルを維持してブローカーを移行するマネージドサービスであり、互換性制約がない構成ではブローカー管理の負担が余分になります。"
+   },
+   "domain": "resilient",
+   "service": "SQSとSNSの選定",
+   "difficulty": 2,
+   "tags": [
+    "SQS",
+    "SNS",
+    "タスク分散"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "qd-rs1-06",
+   "question": "ECサイトの注文基盤では、注文受付アプリが Amazon SNS トピックへ注文データを発行し、在庫管理用と請求書作成用の2つの Amazon SQS キューへファンアウト配信している。新たに売上分析システムを追加するにあたり、注文受付アプリのコードを変更せず、分析システムが停止してもデータを取りこぼさない拡張方法はどれか。",
+   "choices": [
+    "既存の在庫管理用キューを売上分析システムにも共有させ、両システムで交互に読み取らせる",
+    "売上分析システム専用の SNS トピックを新設し、注文受付アプリから2つのトピックへ同時発行させる",
+    "売上分析システム専用の Amazon SQS キューを作成し、既存の SNS トピックへサブスクライブさせる",
+    "売上分析システムの HTTP エンドポイントを既存の SNS トピックへ直接登録し、キューを挟まず受信させる"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "ファンアウト構成では、新しい処理系専用の Amazon SQS キューを作って既存の Amazon SNS トピックにサブスクライブさせるだけで拡張できます。送信側の注文受付アプリを改修する必要がなく、分析システムが停止しても専用キューに注文データが残るため取りこぼしを防げます。",
+   "wrongChoiceExplanations": {
+    "0": "1つのキューを複数システムで共有すると、1件の注文が片方にしか届かず両システムで処理できなくなります。",
+    "1": "トピックを新設して送信側から両方へ発行すると、注文受付アプリのコード変更が必要になり疎結合の利点が損なわれます。",
+    "3": "HTTP エンドポイントへ直接プッシュする構成では、分析システムが長時間停止した際に未処理データを保持し続けられません。"
+   },
+   "domain": "resilient",
+   "service": "ファンアウト拡張",
+   "difficulty": 2,
+   "tags": [
+    "SNS",
+    "SQS",
+    "ファンアウト"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "qd-rs1-07",
+   "question": "複数のマイクロサービスを自社開発している企業で、受注アプリが発行する独自の業務イベントを AWS サービスの状態変化とは分けて管理し、Amazon EventBridge のルールで後段のターゲットへ振り分けたい。最も適切な構成はどれか。",
+   "choices": [
+    "デフォルトイベントバスを使い、AWS サービスの状態変化とまとめて管理する",
+    "カスタムイベントバスを作成し、自社アプリの独自イベントを独立して受け取る",
+    "パートナーイベントバスを作成し、自社アプリの独自イベントを直接連携させる",
+    "スケジュール機能を設定し、自社アプリの独自イベントを一定間隔で引き出す"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "Amazon EventBridge では、自社アプリの独自イベントを扱う窓口としてカスタムイベントバスを作成します。AWS サービスの状態変化を受け取るデフォルトイベントバスと役割を分離でき、自社イベント専用のルールで後段へ柔軟に振り分けられます。",
+   "wrongChoiceExplanations": {
+    "0": "デフォルトイベントバスは AWS サービスの状態変化を受け取る標準の窓口であり、自社イベントを分離して管理する目的に沿いません。",
+    "2": "パートナーイベントバスは対応する外部 SaaS ツールとの直接連携に使う窓口であり、自社アプリ向けではありません。",
+    "3": "スケジュール機能は cron 式や一定間隔で処理を起動する機能であり、アプリのイベントを受け取って振り分ける窓口ではありません。"
+   },
+   "domain": "resilient",
+   "service": "イベントバスの選定",
+   "difficulty": 3,
+   "tags": [
+    "EventBridge",
+    "イベントバス",
+    "イベント駆動"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "qd-rs1-08",
+   "question": "Amazon SNS と Amazon EventBridge の使い分けに関する説明として、適切でないものはどれか。",
+   "choices": [
+    "運用担当者へのメールや SMS 通知とシステム連携を一斉に行いたい場合は、Amazon SNS を使う",
+    "対応する外部 SaaS のイベントを監視サーバーなしで直接受け取りたい場合は、Amazon EventBridge を使う",
+    "イベントの JSON データ内の複数フィールドを判定して形式変換したい場合は、Amazon EventBridge を使う",
+    "過去の時間帯に通過したイベントを保存しておき、修正後に再実行したい場合は、Amazon SNS を使う"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "通過したイベントを保存しておき、バグ修正後に過去の指定時間帯だけ再実行できるのは、Amazon EventBridge のアーカイブとリプレイ機能です。Amazon SNS には過去のイベントを期間指定で再生する仕組みがないため、この説明が誤りです。",
+   "wrongChoiceExplanations": {
+    "0": "メールや SMS といった人への直接通知とシステム向け配信を同じトピックで行えるのは、Amazon SNS の正しい特徴です。",
+    "1": "パートナーイベントバスにより対応する外部 SaaS とサーバーレスで直接連携できるのは、Amazon EventBridge の正しい特徴です。",
+    "2": "イベントパターンルールと入力トランスフォーマーで細かい条件判定や形式整形ができるのは、Amazon EventBridge の正しい特徴です。"
+   },
+   "domain": "resilient",
+   "service": "SNSとイベント連携",
+   "difficulty": 3,
+   "tags": [
+    "SNS",
+    "EventBridge",
+    "使い分け"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "qd-rs1-09",
+   "question": "ある企業では、2つの案件を並行して AWS 上で進めている。案件Aはオンプレミスで稼働する既存の連携システムで、STOMP や MQTT プロトコルを使い続けるためコード変更を最小にして移行したい。案件Bは新規開発のクラウドアプリで、プロトコル制約はなくサーバー管理を無くして自動拡張させたい。両案件に適したサービスの組み合わせはどれか。",
+   "choices": [
+    "案件Aには Amazon MQ を導入し、案件Bには Amazon SQS や Amazon SNS を使う",
+    "案件Aには Amazon SQS を導入し、案件Bには Amazon MQ のブローカーを使う",
+    "案件Aと案件Bの両方に Amazon MQ を導入し、標準プロトコルで統一して運用する",
+    "案件Aと案件Bの両方に Amazon SQS を導入し、既存プロトコルのまま接続する"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "STOMP や MQTT などの標準プロトコルを維持してコード変更を最小限に移行するには、マネージドブローカーの Amazon MQ が適しています。一方、プロトコル制約のない新規開発では、サーバー管理が不要で自動拡張する Amazon SQS や Amazon SNS を選ぶのが基本です。",
+   "wrongChoiceExplanations": {
+    "1": "独自 API のキューサービスは既存プロトコルでそのまま移行できず、逆に新規開発へブローカー管理を持ち込むのも不向きです。",
+    "2": "制約のない新規アプリにもブローカー管理を伴うサービスを選ぶと、サーバーレス構成と比べてスケーリングや運用の負担が増えます。",
+    "3": "独自 API のキューサービスは STOMP や MQTT に直接対応していないため、既存アプリのコード改修が必要になります。"
+   },
+   "domain": "resilient",
+   "service": "MQとSQSの使い分け",
+   "difficulty": 3,
+   "tags": [
+    "Amazon MQ",
+    "SQS",
+    "SNS",
+    "選定"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "qd-rs1-10",
+   "question": "Amazon SQS を利用するシステムでは、受信側アプリケーションを「べき等」に設計することが推奨される。この設計の考え方と理由として最も適切なものはどれか。",
+   "choices": [
+    "受信したメッセージを即座に削除することで、処理完了前の再配信を起こさないようにする設計",
+    "複数のキューへ同じメッセージを複製することで、単一キューの障害に備える設計",
+    "同じ処理を複数回実行しても結果が変わらないようにし、重複受信時の不整合を防ぐ設計",
+    "送信側の発行ペースを一定に制限することで、後段サーバーの過負荷を事前に抑える設計"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "べき等とは、同じ処理を何度実行しても結果が変わらない性質を指します。Amazon SQS では標準キューの少なくとも1回配信や、処理失敗・可視性タイムアウトに伴う再配信で重複受信が起こりうるため、サムネイルの上書き作成のように二重実行しても不整合が起きない受信設計が重要です。",
+   "wrongChoiceExplanations": {
+    "0": "取得直後に削除すると処理途中で異常終了した際にデータが失われるため、重複対策としては不適切です。",
+    "1": "複数キューへの並列複製はファンアウト構成の考え方であり、受信側の重複処理対策とは意味が異なります。",
+    "3": "送信ペースの制限ではなく、届いたメッセージを受け取る側の処理の作り方を指す考え方です。"
+   },
+   "domain": "resilient",
+   "service": "べき等な受信設計",
+   "difficulty": 2,
+   "tags": [
+    "SQS",
+    "べき等性",
+    "標準キュー"
+   ],
+   "beginnerNote": null
+  }
+ ],
+ "hints": {
+  "qd-rs1-01": "同期でその場ですぐ分ける仕組みか、非同期で預かって時間差でさばく仕組みかという軸で2つを比べます。",
+  "qd-rs1-02": "名前の決まり、グループ単位の並列性、性能上限、障害時の再配信への備えを1つずつ確認します。",
+  "qd-rs1-03": "メッセージがキューから消えるタイミングは「取得した瞬間」か「処理が終わった後」かを考えます。",
+  "qd-rs1-04": "キュー側が送信順に渡しても、受信側が1回に複数件まとめて受け取った後の扱い方で順序が崩れうる点に注目します。",
+  "qd-rs1-05": "1対多のプッシュ配信か、受信側が自ら取りに行く1対1のプル型か、さらに既存プロトコル維持が必要かの軸で絞り込みます。",
+  "qd-rs1-06": "送信側を変えずに配信先を増やす仕組みと、受信側が停止しても未処理データを溜めておける仕組みの組み合わせを考えます。",
+  "qd-rs1-07": "イベントの発生元が「AWSサービス」「自社アプリ」「外部SaaS」のどれかによって、使うイベントバスの種類を選び分けます。",
+  "qd-rs1-08": "人への直接通知、外部SaaS連携、JSONの条件判定と変換、過去イベントの保存と再実行がどちらの得意分野かを1つずつ照らします。",
+  "qd-rs1-09": "標準プロトコルをそのまま保つ移行向けと、独自APIでサーバー管理不要な新規開発向けを切り分けて考えます。",
+  "qd-rs1-10": "SQS で重複受信や再実行が起こりうる前提に立ち、送信側やキューではなく「受信側の処理の性質」に注目します。"
+ }
+}
+
+
+ succeeded in 0ms:
+# SAA-C03 既存レッスンのランダム問題（ドリル）を増やす（資格note・2026-12-19）
+
+非公式の学習アプリ「資格note」の SAA-C03。各レッスンの「ランダム問題」は、そのレッスンのドリル問題（drillQuizIds）からシャッフルで出る。今は1レッスン0〜13問と少なく偏っているので、**1レッスン20問**になるように新しいドリル問題を書き足す。読者は社内の新入社員中心。**正確さが最優先。**
+**あなたの担当は1レッスン。**
+
+## 必ず読むもの
+- `Resources/saa_lessons.json` の担当レッスン（title・summary・sections の本文）
+- `Resources/saa_cards.json` の担当レッスンのカード
+- `Resources/saa_questions.json` のうち、担当レッスンの basicQuizIds・quizIds・drillQuizIds の問題（**これらと同じことを同じ形で聞かない**）
+- `design/new_exams/saa/OUTLINE.md`（公式の出題範囲と対象外サービス）
+- `design/HINT_SPEC.md`（ヒント・第2版ルール8〜13まで全部）、`design/leak_audit/prompt_head.md`（「選択肢だけで答えが分かる」の型A〜D。**これを作らない**）
+
+## 作るもの
+- 問題数：`20 − 今のドリル問題数`（依頼文に書く）。ID は `qd-<略>-01` から連番（<略> はレッスンIDの l- の後ろ。l-hist3 → `qd-hist3-01`）。
+- **すべて、そのレッスンの本文だけで解け、カードだけでも解けること。** 本文にない知識が要る問題は作らない（本文を書き換えるのは今回の作業に含まない）。
+- 本文の言い回しをそのまま問題文にしない。同じ知識を**別の具体例・場面**で問う、**紛らわしい2つの違い**を問う、**「適切でないもの」**（全体の2割まで）を混ぜる。
+- 本文の大事な内容に広く散らす。同じ用語ばかり聞かない。今ある問題が薄い節を優先する。
+- 難易度 difficulty は 2〜3。
+
+## 形式（既存の SAA-C03の問題と同じ）
+```json
+{"id":"qd-hist3-01","question":"…","choices":["…","…","…","…"],"correctAnswers":[2],
+ "explanation":"正解の理由と、紛らわしい点（80〜220字）",
+ "wrongChoiceExplanations":{"0":"…","1":"…","3":"…"},
+ "domain":"<レッスンの domain>","service":"小分類名（6〜14字）","difficulty":3,"tags":["…","…"],"beginnerNote":null}
+```
+- 選択肢は4つ、correctAnswers は0始まり・1つ。**正解の位置は0〜3にほぼ均等に散らす**。
+- 解説は「正解が何か・問題文のどの言葉で決まるか・紛らわしい誤答との違い」を80〜180字で。同じ締めの文を使い回さない。
+- wrongChoiceExplanations は誤答3つすべてに1文（25〜80字）。**選択肢の番号に触れない。×の理由に正解の語を書かない**（2段目のヒントとして表示される）。
+- 誤答は「実在する、でもこの問題には合わない用語・手法・説明」。存在しない手法や無関係な語は使わない。
+- **選択肢だけで答えが分からないこと**：長さ・形・具体性をそろえる、正解だけ問題文の言葉を使わない、括弧書きで補足しない。
+- 現行の名称で書く（旧名は「（旧〜）」で1回だけ）。廃止・新規受付終了のサービスを正解にしない。料金・SLA・上限値などの具体的な数値を出さない（check_drill.py が検出する）。「すべての」「必ず」「決して」で断定しない。
+- ヒントは HINT_SPEC.md のとおり（12〜100字・正解の語を含めない・どこに注目するかだけ）。
+
+## 問題の質で特に気をつけること（試作の反省・2026-12-19）
+- **SAA-C03らしい素直な問い方にする。** 「展示で」「図解する」「分類表を作る」のような作り物の場面設定をしない。場面を使うのは、手法を選ぶ・現象を説明する必然があるときだけ（例：「欠損の多いデータで〜」「報酬がまれにしか得られない課題で〜」）。
+- **並べ順だけが違う選択肢を作らない**（「AとB」「BとA」）。年代順の問題は、どの出来事も年代がはっきりしているものだけにする（期間をもつ「ブーム」は並べる対象にしない）。
+- **正解だけが否定形・誤答3つが同じ型の肯定形、のような形の違いで当たる選択肢にしない。**
+- 解説・×の理由に、どの問題にも付けられる締めの文（「問題で示された対象や目的を手掛かりに判断します」「違いを確認することが大切です」など）を足さない。字数が足りなければ、その問題に固有の根拠を足す。check.py は同じ文を4問以上で使うと NG にする。
+
+## 出力
+`design/new_exams/saa2026/drill_out/<lessonId>.json`（UTF-8。Pythonで書く。PowerShellで日本語を書かない）
+```json
+{"lessonId":"l-hist3","questions":[ … ],"hints":{"qd-hist3-01":"…", …}}
+```
+
+## 出す前に自分で確かめる
+1. `python -I design/new_exams/saa2026/check_drill.py <lessonId>` を実行して OK になるまで直す。
+2. 全問、本文だけで解けるか・カードだけで解けるかを頭の中で解く。
+3. 事実の誤り・断定しすぎがないか読み直す。
+
+終わったら「<lessonId> 完了・問題数・正解位置の分布」を1行で報告。
+
+- 根拠にしてはいけない資料：公式教材（有料の書籍・PDF）を無断で公開している疑いのあるサイトの資料。リンクも書かない。
+
+- 解説・×の理由で問題文を「」で引用して当てはめるだけの文（「〜という条件には合いません」）を書かない。
+
+
+ succeeded in 0ms:
+# AI共通ルール
+
+更新日：2026-10-28／対象：石井啓太さんとの作業
+過去のユーザー指示・記憶から整理した初版。全履歴の完全な書き出しではない。
+現在の依頼と矛盾するときは現在の明示指示を優先する。各サービスの上位規則の範囲で適用する。
+
+## 対話
+- 日本語で、初心者にも理解できる具体的な説明をする。
+- 音声では話を遮らず、ユーザーが話し終えるまで待つ。（2026-10-19の希望）
+- 不明な事実を補って断定しない。不足情報は「仮定」「要確認」などと明記する。
+
+## 調査と作業
+- いきなり実装せず、調査→要件整理→MVP範囲→構成→実装→検証の順に進める。（2026-06-12）
+- 最初から完璧を狙わず、叩き台を作って対話で改善する。
+- 公式・一次情報を優先し、出典・日付・条件・利用可否を確認する。未確認の機能や連携を利用可能と断定しない。
+- 途中で追加指示が来ても、既存の依頼を保持し、指示された要素を漏らさず扱う。中止・変更の明示があれば反映する。
+- 対象範囲、権限、出力形式、禁止操作、完成条件を具体化する。
+- 外部への送信や業務上の権限操作は、本人の同意・必要な管理者承認を踏まえる。無断メール閲覧や自動送信を勧めない。
+
+## 要件をプロンプトに整理する形式
+次の項目に整理し、未確定事項は仮定と区別する。（2026-06-12）
+【ターゲット】【目的】【成果物】【ゴールイメージ】【デザイン方向性】【参考】【避けたいもの】【必須要素】【優先順位】【情報設計】【文体・トーン】【実装条件】【出力形式】【完成条件】【進め方】
+
+## 資料・デザイン
+- コンサル資料は「1スライド1メッセージ」を基本とする。（2026-09-26）
+- 数値や実績を創作しない。
+- UI制作では、洗練・モダン・シンプル・ポップ・楽しさを好む。古い麻雀アプリ風の見た目は避ける。（2026-06-12の制作時の希望。案件の指定を優先）
+- HTML単体・レスポンシブな資料を求めた実績があるが、全案件で強制しない。
+
+## 過去の開発関連資料から抽出した条件
+以下は過去資料に記載された条件であり、全案件への恒常的適用は未確認。開発案件の初期方針として参照する。
+- 依頼範囲外の機能追加やリファクタを行わない。
+- 既存コンポーネント・命名規則を優先し、新ライブラリの追加は明示許可を得る。
+- テスト、ビルド、画面確認など、変更に合った方法で検証する。
+- 完了報告は、変更点・検証結果・残課題を簡潔に示す。
+- コミットや配信まで求められた案件では、指示された完了範囲まで進める。全案件の自動配信許可とは扱わない。
+
+## 根拠と扱い
+ユーザーの過去指示（主に2026-06-12、06-17、09-26、10-19）と、過去資料「Houserule_指示一覧.txt」「Claude_Code_Fable5_Tips.pdf」の検索結果から整理。過去AIが提案しただけの文面は、承認済みルールとして追加していない。原資料全文との逐語照合は未実施。
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n '同じ節で終わる|×の理由|drill_out|DRILL_SPEC' design/new_exams/saa2026" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 310ms:
+design/new_exams/saa2026\check.py:62:        if sorted(w) != sorted(str(i) for i in range(4) if i != ca[0]): e.append(f'{qi} ×の理由のキー {sorted(w)}')
+design/new_exams/saa2026\check.py:73:        if not (60 <= len(exq) <= 260): e.append(f'{qi} 解説 {len(exq)}字（60〜260字。×の理由の文を貼り足さず、この問題に固有の根拠で書く）')
+design/new_exams/saa2026\check.py:74:        if any(len(v) >= 10 and v.strip() in exq for v in (q.get('wrongChoiceExplanations') or {}).values()): e.append(f'{qi} 解説に×の理由の文をそのまま混ぜている（字数合わせ禁止）')
+design/new_exams/saa2026\check.py:78:            e.append(f'{qi} 解説・×の理由が問題文を引用して当てはめるだけの型（「〜という条件には合いません」）。その選択肢が何で、なぜ合わないかを自分の言葉で書く')
+design/new_exams/saa2026\check.py:82:        if _tail(q): e.append(f'{qi} ×の理由が同じ節で終わる（選択肢ごとに違う理由を書く）: {_tail(q)}')
+design/new_exams/saa2026\check_drill.py:1:# SAA-C03 既存レッスンの追加ドリル（drill_out/<lessonId>.json）の機械チェック
+design/new_exams/saa2026\check_drill.py:34:    p = os.path.join(D, 'drill_out', lid + '.json')
+design/new_exams/saa2026\check_drill.py:51:        if sorted(w) != sorted(str(i) for i in range(4) if i != ca[0]): e.append(f'{qi} ×の理由のキー {sorted(w)}')
+design/new_exams/saa2026\check_drill.py:69:        if any(len(v) >= 10 and v.strip() in exq for v in (q.get('wrongChoiceExplanations') or {}).values()): e.append(f'{qi} 解説に×の理由の文をそのまま混ぜている（字数合わせ禁止）')
+design/new_exams/saa2026\check_drill.py:73:            e.append(f'{qi} 解説・×の理由が問題文を引用して当てはめるだけの型（「〜という条件には合いません」）。その選択肢が何で、なぜ合わないかを自分の言葉で書く')
+design/new_exams/saa2026\check_drill.py:79:            if len(cw) >= 4 and cw in v: e.append(f'{qi} ×の理由に正解の文言')
+design/new_exams/saa2026\check_drill.py:80:        if _tail(q): e.append(f'{qi} ×の理由が同じ節で終わる（選択肢ごとに違う理由を書く）: {_tail(q)}')
+design/new_exams/saa2026\check_drill.py:94:    if not os.path.exists(os.path.join(D, 'drill_out', t + '.json')): print(t, 'まだ無い', f'（必要{need(t)}問）'); allok = False; continue
+design/new_exams/saa2026\drill_pipeline.sh:10:    bash "$AI" write "drill_out/_repairlog_$id.md" "design/new_exams/saa2026/DRILL_SPEC.md を読み直し、design/new_exams/saa2026/drill_out/$id.json の機械チェックの指摘をすべて直してください。問題IDと問題数は保つこと。日本語で。
+design/new_exams/saa2026\drill_pipeline.sh:12:$res" > "drill_out/_repair_${id}_$2_$t.txt" 2>&1
+design/new_exams/saa2026\drill_pipeline.sh:21:  if [ ! -s "drill_out/$id.json" ]; then
+design/new_exams/saa2026\drill_pipeline.sh:22:    (cd "$ROOT" && agy -p "design/new_exams/saa2026/DRILL_SPEC.md を読み、その指示どおりに、レッスン $id の追加ドリル問題を $n 問（qd-${id#l-}-01 〜 qd-${id#l-}-$(printf %02d $n)）書いて design/new_exams/saa2026/drill_out/$id.json に保存してください。コマンドは実行できないので、ファイルの読み書きだけで、形式・問題数・正解位置の偏りなしを自分で数えて満たすこと。途中でやめず最後まで書き切ること。日本語で。" --mode accept-edits --add-dir "$ROOT" > "design/new_exams/saa2026/drill_out/_agy_$id.txt" 2>&1)
+design/new_exams/saa2026\drill_pipeline.sh:23:    python -I -c "import json,sys;json.load(open(sys.argv[1],encoding='utf-8'))" "drill_out/$id.json" 2>/dev/null && echo "$id [agy]" || rm -f "drill_out/$id.json"
+design/new_exams/saa2026\drill_pipeline.sh:25:  if [ ! -s "drill_out/$id.json" ]; then
+design/new_exams/saa2026\drill_pipeline.sh:26:    bash "$AI" write "drill_out/_log_$id.md" "design/new_exams/saa2026/DRILL_SPEC.md を読み、その指示どおりに、レッスン $id の追加ドリル問題を $n 問（qd-${id#l-}-01 〜 qd-${id#l-}-$(printf %02d $n)）書いて design/new_exams/saa2026/drill_out/$id.json に保存してください。途中でやめず最後まで書き切ること。日本語で。" > "drill_out/_run_$id.txt" 2>&1
+design/new_exams/saa2026\drill_pipeline.sh:28:  [ -s "drill_out/$id.json" ] || { echo "$id WRITE_NG"; return; }
+design/new_exams/saa2026\DRILL_SPEC.md:29:- wrongChoiceExplanations は誤答3つすべてに1文（25〜80字）。**選択肢の番号に触れない。×の理由に正解の語を書かない**（2段目のヒントとして表示される）。
+design/new_exams/saa2026\DRILL_SPEC.md:39:- 解説・×の理由に、どの問題にも付けられる締めの文（「問題で示された対象や目的を手掛かりに判断します」「違いを確認することが大切です」など）を足さない。字数が足りなければ、その問題に固有の根拠を足す。check.py は同じ文を4問以上で使うと NG にする。
+design/new_exams/saa2026\DRILL_SPEC.md:42:`design/new_exams/saa2026/drill_out/<lessonId>.json`（UTF-8。Pythonで書く。PowerShellで日本語を書かない）
+design/new_exams/saa2026\DRILL_SPEC.md:56:- 解説・×の理由で問題文を「」で引用して当てはめるだけの文（「〜という条件には合いません」）を書かない。
+design/new_exams/saa2026\FIX.md:8:- **C（事実・断定しすぎ）**：最優先。一律の否定（「〜できない」「〜しない」）は条件つきに直す。事実が怪しければ、その記述や選択肢ごと別の確かなものに替える。本文・解説・×の理由・カードで同じ内容を言っている箇所もそろえる。
+design/new_exams/saa2026\FIX.md:12:- 正解の位置・問題ID・問題数は変えない（選択肢を入れ替えるなら correctAnswers と ×の理由のキーも合わせる）。
+design/new_exams/saa2026\FIX.md:13:- 解説・×の理由で選択肢の番号に触れない。
+design/new_exams/saa2026\integrate.py:1:# SAA-C03の追加（out/<id>.json の新レッスン＋drill_out/<id>.json の追加ドリル）を Resources と Web data に組み込む
+design/new_exams/saa2026\integrate.py:37:    p = os.path.join(D, 'drill_out', lid + '.json')
+design/new_exams/saa2026\FIX_DRILL.md:2:対象：`design/new_exams/saa2026/drill_out/<lessonId>.json`、採点結果：`design/new_exams/saa2026/drill_judge/<lessonId>.md`
+design/new_exams/saa2026\FIX_DRILL.md:3:まず `design/new_exams/saa2026/DRILL_SPEC.md` と `design/HINT_SPEC.md`（第2版ルール8〜13）を読み直す。
+design/new_exams/saa2026\FIX_DRILL.md:8:- 問題IDと問題数は変えない。選択肢を入れ替えたら correctAnswers と ×の理由のキーも合わせる。
+design/new_exams/saa2026\JUDGE.md:17:- E 解説・×の理由が正解と矛盾する
+design/new_exams/saa2026\JUDGE_DRILL.md:3:対象：`design/new_exams/saa2026/drill_out/<lessonId>.json` の questions。根拠：`Resources/saa_lessons.json` の同じ lessonId の sections 本文。
+design/new_exams/saa2026\JUDGE_DRILL.md:12:- E 解説・×の理由が正解と矛盾する
+design/new_exams/saa2026\JUDGE_FINAL.md:8: - E 解説・×の理由・カード・本文が正解と矛盾する
+design/new_exams/saa2026\LESSONS.md:12:各レッスンを10問→20問に（qd-<略>-01〜10）。DRILL_SPEC.md。
+design/new_exams/saa2026\pipeline.sh:37:        "design/new_exams/saa2026/FIX.md を読み、その指示どおりにレッスン $id を直してください。ただし採点結果は design/new_exams/saa2026/judge/${id}_final.md を使う。あわせて python -I design/new_exams/saa2026/check.py $id の指摘もすべて直す（解説が短いものは、×の理由の文を貼り足さず、その問題に固有の根拠を書いて60字以上にする）。日本語で。" > "judge/_finalfixrun_$id.txt" 2>&1
+design/new_exams/saa2026\SPEC.md:52:- **同じ文を使い回さない。** 解説は「正解が何をするか・問題文のどの条件で決まるか・紛らわしい誤答との違い」を80〜180字で。×の理由はその選択肢が何で、この問題の条件に合わない具体的な理由を25〜80字で。「目的と対象の違いを確認して選びます」のような、どの問題にも付けられる締めの文を足さない。
+design/new_exams/saa2026\SPEC.md:53:- wrongChoiceExplanations は誤答3つすべてに1文ずつ。**解説・×の理由で選択肢の番号に触れない。**
+design/new_exams/saa2026\SPEC.md:54:- **×の理由に正解の語を書かない**（×の理由は2段目のヒントとして表示される）。誤答の設計が「なぜこの要件に合わないか」を書く。「〜とはなりません」のような機械的な定型文は使わない。
+design/new_exams/saa2026\SPEC.md:72:- 解説・×の理由に、どの問題にも付けられる締めの文（「問題で示された対象や目的を手掛かりに判断します」「違いを確認することが大切です」など）を足さない。字数が足りなければ、その問題に固有の根拠を足す。check.py は同じ文を4問以上で使うと NG にする。
+design/new_exams/saa2026\SPEC.md:74:- **解説・×の理由で問題文を「」で引用して当てはめるだけの文（「〜という条件には合いません」）を書かない。** そのサービスが何で、どの要件に合わないかを自分の言葉で書く。
+design/new_exams/saa2026\SPEC.md:75:- 解説は60〜260字。×の理由の文を解説に貼り足して字数を合わせない。
+design/new_exams/saa2026\judge\req_l-pf7.md:17:- E 解説・×の理由が正解と矛盾する
+design/new_exams/saa2026\judge\req_l-pf7_final.md:8: - E 解説・×の理由・カード・本文が正解と矛盾する
+design/new_exams/saa2026\judge\req_l-rs8.md:17:- E 解説・×の理由が正解と矛盾する
+design/new_exams/saa2026\drill_judge\req_l-rs1.md:3:対象：`design/new_exams/saa2026/drill_out/<lessonId>.json` の questions。根拠：`Resources/saa_lessons.json` の同じ lessonId の sections 本文。
+design/new_exams/saa2026\drill_judge\req_l-rs1.md:12:- E 解説・×の理由が正解と矛盾する
+design/new_exams/saa2026\judge\req_l-rs8_final.md:8: - E 解説・×の理由・カード・本文が正解と矛盾する
+design/new_exams/saa2026\drill_judge\req_l-rs2.md:3:対象：`design/new_exams/saa2026/drill_out/<lessonId>.json` の questions。根拠：`Resources/saa_lessons.json` の同じ lessonId の sections 本文。
+design/new_exams/saa2026\drill_judge\req_l-rs2.md:12:- E 解説・×の理由が正解と矛盾する
+design/new_exams/saa2026\judge\req_l-rs8_final2.md:8: - E 解説・×の理由・カード・本文が正解と矛盾する
+design/new_exams/saa2026\drill_judge\req_l-rs3.md:3:対象：`design/new_exams/saa2026/drill_out/<lessonId>.json` の questions。根拠：`Resources/saa_lessons.json` の同じ lessonId の sections 本文。
+design/new_exams/saa2026\drill_judge\req_l-rs3.md:12:- E 解説・×の理由が正解と矛盾する
+design/new_exams/saa2026\drill_judge\req_l-rs4.md:3:対象：`design/new_exams/saa2026/drill_out/<lessonId>.json` の questions。根拠：`Resources/saa_lessons.json` の同じ lessonId の sections 本文。
+design/new_exams/saa2026\drill_judge\req_l-rs4.md:12:- E 解説・×の理由が正解と矛盾する
+design/new_exams/saa2026\drill_judge\req_l-rs5.md:3:対象：`design/new_exams/saa2026/drill_out/<lessonId>.json` の questions。根拠：`Resources/saa_lessons.json` の同じ lessonId の sections 本文。
+design/new_exams/saa2026\drill_judge\req_l-rs5.md:12:- E 解説・×の理由が正解と矛盾する
+design/new_exams/saa2026\drill_judge\req_l-sc1.md:3:対象：`design/new_exams/saa2026/drill_out/<lessonId>.json` の questions。根拠：`Resources/saa_lessons.json` の同じ lessonId の sections 本文。
+design/new_exams/saa2026\drill_judge\req_l-sc1.md:12:- E 解説・×の理由が正解と矛盾する
+design/new_exams/saa2026\drill_judge\req_l-sc2.md:3:対象：`design/new_exams/saa2026/drill_out/<lessonId>.json` の questions。根拠：`Resources/saa_lessons.json` の同じ lessonId の sections 本文。
+design/new_exams/saa2026\drill_judge\req_l-sc2.md:12:- E 解説・×の理由が正解と矛盾する
+design/new_exams/saa2026\drill_judge\req_l-sc3.md:3:対象：`design/new_exams/saa2026/drill_out/<lessonId>.json` の questions。根拠：`Resources/saa_lessons.json` の同じ lessonId の sections 本文。
+design/new_exams/saa2026\drill_judge\req_l-sc3.md:12:- E 解説・×の理由が正解と矛盾する
+design/new_exams/saa2026\drill_judge\req_l-sc4.md:3:対象：`design/new_exams/saa2026/drill_out/<lessonId>.json` の questions。根拠：`Resources/saa_lessons.json` の同じ lessonId の sections 本文。
+design/new_exams/saa2026\drill_judge\req_l-sc4.md:12:- E 解説・×の理由が正解と矛盾する
+design/new_exams/saa2026\drill_out\_agy_l-rs1.txt:3:保存先：[l-rs1.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/saa2026/drill_out/l-rs1.json)
+design/new_exams/saa2026\drill_judge\req_l-sc5.md:3:対象：`design/new_exams/saa2026/drill_out/<lessonId>.json` の questions。根拠：`Resources/saa_lessons.json` の同じ lessonId の sections 本文。
+design/new_exams/saa2026\drill_judge\req_l-sc5.md:12:- E 解説・×の理由が正解と矛盾する
+design/new_exams/saa2026\drill_out\_agy_l-rs2.txt:1:`l-rs2` 完了・10問（`qd-rs2-01`〜`qd-rs2-10`）・正解位置の分布 `{0: 3, 1: 2, 2: 3, 3: 2}`（保存先: [l-rs2.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/saa2026/drill_out/l-rs2.json)）
+design/new_exams/saa2026\drill_judge\req_l-sc6.md:3:対象：`design/new_exams/saa2026/drill_out/<lessonId>.json` の questions。根拠：`Resources/saa_lessons.json` の同じ lessonId の sections 本文。
+design/new_exams/saa2026\drill_judge\req_l-sc6.md:12:- E 解説・×の理由が正解と矛盾する
+design/new_exams/saa2026\drill_judge\req_l-sc7.md:3:対象：`design/new_exams/saa2026/drill_out/<lessonId>.json` の questions。根拠：`Resources/saa_lessons.json` の同じ lessonId の sections 本文。
+design/new_exams/saa2026\drill_judge\req_l-sc7.md:12:- E 解説・×の理由が正解と矛盾する
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc2.txt:20:# 謗｡轤ｹ邨先棡繧貞女縺代※霑ｽ蜉繝峨Μ繝ｫ繧堤峩縺呻ｼ・AA-C03・・蟇ｾ雎｡・啻design/new_exams/saa2026/drill_out/<lessonId>.json`縲∵治轤ｹ邨先棡・啻design/new_exams/saa2026/drill_judge/<lessonId>.md`
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc2.txt:21:縺ｾ縺・`design/new_exams/saa2026/DRILL_SPEC.md` 縺ｨ `design/HINT_SPEC.md`・育ｬｬ2迚医Ν繝ｼ繝ｫ8縲・3・峨ｒ隱ｭ縺ｿ逶ｴ縺吶・- 謖・遭縺ｯ1莉ｶ縺壹▽閾ｪ蛻・〒遒ｺ縺九ａ縲∵ｭ｣縺励＞繧ゅ・縺縺醍峩縺吶・- C・井ｺ句ｮ滂ｼ峨ｒ譛蜆ｪ蜈医よｪ縺励￠繧後・驕ｸ謚櫁い縺斐→遒ｺ縺九↑繧ゅ・縺ｫ譖ｿ縺医ｋ縲・- A繝ｻE繝ｻ譛ｬ譁・〒隗｣縺代↑縺・ｼ壼ｿ・★逶ｴ縺吶よ悽譁・↓譬ｹ諡縺後↑縺・撫鬘後・縲∵悽譁・〒隗｣縺代ｋ蛻･縺ｮ蝠城｡後↓菴懊ｊ譖ｿ縺医ｋ・域悽譁・・譖ｸ縺肴鋤縺医↑縺・ｼ峨・- D・壹ヲ繝ｳ繝医・豕ｨ逶ｮ轤ｹ縺縺代↓縺吶ｋ縲・・夊ｪ､遲斐ｒ蜷後§蛻・㍽縺ｮ縺ゅｊ縺昴≧縺ｪ險倩ｿｰ縺ｫ縺励・聞縺輔・蜈ｷ菴捺ｧ繧偵◎繧阪∴繧九・- 蝠城｡栗D縺ｨ蝠城｡梧焚縺ｯ螟峨∴縺ｪ縺・る∈謚櫁い繧貞・繧梧崛縺医◆繧・correctAnswers 縺ｨ ﾃ励・逅・罰縺ｮ繧ｭ繝ｼ繧ょ粋繧上○繧九・邨ゅｏ縺｣縺溘ｉ `python -I design/new_exams/saa2026/check_drill.py <lessonId>` 縺・OK 縺ｫ縺ｪ繧九％縺ｨ繧堤｢ｺ縺九ａ縲√・lessonId> 菫ｮ豁｣螳御ｺ・・逶ｴ縺励◆莉ｶ謨ｰ縲阪ｒ1陦後〒蝣ｱ蜻翫・
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc2.txt:24:"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new(); Get-Content -Raw -Encoding UTF8 '"'design/new_exams/saa2026/FIX_DRILL.md','design/new_exams/saa2026/DRILL_SPEC.md','design/HINT_SPEC.md','design/new_exams/saa2026/drill_judge/l-sc2.md','C:/Users/user/.agents/rules/ai-common-rules.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc2.txt:27:対象：`design/new_exams/saa2026/drill_out/<lessonId>.json`、採点結果：`design/new_exams/saa2026/drill_judge/<lessonId>.md`
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc2.txt:28:まず `design/new_exams/saa2026/DRILL_SPEC.md` と `design/HINT_SPEC.md`（第2版ルール8〜13）を読み直す。
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc2.txt:33:- 問題IDと問題数は変えない。選択肢を入れ替えたら correctAnswers と ×の理由のキーも合わせる。
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc2.txt:64:- wrongChoiceExplanations は誤答3つすべてに1文（25〜80字）。**選択肢の番号に触れない。×の理由に正解の語を書かない**（2段目のヒントとして表示される）。
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc2.txt:74:- 解説・×の理由に、どの問題にも付けられる締めの文（「問題で示された対象や目的を手掛かりに判断します」「違いを確認することが大切です」など）を足さない。字数が足りなければ、その問題に固有の根拠を足す。check.py は同じ文を4問以上で使うと NG にする。
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc2.txt:77:`design/new_exams/saa2026/drill_out/<lessonId>.json`（UTF-8。Pythonで書く。PowerShellで日本語を書かない）
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc2.txt:91:- 解説・×の理由で問題文を「」で引用して当てはめるだけの文（「〜という条件には合いません」）を書かない。
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc2.txt:181:"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -X utf8 -c \"import json; from pathlib import Path; p=Path('design/new_exams/saa2026/drill_out/l-sc2.json'); print(p.read_text(encoding='utf-8')); d=json.loads(Path('Resources/saa_lessons.json').read_text(encoding='utf-8')); print('LESSON',json.dumps(d,ensure_ascii=False)[:500] if not isinstance(d,list) else next((json.dumps(x,ensure_ascii=False,indent=2) for x in d if x.get('id')=='l-sc2'),'not found'))\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc2.txt:194:"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new(); Get-Content -Raw -Encoding UTF8 '"'design/new_exams/saa2026/drill_out/l-sc2.json'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc2.txt:546:+path = Path('design/new_exams/saa2026/drill_out/l-sc2.json')
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc2.txt:568:"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git diff -- design/new_exams/saa2026/drill_out/l-sc2.json' in C:\Users\user\Desktop\note系アプリ\VBAnote
+design/new_exams/saa2026\drill_out\_agy_l-sc1.txt:1:l-sc1 完了・10問（qd-sc1-01〜qd-sc1-10）・正解位置の分布 {0: 3, 1: 3, 2: 2, 3: 2}（保存先：[l-sc1.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/saa2026/drill_out/l-sc1.json)）
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:40:# 謗｡轤ｹ邨先棡繧貞女縺代※霑ｽ蜉繝峨Μ繝ｫ繧堤峩縺呻ｼ・AA-C03・・蟇ｾ雎｡・啻design/new_exams/saa2026/drill_out/<lessonId>.json`縲∵治轤ｹ邨先棡・啻design/new_exams/saa2026/drill_judge/<lessonId>.md`
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:41:縺ｾ縺・`design/new_exams/saa2026/DRILL_SPEC.md` 縺ｨ `design/HINT_SPEC.md`・育ｬｬ2迚医Ν繝ｼ繝ｫ8縲・3・峨ｒ隱ｭ縺ｿ逶ｴ縺吶・- 謖・遭縺ｯ1莉ｶ縺壹▽閾ｪ蛻・〒遒ｺ縺九ａ縲∵ｭ｣縺励＞繧ゅ・縺縺醍峩縺吶・- C・井ｺ句ｮ滂ｼ峨ｒ譛蜆ｪ蜈医よｪ縺励￠繧後・驕ｸ謚櫁い縺斐→遒ｺ縺九↑繧ゅ・縺ｫ譖ｿ縺医ｋ縲・- A繝ｻE繝ｻ譛ｬ譁・〒隗｣縺代↑縺・ｼ壼ｿ・★逶ｴ縺吶よ悽譁・↓譬ｹ諡縺後↑縺・撫鬘後・縲∵悽譁・〒隗｣縺代ｋ蛻･縺ｮ蝠城｡後↓菴懊ｊ譖ｿ縺医ｋ・域悽譁・・譖ｸ縺肴鋤縺医↑縺・ｼ峨・- D・壹ヲ繝ｳ繝医・豕ｨ逶ｮ轤ｹ縺縺代↓縺吶ｋ縲・・夊ｪ､遲斐ｒ蜷後§蛻・㍽縺ｮ縺ゅｊ縺昴≧縺ｪ險倩ｿｰ縺ｫ縺励・聞縺輔・蜈ｷ菴捺ｧ繧偵◎繧阪∴繧九・- 蝠城｡栗D縺ｨ蝠城｡梧焚縺ｯ螟峨∴縺ｪ縺・る∈謚櫁い繧貞・繧梧崛縺医◆繧・correctAnswers 縺ｨ ﾃ励・逅・罰縺ｮ繧ｭ繝ｼ繧ょ粋繧上○繧九・邨ゅｏ縺｣縺溘ｉ `python -I design/new_exams/saa2026/check_drill.py <lessonId>` 縺・OK 縺ｫ縺ｪ繧九％縺ｨ繧堤｢ｺ縺九ａ縲√・lessonId> 菫ｮ豁｣螳御ｺ・・逶ｴ縺励◆莉ｶ謨ｰ縲阪ｒ1陦後〒蝣ｱ蜻翫・
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:249:.\design\new_exams\saa2026\drill_out\_agy_l-sc1.txt:1:l-sc1 完了・10問（qd-sc1-01〜qd-sc1-10）・正解位置の分布 {0: 3, 1: 3, 2: 2, 3: 2}（保存先：[l-sc1.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/saa2026/drill_out/l-sc1.json)）
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:250:.\design\new_exams\saa2026\drill_out\l-sc1.json:2:  "lessonId": "l-sc1",
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:260:.\design\new_exams\saa2026\drill_judge\_fixrun_l-sc3.txt:152:.\design\new_exams\g2024\drill_out\_run_l-dlb1.txt:151:.\design\lesson_pack\wave3.json:1:[["itp/l-te2", "itp/l-te3"], ["fe/l-dv2", "fe/l-dv3", "fe/l-st1", "fe/l-st2", "fe/l-al2"], ["fe/l-al3"], ["aws/l-cc-07", "aws/l-cc-08", "aws/l-sec-08", "aws/l-tec-01", "aws/l-tec-02"], ["aws/l-tec-05", "aws/l-tec-06", "aws/l-tec-08", "aws/l-tec-09", "aws/l-tec-10"], ["aws/l-tec-12", "aws/l-tec-13", "aws/l-tec-14", "aws/l-bil-02", "aws/l-bil-03"], ["aws/l-bil-04", "aws/l-bil-06"], ["aip/l-gen3", "aip/l-gen4", "aip/l-gen5", "aip/l-gen6", "aip/l-tr1"], ["aip/l-tr2", "aip/l-tr3", "aip/l-tr4", "aip/l-eth1", "aip/l-eth2"], ["aip/l-eth3", "aip/l-eth4", "aip/l-eth5", "aip/l-pr1", "aip/l-pr2"], ["aip/l-pr3", "aip/l-pr4"], ["g/l-ml3", "g/l-dlb1", "g/l-dlb2", "g/l-dlb3", "g/l-dlt1"], ["g/l-dlt2", "g/l-dlt3", "g/l-dla1", "g/l-dla2", "g/l-dla3"], ["g/l-imp1", "g/l-imp2", "g/l-imp3", "g/l-law1", "g/l-law2"], ["g/l-law3"], ["mos/l-xt2", "mos/l-xf1", "mos/l-xf2", "mos/l-xg1", "mos/l-xg2"], ["mos/l-wd1", "mos/l-wd2", "mos/l-wt1", "mos/l-wt2", "mos/l-wb1"], ["mos/l-wb2", "mos/l-wr1", "mos/l-wr2", "mos/l-wg1", "mos/l-wg2"], ["mos/l-wc1", "mos/l-wc2"], ["vba/l-v1", "vba/l-v2", "vba/l-r1", "vba/l-r2", "vba/l-f2"], ["vba/l-f3", "vba/l-b1", "vba/l-b2"], ["wia/l-ov3", "wia/l-ov4", "wia/l-ft2", "wia/l-ft3", "wia/l-ft4"], ["wia/l-ft5", "wia/l-sc1", "wia/l-sc2", "wia/l-sc3", "wia/l-sc4"], ["wia/l-sc5"], ["pmos/l-po1", "pmos/l-po2", "pmos/l-po3", "pmos/l-pf1", "pmos/l-pf2"], ["pmos/l-pf3", "pmos/l-pl1", "pmos/l-pl2", "pmos/l-pl3", "pmos/l-rk1"], ["pmos/l-rk2", "pmos/l-rk3", "pmos/l-op1", "pmos/l-op2", "pmos/l-op3"], ["dify/l-ba2", "dify/l-ba3", "dify/l-ba4", "dify/l-no1", "dify/l-no2"], ["dify/l-no3", "dify/l-no4", "dify/l-no5", "dify/l-no6", "dify/l-kn1"], ["dify/l-kn2", "dify/l-op1", "dify/l-op2", "dify/l-op3"]]
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:336:.\design\new_exams\g2024\drill_out\_run_l-dlb1.txt:151:.\design\lesson_pack\wave3.json:1:[["itp/l-te2", "itp/l-te3"], ["fe/l-dv2", "fe/l-dv3", "fe/l-st1", "fe/l-st2", "fe/l-al2"], ["fe/l-al3"], ["aws/l-cc-07", "aws/l-cc-08", "aws/l-sec-08", "aws/l-tec-01", "aws/l-tec-02"], ["aws/l-tec-05", "aws/l-tec-06", "aws/l-tec-08", "aws/l-tec-09", "aws/l-tec-10"], ["aws/l-tec-12", "aws/l-tec-13", "aws/l-tec-14", "aws/l-bil-02", "aws/l-bil-03"], ["aws/l-bil-04", "aws/l-bil-06"], ["aip/l-gen3", "aip/l-gen4", "aip/l-gen5", "aip/l-gen6", "aip/l-tr1"], ["aip/l-tr2", "aip/l-tr3", "aip/l-tr4", "aip/l-eth1", "aip/l-eth2"], ["aip/l-eth3", "aip/l-eth4", "aip/l-eth5", "aip/l-pr1", "aip/l-pr2"], ["aip/l-pr3", "aip/l-pr4"], ["g/l-ml3", "g/l-dlb1", "g/l-dlb2", "g/l-dlb3", "g/l-dlt1"], ["g/l-dlt2", "g/l-dlt3", "g/l-dla1", "g/l-dla2", "g/l-dla3"], ["g/l-imp1", "g/l-imp2", "g/l-imp3", "g/l-law1", "g/l-law2"], ["g/l-law3"], ["mos/l-xt2", "mos/l-xf1", "mos/l-xf2", "mos/l-xg1", "mos/l-xg2"], ["mos/l-wd1", "mos/l-wd2", "mos/l-wt1", "mos/l-wt2", "mos/l-wb1"], ["mos/l-wb2", "mos/l-wr1", "mos/l-wr2", "mos/l-wg1", "mos/l-wg2"], ["mos/l-wc1", "mos/l-wc2"], ["vba/l-v1", "vba/l-v2", "vba/l-r1", "vba/l-r2", "vba/l-f2"], ["vba/l-f3", "vba/l-b1", "vba/l-b2"], ["wia/l-ov3", "wia/l-ov4", "wia/l-ft2", "wia/l-ft3", "wia/l-ft4"], ["wia/l-ft5", "wia/l-sc1", "wia/l-sc2", "wia/l-sc3", "wia/l-sc4"], ["wia/l-sc5"], ["pmos/l-po1", "pmos/l-po2", "pmos/l-po3", "pmos/l-pf1", "pmos/l-pf2"], ["pmos/l-pf3", "pmos/l-pl1", "pmos/l-pl2", "pmos/l-pl3", "pmos/l-rk1"], ["pmos/l-rk2", "pmos/l-rk3", "pmos/l-op1", "pmos/l-op2", "pmos/l-op3"], ["dify/l-ba2", "dify/l-ba3", "dify/l-ba4", "dify/l-no1", "dify/l-no2"], ["dify/l-no3", "dify/l-no4", "dify/l-no5", "dify/l-no6", "dify/l-kn1"], ["dify/l-kn2", "dify/l-op1", "dify/l-op2", "dify/l-op3"]]
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:362:design\new_exams\saa2026\drill_out\_agy_l-sc1.txt
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:363:design\new_exams\saa2026\drill_out\l-sc1.json
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:449:"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -X utf8 -c \"from pathlib import Path; import sys; files=['design/new_exams/saa2026/FIX_DRILL.md','design/new_exams/saa2026/DRILL_SPEC.md','design/HINT_SPEC.md','design/new_exams/saa2026/drill_judge/l-sc1.md','design/new_exams/saa2026/drill_out/l-sc1.json']; [(print('\\n### '+f),print(Path(f).read_text(encoding='utf-8'))) for f in files]\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:462:"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; Get-Content -Raw -Encoding UTF8 'design/new_exams/saa2026/FIX_DRILL.md','design/new_exams/saa2026/DRILL_SPEC.md','design/HINT_SPEC.md','design/new_exams/saa2026/drill_judge/l-sc1.md','design/new_exams/saa2026/drill_out/l-sc1.json'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:465:対象：`design/new_exams/saa2026/drill_out/<lessonId>.json`、採点結果：`design/new_exams/saa2026/drill_judge/<lessonId>.md`
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:466:まず `design/new_exams/saa2026/DRILL_SPEC.md` と `design/HINT_SPEC.md`（第2版ルール8〜13）を読み直す。
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:471:- 問題IDと問題数は変えない。選択肢を入れ替えたら correctAnswers と ×の理由のキーも合わせる。
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:502:- wrongChoiceExplanations は誤答3つすべてに1文（25〜80字）。**選択肢の番号に触れない。×の理由に正解の語を書かない**（2段目のヒントとして表示される）。
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:512:- 解説・×の理由に、どの問題にも付けられる締めの文（「問題で示された対象や目的を手掛かりに判断します」「違いを確認することが大切です」など）を足さない。字数が足りなければ、その問題に固有の根拠を足す。check.py は同じ文を4問以上で使うと NG にする。
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:515:`design/new_exams/saa2026/drill_out/<lessonId>.json`（UTF-8。Pythonで書く。PowerShellで日本語を書かない）
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:529:- 解説・×の理由で問題文を「」で引用して当てはめるだけの文（「〜という条件には合いません」）を書かない。
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:871:"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "git status --short -- 'design/new_exams/saa2026/drill_out/l-sc1.json'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:883:?? design/new_exams/saa2026/drill_out/l-sc1.json
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:886:# SAA-C03 既存レッスンの追加ドリル（drill_out/<lessonId>.json）の機械チェック
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:918:    p = os.path.join(D, 'drill_out', lid + '.json')
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:935:        if sorted(w) != sorted(str(i) for i in range(4) if i != ca[0]): e.append(f'{qi} ×の理由のキー {sorted(w)}')
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:953:        if any(len(v) >= 10 and v.strip() in exq for v in (q.get('wrongChoiceExplanations') or {}).values()): e.append(f'{qi} 解説に×の理由の文をそのまま混ぜている（字数合わせ禁止）')
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:957:            e.append(f'{qi} 解説・×の理由が問題文を引用して当てはめるだけの型（「〜という条件には合いません」）。その選択肢が何で、なぜ合わないかを自分の言葉で書く')
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:963:            if len(cw) >= 4 and cw in v: e.append(f'{qi} ×の理由に正解の文言')
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:977:    if not os.path.exists(os.path.join(D, 'drill_out', t + '.json')): print(t, 'まだ無い', f'（必要{need(t)}問）'); allok = False; continue
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc1.txt:1307:+path = Path('design/new_exams/saa2026/drill_out/l-sc1.json')
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc3.txt:40:# 謗｡轤ｹ邨先棡繧貞女縺代※霑ｽ蜉繝峨Μ繝ｫ繧堤峩縺呻ｼ・AA-C03・・蟇ｾ雎｡・啻design/new_exams/saa2026/drill_out/<lessonId>.json`縲∵治轤ｹ邨先棡・啻design/new_exams/saa2026/drill_judge/<lessonId>.md`
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc3.txt:41:縺ｾ縺・`design/new_exams/saa2026/DRILL_SPEC.md` 縺ｨ `design/HINT_SPEC.md`・育ｬｬ2迚医Ν繝ｼ繝ｫ8縲・3・峨ｒ隱ｭ縺ｿ逶ｴ縺吶・- 謖・遭縺ｯ1莉ｶ縺壹▽閾ｪ蛻・〒遒ｺ縺九ａ縲∵ｭ｣縺励＞繧ゅ・縺縺醍峩縺吶・- C・井ｺ句ｮ滂ｼ峨ｒ譛蜆ｪ蜈医よｪ縺励￠繧後・驕ｸ謚櫁い縺斐→遒ｺ縺九↑繧ゅ・縺ｫ譖ｿ縺医ｋ縲・- A繝ｻE繝ｻ譛ｬ譁・〒隗｣縺代↑縺・ｼ壼ｿ・★逶ｴ縺吶よ悽譁・↓譬ｹ諡縺後↑縺・撫鬘後・縲∵悽譁・〒隗｣縺代ｋ蛻･縺ｮ蝠城｡後↓菴懊ｊ譖ｿ縺医ｋ・域悽譁・・譖ｸ縺肴鋤縺医↑縺・ｼ峨・- D・壹ヲ繝ｳ繝医・豕ｨ逶ｮ轤ｹ縺縺代↓縺吶ｋ縲・・夊ｪ､遲斐ｒ蜷後§蛻・㍽縺ｮ縺ゅｊ縺昴≧縺ｪ險倩ｿｰ縺ｫ縺励・聞縺輔・蜈ｷ菴捺ｧ繧偵◎繧阪∴繧九・- 蝠城｡栗D縺ｨ蝠城｡梧焚縺ｯ螟峨∴縺ｪ縺・る∈謚櫁い繧貞・繧梧崛縺医◆繧・correctAnswers 縺ｨ ﾃ励・逅・罰縺ｮ繧ｭ繝ｼ繧ょ粋繧上○繧九・邨ゅｏ縺｣縺溘ｉ `python -I design/new_exams/saa2026/check_drill.py <lessonId>` 縺・OK 縺ｫ縺ｪ繧九％縺ｨ繧堤｢ｺ縺九ａ縲√・lessonId> 菫ｮ豁｣螳御ｺ・・逶ｴ縺励◆莉ｶ謨ｰ縲阪ｒ1陦後〒蝣ｱ蜻翫・
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc3.txt:84:.\design\new_exams\saa2026\drill_out\_agy_l-sc3.txt:1:`l-sc3` 完了・10問（`qd-sc3-01` 〜 `qd-sc3-10`）・正解位置の分布 `{0: 3, 1: 2, 2: 3, 3: 2}`
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc3.txt:85:.\design\new_exams\saa2026\drill_out\_agy_l-sc3.txt:3:保存先：[l-sc3.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/saa2026/drill_out/l-sc3.json)
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc3.txt:86:.\design\new_exams\saa2026\drill_out\l-sc3.json:2:  "lessonId": "l-sc3",
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc3.txt:152:.\design\new_exams\g2024\drill_out\_run_l-dlb1.txt:151:.\design\lesson_pack\wave3.json:1:[["itp/l-te2", "itp/l-te3"], ["fe/l-dv2", "fe/l-dv3", "fe/l-st1", "fe/l-st2", "fe/l-al2"], ["fe/l-al3"], ["aws/l-cc-07", "aws/l-cc-08", "aws/l-sec-08", "aws/l-tec-01", "aws/l-tec-02"], ["aws/l-tec-05", "aws/l-tec-06", "aws/l-tec-08", "aws/l-tec-09", "aws/l-tec-10"], ["aws/l-tec-12", "aws/l-tec-13", "aws/l-tec-14", "aws/l-bil-02", "aws/l-bil-03"], ["aws/l-bil-04", "aws/l-bil-06"], ["aip/l-gen3", "aip/l-gen4", "aip/l-gen5", "aip/l-gen6", "aip/l-tr1"], ["aip/l-tr2", "aip/l-tr3", "aip/l-tr4", "aip/l-eth1", "aip/l-eth2"], ["aip/l-eth3", "aip/l-eth4", "aip/l-eth5", "aip/l-pr1", "aip/l-pr2"], ["aip/l-pr3", "aip/l-pr4"], ["g/l-ml3", "g/l-dlb1", "g/l-dlb2", "g/l-dlb3", "g/l-dlt1"], ["g/l-dlt2", "g/l-dlt3", "g/l-dla1", "g/l-dla2", "g/l-dla3"], ["g/l-imp1", "g/l-imp2", "g/l-imp3", "g/l-law1", "g/l-law2"], ["g/l-law3"], ["mos/l-xt2", "mos/l-xf1", "mos/l-xf2", "mos/l-xg1", "mos/l-xg2"], ["mos/l-wd1", "mos/l-wd2", "mos/l-wt1", "mos/l-wt2", "mos/l-wb1"], ["mos/l-wb2", "mos/l-wr1", "mos/l-wr2", "mos/l-wg1", "mos/l-wg2"], ["mos/l-wc1", "mos/l-wc2"], ["vba/l-v1", "vba/l-v2", "vba/l-r1", "vba/l-r2", "vba/l-f2"], ["vba/l-f3", "vba/l-b1", "vba/l-b2"], ["wia/l-ov3", "wia/l-ov4", "wia/l-ft2", "wia/l-ft3", "wia/l-ft4"], ["wia/l-ft5", "wia/l-sc1", "wia/l-sc2", "wia/l-sc3", "wia/l-sc4"], ["wia/l-sc5"], ["pmos/l-po1", "pmos/l-po2", "pmos/l-po3", "pmos/l-pf1", "pmos/l-pf2"], ["pmos/l-pf3", "pmos/l-pl1", "pmos/l-pl2", "pmos/l-pl3", "pmos/l-rk1"], ["pmos/l-rk2", "pmos/l-rk3", "pmos/l-op1", "pmos/l-op2", "pmos/l-op3"], ["dify/l-ba2", "dify/l-ba3", "dify/l-ba4", "dify/l-no1", "dify/l-no2"], ["dify/l-no3", "dify/l-no4", "dify/l-no5", "dify/l-no6", "dify/l-kn1"], ["dify/l-kn2", "dify/l-op1", "dify/l-op2", "dify/l-op3"]]
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc3.txt:576:"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new(); Get-Content -Raw -Encoding UTF8 '"'design/new_exams/saa2026/FIX_DRILL.md','design/new_exams/saa2026/DRILL_SPEC.md','design/HINT_SPEC.md','design/new_exams/saa2026/drill_judge/l-sc3.md','design/new_exams/saa2026/drill_out/l-sc3.json'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc3.txt:579:対象：`design/new_exams/saa2026/drill_out/<lessonId>.json`、採点結果：`design/new_exams/saa2026/drill_judge/<lessonId>.md`
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc3.txt:580:まず `design/new_exams/saa2026/DRILL_SPEC.md` と `design/HINT_SPEC.md`（第2版ルール8〜13）を読み直す。
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc3.txt:585:- 問題IDと問題数は変えない。選択肢を入れ替えたら correctAnswers と ×の理由のキーも合わせる。
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc3.txt:616:- wrongChoiceExplanations は誤答3つすべてに1文（25〜80字）。**選択肢の番号に触れない。×の理由に正解の語を書かない**（2段目のヒントとして表示される）。
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc3.txt:626:- 解説・×の理由に、どの問題にも付けられる締めの文（「問題で示された対象や目的を手掛かりに判断します」「違いを確認することが大切です」など）を足さない。字数が足りなければ、その問題に固有の根拠を足す。check.py は同じ文を4問以上で使うと NG にする。
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc3.txt:629:`design/new_exams/saa2026/drill_out/<lessonId>.json`（UTF-8。Pythonで書く。PowerShellで日本語を書かない）
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc3.txt:643:- 解説・×の理由で問題文を「」で引用して当てはめるだけの文（「〜という条件には合いません」）を書かない。
+design/new_exams/saa2026\drill_judge\_fixrun_l-sc3.txt:1361:+p = Path('design/new_exams/saa2026/drill_out/l-sc3.json')
+design/new_exams/saa2026\drill_out\_agy_l-sc3.txt:3:保存先：[l-sc3.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/saa2026/drill_out/l-sc3.json)
+design/new_exams/saa2026\drill_out\_agy_l-sc2.txt:3:保存先：[l-sc2.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/saa2026/drill_out/l-sc2.json)
+design/new_exams/saa2026\drill_out\_agy_l-sc4.txt:1:l-sc4 完了・10問・正解位置の分布 {0: 3, 1: 2, 2: 2, 3: 3}（保存先: [l-sc4.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/saa2026/drill_out/l-sc4.json)）
+design/new_exams/saa2026\drill_out\_agy_l-sc5.txt:1:l-sc5 完了・10問（qd-sc5-01〜qd-sc5-10）・正解位置の分布 {0: 3, 1: 2, 2: 3, 3: 2}（保存先: [l-sc5.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/saa2026/drill_out/l-sc5.json)）
+design/new_exams/saa2026\drill_out\_agy_l-sc6.txt:1:[l-sc6.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/saa2026/drill_out/l-sc6.json) を作成しました。
+design/new_exams/saa2026\drill_out\_agy_l-sc7.txt:1:l-sc7 完了・10問（qd-sc7-01〜qd-sc7-10）・正解位置の分布 {0: 3, 1: 2, 2: 3, 3: 2}（保存先: [l-sc7.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/saa2026/drill_out/l-sc7.json)）
+design/new_exams/saa2026\drill_out\_repair_l-rs1_write_1.txt:14:design/new_exams/saa2026/DRILL_SPEC.md を読み直し、design/new_exams/saa2026/drill_out/l-rs1.json の機械チェックの指摘をすべて直してください。問題IDと問題数は保つこと。日本語で。
+design/new_exams/saa2026\drill_out\_repair_l-rs1_write_1.txt:17:  - qd-rs1-08 ×の理由が同じ節で終わる（選択肢ごとに違う理由を書く）: Amazon EventBridge の正しい特徴です。
+design/new_exams/saa2026\drill_out\_repair_l-rs1_write_1.txt:21:"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 'design/new_exams/saa2026/drill_out/l-rs1.json'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+design/new_exams/saa2026\drill_out\_repair_l-rs1_write_1.txt:23:"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 'design/new_exams/saa2026/DRILL_SPEC.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+design/new_exams/saa2026\drill_out\_repair_l-rs1_write_1.txt:356:- wrongChoiceExplanations は誤答3つすべてに1文（25〜80字）。**選択肢の番号に触れない。×の理由に正解の語を書かない**（2段目のヒントとして表示される）。
+design/new_exams/saa2026\drill_out\_repair_l-rs1_write_1.txt:366:- 解説・×の理由に、どの問題にも付けられる締めの文（「問題で示された対象や目的を手掛かりに判断します」「違いを確認することが大切です」など）を足さない。字数が足りなければ、その問題に固有の根拠を足す。check.py は同じ文を4問以上で使うと NG にする。
+design/new_exams/saa2026\drill_out\_repair_l-rs1_write_1.txt:369:`design/new_exams/saa2026/drill_out/<lessonId>.json`（UTF-8。Pythonで書く。PowerShellで日本語を書かない）
+design/new_exams/saa2026\drill_out\_repair_l-rs1_write_1.txt:383:- 解説・×の理由で問題文を「」で引用して当てはめるだけの文（「〜という条件には合いません」）を書かない。
+design/new_exams/saa2026\drill_out\_repair_l-rs1_write_1.txt:429:"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n '同じ節で終わる|×の理由|drill_out|DRILL_SPEC' design/new_exams/saa2026" in C:\Users\user\Desktop\note系アプリ\VBAnote
+design/new_exams/saa2026\drill_out\_repair_l-rs1_write_2.txt:14:design/new_exams/saa2026/DRILL_SPEC.md を読み直し、design/new_exams/saa2026/drill_out/l-rs1.json の機械チェックの指摘をすべて直してください。問題IDと問題数は保つこと。日本語で。
+design/new_exams/saa2026\drill_out\_repair_l-rs1_write_2.txt:17:  - qd-rs1-08 ×の理由が同じ節で終わる（選択肢ごとに違う理由を書く）: Amazon EventBridge の正しい特徴です。
+design/new_exams/saa2026\drill_out\_repair_l-rs1_write_3.txt:14:design/new_exams/saa2026/DRILL_SPEC.md を読み直し、design/new_exams/saa2026/drill_out/l-rs1.json の機械チェックの指摘をすべて直してください。問題IDと問題数は保つこと。日本語で。
+design/new_exams/saa2026\drill_out\_repair_l-rs1_write_3.txt:17:  - qd-rs1-08 ×の理由が同じ節で終わる（選択肢ごとに違う理由を書く）: Amazon EventBridge の正しい特徴です。
+design/new_exams/saa2026\drill_out\_run_l-co1.txt:14:design/new_exams/saa2026/DRILL_SPEC.md を読み、その指示どおりに、レッスン l-co1 の追加ドリル問題を 10 問（qd-co1-01 〜 qd-co1-10）書いて design/new_exams/saa2026/drill_out/l-co1.json に保存してください。途中でやめず最後まで書き切ること。日本語で。
+design/new_exams/saa2026\drill_out\_run_l-co2.txt:14:design/new_exams/saa2026/DRILL_SPEC.md を読み、その指示どおりに、レッスン l-co2 の追加ドリル問題を 10 問（qd-co2-01 〜 qd-co2-10）書いて design/new_exams/saa2026/drill_out/l-co2.json に保存してください。途中でやめず最後まで書き切ること。日本語で。
+design/new_exams/saa2026\drill_out\_run_l-co3.txt:14:design/new_exams/saa2026/DRILL_SPEC.md を読み、その指示どおりに、レッスン l-co3 の追加ドリル問題を 10 問（qd-co3-01 〜 qd-co3-10）書いて design/new_exams/saa2026/drill_out/l-co3.json に保存してください。途中でやめず最後まで書き切ること。日本語で。
+design/new_exams/saa2026\drill_out\_run_l-co4.txt:14:design/new_exams/saa2026/DRILL_SPEC.md を読み、その指示どおりに、レッスン l-co4 の追加ドリル問題を 10 問（qd-co4-01 〜 qd-co4-10）書いて design/new_exams/saa2026/drill_out/l-co4.json に保存してください。途中でやめず最後まで書き切ること。日本語で。
+design/new_exams/saa2026\drill_out\_run_l-pf1.txt:14:design/new_exams/saa2026/DRILL_SPEC.md を読み、その指示どおりに、レッスン l-pf1 の追加ドリル問題を 10 問（qd-pf1-01 〜 qd-pf1-10）書いて design/new_exams/saa2026/drill_out/l-pf1.json に保存してください。途中でやめず最後まで書き切ること。日本語で。
+design/new_exams/saa2026\drill_out\_run_l-cs1.txt:14:design/new_exams/saa2026/DRILL_SPEC.md を読み、その指示どおりに、レッスン l-cs1 の追加ドリル問題を 10 問（qd-cs1-01 〜 qd-cs1-10）書いて design/new_exams/saa2026/drill_out/l-cs1.json に保存してください。途中でやめず最後まで書き切ること。日本語で。
+design/new_exams/saa2026\drill_out\_run_l-pf2.txt:14:design/new_exams/saa2026/DRILL_SPEC.md を読み、その指示どおりに、レッスン l-pf2 の追加ドリル問題を 10 問（qd-pf2-01 〜 qd-pf2-10）書いて design/new_exams/saa2026/drill_out/l-pf2.json に保存してください。途中でやめず最後まで書き切ること。日本語で。
+design/new_exams/saa2026\drill_out\_run_l-pf3.txt:14:design/new_exams/saa2026/DRILL_SPEC.md を読み、その指示どおりに、レッスン l-pf3 の追加ドリル問題を 10 問（qd-pf3-01 〜 qd-pf3-10）書いて design/new_exams/saa2026/drill_out/l-pf3.json に保存してください。途中でやめず最後まで書き切ること。日本語で。
+design/new_exams/saa2026\drill_out\_run_l-pf4.txt:14:design/new_exams/saa2026/DRILL_SPEC.md を読み、その指示どおりに、レッスン l-pf4 の追加ドリル問題を 10 問（qd-pf4-01 〜 qd-pf4-10）書いて design/new_exams/saa2026/drill_out/l-pf4.json に保存してください。途中でやめず最後まで書き切ること。日本語で。
+design/new_exams/saa2026\drill_out\_run_l-pf5.txt:14:design/new_exams/saa2026/DRILL_SPEC.md を読み、その指示どおりに、レッスン l-pf5 の追加ドリル問題を 10 問（qd-pf5-01 〜 qd-pf5-10）書いて design/new_exams/saa2026/drill_out/l-pf5.json に保存してください。途中でやめず最後まで書き切ること。日本語で。
+design/new_exams/saa2026\drill_out\_run_l-pf6.txt:14:design/new_exams/saa2026/DRILL_SPEC.md を読み、その指示どおりに、レッスン l-pf6 の追加ドリル問題を 10 問（qd-pf6-01 〜 qd-pf6-10）書いて design/new_exams/saa2026/drill_out/l-pf6.json に保存してください。途中でやめず最後まで書き切ること。日本語で。
+design/new_exams/saa2026\drill_out\_run_l-rs6.txt:14:design/new_exams/saa2026/DRILL_SPEC.md を読み、その指示どおりに、レッスン l-rs6 の追加ドリル問題を 10 問（qd-rs6-01 〜 qd-rs6-10）書いて design/new_exams/saa2026/drill_out/l-rs6.json に保存してください。途中でやめず最後まで書き切ること。日本語で。
+design/new_exams/saa2026\drill_out\_run_l-rs7.txt:14:design/new_exams/saa2026/DRILL_SPEC.md を読み、その指示どおりに、レッスン l-rs7 の追加ドリル問題を 10 問（qd-rs7-01 〜 qd-rs7-10）書いて design/new_exams/saa2026/drill_out/l-rs7.json に保存してください。途中でやめず最後まで書き切ること。日本語で。
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'python -I design/new_exams/saa2026/check_drill.py l-rs1' in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -X utf8 -c \"import json; p=json.load(open('design/new_exams/saa2026/drill_out/l-rs1.json',encoding='utf-8')); print(json.dumps(next(q for q in p['questions'] if q['id']=='qd-rs1-08'),ensure_ascii=False,indent=2))\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 1877ms:
+プログラム 'python.exe' の実行に失敗しました: 指定されたログオン セッションは存在しません。そのセッションは既に終了している可能性があります。発生場所 行:2 文字:1
++ python -I design/new_exams/saa2026/check_drill.py l-rs1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~。
+発生場所 行:2 文字:1
++ python -I design/new_exams/saa2026/check_drill.py l-rs1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+ exited 1 in 1788ms:
+プログラム 'python.exe' の実行に失敗しました: 指定されたログオン セッションは存在しません。そのセッションは既に終了している可能性があります。発生場所 行:2 文字:1
++ python -X utf8 -c "import json; p=json.load(open('design/new_exams/sa ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~。
+発生場所 行:2 文字:1
++ python -X utf8 -c "import json; p=json.load(open('design/new_exams/sa ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 'design/HINT_SPEC.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 1448ms:
+# ヒント（1段目「考え方」）の書き方
+
+資格note の問題画面で「ヒント」を押すと最初に出る1文。押した人は「答えが分からない・何から考えればいいか分からない」状態。
+
+## 目的
+**読んだ人が、自分の頭で正解にたどり着ける取っかかりを1つ渡す。** 答えは言わない。
+
+## 良いヒントの型（どれか1つ）
+- **何で決まるかを示す**：「“いつ”通知したいかに注目。過去の分析か、超える前の知らせか。」
+- **比べる軸を示す**：「DRAMとSRAMは“速さ”と“値段”が逆。主記憶に大量に使うならどちらか。」
+- **問題文の決め手の語を指す**：「“すぐ洗い出したい”がカギ。機器ごとの使用状況を一覧で持つ仕組みは？」
+- **計算は最初の一手**：「2進数は右から1・2・4・8の重み。1が立つ桁の重みを足す。」
+- **手順・画面問題はどこを見るか**：「ノードの“プロパティ”画面のどのタブか、を思い出す。」
+
+## 決まり
+1. 正解の名前・正解とすぐ分かる言い換えを書かない（例：答えが「AWS Budgets」なら「Budgets」「予算アラートのサービス」も×）。「使ってはいけない語」が書いてあればそれは絶対に入れない。
+2. 「正解は」「答えは」「選択肢A」「①」などの言い回しを使わない。
+3. 「〜の基本を思い出しましょう」のような、どの問題にも言える中身のない文は×。**その問題にしか言えないこと**を書く。
+3b. **問題文の言い換えだけは×**（例：問題「DDoSから守るサービスは？」→「大量アクセスの攻撃から守るサービスです」は役に立たない）。必ず問題文に無い手がかりを1つ入れる：紛らわしい相手との違い（「Webの中身を検査する仕組みとは別物」）、決め手の性質、思い出し方、計算の最初の一手。
+4. 不正解の選択肢を名指しで「これは違う」と言わない（それは2段目の仕事）。
+5. 事実は入力（問題・選択肢・解説）にあるものだけ。自分の知識で足さない。
+6. 15〜90字・1〜2文・改行なし・です/ます か である のどちらでもよいが束の中でそろえる。
+7. 「今のヒント」が良ければ活かしてよいが、答えを言っている・中身がないものは書き直す。
+
+## 出力
+`design/hints_v2/<exam>/<束>.json` に `{"問題ID": "ヒント", ...}` を、その束の**全問ぶん**。
+
+## 第2版の追加ルール（2026-11-17 抜き取り確認で 31% しか良くなかったため）
+抜き取りで多かった失敗は「答えの説明を書く」51%・「問題文の言い換え」18%。次を必ず守る。
+
+8. **正解の選択肢の説明・定義・式・結論を書かない。** ヒントを読んだだけで正解が1つに決まるなら失格。
+   - ×「損益分岐点は固定費を(1−変動費率)で割る」→ ○「損益がゼロ＝売上と費用が等しい点。売上をS、変動費率をvとして S＝固定費＋vS を整理します。」
+   - ×「名前はキーボードのタブキーに由来します」（vbTab）→ ○「特殊文字の定数は『vb』の後に文字の呼び名が続く形。横の区切りに使う文字の呼び名を考えます。」
+9. **名前の由来・頭文字・含まれる語で答えを指さない。**（×「名前に『複数』が付く」「3つの頭文字が名前」「勾配・降下が手がかり」）
+10. **ほかの選択肢を名前や説明で2つ以上消さない。**「Aとは別、Bとも別」で残りが1つになる書き方は2段目の仕事。紛らわしい相手に触れるのは1つまで、しかも違いの“軸”だけ。
+11. **「誤っているもの」を選ぶ問題で、誤りの箇所を指さない。**「どの記述が何の性質を言っているか、1つずつ定義と照らす。特に◯◯の数・時期に注意」程度まで。
+12. **良い型は3つ。** ①計算・手順の最初の一手（式の“立て方”まで、答えの式は書かない）②何で決まるかの軸（過去か未来か・内か外か・誰が設計するか）③どこを見るか（問題文の決め手の語・画面のどの場所）。
+13. 迷ったら「このヒントを読んで、まだ自分で考える一歩が残っているか」で判断する。残っていなければ言いすぎ、何も足していなければ弱すぎ。
+
+
+codex
+該当箇所を確認しています。標準の Python コマンドが起動できないため、利用可能な実行環境もあわせて確認します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$p = Get-Content -Raw -Encoding UTF8 '"'design/new_exams/saa2026/drill_out/l-rs1.json' | ConvertFrom-Json; "'$p.questions | Where-Object id -eq '"'qd-rs1-08' | ConvertTo-Json -Depth 10" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command python,py,node -All | Select-Object Name,Source' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 0ms:
+Get-Command : 用語 'py' は、コマンドレット、関数、スクリプト ファイル、または操作可能なプログラムの名前として認識されません。名前が正しく記述されていることを確認し、パスが含まれている場合はそのパスが正しいことを確認し
+てから、再試行してください。
+発生場所 行:2 文字:1
++ Get-Command python,py,node -All | Select-Object Name,Source
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (py:String) [Get-Command], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException,Microsoft.PowerShell.Commands.GetCommandCommand
+ 
+
+Name       Source                                                      
+----       ------                                                      
+python.exe C:\Users\user\AppData\Local\Microsoft\WindowsApps\python.exe
+node.exe   C:\Program Files\nodejs\node.exe                            
+
+
+
+ succeeded in 0ms:
+{
+    "id":  "qd-rs1-08",
+    "question":  "Amazon SNS と Amazon EventBridge の使い分けに関する説明として、適切でないものはどれか。",
+    "choices":  [
+                    "運用担当者へのメールや SMS 通知とシステム連携を一斉に行いたい場合は、Amazon SNS を使う",
+                    "対応する外部 SaaS のイベントを監視サーバーなしで直接受け取りたい場合は、Amazon EventBridge を使う",
+                    "イベントの JSON データ内の複数フィールドを判定して形式変換したい場合は、Amazon EventBridge を使う",
+                    "過去の時間帯に通過したイベントを保存しておき、修正後に再実行したい場合は、Amazon SNS を使う"
+                ],
+    "correctAnswers":  [
+                           3
+                       ],
+    "explanation":  "通過したイベントを保存しておき、バグ修正後に過去の指定時間帯だけ再実行できるのは、Amazon EventBridge のアーカイブとリプレイ機能です。Amazon SNS には過去のイベントを期間指定で再生する仕組みがないため、この説明が誤りです。",
+    "wrongChoiceExplanations":  {
+                                    "0":  "メールや SMS といった人への直接通知とシステム向け配信を同じトピックで行えるのは、Amazon SNS の正しい特徴です。",
+                                    "1":  "パートナーイベントバスにより対応する外部 SaaS とサーバーレスで直接連携できるのは、Amazon EventBridge の正しい特徴です。",
+                                    "2":  "イベントパターンルールと入力トランスフォーマーで細かい条件判定や形式整形ができるのは、Amazon EventBridge の正しい特徴です。"
+                                },
+    "domain":  "resilient",
+    "service":  "SNSとイベント連携",
+    "difficulty":  3,
+    "tags":  [
+                 "SNS",
+                 "EventBridge",
+                 "使い分け"
+             ],
+    "beginnerNote":  null
+}
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 'C:/Users/user/AppData/Local/Programs/Python' -Filter python.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 1291ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "where.exe /R C:\\Users\\user\\.codex python.exe" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "where.exe /R C:\\Users\\user\\.agents python.exe" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 0ms:
+INFO: Could not find files for the given pattern(s).
+
+ exited 1 in 0ms:
+INFO: Could not find files for the given pattern(s).
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 'design/new_exams/saa2026/check_drill.py'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 2367ms:
+# SAA-C03 既存レッスンの追加ドリル（drill_out/<lessonId>.json）の機械チェック
+#   python -I check_drill.py            … 全部
+#   python -I check_drill.py l-hist3    … 1本だけ
+import json, os, re, sys, collections, glob
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..')); from tailcheck import bad as _tail
+sys.stdout.reconfigure(encoding='utf-8')
+D = os.path.dirname(os.path.abspath(__file__))
+R = os.path.join(D, '..', '..', '..', 'Resources')
+TARGET = 20
+
+def norm(s): return re.sub(r'[\s、。「」（）()？?]', '', s)
+L = {l['id']: l for l in json.load(open(os.path.join(R, 'saa_lessons.json'), encoding='utf-8'))}
+OLDQ = json.load(open(os.path.join(R, 'saa_questions.json'), encoding='utf-8'))
+old_text = {norm(q['question']): q['id'] for q in OLDQ}
+old_ids = {q['id'] for q in OLDQ}
+OLDNAME = re.compile(r'(?<!旧)(?<!旧称)(?<!旧名)(Kinesis Data Firehose|Amazon QuickSight|AWS Single Sign-On|AWS SSO|Amazon Elasticsearch Service|CodeCommit|Lightsail)')
+NUM = re.compile(r'[0-9０-９.]+\s?(%|％|ミリ秒|円|ドル|日間|か所)|99\.9')
+BAD = re.compile(r'[#*|◎]|\*\*')
+NUMREF = re.compile(r'[0-9０-９]番目?の(選択肢|記述)|[0-9０-９]番[はがのをで、。]|選択肢[0-9０-９ア-エA-D]')
+
+def need(lid): return max(0, TARGET - len(L[lid].get('drillQuizIds') or []))
+
+def filler(Q):
+    """3問以上で同じ文（10字以上）を使い回していたら指摘する"""
+    c = collections.Counter()
+    for q in Q:
+        texts = [q.get('explanation', '')] + list((q.get('wrongChoiceExplanations') or {}).values())
+        for s in set(x.strip() for t in texts for x in re.split(r'(?<=[。．])', t) if len(x.strip()) >= 10):
+            c[s] += 1
+    return [f'定型文の使い回し（{n}問）: {s[:40]}' for s, n in c.items() if n >= 4]
+
+def check(lid):
+    e = []
+    p = os.path.join(D, 'drill_out', lid + '.json')
+    try: d = json.load(open(p, encoding='utf-8'))
+    except Exception as x: return [f'JSONが読めない: {x}'], None
+    Q, H = d.get('questions', []), d.get('hints', {})
+    ab = lid[2:]; n = need(lid)
+    want = [f'qd-{ab}-{i:02d}' for i in range(1, n + 1)]
+    ids = [q.get('id') for q in Q]
+    if ids != want: e.append(f'問題IDが規定と違う（{len(ids)}問・必要{n}問）: 不足{sorted(set(want)-set(ids))[:5]} 余分{sorted(set(ids)-set(want))[:5]}')
+    if set(ids) & old_ids: e.append(f'既存IDと重複: {sorted(set(ids) & old_ids)[:5]}')
+    e += filler(Q)
+    pos = collections.Counter(); seen = set()
+    for q in Q:
+        qi = q.get('id'); ch = q.get('choices', []); ca = q.get('correctAnswers', [])
+        if len(ch) != 4 or len(set(ch)) != 4: e.append(f'{qi} 選択肢が4つでない/重複')
+        if len(ca) != 1 or not (0 <= ca[0] < 4): e.append(f'{qi} 正解番号'); continue
+        pos[ca[0]] += 1
+        w = q.get('wrongChoiceExplanations') or {}
+        if sorted(w) != sorted(str(i) for i in range(4) if i != ca[0]): e.append(f'{qi} ×の理由のキー {sorted(w)}')
+        for k in ['explanation', 'domain', 'service', 'difficulty', 'tags']:
+            if not q.get(k): e.append(f'{qi} {k} が無い')
+        if q.get('domain') != L[lid]['domain']: e.append(f'{qi} domain がレッスンと違う')
+        ex = q.get('explanation', '')
+        if not (60 <= len(ex) <= 260): e.append(f'{qi} 解説 {len(ex)}字')
+        if any(BAD.search(x) for x in ch + [q.get('question', '')]): e.append(f'{qi} 禁止記号')
+        nt = norm(q.get('question', ''))
+        if nt in old_text: e.append(f'{qi} 既存 {old_text[nt]} と同じ問題文')
+        if nt in seen: e.append(f'{qi} 同じ問題文が2つ')
+        seen.add(nt)
+        alltext = q['question'] + ''.join(ch) + ex + ''.join(w.values())
+        for rx, nm in ((OLDNAME, '旧名称/廃止'), (NUM, '数値')):
+            m2 = rx.search(alltext)
+            if m2: e.append(f'{qi} {nm}: {m2.group(0)}')
+        mm = NUMREF.search(alltext)
+        if mm: e.append(f'{qi} 選択肢番号: {mm.group(0)}')
+        exq = q.get('explanation', '')
+        if any(len(v) >= 10 and v.strip() in exq for v in (q.get('wrongChoiceExplanations') or {}).values()): e.append(f'{qi} 解説に×の理由の文をそのまま混ぜている（字数合わせ禁止）')
+        stem = re.sub(r'(はどれ.*|として.*適切.*)$', '', q.get('question', ''))
+        texts = list((q.get('wrongChoiceExplanations') or {}).values()) + [q.get('explanation', '')]
+        if (len(stem) >= 12 and sum(stem[:12] in t for t in texts) >= 2) or sum(('条件には合いません' in t or '条件に合います' in t) for t in texts) >= 2:
+            e.append(f'{qi} 解説・×の理由が問題文を引用して当てはめるだけの型（「〜という条件には合いません」）。その選択肢が何で、なぜ合わないかを自分の言葉で書く')
+        lens = [len(c) for c in ch]
+        if lens[ca[0]] == max(lens) and max(lens) > 1.6 * sorted(lens)[-2]: e.append(f'{qi} 正解だけ長い {lens}')
+        if any(re.search(r'[（(][^（）()]+[)）]\s*$', c) for c in ch): e.append(f'{qi} 選択肢末尾の括弧書き')
+        cw = ch[ca[0]] if ch else ''
+        for k, v in w.items():
+            if len(cw) >= 4 and cw in v: e.append(f'{qi} ×の理由に正解の文言')
+        if _tail(q): e.append(f'{qi} ×の理由が同じ節で終わる（選択肢ごとに違う理由を書く）: {_tail(q)}')
+        h = H.get(qi, '')
+        if not (12 <= len(h) <= 100): e.append(f'{qi} ヒント {len(h)}字')
+        if h and len(cw) >= 4 and cw in h: e.append(f'{qi} ヒントに正解の文言')
+    if n >= 8 and pos and (max(pos.values()) > n * 0.4 + 1 or min(pos[i] for i in range(4)) < n * 0.15 - 1):
+        e.append(f'正解位置の偏り {dict(sorted(pos.items()))}')
+    if set(H) != set(ids): e.append('ヒントの抜け/余分')
+    return e, dict(sorted(pos.items()))
+
+targets = sys.argv[1:] or list(L)
+allok = True
+for t in targets:
+    if t not in L: print(t, '知らないレッスン'); allok = False; continue
+    if need(t) == 0: print(t, '追加不要'); continue
+    if not os.path.exists(os.path.join(D, 'drill_out', t + '.json')): print(t, 'まだ無い', f'（必要{need(t)}問）'); allok = False; continue
+    e, pos = check(t)
+    print(t, 'OK' if not e else f'NG {len(e)}件', pos)
+    for x in e[:25]: print('  -', x)
+    allok &= not e
+sys.exit(0 if allok else 1)
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "where.exe /R C:\\Python python.exe" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 0ms:
+ERROR: The system cannot find the file specified.
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 'C:/Program Files','C:/tools','C:/Users/user/AppData/Local' -Filter python.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 15 -ExpandProperty FullName" in C:\Users\user\Desktop\note系アプリ\VBAnote
+apply patch
+patch: completed
+C:\Users\user\Desktop\note系アプリ\VBAnote\design\new_exams\saa2026\drill_out\l-rs1.json
+diff --git a/design/new_exams/saa2026/drill_out/l-rs1.json b/design/new_exams/saa2026/drill_out/l-rs1.json
+index 663214c923d29ce4d2579eb64f4321f965e950d3..46f839cbc843fbb399a0144dbe4a71412d8218cc
+--- a/design/new_exams/saa2026/drill_out/l-rs1.json
++++ b/design/new_exams/saa2026/drill_out/l-rs1.json
+@@ -212,8 +212,8 @@
+    "explanation": "通過したイベントを保存しておき、バグ修正後に過去の指定時間帯だけ再実行できるのは、Amazon EventBridge のアーカイブとリプレイ機能です。Amazon SNS には過去のイベントを期間指定で再生する仕組みがないため、この説明が誤りです。",
+    "wrongChoiceExplanations": {
+     "0": "メールや SMS といった人への直接通知とシステム向け配信を同じトピックで行えるのは、Amazon SNS の正しい特徴です。",
+-    "1": "パートナーイベントバスにより対応する外部 SaaS とサーバーレスで直接連携できるのは、Amazon EventBridge の正しい特徴です。",
+-    "2": "イベントパターンルールと入力トランスフォーマーで細かい条件判定や形式整形ができるのは、Amazon EventBridge の正しい特徴です。"
++    "1": "パートナーイベントバスを使えば、対応する外部 SaaS のイベントを自前の監視サーバーを設けずに受け取れます。",
++    "2": "イベントパターンで複数フィールドを照合でき、入力トランスフォーマーでターゲットに渡す形式も整えられます。"
+    },
+    "domain": "resilient",
+    "service": "SNSとイベント連携",
+
+codex
+共通の文末を、外部 SaaS との連携とイベントの条件判定・形式変換それぞれの説明に書き換えました。ID と件数、およびチェック結果を確認します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 'design/new_exams/tailcheck.py'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$p = Get-Content -Raw -Encoding UTF8 '"'design/new_exams/saa2026/drill_out/l-rs1.json' | ConvertFrom-Json; "'$p.questions | Where-Object id -eq '"'qd-rs1-08' | ConvertTo-Json -Depth 10" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 0ms:
+{
+    "id":  "qd-rs1-08",
+    "question":  "Amazon SNS と Amazon EventBridge の使い分けに関する説明として、適切でないものはどれか。",
+    "choices":  [
+                    "運用担当者へのメールや SMS 通知とシステム連携を一斉に行いたい場合は、Amazon SNS を使う",
+                    "対応する外部 SaaS のイベントを監視サーバーなしで直接受け取りたい場合は、Amazon EventBridge を使う",
+                    "イベントの JSON データ内の複数フィールドを判定して形式変換したい場合は、Amazon EventBridge を使う",
+                    "過去の時間帯に通過したイベントを保存しておき、修正後に再実行したい場合は、Amazon SNS を使う"
+                ],
+    "correctAnswers":  [
+                           3
+                       ],
+    "explanation":  "通過したイベントを保存しておき、バグ修正後に過去の指定時間帯だけ再実行できるのは、Amazon EventBridge のアーカイブとリプレイ機能です。Amazon SNS には過去のイベントを期間指定で再生する仕組みがないため、この説明が誤りです。",
+    "wrongChoiceExplanations":  {
+                                    "0":  "メールや SMS といった人への直接通知とシステム向け配信を同じトピックで行えるのは、Amazon SNS の正しい特徴です。",
+                                    "1":  "パートナーイベントバスを使えば、対応する外部 SaaS のイベントを自前の監視サーバーを設けずに受け取れます。",
+                                    "2":  "イベントパターンで複数フィールドを照合でき、入力トランスフォーマーでターゲットに渡す形式も整えられます。"
+                                },
+    "domain":  "resilient",
+    "service":  "SNSとイベント連携",
+    "difficulty":  3,
+    "tags":  [
+                 "SNS",
+                 "EventBridge",
+                 "使い分け"
+             ],
+    "beginnerNote":  null
+}
+
+ succeeded in 0ms:
+"""同じ問題の×の理由どうしで、後ろの部分（「〜ますが、〇〇を比べます。」の〇〇）が同じになっている問題を探す。"""
+import json,sys,os,re
+def common_tail(a,b):
+    n=0
+    while n<min(len(a),len(b)) and a[-1-n]==b[-1-n]: n+=1
+    return a[len(a)-n:]
+def bad(q):
+    ex=q.get('wrongChoiceExplanations') or {}
+    ex=[t for t in (ex.values() if isinstance(ex,dict) else ex) if t]
+    out=[]
+    for i in range(len(ex)):
+        for j in range(i+1,len(ex)):
+            t=common_tail(ex[i],ex[j])
+            # 読点のあとの節がまるごと同じ（「〜ますが、〇〇。」の〇〇が同じ）で、12字以上
+            k=t.find('、')
+            if k>=0 and len(t)-k-1>=12 and t[k+1:].count('。')<=1 and ex[i][len(ex[i])-len(t)+k]=='、': out.append(t[k+1:])
+    return max(out,key=len) if out else ''
+def load(p):
+    d=json.load(open(p,encoding='utf-8'))
+    if isinstance(d,dict) and 'questions' in d: return d['questions']
+    return d if isinstance(d,list) else []
+if __name__=='__main__':
+    tot=0
+    for p in sys.argv[1:]:
+        r=[(q['id'],bad(q)) for q in load(p)];r=[x for x in r if x[1]]
+        if r: tot+=len(r);print(os.path.basename(p),len(r),r[0])
+    print('合計',tot)
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "git diff -- 'design/new_exams/saa2026/drill_out/l-rs1.json'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 702ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 'C:/Program Files/Blender Foundation/Blender 5.2/5.2/python/bin/python.exe' -I 'design/new_exams/saa2026/check_drill.py' l-rs1" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 795ms:
+l-rs1 OK {0: 3, 1: 2, 2: 3, 3: 2}
+
+codex
+l-rs1 修正完了・10問・正解位置の分布 {0: 3, 1: 2, 2: 3, 3: 2}・機械チェック OK。
+tokens used
+22,697
+l-rs1 修正完了・10問・正解位置の分布 {0: 3, 1: 2, 2: 3, 3: 2}・機械チェック OK。

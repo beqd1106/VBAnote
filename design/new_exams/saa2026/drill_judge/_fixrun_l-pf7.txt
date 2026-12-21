@@ -1,0 +1,1688 @@
+Reading additional input from stdin...
+OpenAI Codex v0.164.0
+--------
+workdir: C:\Users\user\Desktop\note系アプリ\VBAnote
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2971d-a07d-75e3-b481-ea75afe66671
+--------
+user
+design/new_exams/saa2026/FIX_DRILL.md を読み、その指示どおりにレッスン l-pf7 の追加ドリルを直してください。日本語で。
+codex
+指示書と既存のドリル構成を確認し、原因を特定してから修正・検証します。バグ修正の手順に沿って進めます。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw 'C:/Users/user/.agents/rules/ai-common-rules.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw 'design/new_exams/saa2026/FIX_DRILL.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw 'C:/Users/user/.agents/skills/bugfix/SKILL.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 1305ms:
+# AI蜈ｱ騾壹Ν繝ｼ繝ｫ
+
+譖ｴ譁ｰ譌･・・026-10-28・丞ｯｾ雎｡・夂浹莠募蕪螟ｪ縺輔ｓ縺ｨ縺ｮ菴懈･ｭ
+驕主悉縺ｮ繝ｦ繝ｼ繧ｶ繝ｼ謖・､ｺ繝ｻ險俶・縺九ｉ謨ｴ逅・＠縺溷・迚医ょ・螻･豁ｴ縺ｮ螳悟・縺ｪ譖ｸ縺榊・縺励〒縺ｯ縺ｪ縺・・迴ｾ蝨ｨ縺ｮ萓晞ｼ縺ｨ遏帷崟縺吶ｋ縺ｨ縺阪・迴ｾ蝨ｨ縺ｮ譏守､ｺ謖・､ｺ繧貞━蜈医☆繧九ょ推繧ｵ繝ｼ繝薙せ縺ｮ荳贋ｽ崎ｦ丞援縺ｮ遽・峇縺ｧ驕ｩ逕ｨ縺吶ｋ縲・
+## 蟇ｾ隧ｱ
+- 譌･譛ｬ隱槭〒縲∝・蠢・・↓繧ら炊隗｣縺ｧ縺阪ｋ蜈ｷ菴鍋噪縺ｪ隱ｬ譏弱ｒ縺吶ｋ縲・- 髻ｳ螢ｰ縺ｧ縺ｯ隧ｱ繧帝・繧峨★縲√Θ繝ｼ繧ｶ繝ｼ縺瑚ｩｱ縺礼ｵゅ∴繧九∪縺ｧ蠕・▽縲ゑｼ・026-10-19縺ｮ蟶梧悍・・- 荳肴・縺ｪ莠句ｮ溘ｒ陬懊▲縺ｦ譁ｭ螳壹＠縺ｪ縺・ゆｸ崎ｶｳ諠・ｱ縺ｯ縲御ｻｮ螳壹阪瑚ｦ∫｢ｺ隱阪阪↑縺ｩ縺ｨ譏手ｨ倥☆繧九・
+## 隱ｿ譟ｻ縺ｨ菴懈･ｭ
+- 縺・″縺ｪ繧雁ｮ溯｣・○縺壹∬ｪｿ譟ｻ竊定ｦ∽ｻｶ謨ｴ逅・・MVP遽・峇竊呈ｧ区・竊貞ｮ溯｣・・讀懆ｨｼ縺ｮ鬆・↓騾ｲ繧√ｋ縲ゑｼ・026-06-12・・- 譛蛻昴°繧牙ｮ檎挑繧堤漁繧上★縲∝娼縺榊床繧剃ｽ懊▲縺ｦ蟇ｾ隧ｱ縺ｧ謾ｹ蝟・☆繧九・- 蜈ｬ蠑上・荳谺｡諠・ｱ繧貞━蜈医＠縲∝・蜈ｸ繝ｻ譌･莉倥・譚｡莉ｶ繝ｻ蛻ｩ逕ｨ蜿ｯ蜷ｦ繧堤｢ｺ隱阪☆繧九よ悴遒ｺ隱阪・讖溯・繧・｣謳ｺ繧貞茜逕ｨ蜿ｯ閭ｽ縺ｨ譁ｭ螳壹＠縺ｪ縺・・- 騾比ｸｭ縺ｧ霑ｽ蜉謖・､ｺ縺梧擂縺ｦ繧ゅ∵里蟄倥・萓晞ｼ繧剃ｿ晄戟縺励∵欠遉ｺ縺輔ｌ縺溯ｦ∫ｴ繧呈ｼ上ｉ縺輔★謇ｱ縺・ゆｸｭ豁｢繝ｻ螟画峩縺ｮ譏守､ｺ縺後≠繧後・蜿肴丐縺吶ｋ縲・- 蟇ｾ雎｡遽・峇縲∵ｨｩ髯舌∝・蜉帛ｽ｢蠑上∫ｦ∵ｭ｢謫堺ｽ懊∝ｮ梧・譚｡莉ｶ繧貞・菴灘喧縺吶ｋ縲・- 螟夜Κ縺ｸ縺ｮ騾∽ｿ｡繧・･ｭ蜍吩ｸ翫・讓ｩ髯先桃菴懊・縲∵悽莠ｺ縺ｮ蜷梧э繝ｻ蠢・ｦ√↑邂｡逅・・価隱阪ｒ雕上∪縺医ｋ縲ら┌譁ｭ繝｡繝ｼ繝ｫ髢ｲ隕ｧ繧・・蜍暮∽ｿ｡繧貞匡繧√↑縺・・
+## 隕∽ｻｶ繧偵・繝ｭ繝ｳ繝励ヨ縺ｫ謨ｴ逅・☆繧句ｽ｢蠑・谺｡縺ｮ鬆・岼縺ｫ謨ｴ逅・＠縲∵悴遒ｺ螳壻ｺ矩・・莉ｮ螳壹→蛹ｺ蛻･縺吶ｋ縲ゑｼ・026-06-12・・縲舌ち繝ｼ繧ｲ繝・ヨ縲代千岼逧・代先・譫懃黄縲代舌ざ繝ｼ繝ｫ繧､繝｡繝ｼ繧ｸ縲代舌ョ繧ｶ繧､繝ｳ譁ｹ蜷第ｧ縲代仙盾閠・代宣∩縺代◆縺・ｂ縺ｮ縲代仙ｿ・郁ｦ∫ｴ縲代仙━蜈磯・ｽ阪代先ュ蝣ｱ險ｭ險医代先枚菴薙・繝医・繝ｳ縲代仙ｮ溯｣・擅莉ｶ縲代仙・蜉帛ｽ｢蠑上代仙ｮ梧・譚｡莉ｶ縲代宣ｲ繧∵婿縲・
+## 雉・侭繝ｻ繝・じ繧､繝ｳ
+- 繧ｳ繝ｳ繧ｵ繝ｫ雉・侭縺ｯ縲・繧ｹ繝ｩ繧､繝・繝｡繝・そ繝ｼ繧ｸ縲阪ｒ蝓ｺ譛ｬ縺ｨ縺吶ｋ縲ゑｼ・026-09-26・・- 謨ｰ蛟､繧・ｮ溽ｸｾ繧貞卸菴懊＠縺ｪ縺・・- UI蛻ｶ菴懊〒縺ｯ縲∵ｴ礼ｷｴ繝ｻ繝｢繝繝ｳ繝ｻ繧ｷ繝ｳ繝励Ν繝ｻ繝昴ャ繝励・讌ｽ縺励＆繧貞･ｽ繧縲ょ商縺・ｺｻ髮繧｢繝励Μ鬚ｨ縺ｮ隕九◆逶ｮ縺ｯ驕ｿ縺代ｋ縲ゑｼ・026-06-12縺ｮ蛻ｶ菴懈凾縺ｮ蟶梧悍縲よ｡井ｻｶ縺ｮ謖・ｮ壹ｒ蜆ｪ蜈茨ｼ・- HTML蜊倅ｽ薙・繝ｬ繧ｹ繝昴Φ繧ｷ繝悶↑雉・侭繧呈ｱゅａ縺溷ｮ溽ｸｾ縺後≠繧九′縲∝・譯井ｻｶ縺ｧ蠑ｷ蛻ｶ縺励↑縺・・
+## 驕主悉縺ｮ髢狗匱髢｢騾｣雉・侭縺九ｉ謚ｽ蜃ｺ縺励◆譚｡莉ｶ
+莉･荳九・驕主悉雉・侭縺ｫ險倩ｼ峨＆繧後◆譚｡莉ｶ縺ｧ縺ゅｊ縲∝・譯井ｻｶ縺ｸ縺ｮ諱貞ｸｸ逧・←逕ｨ縺ｯ譛ｪ遒ｺ隱阪る幕逋ｺ譯井ｻｶ縺ｮ蛻晄悄譁ｹ驥昴→縺励※蜿ら・縺吶ｋ縲・- 萓晞ｼ遽・峇螟悶・讖溯・霑ｽ蜉繧・Μ繝輔ぃ繧ｯ繧ｿ繧定｡後ｏ縺ｪ縺・・- 譌｢蟄倥さ繝ｳ繝昴・繝阪Φ繝医・蜻ｽ蜷崎ｦ丞援繧貞━蜈医＠縲∵眠繝ｩ繧､繝悶Λ繝ｪ縺ｮ霑ｽ蜉縺ｯ譏守､ｺ險ｱ蜿ｯ繧貞ｾ励ｋ縲・- 繝・せ繝医√ン繝ｫ繝峨∫判髱｢遒ｺ隱阪↑縺ｩ縲∝､画峩縺ｫ蜷医▲縺滓婿豕輔〒讀懆ｨｼ縺吶ｋ縲・- 螳御ｺ・ｱ蜻翫・縲∝､画峩轤ｹ繝ｻ讀懆ｨｼ邨先棡繝ｻ谿玖ｪｲ鬘後ｒ邁｡貎斐↓遉ｺ縺吶・- 繧ｳ繝溘ャ繝医ｄ驟堺ｿ｡縺ｾ縺ｧ豎ゅａ繧峨ｌ縺滓｡井ｻｶ縺ｧ縺ｯ縲∵欠遉ｺ縺輔ｌ縺溷ｮ御ｺ・ｯ・峇縺ｾ縺ｧ騾ｲ繧√ｋ縲ょ・譯井ｻｶ縺ｮ閾ｪ蜍暮・菫｡險ｱ蜿ｯ縺ｨ縺ｯ謇ｱ繧上↑縺・・
+## 譬ｹ諡縺ｨ謇ｱ縺・繝ｦ繝ｼ繧ｶ繝ｼ縺ｮ驕主悉謖・､ｺ・井ｸｻ縺ｫ2026-06-12縲・6-17縲・9-26縲・0-19・峨→縲・℃蜴ｻ雉・侭縲粂ouserule_謖・､ｺ荳隕ｧ.txt縲阪靴laude_Code_Fable5_Tips.pdf縲阪・讀懃ｴ｢邨先棡縺九ｉ謨ｴ逅・る℃蜴ｻAI縺梧署譯医＠縺溘□縺代・譁・擇縺ｯ縲∵価隱肴ｸ医∩繝ｫ繝ｼ繝ｫ縺ｨ縺励※霑ｽ蜉縺励※縺・↑縺・ょ次雉・侭蜈ｨ譁・→縺ｮ騾占ｪ樒・蜷医・譛ｪ螳滓命縲・
+
+ succeeded in 1661ms:
+# 謗｡轤ｹ邨先棡繧貞女縺代※霑ｽ蜉繝峨Μ繝ｫ繧堤峩縺呻ｼ・AA-C03・・蟇ｾ雎｡・啻design/new_exams/saa2026/drill_out/<lessonId>.json`縲∵治轤ｹ邨先棡・啻design/new_exams/saa2026/drill_judge/<lessonId>.md`
+縺ｾ縺・`design/new_exams/saa2026/DRILL_SPEC.md` 縺ｨ `design/HINT_SPEC.md`・育ｬｬ2迚医Ν繝ｼ繝ｫ8縲・3・峨ｒ隱ｭ縺ｿ逶ｴ縺吶・- 謖・遭縺ｯ1莉ｶ縺壹▽閾ｪ蛻・〒遒ｺ縺九ａ縲∵ｭ｣縺励＞繧ゅ・縺縺醍峩縺吶・- C・井ｺ句ｮ滂ｼ峨ｒ譛蜆ｪ蜈医よｪ縺励￠繧後・驕ｸ謚櫁い縺斐→遒ｺ縺九↑繧ゅ・縺ｫ譖ｿ縺医ｋ縲・- A繝ｻE繝ｻ譛ｬ譁・〒隗｣縺代↑縺・ｼ壼ｿ・★逶ｴ縺吶よ悽譁・↓譬ｹ諡縺後↑縺・撫鬘後・縲∵悽譁・〒隗｣縺代ｋ蛻･縺ｮ蝠城｡後↓菴懊ｊ譖ｿ縺医ｋ・域悽譁・・譖ｸ縺肴鋤縺医↑縺・ｼ峨・- D・壹ヲ繝ｳ繝医・豕ｨ逶ｮ轤ｹ縺縺代↓縺吶ｋ縲・・夊ｪ､遲斐ｒ蜷後§蛻・㍽縺ｮ縺ゅｊ縺昴≧縺ｪ險倩ｿｰ縺ｫ縺励・聞縺輔・蜈ｷ菴捺ｧ繧偵◎繧阪∴繧九・- 蝠城｡栗D縺ｨ蝠城｡梧焚縺ｯ螟峨∴縺ｪ縺・る∈謚櫁い繧貞・繧梧崛縺医◆繧・correctAnswers 縺ｨ ﾃ励・逅・罰縺ｮ繧ｭ繝ｼ繧ょ粋繧上○繧九・邨ゅｏ縺｣縺溘ｉ `python -I design/new_exams/saa2026/check_drill.py <lessonId>` 縺・OK 縺ｫ縺ｪ繧九％縺ｨ繧堤｢ｺ縺九ａ縲√・lessonId> 菫ｮ豁｣螳御ｺ・・逶ｴ縺励◆莉ｶ謨ｰ縲阪ｒ1陦後〒蝣ｱ蜻翫・
+
+ succeeded in 1605ms:
+---
+name: bugfix
+description: 繝舌げ繧偵悟次蝗蛟呵｣懊・隱ｿ譟ｻ竊定ｨｼ諡縺ｧ譬ｹ譛ｬ蜴溷屏繧・縺､縺ｫ迚ｹ螳壺・譛蟆丞ｷｮ蛻・〒菫ｮ豁｣竊貞・迴ｾ繝・せ繝医阪・鬆・〒逶ｴ縺吶Ρ繝ｼ繧ｯ繝輔Ο繝ｼ縲ら裸迥ｶ縺縺題ｦ九※蟇ｾ逞・凾豕輔・繝代ャ繝√ｒ蠖薙※繧九％縺ｨ繧帝亟縺舌よ尠譏ｧ縺ｪ繝舌げ繝ｻ蜀咲樟縺碁屮縺励＞荳榊・蜷医↓菴ｿ縺・・argument-hint: "<逞・憾繝ｻ蜀咲樟謇矩・・譛溷ｾ・ｵ先棡>"
+---
+
+# 繝舌げ隱ｿ譟ｻ繝ｻ菫ｮ豁｣繝ｯ繝ｼ繧ｯ繝輔Ο繝ｼ
+
+蝣ｱ蜻雁・螳ｹ: `$ARGUMENTS`
+
+---
+
+## Step 0: 諠・ｱ繧呈純縺医ｋ
+
+莉･荳九′謠・▲縺ｦ縺・ｋ縺狗｢ｺ隱阪＠縲∽ｸ崎ｶｳ蛻・・繝ｦ繝ｼ繧ｶ繝ｼ縺ｫ閨槭￥縺玖・蛻・〒蜀咲樟縺励※蝓九ａ繧・
+
+- 逞・憾: 繝ｦ繝ｼ繧ｶ繝ｼ縺瑚ｦ九※縺・ｋ迴ｾ雎｡
+- 蜀咲樟謇矩・ 蜀咲樟縺ｧ縺阪ｋ謫堺ｽ懶ｼ亥・迴ｾ縺ｧ縺阪↑縺・↑繧峨√∪縺壼・迴ｾ譚｡莉ｶ繧堤音螳壹☆繧具ｼ・- 譛溷ｾ・ｵ先棡: 譛ｬ譚･縺ｩ縺・≠繧九∋縺阪°
+- 蛻ｶ邏・ 隗ｦ縺｣縺ｦ縺ｯ縺・￠縺ｪ縺・伜沺
+
+HTML繧Цeb繝壹・繧ｸ縺ｮ荳榊・蜷医↑繧峨￣laywright縺ｧ螳滄圀縺ｫ髢九＞縺ｦ繧ｳ繝ｳ繧ｽ繝ｼ繝ｫ繧ｨ繝ｩ繝ｼ繝ｻ繝阪ャ繝医Ρ繝ｼ繧ｯ繧ｨ繝ｩ繝ｼ繧堤｢ｺ隱阪☆繧九・
+---
+
+## Step 1: 蜴溷屏蛟呵｣懊ｒ隱ｿ譟ｻ縺吶ｋ・医∪縺逶ｴ縺輔↑縺・ｼ・
+- 逞・憾縺九ｉ蜴溷屏蛟呵｣懊ｒ隍・焚謖吶￡繧九・- 繝ｭ繧ｰ繝ｻ繧ｳ繝ｼ繝峨・繝・せ繝育ｵ先棡繝ｻgit螻･豁ｴ・域怙霑代・螟画峩・峨ｒ譬ｹ諡縺ｫ縲∝呵｣懊ｒ邨槭ｊ霎ｼ繧縲・- 隱ｿ譟ｻ遽・峇縺悟ｺ・＞蝣ｴ蜷医・繧ｵ繝悶お繝ｼ繧ｸ繧ｧ繝ｳ繝医↓謗｢邏｢繧貞ｧ比ｻｻ縺吶ｋ縲・
+## Step 2: 譬ｹ譛ｬ蜴溷屏繧・縺､縺ｫ迚ｹ螳壹☆繧・
+- 縲後％縺ｮ繧ｳ繝ｼ繝峨・縺薙・陦後′縲√％縺ｮ譚｡莉ｶ縺ｧ縲√％縺・↑繧九°繧臥裸迥ｶ縺悟・繧九阪→隱ｬ譏弱〒縺阪ｋ迥ｶ諷九↓縺吶ｋ縲・- 險ｼ諡・郁ｩｲ蠖薙さ繝ｼ繝峨・繝ｭ繧ｰ繝ｻ蜀咲樟邨先棡・峨ｒ謠千､ｺ縺励※縺九ｉ菫ｮ豁｣縺ｫ騾ｲ繧縲・- 迚ｹ螳壹〒縺阪↑縺・∪縺ｾ縲梧ｪ縺励＞邂・園繧偵∪縺ｨ繧√※逶ｴ縺吶阪％縺ｨ縺ｯ縺励↑縺・・
+## Step 3: 譛蟆丞ｷｮ蛻・〒菫ｮ豁｣縺吶ｋ
+
+- 譬ｹ譛ｬ蜴溷屏縺縺代ｒ逶ｴ縺吶ょ捉霎ｺ縺ｮ謨ｴ逅・・繝ｪ繝輔ぃ繧ｯ繧ｿ縺ｯ豺ｷ縺懊↑縺・・- 蟇ｾ逞・凾豕包ｼ育裸迥ｶ繧帝國縺吶□縺代・菫ｮ豁｣・峨↓縺ｪ縺｣縺ｦ縺・↑縺・°閾ｪ蝠上☆繧九ゅ↑縺｣縺ｦ縺・ｋ縺ｪ繧・Step 2 縺ｫ謌ｻ繧九・
+## Step 4: 讀懆ｨｼ縺吶ｋ
+
+1. 蜀咲樟謇矩・ｒ縺ｪ縺槭▲縺ｦ逞・憾縺梧ｶ医∴縺溘％縺ｨ繧堤｢ｺ隱阪☆繧具ｼ・eb縺ｪ繧・Playwright 縺ｧ螳滄圀縺ｫ謫堺ｽ懶ｼ峨・2. 髢｢騾｣繝・せ繝医・lint繝ｻtypecheck 繧貞ｮ溯｡後☆繧九・3. 菫ｮ豁｣縺御ｻ悶・邂・園繧貞｣翫＠縺ｦ縺・↑縺・°縲∝酔縺倥ヱ繧ｿ繝ｼ繝ｳ縺ｮ蛻ｩ逕ｨ邂・園繧堤｢ｺ隱阪☆繧九・
+---
+
+## 蝣ｱ蜻翫ヵ繧ｩ繝ｼ繝槭ャ繝・
+```
+## 譬ｹ譛ｬ蜴溷屏
+・井ｽ輔′繝ｻ縺ｩ縺薙〒繝ｻ縺ｪ縺懆ｵｷ縺阪※縺・◆縺九りｩｲ蠖鍋ｮ・園 file:line・・
+## 菫ｮ豁｣蜀・ｮｹ
+・域怙蟆丞ｷｮ蛻・・隱ｬ譏趣ｼ・
+## 讀懆ｨｼ
+・亥・迴ｾ遒ｺ隱阪・邨先棡繝ｻ繝・せ繝育ｵ先棡・・
+## 蜷檎ｨｮ縺ｮ貎懷惠繝ｪ繧ｹ繧ｯ
+・亥酔縺倥ヱ繧ｿ繝ｼ繝ｳ縺御ｻ悶↓繧ゅ≠繧後・謖・遭縺ｮ縺ｿ縲ょ享謇九↓逶ｴ縺輔↑縺・ｼ・```
+
+---
+
+## 豕ｨ諢・
+- 2蝗樔ｿｮ豁｣縺励※繧ら峩繧峨↑縺・ｴ蜷医∝､ｱ謨怜ｱ･豁ｴ縺後さ繝ｳ繝・く繧ｹ繝医ｒ豎壹＠縺ｦ縺・ｋ蜿ｯ閭ｽ諤ｧ縺後≠繧九ょｭｦ縺ｳ繧呈紛逅・＠縺ｦ蝣ｱ蜻翫＠縲∵眠繧ｻ繝・す繝ｧ繝ｳ縺ｧ縺ｮ蜀埼幕繧呈署譯医☆繧九・- 蜊ｱ縺ｪ縺・ｩｦ陦後・ /rewind 縺ｧ謌ｻ縺帙ｋ蜑肴署縺ｧ螳溯｡後＠縺ｦ繧医＞縺後“it 縺ｮ莉｣譖ｿ縺ｫ縺ｯ縺励↑縺・・
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 2468ms:
+ M design/new_exams/fe2026/drill_pipeline.sh
+ M design/new_exams/itp2026/drill_pipeline.sh
+?? _fix_st6_tmp.py
+?? _fix_st8_temp.py
+?? design/card_judge/
+?? design/card_pack/
+?? design/card_run.log
+?? design/card_run_status.json
+?? design/fe_audit/jobs/
+?? design/fe_audit/src/
+?? design/fe_audit/verify_out_0.jsonl
+?? design/fe_audit/verify_out_1.jsonl
+?? design/heading_fix/
+?? design/hint_leak/flagged.json
+?? design/hint_leak/held.json
+?? design/hint_leak/jobs/jobs.txt
+?? design/hint_leak/jobs/log_aip_00.txt
+?? design/hint_leak/jobs/log_aip_01.txt
+?? design/hint_leak/jobs/log_aip_02.txt
+?? design/hint_leak/jobs/log_aip_03.txt
+?? design/hint_leak/jobs/log_aip_04.txt
+?? design/hint_leak/jobs/log_aip_05.txt
+?? design/hint_leak/jobs/log_aip_06.txt
+?? design/hint_leak/jobs/log_aip_07.txt
+?? design/hint_leak/jobs/log_aip_08.txt
+?? design/hint_leak/jobs/log_aip_09.txt
+?? design/hint_leak/jobs/log_aip_10.txt
+?? design/hint_leak/jobs/log_aws_00.txt
+?? design/hint_leak/jobs/log_aws_01.txt
+?? design/hint_leak/jobs/log_aws_02.txt
+?? design/hint_leak/jobs/log_aws_03.txt
+?? design/hint_leak/jobs/log_aws_04.txt
+?? design/hint_leak/jobs/log_aws_05.txt
+?? design/hint_leak/jobs/log_aws_06.txt
+?? design/hint_leak/jobs/log_aws_07.txt
+?? design/hint_leak/jobs/log_aws_08.txt
+?? design/hint_leak/jobs/log_aws_09.txt
+?? design/hint_leak/jobs/log_aws_10.txt
+?? design/hint_leak/jobs/log_aws_11.txt
+?? design/hint_leak/jobs/log_aws_12.txt
+?? design/hint_leak/jobs/log_aws_13.txt
+?? design/hint_leak/jobs/log_aws_14.txt
+?? design/hint_leak/jobs/log_aws_15.txt
+?? design/hint_leak/jobs/log_aws_16.txt
+?? design/hint_leak/jobs/log_aws_17.txt
+?? design/hint_leak/jobs/log_aws_18.txt
+?? design/hint_leak/jobs/log_aws_19.txt
+?? design/hint_leak/jobs/log_aws_20.txt
+?? design/hint_leak/jobs/log_aws_21.txt
+?? design/hint_leak/jobs/log_aws_22.txt
+?? design/hint_leak/jobs/log_dify_00.txt
+?? design/hint_leak/jobs/log_dify_01.txt
+?? design/hint_leak/jobs/log_fe_00.txt
+?? design/hint_leak/jobs/log_fe_01.txt
+?? design/hint_leak/jobs/log_fe_02.txt
+?? design/hint_leak/jobs/log_fe_03.txt
+?? design/hint_leak/jobs/log_fe_04.txt
+?? design/hint_leak/jobs/log_fe_05.txt
+?? design/hint_leak/jobs/log_fe_06.txt
+?? design/hint_leak/jobs/log_fe_07.txt
+?? design/hint_leak/jobs/log_fe_08.txt
+?? design/hint_leak/jobs/log_fe_09.txt
+?? design/hint_leak/jobs/log_g_00.txt
+?? design/hint_leak/jobs/log_g_01.txt
+?? design/hint_leak/jobs/log_g_02.txt
+?? design/hint_leak/jobs/log_g_03.txt
+?? design/hint_leak/jobs/log_g_04.txt
+?? design/hint_leak/jobs/log_g_05.txt
+?? design/hint_leak/jobs/log_g_06.txt
+?? design/hint_leak/jobs/log_g_07.txt
+?? design/hint_leak/jobs/log_itp_00.txt
+?? design/hint_leak/jobs/log_itp_01.txt
+?? design/hint_leak/jobs/log_itp_02.txt
+?? design/hint_leak/jobs/log_itp_03.txt
+?? design/hint_leak/jobs/log_itp_04.txt
+?? design/hint_leak/jobs/log_itp_05.txt
+?? design/hint_leak/jobs/log_itp_06.txt
+?? design/hint_leak/jobs/log_itp_07.txt
+?? design/hint_leak/jobs/log_itp_08.txt
+?? design/hint_leak/jobs/log_mos_00.txt
+?? design/hint_leak/jobs/log_mos_01.txt
+?? design/hint_leak/jobs/log_mos_02.txt
+?? design/hint_leak/jobs/log_mos_03.txt
+?? design/hint_leak/jobs/log_mos_04.txt
+?? design/hint_leak/jobs/log_mos_05.txt
+?? design/hint_leak/jobs/log_mos_06.txt
+?? design/hint_leak/jobs/log_mos_07.txt
+?? design/hint_leak/jobs/log_mos_08.txt
+?? design/hint_leak/jobs/log_pmos_00.txt
+?? design/hint_leak/jobs/log_pmos_01.txt
+?? design/hint_leak/jobs/log_pmos_02.txt
+?? design/hint_leak/jobs/log_pmos_03.txt
+?? design/hint_leak/jobs/log_pmos_04.txt
+?? design/hint_leak/jobs/log_pmos_05.txt
+?? design/hint_leak/jobs/log_vba_00.txt
+?? design/hint_leak/jobs/log_vba_01.txt
+?? design/hint_leak/jobs/log_vba_02.txt
+?? design/hint_leak/jobs/log_vba_03.txt
+?? design/hint_leak/jobs/log_vba_04.txt
+?? design/hint_leak/jobs/log_vba_05.txt
+?? design/hint_leak/jobs/log_wia_00.txt
+?? design/hint_leak/jobs/log_wia_01.txt
+?? design/hint_leak/jobs/log_wia_02.txt
+?? design/hint_leak/jobs/log_wia_03.txt
+?? design/hint_leak/jobs/log_wia_04.txt
+?? design/hint_leak/jobs/log_wia_05.txt
+?? design/hint_leak/jobs/log_wia_06.txt
+?? design/hint_leak/jobs/log_wia_07.txt
+?? design/hint_leak/jobs/log_wia_08.txt
+?? design/hint_leak/jobs/log_wia_09.txt
+?? design/hint_leak/jobs/log_wia_10.txt
+?? design/hint_leak/jobs/log_wia_11.txt
+?? design/hint_leak/jobs/out_aip_00.md
+?? design/hint_leak/jobs/out_aip_01.md
+?? design/hint_leak/jobs/out_aip_02.md
+?? design/hint_leak/jobs/out_aip_03.md
+?? design/hint_leak/jobs/out_aip_04.md
+?? design/hint_leak/jobs/out_aip_05.md
+?? design/hint_leak/jobs/out_aip_06.md
+?? design/hint_leak/jobs/out_aip_07.md
+?? design/hint_leak/jobs/out_aip_08.md
+?? design/hint_leak/jobs/out_aip_09.md
+?? design/hint_leak/jobs/out_aip_10.md
+?? design/hint_leak/jobs/out_aws_00.md
+?? design/hint_leak/jobs/out_aws_01.md
+?? design/hint_leak/jobs/out_aws_02.md
+?? design/hint_leak/jobs/out_aws_03.md
+?? design/hint_leak/jobs/out_aws_04.md
+?? design/hint_leak/jobs/out_aws_05.md
+?? design/hint_leak/jobs/out_aws_06.md
+?? design/hint_leak/jobs/out_aws_07.md
+?? design/hint_leak/jobs/out_aws_08.md
+?? design/hint_leak/jobs/out_aws_09.md
+?? design/hint_leak/jobs/out_aws_10.md
+?? design/hint_leak/jobs/out_aws_11.md
+?? design/hint_leak/jobs/out_aws_12.md
+?? design/hint_leak/jobs/out_aws_13.md
+?? design/hint_leak/jobs/out_aws_14.md
+?? design/hint_leak/jobs/out_aws_15.md
+?? design/hint_leak/jobs/out_aws_16.md
+?? design/hint_leak/jobs/out_aws_17.md
+?? design/hint_leak/jobs/out_aws_18.md
+?? design/hint_leak/jobs/out_aws_19.md
+?? design/hint_leak/jobs/out_aws_20.md
+?? design/hint_leak/jobs/out_aws_21.md
+?? design/hint_leak/jobs/out_aws_22.md
+?? design/hint_leak/jobs/out_dify_00.md
+?? design/hint_leak/jobs/out_dify_01.md
+?? design/hint_leak/jobs/out_fe_00.md
+?? design/hint_leak/jobs/out_fe_01.md
+?? design/hint_leak/jobs/out_fe_02.md
+?? design/hint_leak/jobs/out_fe_03.md
+?? design/hint_leak/jobs/out_fe_04.md
+?? design/hint_leak/jobs/out_fe_05.md
+?? design/hint_leak/jobs/out_fe_06.md
+?? design/hint_leak/jobs/out_fe_07.md
+?? design/hint_leak/jobs/out_fe_08.md
+?? design/hint_leak/jobs/out_fe_09.md
+?? design/hint_leak/jobs/out_g_00.md
+?? design/hint_leak/jobs/out_g_01.md
+?? design/hint_leak/jobs/out_g_02.md
+?? design/hint_leak/jobs/out_g_03.md
+?? design/hint_leak/jobs/out_g_04.md
+?? design/hint_leak/jobs/out_g_05.md
+?? design/hint_leak/jobs/out_g_06.md
+?? design/hint_leak/jobs/out_g_07.md
+?? design/hint_leak/jobs/out_itp_00.md
+?? design/hint_leak/jobs/out_itp_01.md
+?? design/hint_leak/jobs/out_itp_02.md
+?? design/hint_leak/jobs/out_itp_03.md
+?? design/hint_leak/jobs/out_itp_04.md
+?? design/hint_leak/jobs/out_itp_05.md
+?? design/hint_leak/jobs/out_itp_06.md
+?? design/hint_leak/jobs/out_itp_07.md
+?? design/hint_leak/jobs/out_itp_08.md
+?? design/hint_leak/jobs/out_mos_00.md
+?? design/hint_leak/jobs/out_mos_01.md
+?? design/hint_leak/jobs/out_mos_02.md
+?? design/hint_leak/jobs/out_mos_03.md
+?? design/hint_leak/jobs/out_mos_04.md
+?? design/hint_leak/jobs/out_mos_05.md
+?? design/hint_leak/jobs/out_mos_06.md
+?? design/hint_leak/jobs/out_mos_07.md
+?? design/hint_leak/jobs/out_mos_08.md
+?? design/hint_leak/jobs/out_pmos_00.md
+?? design/hint_leak/jobs/out_pmos_01.md
+?? design/hint_leak/jobs/out_pmos_02.md
+?? design/hint_leak/jobs/out_pmos_03.md
+?? design/hint_leak/jobs/out_pmos_04.md
+?? design/hint_leak/jobs/out_pmos_05.md
+?? design/hint_leak/jobs/out_vba_00.md
+?? design/hint_leak/jobs/out_vba_01.md
+?? design/hint_leak/jobs/out_vba_02.md
+?? design/hint_leak/jobs/out_vba_03.md
+?? design/hint_leak/jobs/out_vba_04.md
+?? design/hint_leak/jobs/out_vba_05.md
+?? design/hint_leak/jobs/out_wia_00.md
+?? design/hint_leak/jobs/out_wia_01.md
+?? design/hint_leak/jobs/out_wia_02.md
+?? design/hint_leak/jobs/out_wia_03.md
+?? design/hint_leak/jobs/out_wia_04.md
+?? design/hint_leak/jobs/out_wia_05.md
+?? design/hint_leak/jobs/out_wia_06.md
+?? design/hint_leak/jobs/out_wia_07.md
+?? design/hint_leak/jobs/out_wia_08.md
+?? design/hint_leak/jobs/out_wia_09.md
+?? design/hint_leak/jobs/out_wia_10.md
+?? design/hint_leak/jobs/out_wia_11.md
+?? design/hint_leak/jobs/req_aip_00.md
+?? design/hint_leak/jobs/req_aip_01.md
+?? design/hint_leak/jobs/req_aip_02.md
+?? design/hint_leak/jobs/req_aip_03.md
+?? design/hint_leak/jobs/req_aip_04.md
+?? design/hint_leak/jobs/req_aip_05.md
+?? design/hint_leak/jobs/req_aip_06.md
+?? design/hint_leak/jobs/req_aip_07.md
+?? design/hint_leak/jobs/req_aip_08.md
+?? design/hint_leak/jobs/req_aip_09.md
+?? design/hint_leak/jobs/req_aip_10.md
+?? design/hint_leak/jobs/req_aws_00.md
+?? design/hint_leak/jobs/req_aws_01.md
+?? design/hint_leak/jobs/req_aws_02.md
+?? design/hint_leak/jobs/req_aws_03.md
+?? design/hint_leak/jobs/req_aws_04.md
+?? design/hint_leak/jobs/req_aws_05.md
+?? design/hint_leak/jobs/req_aws_06.md
+?? design/hint_leak/jobs/req_aws_07.md
+?? design/hint_leak/jobs/req_aws_08.md
+?? design/hint_leak/jobs/req_aws_09.md
+?? design/hint_leak/jobs/req_aws_10.md
+?? design/hint_leak/jobs/req_aws_11.md
+?? design/hint_leak/jobs/req_aws_12.md
+?? design/hint_leak/jobs/req_aws_13.md
+?? design/hint_leak/jobs/req_aws_14.md
+?? design/hint_leak/jobs/req_aws_15.md
+?? design/hint_leak/jobs/req_aws_16.md
+?? design/hint_leak/jobs/req_aws_17.md
+?? design/hint_leak/jobs/req_aws_18.md
+?? design/hint_leak/jobs/req_aws_19.md
+?? design/hint_leak/jobs/req_aws_20.md
+?? design/hint_leak/jobs/req_aws_21.md
+?? design/hint_leak/jobs/req_aws_22.md
+?? design/hint_leak/jobs/req_dify_00.md
+?? design/hint_leak/jobs/req_dify_01.md
+?? design/hint_leak/jobs/req_fe_00.md
+?? design/hint_leak/jobs/req_fe_01.md
+?? design/hint_leak/jobs/req_fe_02.md
+?? design/hint_leak/jobs/req_fe_03.md
+?? design/hint_leak/jobs/req_fe_04.md
+?? design/hint_leak/jobs/req_fe_05.md
+?? design/hint_leak/jobs/req_fe_06.md
+?? design/hint_leak/jobs/req_fe_07.md
+?? design/hint_leak/jobs/req_fe_08.md
+?? design/hint_leak/jobs/req_fe_09.md
+?? design/hint_leak/jobs/req_g_00.md
+?? design/hint_leak/jobs/req_g_01.md
+?? design/hint_leak/jobs/req_g_02.md
+?? design/hint_leak/jobs/req_g_03.md
+?? design/hint_leak/jobs/req_g_04.md
+?? design/hint_leak/jobs/req_g_05.md
+?? design/hint_leak/jobs/req_g_06.md
+?? design/hint_leak/jobs/req_g_07.md
+?? design/hint_leak/jobs/req_itp_00.md
+?? design/hint_leak/jobs/req_itp_01.md
+?? design/hint_leak/jobs/req_itp_02.md
+?? design/hint_leak/jobs/req_itp_03.md
+?? design/hint_leak/jobs/req_itp_04.md
+?? design/hint_leak/jobs/req_itp_05.md
+?? design/hint_leak/jobs/req_itp_06.md
+?? design/hint_leak/jobs/req_itp_07.md
+?? design/hint_leak/jobs/req_itp_08.md
+?? design/hint_leak/jobs/req_mos_00.md
+?? design/hint_leak/jobs/req_mos_01.md
+?? design/hint_leak/jobs/req_mos_02.md
+?? design/hint_leak/jobs/req_mos_03.md
+?? design/hint_leak/jobs/req_mos_04.md
+?? design/hint_leak/jobs/req_mos_05.md
+?? design/hint_leak/jobs/req_mos_06.md
+?? design/hint_leak/jobs/req_mos_07.md
+?? design/hint_leak/jobs/req_mos_08.md
+?? design/hint_leak/jobs/req_pmos_00.md
+?? design/hint_leak/jobs/req_pmos_01.md
+?? design/hint_leak/jobs/req_pmos_02.md
+?? design/hint_leak/jobs/req_pmos_03.md
+?? design/hint_leak/jobs/req_pmos_04.md
+?? design/hint_leak/jobs/req_pmos_05.md
+?? design/hint_leak/jobs/req_vba_00.md
+?? design/hint_leak/jobs/req_vba_01.md
+?? design/hint_leak/jobs/req_vba_02.md
+?? design/hint_leak/jobs/req_vba_03.md
+?? design/hint_leak/jobs/req_vba_04.md
+?? design/hint_leak/jobs/req_vba_05.md
+?? design/hint_leak/jobs/req_wia_00.md
+?? design/hint_leak/jobs/req_wia_01.md
+?? design/hint_leak/jobs/req_wia_02.md
+?? design/hint_leak/jobs/req_wia_03.md
+?? design/hint_leak/jobs/req_wia_04.md
+?? design/hint_leak/jobs/req_wia_05.md
+?? design/hint_leak/jobs/req_wia_06.md
+?? design/hint_leak/jobs/req_wia_07.md
+?? design/hint_leak/jobs/req_wia_08.md
+?? design/hint_leak/jobs/req_wia_09.md
+?? design/hint_leak/jobs/req_wia_10.md
+?? design/hint_leak/jobs/req_wia_11.md
+?? design/hint_leak/jobs/run.sh
+?? design/hint_leak/jobs2/
+?? design/hint_leak/shift_suspects.json
+?? design/hint_pack/aip/
+?? design/hint_pack/aws/
+?? design/hint_pack/dify/
+?? design/hint_pack/fe/
+?? design/hint_pack/g/
+?? design/hint_pack/itp/
+?? design/hint_pack/mos/
+?? design/hint_pack/pmos/
+?? design/hint_pack/vba/
+?? design/hint_pack/wia/
+?? design/judge/_old_itp/
+?? design/judge/_old_wia/
+?? design/judge/aip/
+?? design/judge/aws/
+?? design/judge/fe/
+?? design/judge/g/
+?? design/judge/itp/
+?? design/judge/mos/
+?? design/judge/wia/
+?? design/leak_audit/applied.json
+?? design/leak_audit/flagged.json
+?? design/leak_audit/held.json
+?? design/leak_audit/jobs/
+?? design/leak_audit/jobs2/
+?? design/lesson_pack/aip/
+?? design/lesson_pack/aws/
+?? design/lesson_pack/dify/
+?? design/lesson_pack/fe/
+?? design/lesson_pack/g/
+?? design/lesson_pack/itp/
+?? design/lesson_pack/mos/
+?? design/lesson_pack/pmos/
+?? design/lesson_pack/vba/
+?? design/lesson_pack/wia/
+?? design/new_exams/HANDOFF2_curio_claude.md
+?? design/new_exams/HANDOFF3_curio_claude.md
+?? design/new_exams/HANDOFF4_curio_claude.md
+?? design/new_exams/HANDOFF5_curio_claude.md
+?? design/new_exams/__pycache__/
+?? design/new_exams/_bak_tail/
+?? design/new_exams/fe2026/HANDOFF_curio_claude.md
+?? design/new_exams/fe2026/base/
+?? design/new_exams/fe2026/drill_judge/
+?? design/new_exams/fe2026/drill_out/
+?? design/new_exams/fe2026/judge/
+?? design/new_exams/fe2026/out/
+?? design/new_exams/itp2026/BRIEF_curio.md
+?? design/new_exams/itp2026/base/
+?? design/new_exams/itp2026/drill_judge/
+?? design/new_exams/itp2026/drill_out/
+?? design/new_exams/itp2026/judge/
+?? design/new_exams/itp2026/make_sc6_tmp.py
+?? design/new_exams/itp2026/out/
+?? design/new_exams/python/judge/
+?? design/new_exams/python/out/
+?? design/new_exams/saa/_build_sc6/
+?? design/new_exams/saa/_build_sc7/
+?? design/new_exams/saa/judge/l-pf3_fix3.md
+?? design/new_exams/saa/judge/l-rs1_fix3.md
+?? design/new_exams/saa/judge/l-rs2_fix3.md
+?? design/new_exams/saa/judge/l-rs3_fix3.md
+?? design/new_exams/saa/judge/l-rs4_fix3.md
+?? design/new_exams/saa/judge/l-rs5_fix3.md
+?? design/new_exams/saa/judge/l-rs7_fix3.md
+?? design/new_exams/saa/judge/l-sc1_fix3.md
+?? design/new_exams/saa/judge/l-sc2_fix3.md
+?? design/new_exams/saa/judge/l-sc3_fix3.md
+?? design/new_exams/saa/judge/l-sc5_fix3.md
+?? design/new_exams/saa/out/_notes_l-sc6.md
+?? design/new_exams/saa/out/_notes_l-sc7.md
+?? design/new_exams/saa2026/_tailfix_l-rs8.md
+?? design/new_exams/saa2026/_tailfix_l-rs8.txt
+?? design/new_exams/saa2026/drill_judge/
+?? design/new_exams/saa2026/drill_out/_agy_l-co1.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-co2.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-co3.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-co4.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-cs1.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-pf1.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-pf2.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-pf3.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-pf4.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-pf5.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-pf6.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-pf7.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-rs1.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-rs2.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-rs3.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-rs4.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-rs5.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-rs6.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-rs7.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-rs8.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-sc1.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-sc2.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-sc3.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-sc4.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-sc5.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-sc6.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-sc7.txt
+?? design/new_exams/saa2026/drill_out/_log_l-co2.md
+?? design/new_exams/saa2026/drill_out/_log_l-co3.md
+?? design/new_exams/saa2026/drill_out/_log_l-co4.md
+?? design/new_exams/saa2026/drill_out/_log_l-cs1.md
+?? design/new_exams/saa2026/drill_out/_repair_l-rs1_write_1.txt
+?? design/new_exams/saa2026/drill_out/_repair_l-rs1_write_2.txt
+?? design/new_exams/saa2026/drill_out/_repair_l-rs1_write_3.txt
+?? design/new_exams/saa2026/drill_out/_repairlog_l-rs1.md
+?? design/new_exams/saa2026/drill_out/_run_l-co1.txt
+?? design/new_exams/saa2026/drill_out/_run_l-co2.txt
+?? design/new_exams/saa2026/drill_out/_run_l-co3.txt
+?? design/new_exams/saa2026/drill_out/_run_l-co4.txt
+?? design/new_exams/saa2026/drill_out/_run_l-cs1.txt
+?? design/new_exams/saa2026/drill_out/_run_l-pf1.txt
+?? design/new_exams/saa2026/drill_out/_run_l-pf2.txt
+?? design/new_exams/saa2026/drill_out/_run_l-pf3.txt
+?? design/new_exams/saa2026/drill_out/_run_l-pf4.txt
+?? design/new_exams/saa2026/drill_out/_run_l-pf5.txt
+?? design/new_exams/saa2026/drill_out/_run_l-pf6.txt
+?? design/new_exams/saa2026/drill_out/_run_l-pf7.txt
+?? design/new_exams/saa2026/drill_out/_run_l-rs6.txt
+?? design/new_exams/saa2026/drill_out/_run_l-rs7.txt
+?? design/new_exams/saa2026/drill_out/_run_l-rs8.txt
+?? design/new_exams/saa2026/drill_out/l-pf7.json
+?? design/new_exams/saa2026/drill_out/l-rs8.json
+?? design/new_exams/saa2026/judge/
+?? design/new_exams/tailfix/
+?? design/order_judge/__pycache__/
+?? design/order_judge/add_pass1/
+?? design/order_judge/after_pass1/
+?? design/order_judge/after_pass2/
+?? design/order_judge/after_pass3/
+?? design/order_judge/g_add.log
+?? design/order_judge/missing.json
+?? design/order_judge/moved.log
+?? design/order_judge/out/
+?? design/order_judge/out_add/
+?? design/order_judge/out_add_done/
+?? design/order_judge/out_after/
+?? design/order_judge/pass1/
+?? design/order_judge/run.log
+?? design/order_judge/run2.log
+?? design/order_judge/run3.log
+?? design/order_judge/run_add.log
+?? design/order_judge/run_add2.log
+?? design/order_judge/run_after.log
+?? design/order_judge/run_after2.log
+?? design/order_judge/run_after3.log
+?? design/order_judge/run_after4.log
+?? design/order_judge/run_after5.log
+?? design/order_judge/run_after_g.log
+?? design/order_judge/run_g.log
+?? design/pmos_new/judge/log_l-cs1.txt
+?? design/pmos_new/judge/log_l-pr1.txt
+?? design/pmos_new/judge/log_l-ps1.txt
+?? design/pmos_new/judge/log_l-ps2.txt
+?? design/pmos_new/judge/log_l-ps3.txt
+?? design/pmos_new/judge/log_l-ps4.txt
+?? design/remake_batch.log
+?? fix_ex6_tmp.py
+?? make_dlt2_tmp.py
+?? store/appeal_4.3a.txt
+?? store/reply_4.0_design.txt
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new(); Get-Content -Encoding UTF8 -Raw '"'design/new_exams/saa2026/FIX_DRILL.md','design/new_exams/saa2026/DRILL_SPEC.md','design/HINT_SPEC.md','design/new_exams/saa2026/drill_judge/l-pf7.md','design/new_exams/saa2026/drill_out/l-pf7.json'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 1432ms:
+# 採点結果を受けて追加ドリルを直す（SAA-C03）
+対象：`design/new_exams/saa2026/drill_out/<lessonId>.json`、採点結果：`design/new_exams/saa2026/drill_judge/<lessonId>.md`
+まず `design/new_exams/saa2026/DRILL_SPEC.md` と `design/HINT_SPEC.md`（第2版ルール8〜13）を読み直す。
+- 指摘は1件ずつ自分で確かめ、正しいものだけ直す。
+- C（事実）を最優先。怪しければ選択肢ごと確かなものに替える。
+- A・E・本文で解けない：必ず直す。本文に根拠がない問題は、本文で解ける別の問題に作り替える（本文は書き換えない）。
+- D：ヒントは注目点だけにする。B：誤答を同じ分野のありそうな記述にし、長さ・具体性をそろえる。
+- 問題IDと問題数は変えない。選択肢を入れ替えたら correctAnswers と ×の理由のキーも合わせる。
+終わったら `python -I design/new_exams/saa2026/check_drill.py <lessonId>` が OK になることを確かめ、「<lessonId> 修正完了・直した件数」を1行で報告。
+
+# SAA-C03 既存レッスンのランダム問題（ドリル）を増やす（資格note・2026-12-19）
+
+非公式の学習アプリ「資格note」の SAA-C03。各レッスンの「ランダム問題」は、そのレッスンのドリル問題（drillQuizIds）からシャッフルで出る。今は1レッスン0〜13問と少なく偏っているので、**1レッスン20問**になるように新しいドリル問題を書き足す。読者は社内の新入社員中心。**正確さが最優先。**
+**あなたの担当は1レッスン。**
+
+## 必ず読むもの
+- `Resources/saa_lessons.json` の担当レッスン（title・summary・sections の本文）
+- `Resources/saa_cards.json` の担当レッスンのカード
+- `Resources/saa_questions.json` のうち、担当レッスンの basicQuizIds・quizIds・drillQuizIds の問題（**これらと同じことを同じ形で聞かない**）
+- `design/new_exams/saa/OUTLINE.md`（公式の出題範囲と対象外サービス）
+- `design/HINT_SPEC.md`（ヒント・第2版ルール8〜13まで全部）、`design/leak_audit/prompt_head.md`（「選択肢だけで答えが分かる」の型A〜D。**これを作らない**）
+
+## 作るもの
+- 問題数：`20 − 今のドリル問題数`（依頼文に書く）。ID は `qd-<略>-01` から連番（<略> はレッスンIDの l- の後ろ。l-hist3 → `qd-hist3-01`）。
+- **すべて、そのレッスンの本文だけで解け、カードだけでも解けること。** 本文にない知識が要る問題は作らない（本文を書き換えるのは今回の作業に含まない）。
+- 本文の言い回しをそのまま問題文にしない。同じ知識を**別の具体例・場面**で問う、**紛らわしい2つの違い**を問う、**「適切でないもの」**（全体の2割まで）を混ぜる。
+- 本文の大事な内容に広く散らす。同じ用語ばかり聞かない。今ある問題が薄い節を優先する。
+- 難易度 difficulty は 2〜3。
+
+## 形式（既存の SAA-C03の問題と同じ）
+```json
+{"id":"qd-hist3-01","question":"…","choices":["…","…","…","…"],"correctAnswers":[2],
+ "explanation":"正解の理由と、紛らわしい点（80〜220字）",
+ "wrongChoiceExplanations":{"0":"…","1":"…","3":"…"},
+ "domain":"<レッスンの domain>","service":"小分類名（6〜14字）","difficulty":3,"tags":["…","…"],"beginnerNote":null}
+```
+- 選択肢は4つ、correctAnswers は0始まり・1つ。**正解の位置は0〜3にほぼ均等に散らす**。
+- 解説は「正解が何か・問題文のどの言葉で決まるか・紛らわしい誤答との違い」を80〜180字で。同じ締めの文を使い回さない。
+- wrongChoiceExplanations は誤答3つすべてに1文（25〜80字）。**選択肢の番号に触れない。×の理由に正解の語を書かない**（2段目のヒントとして表示される）。
+- 誤答は「実在する、でもこの問題には合わない用語・手法・説明」。存在しない手法や無関係な語は使わない。
+- **選択肢だけで答えが分からないこと**：長さ・形・具体性をそろえる、正解だけ問題文の言葉を使わない、括弧書きで補足しない。
+- 現行の名称で書く（旧名は「（旧〜）」で1回だけ）。廃止・新規受付終了のサービスを正解にしない。料金・SLA・上限値などの具体的な数値を出さない（check_drill.py が検出する）。「すべての」「必ず」「決して」で断定しない。
+- ヒントは HINT_SPEC.md のとおり（12〜100字・正解の語を含めない・どこに注目するかだけ）。
+
+## 問題の質で特に気をつけること（試作の反省・2026-12-19）
+- **SAA-C03らしい素直な問い方にする。** 「展示で」「図解する」「分類表を作る」のような作り物の場面設定をしない。場面を使うのは、手法を選ぶ・現象を説明する必然があるときだけ（例：「欠損の多いデータで〜」「報酬がまれにしか得られない課題で〜」）。
+- **並べ順だけが違う選択肢を作らない**（「AとB」「BとA」）。年代順の問題は、どの出来事も年代がはっきりしているものだけにする（期間をもつ「ブーム」は並べる対象にしない）。
+- **正解だけが否定形・誤答3つが同じ型の肯定形、のような形の違いで当たる選択肢にしない。**
+- 解説・×の理由に、どの問題にも付けられる締めの文（「問題で示された対象や目的を手掛かりに判断します」「違いを確認することが大切です」など）を足さない。字数が足りなければ、その問題に固有の根拠を足す。check.py は同じ文を4問以上で使うと NG にする。
+
+## 出力
+`design/new_exams/saa2026/drill_out/<lessonId>.json`（UTF-8。Pythonで書く。PowerShellで日本語を書かない）
+```json
+{"lessonId":"l-hist3","questions":[ … ],"hints":{"qd-hist3-01":"…", …}}
+```
+
+## 出す前に自分で確かめる
+1. `python -I design/new_exams/saa2026/check_drill.py <lessonId>` を実行して OK になるまで直す。
+2. 全問、本文だけで解けるか・カードだけで解けるかを頭の中で解く。
+3. 事実の誤り・断定しすぎがないか読み直す。
+
+終わったら「<lessonId> 完了・問題数・正解位置の分布」を1行で報告。
+
+- 根拠にしてはいけない資料：公式教材（有料の書籍・PDF）を無断で公開している疑いのあるサイトの資料。リンクも書かない。
+
+- 解説・×の理由で問題文を「」で引用して当てはめるだけの文（「〜という条件には合いません」）を書かない。
+
+# ヒント（1段目「考え方」）の書き方
+
+資格note の問題画面で「ヒント」を押すと最初に出る1文。押した人は「答えが分からない・何から考えればいいか分からない」状態。
+
+## 目的
+**読んだ人が、自分の頭で正解にたどり着ける取っかかりを1つ渡す。** 答えは言わない。
+
+## 良いヒントの型（どれか1つ）
+- **何で決まるかを示す**：「“いつ”通知したいかに注目。過去の分析か、超える前の知らせか。」
+- **比べる軸を示す**：「DRAMとSRAMは“速さ”と“値段”が逆。主記憶に大量に使うならどちらか。」
+- **問題文の決め手の語を指す**：「“すぐ洗い出したい”がカギ。機器ごとの使用状況を一覧で持つ仕組みは？」
+- **計算は最初の一手**：「2進数は右から1・2・4・8の重み。1が立つ桁の重みを足す。」
+- **手順・画面問題はどこを見るか**：「ノードの“プロパティ”画面のどのタブか、を思い出す。」
+
+## 決まり
+1. 正解の名前・正解とすぐ分かる言い換えを書かない（例：答えが「AWS Budgets」なら「Budgets」「予算アラートのサービス」も×）。「使ってはいけない語」が書いてあればそれは絶対に入れない。
+2. 「正解は」「答えは」「選択肢A」「①」などの言い回しを使わない。
+3. 「〜の基本を思い出しましょう」のような、どの問題にも言える中身のない文は×。**その問題にしか言えないこと**を書く。
+3b. **問題文の言い換えだけは×**（例：問題「DDoSから守るサービスは？」→「大量アクセスの攻撃から守るサービスです」は役に立たない）。必ず問題文に無い手がかりを1つ入れる：紛らわしい相手との違い（「Webの中身を検査する仕組みとは別物」）、決め手の性質、思い出し方、計算の最初の一手。
+4. 不正解の選択肢を名指しで「これは違う」と言わない（それは2段目の仕事）。
+5. 事実は入力（問題・選択肢・解説）にあるものだけ。自分の知識で足さない。
+6. 15〜90字・1〜2文・改行なし・です/ます か である のどちらでもよいが束の中でそろえる。
+7. 「今のヒント」が良ければ活かしてよいが、答えを言っている・中身がないものは書き直す。
+
+## 出力
+`design/hints_v2/<exam>/<束>.json` に `{"問題ID": "ヒント", ...}` を、その束の**全問ぶん**。
+
+## 第2版の追加ルール（2026-11-17 抜き取り確認で 31% しか良くなかったため）
+抜き取りで多かった失敗は「答えの説明を書く」51%・「問題文の言い換え」18%。次を必ず守る。
+
+8. **正解の選択肢の説明・定義・式・結論を書かない。** ヒントを読んだだけで正解が1つに決まるなら失格。
+   - ×「損益分岐点は固定費を(1−変動費率)で割る」→ ○「損益がゼロ＝売上と費用が等しい点。売上をS、変動費率をvとして S＝固定費＋vS を整理します。」
+   - ×「名前はキーボードのタブキーに由来します」（vbTab）→ ○「特殊文字の定数は『vb』の後に文字の呼び名が続く形。横の区切りに使う文字の呼び名を考えます。」
+9. **名前の由来・頭文字・含まれる語で答えを指さない。**（×「名前に『複数』が付く」「3つの頭文字が名前」「勾配・降下が手がかり」）
+10. **ほかの選択肢を名前や説明で2つ以上消さない。**「Aとは別、Bとも別」で残りが1つになる書き方は2段目の仕事。紛らわしい相手に触れるのは1つまで、しかも違いの“軸”だけ。
+11. **「誤っているもの」を選ぶ問題で、誤りの箇所を指さない。**「どの記述が何の性質を言っているか、1つずつ定義と照らす。特に◯◯の数・時期に注意」程度まで。
+12. **良い型は3つ。** ①計算・手順の最初の一手（式の“立て方”まで、答えの式は書かない）②何で決まるかの軸（過去か未来か・内か外か・誰が設計するか）③どこを見るか（問題文の決め手の語・画面のどの場所）。
+13. 迷ったら「このヒントを読んで、まだ自分で考える一歩が残っているか」で判断する。残っていなければ言いすぎ、何も足していなければ弱すぎ。
+
+本文だけで解けた: 10/10
+qd-pf7-03 | B | 誤答が対象外・取得不可・確認省略と極端で、正答だけ一般常識の慎重表現のため知識なしで絞れる。 | 誤答も確認工程を前提にしつつ、手書きや表・フォーム構造の抽出可否など Textract 固有の仕様判断を問う選択肢へ揃える。
+qd-pf7-05 | B | 誤答3つが管理不要・固有モデル前提・監視省略と極端で、正答だけ慎重な表現のため語調で分かる。 | 誤答も運用管理に触れつつ、既成APIで足りる要件に SageMaker AI を選ぶ負担など使い分けの判断軸を問う形に直す。
+qd-pf7-07 | D | ヒントの4役割と選択肢文言を照合すると、進行管理が欠ける選択肢1だけが知識なしで特定できる。 | ヒントに4つの具体的な役割名を列挙せず、「各サービス本来の役割と選択肢の説明が一致するか確認する」程度にとどめる。
+qd-pf7-08 | B | 誤答が英語非対応や漏れなしと極端で、正答だけ確認・点検する慎重構文のため知識なしで絞れる。 | 全選択肢を点検前提の自然な文体に揃え、PII の位置取得や対応言語の確認など Comprehend の仕様理解で選ばせる。
+qd-pf7-09 | B | 誤答が再処理なし・一任・通知廃止と極端で、正答だけ設問の備えに合う常識表現のため語調で分かる。 | 誤答も再試行や点検に触れつつ、イベント駆動でのべき等性や入力と結果の対応付けの欠落など設計上の落とし穴で区別させる。
+
+{
+  "lessonId": "l-pf7",
+  "questions": [
+    {
+      "id": "qd-pf7-01",
+      "question": "コールセンターに蓄積された顧客との通話録音から、発言の感情傾向や言及された組織名を把握したいと考えています。既成のAIサービスを組み合わせる構成として、最も適切なものはどれですか。",
+      "choices": [
+        "Amazon Polly で録音を文章へ変換し、Amazon Comprehend で感情や組織名を分析する",
+        "Amazon Transcribe で録音を文章へ変換し、Amazon Translate で感情や組織名を分析する",
+        "Amazon Transcribe で録音を文章へ変換し、Amazon Comprehend で感情や組織名を分析する",
+        "Amazon Polly で録音を文章へ変換し、Amazon Translate で感情や組織名を分析する"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "通話の音声データから感情や組織名を調べるには、まず Amazon Transcribe で発話を文字列へ変換し、その文章を Amazon Comprehend へ渡して自然言語を分析します。Amazon Polly は文章から音声を合成する逆向きの機能であり、Amazon Translate は別言語への翻訳を行うサービスです。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon Polly は入力された文章から合成音声を作るサービスであり、音声の発話を文字へ書き起こす処理は担えません。",
+        "1": "Amazon Translate はある言語の文章を別の言語へ訳す機械翻訳の機能であり、感情の推定や組織名の抽出には使えません。",
+        "3": "Amazon Polly は読み上げ用の音声生成、Amazon Translate は機械翻訳の機能であり、発話の文字化と感情分析のどちらにも合致しません。"
+      },
+      "domain": "performance",
+      "service": "音声と文章の連携",
+      "difficulty": 2,
+      "tags": [
+        "音声",
+        "自然言語分析"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pf7-02",
+      "question": "英語で書かれた申込書のスキャン画像が多数あり、氏名や電話番号などの個人情報が含まれる箇所を洗い出して点検したいと考えています。既成のAIサービスを組み合わせる手順として、最も適切なものはどれですか。",
+      "choices": [
+        "Amazon Textract で画像から文字を取り出し、Amazon Comprehend で個人情報の位置を検出する",
+        "Amazon Rekognition で画像から文字を取り出し、Amazon Translate で個人情報の位置を検出する",
+        "Amazon Comprehend へスキャン画像を直接渡し、検出した文字から個人情報の位置を特定する",
+        "Amazon Textract で画像から文字を取り出し、Amazon Rekognition で個人情報の位置を検出する"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "画像として保存された帳票から個人情報を調べるには、先に Amazon Textract で文字を抽出し、その英語文章を Amazon Comprehend へ渡して開始位置と終了位置を検出します。文章分析へ画像は直接渡せず、Amazon Rekognition や Amazon Translate は文章中の個人情報検出を担いません。",
+      "wrongChoiceExplanations": {
+        "1": "Amazon Rekognition は写る物体の分類、Amazon Translate は翻訳の機能であり、帳票の文字抽出や個人情報検出には向きません。",
+        "2": "自然言語を扱う分析サービスはテキストを入力とするため、スキャン画像をそのまま渡して帳票の文字を読み取ることはできません。",
+        "3": "後半に置かれた Amazon Rekognition は画像や動画の物体を検出する仕組みであり、文章に含まれる氏名や電話番号を特定する機能はありません。"
+      },
+      "domain": "performance",
+      "service": "帳票と個人情報検出",
+      "difficulty": 3,
+      "tags": [
+        "帳票",
+        "個人情報検出"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pf7-03",
+      "question": "経理担当者が、手書きの記入欄を含む請求書の画像から取引先名や金額を取り出す仕組みに Amazon Textract を導入します。業務システムへ連携する際の設計方針として、最も適切なものはどれですか。",
+      "choices": [
+        "手書きの文字は抽出の対象外となるため、手書きの項目だけは事前に別の画像分析サービスへ振り分ける",
+        "マネージドサービスによる抽出結果は業務上の正しさも満たす前提で、確認工程を省いて自動で確定する",
+        "表やフォームの構造は取得できないため、文字列だけを抜き出して項目との対応を独自プログラムで復元する",
+        "手書きや画質によって抽出精度が変わる前提で、金額などの重要な抽出値は担当者が点検できる経路を設ける"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon Textract は文書画像から手書きの入力値や表のセル、フォームの項目と値の関係を抽出できますが、手書きの状態や画質によって精度が変わります。AI による推定結果をそのまま確定するのではなく、金額など重要な項目は担当者が原本と照合して点検できる確認経路を業務へ組み込む設計が適切です。",
+      "wrongChoiceExplanations": {
+        "0": "手書きの記入値も文書抽出の仕組みで読み取れるため、別の画像分析サービスへ切り分けて処理する必要はありません。",
+        "1": "マネージドな AI が返す値はあくまで推定であり、読み取り誤りによる業務影響を防ぐため無確認での確定は避けます。",
+        "2": "単なる文字の列挙にとどまらず、表のセルやフォームの項目と値の対応関係まで取得できるのが文書構造抽出の特長です。"
+      },
+      "domain": "performance",
+      "service": "帳票抽出の運用設計",
+      "difficulty": 2,
+      "tags": [
+        "Amazon Textract",
+        "帳票"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pf7-04",
+      "question": "どちらも画像ファイルを入力として扱える Amazon Rekognition と Amazon Textract の使い分けに関する説明として、最も適切なものはどれですか。",
+      "choices": [
+        "動画は Amazon Rekognition、静止画は Amazon Textract のように、入力が動画か静止画かで使い分ける",
+        "写る物体のラベル付けは Amazon Rekognition、表のセルやフォーム構造の抽出は Amazon Textract のように得たい結果で使い分ける",
+        "手書きの記入欄を含む帳票は Amazon Rekognition、活字だけの帳票は Amazon Textract のように文字の種類で使い分ける",
+        "文字数が少ない画像は Amazon Rekognition、文字数が多い画像は Amazon Textract のように含まれる文字量で使い分ける"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "画像を入力にできる点は共通していますが、Amazon Rekognition は画像や動画に写る物体や場面を検出してラベルを付ける用途、Amazon Textract は文書画像から文字に加えて表のセルやフォームの項目と値の関係を取り出す用途に向きます。動画か静止画かや文字量ではなく、得たい結果の性質で選び分けます。",
+      "wrongChoiceExplanations": {
+        "0": "画像・動画分析のサービスは静止画の写真分類にも使えるため、動画と静止画という形式の区別だけでは選定基準になりません。",
+        "2": "手書きの入力欄も文書構造の抽出サービスが扱える対象であり、手書きか活字かという文字種で2つの役割を分けるわけではありません。",
+        "3": "文字の多少によって切り替える設計ではなく、写真に写る対象を調べるのか帳票の構造を取り出すのかという目的が判断の軸になります。"
+      },
+      "domain": "performance",
+      "service": "画像と帳票の使い分け",
+      "difficulty": 2,
+      "tags": [
+        "Amazon Rekognition",
+        "Amazon Textract"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pf7-05",
+      "question": "新設したカスタマーサポート部門で、届く問い合わせ文章の感情傾向を把握する仕組みを導入します。既成のマネージドAIサービスと Amazon SageMaker AI の選び方および導入時の考え方として、最も適切なものはどれですか。",
+      "choices": [
+        "既成機能で要件を満たせるなら独自モデルの構築作業を省きつつ、精度やアクセス権、費用を確認して運用する",
+        "既成機能を使う場合は出力の点検やアクセス権の管理が不要になるため、モデルを作らずそのまま自動連携する",
+        "業務で使う分析には固有のモデルが前提となるため、まず Amazon SageMaker AI で感情分析モデルを学習する",
+        "Amazon SageMaker AI へモデルをデプロイすれば品質が自動で保たれるため、運用後の監視や点検を省ける"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "問い合わせ文章の感情分析のように既成のマネージドAIサービスで目的を満たせる場合は、独自モデルの構築や学習の負担を避けられます。ただし、既成機能でも独自モデルでも、精度やアクセス権、費用の確認と重要な結果の点検は利用者側で設計する必要があり、マネージドだからといって管理が不要になるわけではありません。",
+      "wrongChoiceExplanations": {
+        "1": "用意されたAPIを呼び出す構成であっても、入力データの扱い、アクセス制御、結果の確認といった運用面の責任は利用者側に残ります。",
+        "2": "既成の自然言語分析で対応できる要件に対し最初から独自学習を選ぶと、開発や品質維持にかかる負担が不必要に膨らみます。",
+        "3": "独自モデルを配置しただけでは予測品質が維持され続けるわけではなく、評価や提供後の確認と運用の継続が欠かせません。"
+      },
+      "domain": "performance",
+      "service": "既成機能と独自モデル",
+      "difficulty": 2,
+      "tags": [
+        "Amazon SageMaker AI",
+        "運用設計"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pf7-06",
+      "question": "海外拠点から届く研修の音声ファイルをもとに、社員が画面上で読むための日本語の字幕テキストを作成したいと考えています。既成のAIサービスを組み合わせる構成として、最も適切なものはどれですか。",
+      "choices": [
+        "Amazon Translate へ音声ファイルを直接渡し、日本語のテキストをそのまま出力する",
+        "Amazon Polly で発話を文字に変換し、Amazon Translate で日本語へ翻訳する",
+        "Amazon Transcribe で発話を文字に変換し、Amazon Translate で日本語へ翻訳する",
+        "Amazon Transcribe で発話を文字に変換し、Amazon Comprehend で日本語へ翻訳する"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "録音された音声から別言語の字幕テキストを作るには、まず Amazon Transcribe で発話を文字列へ変換し、その文章を Amazon Translate へ渡して翻訳します。翻訳サービスは文章を入力とするため音声を直接は渡せず、Amazon Polly は合成音声の作成、Amazon Comprehend は文章分析が役割です。",
+      "wrongChoiceExplanations": {
+        "0": "機械翻訳サービスはテキストを別の言語のテキストへ変える仕組みであり、音声ファイルをそのまま入力して文字起こしはできません。",
+        "1": "Amazon Polly は文章から聞き取れる合成音声を生成する機能であり、録音された発話をテキスト化する用途とは向きが逆です。",
+        "3": "Amazon Comprehend は文章の感情や固有名詞などを抽出する分析サービスであり、文章の言語を別の言語へ訳す機能ではありません。"
+      },
+      "domain": "performance",
+      "service": "録音からの字幕作成",
+      "difficulty": 2,
+      "tags": [
+        "音声",
+        "翻訳"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pf7-07",
+      "question": "Amazon S3 に保存された申込書から項目を取り出し、検索可能な形で登録するイベント駆動の構成について、各サービスの役割の説明として適切でないものはどれですか。",
+      "choices": [
+        "Amazon S3 は文書ファイルを保管し、保存時のイベント通知によって後続処理を開始するきっかけを作る",
+        "AWS Step Functions は文書画像から項目を抽出し、取り出した結果を検索用データとして永続保存する",
+        "AWS Lambda は通知を受けてコードを実行し、サーバーを常時管理せずに抽出や保存の処理を呼び出す",
+        "Amazon DynamoDB は抽出された項目を保存し、後から業務で利用できるよう検索する役割を担う"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "AWS Step Functions は、複数の工程を順に進めたり、抽出の完了待ちや失敗時の分岐、再試行を管理したりするワークフロー基盤であり、文書画像の解析や検索用データの永続保存そのものを担うサービスではありません。文書の保管と通知は S3、実行は Lambda、抽出項目の保存と検索は DynamoDB がそれぞれ担当します。",
+      "wrongChoiceExplanations": {
+        "0": "Amazon S3 は原本ファイルの保管先として機能し、オブジェクト保存を契機としたイベント通知で処理を起動できるため正しい説明です。",
+        "2": "AWS Lambda はイベント通知に応じてコードを実行する仕組みであり、待機用のサーバーを常時運用せずに連携処理を動かせるため適切です。",
+        "3": "Amazon DynamoDB は文書処理で取り出した項目を格納し、業務アプリから検索して利用するデータストアの役割として合致しています。"
+      },
+      "domain": "performance",
+      "service": "イベント駆動の役割",
+      "difficulty": 3,
+      "tags": [
+        "イベント駆動",
+        "AWS Step Functions"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pf7-08",
+      "question": "英語の顧客問い合わせ記録を社内共有する前に、氏名や電話番号などのPIIを確認する仕組みに Amazon Comprehend を採用します。この機能の特性と運用上の考え方として、最も適切なものはどれですか。",
+      "choices": [
+        "英語の文章には対応していないため、先に別の機械翻訳サービスで日本語へ変換してから検出を実行する",
+        "検出結果に漏れは生じないため、何も検出されなかった問い合わせ記録は個人情報を含まないと判断して公開する",
+        "個人情報が含まれるかどうかの有無だけを返すため、該当箇所を伏せるには文章全体を別途検索して位置を探す",
+        "言語や機能の対応範囲を確認したうえで、検出された開始位置と終了位置を活用しつつ結果を点検して運用する"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Amazon Comprehend の個人情報検出は英語の文章にも対応しており、氏名や電話番号などの文章中の開始位置と終了位置を返せます。一方で自動検出には見逃しや誤検出が起こり得るため、利用前に対応する言語と機能の範囲を確かめたうえで、検出結果を点検し業務上の確認を組み込む運用が必要です。",
+      "wrongChoiceExplanations": {
+        "0": "英語の文章は個人情報検出の対象として対応しているため、別の言語へ翻訳してから処理する前提は誤りです。",
+        "1": "自動検出には見逃しや誤検出の可能性があるため、未検出という結果だけで個人情報が存在しないと断定するのは危険です。",
+        "2": "有無の判定だけではなく、検出した対象が文章のどこからどこまでに現れるかという位置情報もあわせて取得できます。"
+      },
+      "domain": "performance",
+      "service": "個人情報検出の設計",
+      "difficulty": 3,
+      "tags": [
+        "Amazon Comprehend",
+        "PII"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pf7-09",
+      "question": "Amazon S3 への文書アップロードをきっかけに AWS Lambda と Amazon Textract で項目を抽出し、Amazon DynamoDB へ保存する仕組みを構築しました。運用時の障害や誤抽出に備える設計として、最も適切なものはどれですか。",
+      "choices": [
+        "同じ文書の二重登録を避けるため、抽出が失敗した場合の再処理や再試行の仕組み自体を設けない",
+        "抽出の誤りを点検して失敗時に再処理できるようにし、再試行や再配信でも重複登録しない設計にする",
+        "抽出と保存をマネージドサービスに任せることで、結果の点検や重複登録への対策をシステム側へ一任する",
+        "再配信時の重複を防ぐために通知の仕組みを廃止し、常時稼働のサーバーから定期的にファイルを取り込む"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "イベント駆動の文書処理では、抽出結果に誤りが生じる可能性や、処理の再試行およびイベント通知の再配信が起きる前提で設計します。入力ファイルと処理結果の対応を追えるようにして誤抽出の点検と失敗時の再処理を備え、同じ文書を再実行しても重複登録されない仕組みを用意することが重要です。",
+      "wrongChoiceExplanations": {
+        "0": "再処理の経路をなくすと一時的なエラーや抽出漏れから復旧できなくなり、業務データの欠落につながります。",
+        "2": "マネージドな AI やデータベースを使っても、再試行時の二重登録防止や業務上の正確さの確認までは自動解決しません。",
+        "3": "イベント通知をやめて常時稼働のサーバーへ戻すと運用負荷が増えてしまい、イベント駆動による本来の利点を損ないます。"
+      },
+      "domain": "performance",
+      "service": "再処理と重複防止",
+      "difficulty": 3,
+      "tags": [
+        "イベント駆動",
+        "耐障害性"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pf7-10",
+      "question": "AWS が提供するAI・機械学習サービスの入力と出力、または役割に関する説明として、適切でないものはどれですか。",
+      "choices": [
+        "Amazon Polly は録音された音声の発話を文字列へ変換し、会議記録を検索可能にする用途で使う",
+        "Amazon Translate は対応する言語で書かれた文章を受け取り、別の言語の文章へ翻訳して出力する",
+        "Amazon Rekognition は画像や動画に写る物体などを検出し、内容に応じたラベルを付けて返す",
+        "Amazon SageMaker AI は独自データを使った機械学習モデルの構築、学習、デプロイを支援する"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "Amazon Polly は入力された文章から人が聞ける合成音声を生成し、読み上げ機能を提供するサービスです。録音された発話を文字列へ変換して検索可能な文章にする役割は Amazon Transcribe が担うため、入力と出力の向きが逆になっています。翻訳、画像・動画分析、独自モデル基盤の記述はいずれも正しい内容です。",
+      "wrongChoiceExplanations": {
+        "1": "Amazon Translate は対応する言語間で文章を別の言語へ変換する機械翻訳サービスであり、説明に誤りはありません。",
+        "2": "Amazon Rekognition は静止画や動画に含まれる物体などを検出してラベル付けを行えるため、正しい役割の説明です。",
+        "3": "Amazon SageMaker AI は独自のデータを用いてモデルを構築し、学習からデプロイまで支援する基盤として合致しています。"
+      },
+      "domain": "performance",
+      "service": "AIサービスの入出力",
+      "difficulty": 2,
+      "tags": [
+        "Amazon Polly",
+        "AIサービス"
+      ],
+      "beginnerNote": null
+    }
+  ],
+  "hints": {
+    "qd-pf7-01": "音声をそのまま文章分析へは渡せません。発話を文字にする工程と、できた文章から感情や固有名詞を調べる工程の2段階に分けて考えます。",
+    "qd-pf7-02": "入力はテキストではなくスキャン画像です。まず文書画像から文字を取り出す役割と、その文章からPIIを調べる役割の2つを順に結び付けます。",
+    "qd-pf7-03": "手書き文字やフォーム構造に対応できるかどうかと、AI による推定結果をそのまま業務データとして確定してよいかの2点で判断します。",
+    "qd-pf7-04": "2つのサービスがいずれも静止画を扱える点や、手書きの記入欄にどちらが対応できるかを思い出しながら、それぞれの本来の得意分野を照らし合わせます。",
+    "qd-pf7-05": "独自モデルが必要になる条件は何か、またマネージドサービスを選んだ場合に利用者側で確認すべき範囲がどう変わるかに注目します。",
+    "qd-pf7-06": "入力は音声、最終出力は日本語のテキストです。各工程の入力と出力の形式がつながるように、音声から文字への変換と翻訳の役割を対応付けます。",
+    "qd-pf7-07": "ファイル保管、イベント実行、データ保存、複数工程の進行管理の4つの役割が、各サービス本来の担当と食い違っていないか一つずつ照らします。",
+    "qd-pf7-08": "英語への対応可否、検出時に返される情報の粒度、そして自動検出の結果をそのまま確定してよいかの3点から確かめます。",
+    "qd-pf7-09": "イベント駆動では同じ通知が再び届くことや、抽出に誤りや失敗が起きることを前提にします。何を自動化して何を利用者側で備えるか考えます。",
+    "qd-pf7-10": "各サービスが何を入力として受け取り、何を出力するのかを一つずつ照らし合わせます。変換の向きや対象データの種類が入れ替わっていないか確認します。"
+  }
+}
+
+
+codex
+採点の5件はいずれも、選択肢の語調やヒントから答えを絞れてしまう指摘です。本文とカードの根拠を確認し、知識に基づいて判断できる形へ整えます。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:PYTHONIOENCODING='"'utf-8'; python -c \"import json; from pathlib import Path; [(lambda d: print('\\n---',p,'---\\n',json.dumps([x for x in (d if isinstance(d,list) else next((v for v in d.values() if isinstance(v,list)),[])) if x.get('id')=='l-pf7' or x.get('lessonId')=='l-pf7'],ensure_ascii=False,indent=2)))(json.loads(Path(p).read_text(encoding='utf-8'))) for p in ['Resources/saa_lessons.json','Resources/saa_cards.json']]\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 513ms:
+プログラム 'python.exe' の実行に失敗しました: 指定されたログオン セッションは存在しません。そのセッションは既に終了している可能性があります。発生場所 行:2 文字:32
++ ... NG='utf-8'; python -c "import json; from pathlib import Path; [(lambd ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~。
+発生場所 行:2 文字:32
++ ... NG='utf-8'; python -c "import json; from pathlib import Path; [(lambd ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new(); $d=Get-Content -Encoding UTF8 -Raw '"'Resources/saa_lessons.json' | ConvertFrom-Json; "'$d | Get-Member -MemberType NoteProperty | Select-Object -ExpandProperty Name; $d.lessons | Where-Object {$_.id -eq '"'l-pf7'} | ConvertTo-Json -Depth 30" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new(); $d=Get-Content -Encoding UTF8 -Raw '"'Resources/saa_cards.json' | ConvertFrom-Json; "'$d | Get-Member -MemberType NoteProperty | Select-Object -ExpandProperty Name; $d.cards | Where-Object {$_.lessonId -eq '"'l-pf7'} | ConvertTo-Json -Depth 30" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 766ms:
+basicQuizIds
+challengeQuizIds
+domain
+drillQuizIds
+estimatedMinutes
+id
+quizIds
+sections
+summary
+title
+
+ succeeded in 777ms:
+l-co1
+l-co2
+l-co3
+l-co4
+l-cs1
+l-pf1
+l-pf2
+l-pf3
+l-pf4
+l-pf5
+l-pf6
+l-pf7
+l-rs1
+l-rs2
+l-rs3
+l-rs4
+l-rs5
+l-rs6
+l-rs7
+l-rs8
+l-sc1
+l-sc2
+l-sc3
+l-sc4
+l-sc5
+l-sc6
+l-sc7
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command python,py,python3 -All | Format-Table Source,CommandType; where.exe python' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 644ms:
+Get-Command : 用語 'py' は、コマンドレット、関数、スクリプト ファイル、または操作可能なプログラムの名前として認識されません。名前が正しく記述されていることを確認し、パスが含まれている場合はそのパスが正しいことを確認し
+てから、再試行してください。
+発生場所 行:2 文字:1
++ Get-Command python,py,python3 -All | Format-Table Source,CommandType; ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (py:String) [Get-Command], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException,Microsoft.PowerShell.Commands.GetCommandCommand
+ 
+
+Source                                                        CommandType
+------                                                        -----------
+C:\Users\user\AppData\Local\Microsoft\WindowsApps\python.exe  Application
+C:\Users\user\AppData\Local\Microsoft\WindowsApps\python3.exe Application
+
+
+INFO: Could not find files for the given pattern(s).
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new(); $d=Get-Content -Encoding UTF8 -Raw '"'Resources/saa_lessons.json' | ConvertFrom-Json; "'$d | Where-Object {$_.id -eq '"'l-pf7'} | ConvertTo-Json -Depth 30" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new(); $d=Get-Content -Encoding UTF8 -Raw '"'Resources/saa_cards.json' | ConvertFrom-Json; "'$d.'"'l-pf7' | ConvertTo-Json -Depth 30" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new(); Get-Content -Encoding UTF8 -Raw '"'design/new_exams/saa2026/check_drill.py'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 0ms:
+{
+    "id":  "l-pf7",
+    "title":  "AI・機械学習のマネージドサービス",
+    "domain":  "performance",
+    "estimatedMinutes":  15,
+    "summary":  "文章・画像・帳票・音声を扱うAWSのAIサービスと独自モデルの使い分けを、入力と出力、運用負荷、イベント駆動の処理から学びます。",
+    "sections":  [
+                     {
+                         "heading":  "既成のAI機能と独自モデル",
+                         "body":  "機械学習を使った機能をシステムへ組み込むとき、最初に考えるのは、既に用意された機能で目的を満たせるか、それとも独自のモデルを作る必要があるかです。モデルはデータから規則性を学び、入力に対して予測や分類などの結果を返す仕組みです。学習とは例を使ってモデルを調整する工程で、推論とは学習済みのモデルを使って新しい入力を処理する工程です。\nAmazon Comprehend、Amazon Rekognition、Amazon Textract、Amazon Transcribe、Amazon Polly、Amazon Translate は、それぞれ特定の用途に使えるマネージドAIサービスです。利用者は用意された機能をAPIから呼び出し、結果をアプリケーションに取り込めます。例えば小さな会社が問い合わせ文章の傾向を把握したい場合、感情分析用のモデルと実行環境を最初から構築する負担を減らせます。ただし、利用者は入力データの扱い、アクセス権、処理結果の確認、費用の管理などを考えます。マネージドという言葉は業務上の判断まで自動で引き受けるという意味ではありません。\nAmazon SageMaker AI は、独自の機械学習モデルを構築し、学習させ、デプロイして利用する作業を支援します。固有のデータや独自の予測目標があり、既成の機能では要件を満たせない場合に適しています。利用者はデータの準備やモデルの評価、運用方針の決定に関わります。自動化の機能を使える場合もありますが、既成のAPIを呼ぶだけの場合と比べて、モデルの選択や品質管理について検討する範囲が広くなります。\n既成機能を選ぶ際も、対応する言語、入力形式、リージョン、必要な精度を事前に確認します。利用する機能や言語によって対応範囲は異なります。出力は推定であり、曖昧な入力や画質の悪い文書では誤りが生じます。重要な業務判断では結果の検証や人手による確認経路を用意します。独自モデルが必要という条件がないのに一からモデルを学習すると、既成の機能で済む場合より開発と維持の負担が増えます。"
+                     },
+                     {
+                         "heading":  "文章の分析と翻訳",
+                         "body":  "Amazon Comprehend は、自然言語の文章から情報を取り出すサービスです。自然言語とは、人が普段の会話や文章で使う言葉です。文章の感情を肯定的、否定的などに推定したり、人名、組織、場所のようなエンティティを抽出したりできます。エンティティは文章中に現れる人や場所などのまとまりを指します。サービスへの問い合わせや商品の口コミが大量に届く会社では、文章を集計する前に傾向や登場する組織を把握できます。\n個人を識別し得る名前、住所、電話番号などは、個人を特定できる情報、すなわちPIIの例です。Amazon Comprehend は、対応する言語と機能の範囲で、文章中のPIIを検出できます。英語の文章にも対応し、検出した氏名や電話番号などの文章中の開始位置と終了位置を返せます。例えば問い合わせ記録を分析する前に、個人情報が含まれる位置を調べ、適切に処理する設計が考えられます。自動検出の結果は完全ではないため、見逃しや誤検出を考慮し、業務上必要な確認を組み込みます。画像として保存された帳票を対象にする場合は、まず適切な文書処理で文字を取り出すことを検討します。\nAmazon Translate は、対応する言語の文章を別の言語に変換する機械翻訳サービスです。海外の取引先から届いた文章を社員の読める言語に変える場面に使います。翻訳の目的は言語を変えることであり、感情や固有名詞を調べることとは異なります。翻訳結果も原文の専門用語や文脈によって適切でない場合があるので、重要な文書では内容を確認します。\n例えば海外からの録音を別言語の字幕にしたいなら、音声を文字にした後で文章を翻訳します。録音の中身を直接、文章の感情分析や翻訳のAPIに渡すのではなく、入力と出力の形式を工程ごとに合わせます。翻訳された文面を音声で提供したいときは、さらに音声合成の工程を加えられます。どの言語や機能を使えるかは採用前に確認します。\n文章の分析結果を業務に使う際は、元の文章と分析結果を関連付けておくと、誤った分類を後から見直せます。例えば顧客からの要望と苦情を担当部署へ振り分ける場合、感情の推定だけで緊急度まで自動決定するのではなく、必要な業務規則や担当者の確認を組み合わせます。名前の検出とPII検出も同じ意味ではありません。組織名などのエンティティを取り出す目的と、個人を識別し得る情報を検出する目的を分け、各機能で対応している言語を確認して使います。検出されなかったからといって、個人情報が存在しないと断定しないことも大切です。"
+                     },
+                     {
+                         "heading":  "画像と帳票を区別する",
+                         "body":  "Amazon Rekognition は、画像や動画の内容を分析するサービスです。画像の中にある物体や場面などを検出し、ラベルを付ける用途に使えます。動画も対象になり、映像の中で検出した内容に関する情報を利用できます。例えば小売会社が商品写真を整理するとき、写っている物体に基づく分類を助けられます。画像処理用の独自モデルを構築せずに、提供されている分析機能を呼び出せる点が特徴です。\nAmazon Textract は、スキャンされた文書などから文字を検出し、文書の構造に応じた情報を抽出するサービスです。OCRは画像の文字を機械が扱える文字に変える技術です。Amazon Textract は文字の検出だけでなく、表のセルや、フォームの項目名と入力値の対応も扱えます。例えば請求書の画像から取引先名と金額、明細表の行や列を抽出し、後続の社内処理に渡せます。単に文字列が並んでいるだけでは、どの項目にどの値が対応するか、どのセルが同じ行にあるかを復元する処理が別途必要になり得ます。\n画像中の文字を検出できる機能があっても、表とフォームの構造を取り出す帳票処理は、画像に何が写っているかを調べる処理とは目的が違います。商品写真に写った物体を分類するなら画像分析、申込書の項目と記入値の関係を取り出すなら文書分析を選びます。どちらも画像を入力にできる場合があるため、ファイル形式だけでなく、得たい結果を見て選びます。\n文書画像の手書きの入力値も抽出できます。手書きや画像品質、帳票の形式によって抽出の精度は変わります。明細が欠けたり項目の対応が誤ったりすると、後続の処理も誤ります。金額を扱う業務では抽出値を検証し、必要に応じて担当者が原本と照合します。AIが推定した結果をデータベースへ入れることと、その結果が業務上正しいことを保証することは別です。"
+                     },
+                     {
+                         "heading":  "音声と文章の変換",
+                         "body":  "Amazon Transcribe は、音声に含まれる発話を文字列に変換するサービスです。音声認識とも呼ばれるこの処理では、人が話した内容を記録や検索に使える文章にします。例えばコールセンターの録音を文字起こしし、担当者が後からキーワードで探せるようにする設計です。対応する形式や言語は利用する機能について確認します。周囲の騒音、話し方や専門用語により誤認識が起きる場合があるため、重要な記録は確認します。\nAmazon Polly は、文章から合成音声を生成するサービスです。社内のお知らせを読み上げる機能や、画面を読みづらい利用者への音声案内を作る場面で使えます。入力は読み上げたい文章、出力は聞くための音声です。利用可能な音声や言語は機能ごとに確認します。発話を文字にする処理とは入出力の向きが逆であり、音声という単語だけで判断すると取り違えます。\nAmazon Translate は文章から別の言語の文章を作ります。音声の翻訳を伴う業務では、録音をまず文字列にしてから翻訳に渡すと、各工程の入出力が合います。読み上げまで必要なら翻訳後の文章から音声を作ります。一方、録音を検索可能にするだけでよければ、翻訳や読み上げを追加する必要はありません。問い合わせの感情を調べるなら文字起こし後の文章を自然言語分析に渡します。\n各処理の誤りは後続の工程に影響します。例えば、録音の会社名が別の語として認識されれば、その後の翻訳や分析でも誤った文字列が扱われます。失敗した工程と元データを追えるようにし、必要な場合にやり直せるようにします。利用者に結果を返す前に、どの工程で何を受け取り、何を返すかを確認することが設計の基本です。"
+                     },
+                     {
+                         "heading":  "イベント駆動でつなぐ",
+                         "body":  "イベント駆動とは、ファイルの保存など、ある出来事をきっかけに処理を開始する設計です。Amazon S3 に文書がアップロードされたことを通知し、AWS Lambda で後続処理を始める構成を考えます。文書の文字とフォームを Amazon Textract で抽出し、必要な項目を整えて Amazon DynamoDB に保存すれば、社員が入力し直す作業を減らせます。Amazon S3 はファイルの保管場所であり、Amazon DynamoDB は取り出した項目を保存し検索するために利用します。両者はAIの抽出機能そのものではありません。\nAWS Lambda はイベントを受けてコードを実行できます。サーバーを常時管理して処理を待たせる必要がなく、アップロードなどに応じた処理に使えます。コードでは通知された対象を確認し、文書処理の呼び出し、結果の整形、保存などを担当させます。長い文書処理では非同期のジョブを選び、完了を待ってから結果を取得する構成も考えます。開始の要求を受け付けたことと、抽出が完了したことは別です。\nAWS Step Functions は、複数の処理を順に進めたり、結果によって分岐したりするワークフローを管理します。例えば抽出を開始し、完了を待ち、成功なら結果を保存し、失敗なら確認の経路へ送る流れを明示できます。複数工程の状態、再試行、失敗時の分岐を扱いたい場合に役立ちます。ファイルの保存場所や画像の解析エンジンの代わりではありません。\nイベントの再配信や処理の再試行を考慮し、同じ文書を再処理しても意図しない重複登録が起きないようにします。入力ファイルと結果の対応を記録し、失敗や抽出できなかった項目を確認できるようにします。権限は処理に必要な範囲に絞り、保存データへのアクセスを制御します。AIサービスを使うだけでは、再試行や権限、業務上の正確さの管理は自動的に解決しません。\n非同期の処理では、開始を要求した直後に結果が取得できるとは限りません。完了を確認するまで後続の保存を進めず、失敗した場合は原因を確認できる情報を残します。文書を修正して再投入する場合や、同じ通知を再び受け取る場合もあります。文書の識別情報と処理状態をひも付けて、同じ結果の二重登録を避けられるようにします。取り出せなかった項目を空のまま業務データとして確定せず、担当者による確認を挟む設計も有効です。\n権限の設計では、処理役の関数が必要な入力を読み、必要なサービスを呼び、決められた保存先に書くための権限を与えます。社員全員に原本と抽出結果の両方を公開するのではなく、データの機密性と業務上の役割に応じてアクセスを制限します。"
+                     },
+                     {
+                         "heading":  "設計の評価と組合せ",
+                         "body":  "設計では、まず入力が文章、画像、文書、音声のどれかを分け、その後で必要な出力を決めます。同じ文書画像でも、写真に写る物体を知りたいのか、表のセルとフォームの対応を保存したいのかで適切な処理が変わります。同じ文章でも、感情を知りたいのか、別の言語で読みたいのか、読み上げたいのかで選ぶサービスが変わります。\n例えば、英語の申込書画像から個人情報を含む文章を確認する場合、まず文書から文字を取り出し、その文章を対応する個人情報検出機能に渡します。文書画像そのものの処理と、抽出後の文章を調べる処理は別の段階です。請求書の場合はフォームや表の関係を保って抽出し、保存前に金額を検証します。録音から顧客の反応を分析する場合も、発話を文字にした後に感情を分析します。\n独自モデルは、既成機能では満たせない固有の予測や学習が必要な場合に検討します。例として、自社の保守履歴と設備状態を使い、自社が定めた故障予測を実施する場面があります。データ準備、学習、評価、提供後の監視まで必要であり、単にモデルをデプロイしただけで品質が保証されるわけではありません。一方、既成の機能でも出力の点検や入力に対する制約の確認は必要です。\nコストは呼び出しや処理の仕方などによって変わるため、決めつけず見積もります。利用が少なく、既成の機能が必要な品質を満たす場合には、独自の学習基盤を維持する作業を省けます。アクセス制御、保管と削除の方針、業務上の承認、障害時の再処理も合わせて設計します。AIの推定結果に誤りがあることを前提に、人が修正できる経路を用意すると業務に組み込みやすくなります。\n処理の成果を測るには、代表的な入力と正しい結果を用意し、導入前に業務上許容できる精度かを確かめます。帳票の種類や音声の環境が変わると結果も変化し得るため、導入後も担当者の修正状況を確認します。例えば読み取った金額が原本と異なっていた場合、そのまま支払い処理に進めず、元の文書へ戻って確認できるようにします。機械による推定と、人が責任を持つ最終判断の境界を明確にします。"
+                     },
+                     {
+                         "heading":  "要件の言葉と選ぶ設計",
+                         "body":  "要件から選ぶときは、入力と出力、求める管理の範囲、工程の順序を対応させます。\n・既存の問い合わせ文章の感情、組織名、対応言語の個人情報を調べる：Amazon Comprehend。文章の翻訳とは目的が違います。\n・商品写真や映像に写る物体を調べる：Amazon Rekognition。帳票にある項目と値の関係を取り出す仕事とは区別します。\n・申込書や請求書の画像から文字、表、フォームを抽出する：Amazon Textract。単なる文字列だけでなく文書構造が必要なときに適しています。\n・録音の発話を文字にする：Amazon Transcribe。合成音声を作る工程とは入出力が逆です。\n・文章を読み上げ用の音声にする：Amazon Polly。録音を検索可能な文字にする工程とは区別します。\n・文章を他の対応言語に変える：Amazon Translate。文章の意味を判定するだけでは言語は変わりません。\n・自社のデータを使い、固有の予測モデルを構築、学習、デプロイする：Amazon SageMaker AI。既成の機能で十分ならモデル開発の負担を避けられます。\n・文書の保存を契機に抽出して項目を保存する：Amazon S3 の通知と AWS Lambda、Amazon Textract、Amazon DynamoDB を組み合わせます。\n・複数工程の順序、完了待ち、分岐、再試行を管理する：AWS Step Functions。抽出サービスや保存先そのものではありません。\n・録音を別言語の音声にする：発話を文字化し、文章を翻訳し、変換後の文章から音声を作ります。各工程の結果を確認できる構成にします。"
+                     },
+                     {
+                         "heading":  "出題ポイント（問題で問われる言葉）",
+                         "body":  "・Amazon Transcribeで文字化し：Amazon Transcribeで録音の発話を文字に変え、Amazon Translateで別言語に翻訳し、Amazon Pollyで音声にします。\n・Amazon S3の通知でAWS Lambdaを起動し：Amazon S3への保存をきっかけにAWS Lambdaを実行し、Amazon Textractでフォームを抽出してAmazon DynamoDBに保存します。"
+                     }
+                 ],
+    "basicQuizIds":  [
+                         "b-pf7-01",
+                         "b-pf7-02",
+                         "b-pf7-03",
+                         "b-pf7-04",
+                         "b-pf7-05",
+                         "b-pf7-06",
+                         "b-pf7-07",
+                         "b-pf7-08",
+                         "b-pf7-09",
+                         "b-pf7-10",
+                         "b-pf7-11",
+                         "b-pf7-12",
+                         "b-pf7-13",
+                         "b-pf7-14",
+                         "b-pf7-15"
+                     ],
+    "quizIds":  [
+                    "q-pf7-01",
+                    "q-pf7-02",
+                    "q-pf7-03",
+                    "q-pf7-04",
+                    "q-pf7-05",
+                    "q-pf7-06",
+                    "q-pf7-07",
+                    "q-pf7-08",
+                    "q-pf7-09",
+                    "q-pf7-10",
+                    "q-pf7-11",
+                    "q-pf7-12",
+                    "q-pf7-13",
+                    "q-pf7-14",
+                    "q-pf7-15"
+                ],
+    "challengeQuizIds":  null,
+    "drillQuizIds":  [
+                         "d-pf7-01",
+                         "d-pf7-02",
+                         "d-pf7-03",
+                         "d-pf7-04",
+                         "d-pf7-05",
+                         "d-pf7-06",
+                         "d-pf7-07",
+                         "d-pf7-08",
+                         "d-pf7-09",
+                         "d-pf7-10"
+                     ]
+}
+
+ succeeded in 0ms:
+{
+    "id":  "l-pf7",
+    "units":  [
+                  {
+                      "title":  "文章の分析",
+                      "goal":  "文章の意味と翻訳を区別する",
+                      "cards":  [
+                                    {
+                                        "t":  "point",
+                                        "head":  "Comprehend",
+                                        "body":  "Amazon Comprehendは入力された文章から感情や人名・組織名などを検出し、対応する言語では個人情報の検出も行えます。"
+                                    },
+                                    {
+                                        "t":  "point",
+                                        "head":  "文章中の個人情報",
+                                        "body":  "Amazon Comprehendは、対応言語の文章から氏名や電話番号などの個人情報を検出できます。言語や機能の対応範囲を確認し、結果を点検します。"
+                                    },
+                                    {
+                                        "t":  "point",
+                                        "head":  "英語の個人情報検出",
+                                        "body":  "Amazon Comprehendの個人情報検出は英語にも対応します。検出した氏名や電話番号などについて、文章中の開始位置と終了位置を返せます。"
+                                    },
+                                    {
+                                        "t":  "point",
+                                        "head":  "Translate",
+                                        "body":  "Amazon Translateは対応する言語の文章を別の言語の文章に変換する機械翻訳を利用できます。"
+                                    },
+                                    {
+                                        "t":  "quiz",
+                                        "q":  "b-pf7-01"
+                                    },
+                                    {
+                                        "t":  "quiz",
+                                        "q":  "b-pf7-02"
+                                    },
+                                    {
+                                        "t":  "point",
+                                        "head":  "PIIとは",
+                                        "body":  "PIIは個人を識別し得る情報を指し、氏名や住所、電話番号などが例です。"
+                                    },
+                                    {
+                                        "t":  "quiz",
+                                        "q":  "b-pf7-03"
+                                    },
+                                    {
+                                        "t":  "quiz",
+                                        "q":  "b-pf7-10"
+                                    },
+                                    {
+                                        "t":  "quiz",
+                                        "q":  "b-pf7-13"
+                                    }
+                                ]
+                  },
+                  {
+                      "title":  "画像と帳票",
+                      "goal":  "画像の対象と帳票構造を区別する",
+                      "cards":  [
+                                    {
+                                        "t":  "point",
+                                        "head":  "Rekognition",
+                                        "body":  "Amazon Rekognitionは画像や動画に写る物体などを検出し、内容に応じたラベルを付けられます。"
+                                    },
+                                    {
+                                        "t":  "point",
+                                        "head":  "Textract",
+                                        "body":  "Amazon Textractは文書画像から文字に加え、表のセルやフォームの項目と値の関係を抽出できます。"
+                                    },
+                                    {
+                                        "t":  "point",
+                                        "head":  "手書きの入力値",
+                                        "body":  "Amazon Textractは文書画像にある手書きの入力値も抽出できます。手書きや画像の状態によって精度は変わるため、結果を確認します。"
+                                    },
+                                    {
+                                        "t":  "point",
+                                        "head":  "OCRと帳票",
+                                        "body":  "OCRは画像の文字を文字列に変える技術です。Amazon Textractは文字に加えて表のセルやフォームの項目と値の関係も抽出できます。"
+                                    },
+                                    {
+                                        "t":  "quiz",
+                                        "q":  "b-pf7-04"
+                                    },
+                                    {
+                                        "t":  "quiz",
+                                        "q":  "b-pf7-05"
+                                    },
+                                    {
+                                        "t":  "quiz",
+                                        "q":  "b-pf7-06"
+                                    },
+                                    {
+                                        "t":  "quiz",
+                                        "q":  "b-pf7-07"
+                                    },
+                                    {
+                                        "t":  "quiz",
+                                        "q":  "b-pf7-12"
+                                    }
+                                ]
+                  },
+                  {
+                      "title":  "音声の入出力",
+                      "goal":  "音声と文字の変換方向を区別する",
+                      "cards":  [
+                                    {
+                                        "t":  "point",
+                                        "head":  "Transcribe",
+                                        "body":  "Amazon Transcribeは録音などの発話を文字列に変換でき、既存の音声から検索可能な文章を作れます。"
+                                    },
+                                    {
+                                        "t":  "point",
+                                        "head":  "Polly",
+                                        "body":  "Amazon Pollyは入力した文章を人が聞ける合成音声に変換し、読み上げ機能を提供できます。"
+                                    },
+                                    {
+                                        "t":  "quiz",
+                                        "q":  "b-pf7-08"
+                                    },
+                                    {
+                                        "t":  "quiz",
+                                        "q":  "b-pf7-09"
+                                    },
+                                    {
+                                        "t":  "quiz",
+                                        "q":  "b-pf7-14"
+                                    },
+                                    {
+                                        "t":  "quiz",
+                                        "q":  "b-pf7-15"
+                                    }
+                                ]
+                  },
+                  {
+                      "title":  "独自モデル",
+                      "goal":  "既成機能と独自学習を区別する",
+                      "cards":  [
+                                    {
+                                        "t":  "point",
+                                        "head":  "SageMaker AI",
+                                        "body":  "Amazon SageMaker AIは独自データを使う機械学習モデルの構築、学習、デプロイを支援します。"
+                                    },
+                                    {
+                                        "t":  "point",
+                                        "head":  "運用と品質",
+                                        "body":  "既成機能が目的を満たす場合、独自モデルを作る作業を省けます。どちらも精度、アクセス権、費用を確認し、重要な結果は人が点検します。"
+                                    },
+                                    {
+                                        "t":  "quiz",
+                                        "q":  "b-pf7-11"
+                                    }
+                                ]
+                  },
+                  {
+                      "title":  "処理をつなぐ",
+                      "goal":  "イベント駆動と工程の役割が分かる",
+                      "cards":  [
+                                    {
+                                        "t":  "point",
+                                        "head":  "保存から処理",
+                                        "body":  "Amazon S3への文書保存をきっかけにAWS Lambdaを起動し、Amazon Textractで抽出した項目をAmazon DynamoDBに保存できます。"
+                                    },
+                                    {
+                                        "t":  "point",
+                                        "head":  "通知で処理を開始",
+                                        "body":  "Amazon S3のイベント通知でAWS Lambdaを起動できます。保存などをきっかけにコードを実行でき、サーバーを常時管理する必要はありません。"
+                                    },
+                                    {
+                                        "t":  "point",
+                                        "head":  "工程の管理",
+                                        "body":  "AWS Step Functionsは、処理の順序、完了待ち、分岐や再試行を管理します。抽出や保存を行うサービスとは役割が違います。"
+                                    },
+                                    {
+                                        "t":  "point",
+                                        "head":  "複数の変換",
+                                        "body":  "録音を翻訳して読み上げるなら、Amazon Transcribeで文字化し、Amazon Translateで翻訳し、Amazon Pollyで音声を作ります。"
+                                    },
+                                    {
+                                        "t":  "point",
+                                        "head":  "失敗と再処理",
+                                        "body":  "抽出の誤りを点検し、失敗時に再処理できるようにします。再試行やイベントの再配信で重複登録しない設計も必要です。"
+                                    }
+                                ]
+                  }
+              ]
+}
+
+ succeeded in 0ms:
+# SAA-C03 既存レッスンの追加ドリル（drill_out/<lessonId>.json）の機械チェック
+#   python -I check_drill.py            … 全部
+#   python -I check_drill.py l-hist3    … 1本だけ
+import json, os, re, sys, collections, glob
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..')); from tailcheck import bad as _tail
+sys.stdout.reconfigure(encoding='utf-8')
+D = os.path.dirname(os.path.abspath(__file__))
+R = os.path.join(D, '..', '..', '..', 'Resources')
+TARGET = 20
+
+def norm(s): return re.sub(r'[\s、。「」（）()？?]', '', s)
+L = {l['id']: l for l in json.load(open(os.path.join(R, 'saa_lessons.json'), encoding='utf-8'))}
+OLDQ = json.load(open(os.path.join(R, 'saa_questions.json'), encoding='utf-8'))
+old_text = {norm(q['question']): q['id'] for q in OLDQ}
+old_ids = {q['id'] for q in OLDQ}
+OLDNAME = re.compile(r'(?<!旧)(?<!旧称)(?<!旧名)(Kinesis Data Firehose|Amazon QuickSight|AWS Single Sign-On|AWS SSO|Amazon Elasticsearch Service|CodeCommit|Lightsail)')
+NUM = re.compile(r'[0-9０-９.]+\s?(%|％|ミリ秒|円|ドル|日間|か所)|99\.9')
+BAD = re.compile(r'[#*|◎]|\*\*')
+NUMREF = re.compile(r'[0-9０-９]番目?の(選択肢|記述)|[0-9０-９]番[はがのをで、。]|選択肢[0-9０-９ア-エA-D]')
+
+def need(lid): return max(0, TARGET - len(L[lid].get('drillQuizIds') or []))
+
+def filler(Q):
+    """3問以上で同じ文（10字以上）を使い回していたら指摘する"""
+    c = collections.Counter()
+    for q in Q:
+        texts = [q.get('explanation', '')] + list((q.get('wrongChoiceExplanations') or {}).values())
+        for s in set(x.strip() for t in texts for x in re.split(r'(?<=[。．])', t) if len(x.strip()) >= 10):
+            c[s] += 1
+    return [f'定型文の使い回し（{n}問）: {s[:40]}' for s, n in c.items() if n >= 4]
+
+def check(lid):
+    e = []
+    p = os.path.join(D, 'drill_out', lid + '.json')
+    try: d = json.load(open(p, encoding='utf-8'))
+    except Exception as x: return [f'JSONが読めない: {x}'], None
+    Q, H = d.get('questions', []), d.get('hints', {})
+    ab = lid[2:]; n = need(lid)
+    want = [f'qd-{ab}-{i:02d}' for i in range(1, n + 1)]
+    ids = [q.get('id') for q in Q]
+    if ids != want: e.append(f'問題IDが規定と違う（{len(ids)}問・必要{n}問）: 不足{sorted(set(want)-set(ids))[:5]} 余分{sorted(set(ids)-set(want))[:5]}')
+    if set(ids) & old_ids: e.append(f'既存IDと重複: {sorted(set(ids) & old_ids)[:5]}')
+    e += filler(Q)
+    pos = collections.Counter(); seen = set()
+    for q in Q:
+        qi = q.get('id'); ch = q.get('choices', []); ca = q.get('correctAnswers', [])
+        if len(ch) != 4 or len(set(ch)) != 4: e.append(f'{qi} 選択肢が4つでない/重複')
+        if len(ca) != 1 or not (0 <= ca[0] < 4): e.append(f'{qi} 正解番号'); continue
+        pos[ca[0]] += 1
+        w = q.get('wrongChoiceExplanations') or {}
+        if sorted(w) != sorted(str(i) for i in range(4) if i != ca[0]): e.append(f'{qi} ×の理由のキー {sorted(w)}')
+        for k in ['explanation', 'domain', 'service', 'difficulty', 'tags']:
+            if not q.get(k): e.append(f'{qi} {k} が無い')
+        if q.get('domain') != L[lid]['domain']: e.append(f'{qi} domain がレッスンと違う')
+        ex = q.get('explanation', '')
+        if not (60 <= len(ex) <= 260): e.append(f'{qi} 解説 {len(ex)}字')
+        if any(BAD.search(x) for x in ch + [q.get('question', '')]): e.append(f'{qi} 禁止記号')
+        nt = norm(q.get('question', ''))
+        if nt in old_text: e.append(f'{qi} 既存 {old_text[nt]} と同じ問題文')
+        if nt in seen: e.append(f'{qi} 同じ問題文が2つ')
+        seen.add(nt)
+        alltext = q['question'] + ''.join(ch) + ex + ''.join(w.values())
+        for rx, nm in ((OLDNAME, '旧名称/廃止'), (NUM, '数値')):
+            m2 = rx.search(alltext)
+            if m2: e.append(f'{qi} {nm}: {m2.group(0)}')
+        mm = NUMREF.search(alltext)
+        if mm: e.append(f'{qi} 選択肢番号: {mm.group(0)}')
+        exq = q.get('explanation', '')
+        if any(len(v) >= 10 and v.strip() in exq for v in (q.get('wrongChoiceExplanations') or {}).values()): e.append(f'{qi} 解説に×の理由の文をそのまま混ぜている（字数合わせ禁止）')
+        stem = re.sub(r'(はどれ.*|として.*適切.*)$', '', q.get('question', ''))
+        texts = list((q.get('wrongChoiceExplanations') or {}).values()) + [q.get('explanation', '')]
+        if (len(stem) >= 12 and sum(stem[:12] in t for t in texts) >= 2) or sum(('条件には合いません' in t or '条件に合います' in t) for t in texts) >= 2:
+            e.append(f'{qi} 解説・×の理由が問題文を引用して当てはめるだけの型（「〜という条件には合いません」）。その選択肢が何で、なぜ合わないかを自分の言葉で書く')
+        lens = [len(c) for c in ch]
+        if lens[ca[0]] == max(lens) and max(lens) > 1.6 * sorted(lens)[-2]: e.append(f'{qi} 正解だけ長い {lens}')
+        if any(re.search(r'[（(][^（）()]+[)）]\s*$', c) for c in ch): e.append(f'{qi} 選択肢末尾の括弧書き')
+        cw = ch[ca[0]] if ch else ''
+        for k, v in w.items():
+            if len(cw) >= 4 and cw in v: e.append(f'{qi} ×の理由に正解の文言')
+        if _tail(q): e.append(f'{qi} ×の理由が同じ節で終わる（選択肢ごとに違う理由を書く）: {_tail(q)}')
+        h = H.get(qi, '')
+        if not (12 <= len(h) <= 100): e.append(f'{qi} ヒント {len(h)}字')
+        if h and len(cw) >= 4 and cw in h: e.append(f'{qi} ヒントに正解の文言')
+    if n >= 8 and pos and (max(pos.values()) > n * 0.4 + 1 or min(pos[i] for i in range(4)) < n * 0.15 - 1):
+        e.append(f'正解位置の偏り {dict(sorted(pos.items()))}')
+    if set(H) != set(ids): e.append('ヒントの抜け/余分')
+    return e, dict(sorted(pos.items()))
+
+targets = sys.argv[1:] or list(L)
+allok = True
+for t in targets:
+    if t not in L: print(t, '知らないレッスン'); allok = False; continue
+    if need(t) == 0: print(t, '追加不要'); continue
+    if not os.path.exists(os.path.join(D, 'drill_out', t + '.json')): print(t, 'まだ無い', f'（必要{need(t)}問）'); allok = False; continue
+    e, pos = check(t)
+    print(t, 'OK' if not e else f'NG {len(e)}件', pos)
+    for x in e[:25]: print('  -', x)
+    allok &= not e
+sys.exit(0 if allok else 1)
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 'C:/Users/user/AppData/Local/Programs/Python','C:/Python*','C:/Users/user/.local' -ErrorAction SilentlyContinue | Select-Object FullName" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 334ms:
+
+FullName                
+--------                
+C:\Users\user\.local\bin
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 'C:/Users/user/.codex' -Filter python.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 10 -ExpandProperty FullName" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command node,bun,uv -All -ErrorAction SilentlyContinue | Select-Object Source' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 0ms:
+ exited 1 in 0ms:
+
+Source                          
+------                          
+C:\Program Files\nodejs\node.exe
+C:\Users\user\.local\bin\uv.exe 
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new(); Get-Content -Encoding UTF8 -Raw '"'design/leak_audit/prompt_head.md','design/new_exams/saa/OUTLINE.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 300ms:
+あなたは資格問題集（{EXAM}）の校正担当です。日本語で答えてください。ファイルは編集しないでください。
+今回探すのは「その資格の知識がなくても、選択肢の見た目や言葉だけで正解が分かってしまう問題」です。◎が正解です。
+
+# 探すもの
+A. 選択肢の括弧書き・補足が答えをばらしている
+   例：誤答に「（誤った説明）」「（正しい特徴の一つ）」「（CAFの観点の一つ）」と書いてあり、否定問題で残り1つが答えと分かる
+   例：正解の括弧書きが問題文をほぼそのまま言い換えている（問題「〜の指針をまとめた枠組みはどれ」→ 正解「AWS CAF（クラウド導入の指針をまとめた枠組み）」）
+   例：誤答にだけ括弧の説明がある／正解にだけある、など正解だけ形が違う
+B. 正解だけが問題文と同じ言葉をそのまま含み、誤答には含まれない（言葉合わせだけで解ける）
+C. 正解だけ極端に長い・詳しい、または正解だけ文の形が違う
+D. 誤答が全部、分野と無関係な明らかにありえないもの（例：CAFの活用場面に「給与計算」「広告キャンペーン」）で、知識ゼロでも消去法で当たる
+問題文に出てくる用語の略称表記（例「サービスコントロールポリシー（SCP）」）だけなら、答えのヒントになっていなければ対象外。
+確信が持てないものは出さないでください。〔機械チェック〕は参考の印で、誤検知も混ざります。
+
+# 直し方の決まり
+- 正解の番号・正解の意味は変えない。選択肢の数も変えない。
+- まず「括弧書きを消す／全選択肢で形をそろえる」で直せないか考える（いちばん安全）。
+- 問題文から写した言葉は、正解側を言い換えるか、誤答にも同じくらい問題文の言葉を使う。
+- 誤答を差し替えるときは、同じ分野でまぎらわしいが、確実に間違いと言えるものにする（別の正解が生まれないこと）。
+- 長さは全選択肢でだいたいそろえる。
+- 問題文を変えるのは最後の手段。
+
+# 出力形式（これだけ・1件1行のJSON）
+{"id":"<id>","type":"A|B|C|D","why":"<なぜ分かってしまうか40字以内>","choices":["<直した選択肢1>","<2>","<3>","<4>"],"wrong":{"<変えた誤答の0始まり番号>":"<その誤答がなぜ違うか1文>"}}
+- choices は全選択肢を、◎や番号を付けずに元の順番で書く。
+- wrong は誤答の中身を差し替えたときだけ（括弧を消しただけなら {}）。
+- 問題文を変えたときだけ "question":"<新しい問題文>" を足す。
+1件も無ければ「なし」とだけ書く。
+
+# AWS Certified Solutions Architect – Associate（SAA-C03）公式の出題範囲（2026-12-13 取得）
+出典：https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html （各領域のページ・対象サービス・対象外サービス）。PDF の日付は 2026-12-12。後継（SAA-C04）の発表は確認できず。
+形式：採点対象50問＋採点されない15問（どれかは分からない）。択一（4つから1つ）と複数選択（5つ以上から2つ以上）。100〜1,000点、合格720点。補償型（領域ごとの合格は不要）。未回答は不正解・推測の減点なし。対象：AWSで設計の実務経験1年程度。
+
+## 第1分野 セキュアなアーキテクチャの設計（30%）
+1.1 AWSリソースへの安全なアクセス：複数アカウントのアクセス管理、IAM・IAM Identity Center によるフェデレーション、AZ・リージョン、最小特権、責任共有モデル／ルートユーザーとIAMユーザーへのMFA、ユーザー・グループ・ロール・ポリシーの認可モデル、STS・ロールの切り替え・クロスアカウント、Control Tower・SCP、リソースポリシーの使いどころ、ディレクトリサービスとIAMロールのフェデレーション
+1.2 安全なワークロード：設定と認証情報の保護、サービスエンドポイント、ポート・プロトコル・通信の制御、Cognito・GuardDuty・Macie、DDoS・SQLインジェクション／セキュリティグループ・ルートテーブル・ネットワークACL・NATゲートウェイを含むVPC設計、パブリック/プライベートサブネットの分割、Shield・WAF・IAM Identity Center・Secrets Manager、VPN・Direct Connect による外部接続の保護
+1.3 データのセキュリティ：データのアクセスとガバナンス、復旧、保持と分類、暗号化と鍵管理／コンプライアンス要件、保存時の暗号化（KMS）、転送時の暗号化（ACM・TLS）、鍵のアクセスポリシー、バックアップと複製、データのアクセス・ライフサイクル・保護のポリシー、鍵のローテーションと証明書の更新
+
+## 第2分野 弾力性に優れたアーキテクチャの設計（26%）
+2.1 スケーラブルで疎結合：API Gateway、Transfer Family・SQS・Secrets Manager、キャッシュ戦略、マイクロサービス（ステートレス/ステートフル）、イベント駆動、水平/垂直スケール、CDN、コンテナへの移行、ALB、多層アーキテクチャ、pub/sub、Fargate・Lambda、オブジェクト/ファイル/ブロック、ECS・EKS、リードレプリカ、Step Functions
+2.2 高可用性・耐障害性：AZ・リージョン・Route 53、Comprehend・Polly などのマネージドサービス、ルートテーブル、DR戦略（バックアップと復元・パイロットライト・ウォームスタンバイ・アクティブ/アクティブ、RPO・RTO）、分散設計、フェイルオーバー、イミュータブルインフラ、ALB、RDS Proxy、Service Quotas とスロットリング、耐久性と複製、X-Ray／整合性を保つ自動化、単一障害点の排除、データの耐久性と可用性、要件に合うDR戦略、アプリを変更できないレガシーの信頼性向上
+
+## 第3分野 高性能なアーキテクチャの設計（24%）
+3.1 ストレージ：ハイブリッドストレージ、S3・EFS・EBS、オブジェクト/ファイル/ブロック／性能要件と将来の拡張に合うストレージ
+3.2 コンピューティング：Batch・EMR・Fargate、エッジ、pub/sub、EC2 Auto Scaling・AWS Auto Scaling、Lambda・Fargate、ECS・EKS／独立してスケールできる分離、スケーリングの指標と条件、EC2インスタンスタイプ、Lambdaのメモリなどのサイズ
+3.3 データベース：ElastiCache、読み取り中心/書き込み中心、キャパシティ（キャパシティユニット・インスタンスタイプ・Provisioned IOPS）、接続とプロキシ、同種/異種移行、リードレプリカ、サーバーレス・リレーショナル/非リレーショナル・インメモリ／Aurora・DynamoDB の選択、MySQL と PostgreSQL、キャッシュの組み込み
+3.4 ネットワーク：CloudFront・Global Accelerator、サブネット階層・ルーティング・IPアドレス設計、ALB、VPN・Direct Connect・PrivateLink／グローバル・ハイブリッド・多層のトポロジー、将来の拡張、リソースの配置、負荷分散の選択
+3.5 データの取り込みと変換：Athena・Lake Formation・Amazon Quick、取り込みの頻度、DataSync・Storage Gateway、Glue、取り込み口の保護、サイズと速度、Kinesis／データレイクの構築と保護、ストリーミング、転送、可視化、EMR、CSV→Parquet の変換
+
+## 第4分野 コストを最適化したアーキテクチャの設計（20%）
+4.1 ストレージ：リクエスタ支払い、コスト配分タグ・複数アカウントの一括請求、Cost Explorer・Budgets・Cost and Usage Report、FSx・EFS・S3・EBS、バックアップ、HDD/SSD のボリュームタイプ、ライフサイクル、DataSync・Transfer Family・Storage Gateway、アクセスパターン、階層化／一括アップロード、容量の見積もり、最も安い転送方法、ストレージの自動拡張、S3ライフサイクル、バックアップ・アーカイブ、移行サービス、ストレージ層、最も費用対効果の高いサービス
+4.2 コンピューティング：購入オプション（スポット・リザーブド・Savings Plans）、エッジ処理、Outposts、インスタンスファミリーとサイズ、コンテナ・サーバーレス、Auto Scaling・ハイバネーション／ALB（L7）・NLB（L4）・Gateway Load Balancer、水平/垂直、Lambda・EC2・Fargate、本番と非本番の可用性の違い
+4.3 データベース：キャッシュ、保持ポリシー、キャパシティユニット、接続とプロキシ、同種/異種移行、リードレプリカ、Aurora・DynamoDB／スナップショット頻度、DynamoDB と RDS・サーバーレス、時系列・列指向、スキーマとデータの移行
+4.4 ネットワーク：NATインスタンスとNATゲートウェイ、専用線・VPN、Transit Gateway・VPCピアリング、DNS／NATゲートウェイを共有1つかAZごとか、Direct Connect と VPN とインターネット、転送料金を抑える経路（リージョン間・AZ間・プライベート→パブリック・Global Accelerator・VPCエンドポイント）、CDN、スロットリング、帯域の割り当て
+
+## 対象外（問題にしない）
+Amazon MWAA、Lightsail、RDS on VMware、CDK・CloudShell・CodeArtifact・CodeBuild・CodeCommit・CodeDeploy・Corretto・Fault Injection Service・SDK、Location Service、GameLift、IoT 全般、深層学習のAMI・コンテナ・フレームワーク、HealthLake、Inferentia、Personalize、コンソールのモバイルアプリ、Distro for OpenTelemetry、Elemental 各種・IVS、Migration Evaluator、Cloud Map、Braket、Ground Station
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'uv python find' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 255ms:
+error: Failed to initialize cache at `C:\Users\user\AppData\Local\uv\cache`
+  Caused by: failed to open file `C:\Users\user\AppData\Local\uv\cache\sdists-v9\.git`: アクセスが拒否されました。 (os error 5)
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:UV_CACHE_DIR = Join-Path $env:TEMP '"'codex-uv-cache'; uv python find" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 369ms:
+C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\python.exe
+
+apply patch
+patch: completed
+C:\Users\user\Desktop\note系アプリ\VBAnote\_repair_pf7.py
+diff --git a/_repair_pf7.py b/_repair_pf7.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f1dd58196dc02b01904ffdfc33e9a62bb09d11af
+--- /dev/null
++++ b/_repair_pf7.py
+@@ -0,0 +1,58 @@
++import json
++from pathlib import Path
++
++p = Path('design/new_exams/saa2026/drill_out/l-pf7.json')
++d = json.loads(p.read_text(encoding='utf-8'))
++q = {x['id']: x for x in d['questions']}
++x = q['qd-pf7-03']
++x['choices'] = [
++    '手書き項目は文字として抽出し、表やフォームの対応は担当者が原本を見て補完する',
++    '手書き項目と表の構造を抽出し、フォームの項目と値の対応は担当者が原本を見て補完する',
++    'フォームの項目と値を抽出し、手書き項目は担当者が原本を見て別途入力する',
++    '手書き項目や表・フォームの構造を抽出し、重要な値は担当者が原本と照合する',
++]
++x['wrongChoiceExplanations'] = {
++    '0': '表のセルやフォームの項目と値の関係も取り出せるため、それらを一律に手作業で補完する必要はありません。',
++    '1': 'フォームの項目名と入力値の関係も取得できるため、対応関係を一律に手作業で補完する必要はありません。',
++    '2': '文書中の手書きの入力値も抽出対象となるため、手書きだけを一律に別入力する必要はありません。',
++}
++d['hints']['qd-pf7-03'] = '文字そのものと文書内の構造の両方を扱えるか、また抽出後の業務上の確認をどう設けるかに注目します。'
++x = q['qd-pf7-05']
++x['question'] = '新設したカスタマーサポート部門では、既成の感情分析機能が問い合わせ文章の要件を満たすと確認できました。導入と運用の方針として、最も適切なものはどれですか。'
++x['choices'] = [
++    '既成機能を利用し、精度やアクセス権、費用を確認しながら重要な結果を点検する',
++    '既成機能を利用し、アクセス権と費用を確認して、重要な結果の点検は省く',
++    '独自モデルを先に学習し、精度やアクセス権を確認しながら重要な結果を点検する',
++    '独自モデルを先に学習し、アクセス権と費用を確認して、提供後の品質監視は省く',
++]
++x['wrongChoiceExplanations'] = {
++    '1': '既成の分析結果も推定であり、重要な業務判断に使う出力の確認は利用者側で行う必要があります。',
++    '2': '用意された機能で要件を満たすと分かっているため、独自学習を先に進めると開発と維持の負担が増えます。',
++    '3': '独自モデルは構築後も評価や品質の監視が必要であり、既成機能で満たせる要件に先行して学習する必要もありません。',
++}
++d['hints']['qd-pf7-07'] = '各サービスが担当する処理の範囲に注目し、選択肢の説明が本来の役割と一致するか照らし合わせます。'
++x = q['qd-pf7-08']
++x['choices'] = [
++    '英語の文章を日本語に翻訳してから検出し、対応言語と検出結果を確認して共有する',
++    '英語の文章をそのまま検出し、文章ごとの有無だけを使って該当箇所と結果を確認する',
++    '英語の文章をそのまま検出し、組織名の抽出結果だけを使って個人情報の箇所を確認する',
++    '英語の文章をそのまま検出し、対応範囲と検出された開始・終了位置を確認して共有する',
++]
++x['wrongChoiceExplanations'] = {
++    '0': '英語の個人情報検出に対応しているため、検出前に別言語へ翻訳する工程は必要ありません。',
++    '1': '有無だけでなく文章中の開始位置と終了位置も取得でき、該当箇所の確認に活用できます。',
++    '2': '組織名などのエンティティ抽出と、個人を識別し得る情報の検出は目的が異なります。',
++}
++x = q['qd-pf7-09']
++x['choices'] = [
++    '失敗時に再処理し、同じ通知の再配信でも文書ごとに新しい項目を登録して結果を点検する',
++    '失敗時に再処理し、同じ通知の再配信でも重複登録しないようにして結果を点検する',
++    '失敗時に再処理し、入力ファイルとの対応を記録せずに抽出結果の誤りを点検する',
++    '失敗時に再処理し、抽出できなかった項目は空のまま確定して後から結果を点検する',
++]
++x['wrongChoiceExplanations'] = {
++    '0': '同じ文書の通知が再配信されるたびに新規登録すると、同じ内容が重複して保存されます。',
++    '2': '入力と結果の対応を残さないと、誤抽出を元の文書に戻って確認し、再処理することが難しくなります。',
++    '3': '抽出できなかった項目を確認せず業務データとして確定すると、欠けた情報が後続処理へ渡ります。',
++}
++p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+codex
+本文とカードにある機能・運用上の注意を根拠に、4問の選択肢と1問のヒントを修正しました。これから指定のチェックと、正解・誤答の整合性を確認します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 'C:/Users/user/AppData/Roaming/uv/python/cpython-3.14-windows-x86_64-none/python.exe' -I _repair_pf7.py; & 'C:/Users/user/AppData/Roaming/uv/python/cpython-3.14-windows-x86_64-none/python.exe' -I design/new_exams/saa2026/check_drill.py l-pf7" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 450ms:
+l-pf7 OK {0: 3, 1: 3, 2: 2, 3: 2}
+
+apply patch
+patch: completed
+C:\Users\user\Desktop\note系アプリ\VBAnote\_repair_pf7.py
+diff --git a/_repair_pf7.py b/_repair_pf7.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..91651ae5cc9c1f946558004cb4a972adef199918
+--- /dev/null
++++ b/_repair_pf7.py
+@@ -0,0 +1,59 @@
++import json
++from pathlib import Path
++
++p = Path('design/new_exams/saa2026/drill_out/l-pf7.json')
++d = json.loads(p.read_text(encoding='utf-8'))
++q = {x['id']: x for x in d['questions']}
++q['qd-pf7-02']['wrongChoiceExplanations']['1'] = 'Amazon Rekognition に画像中の文字検出機能はありますが、Amazon Translate は文章中の個人情報の位置を検出する機能ではありません。'
++x = q['qd-pf7-03']
++x['choices'] = [
++    '手書き項目は文字として抽出し、表やフォームの対応は担当者が原本を見て補完する',
++    '手書き項目と表の構造を抽出し、フォームの項目と値の対応は担当者が原本を見て補完する',
++    'フォームの項目と値を抽出し、手書き項目は担当者が原本を見て別途入力する',
++    '手書き項目や表・フォームの構造を抽出し、重要な値は担当者が原本と照合する',
++]
++x['wrongChoiceExplanations'] = {
++    '0': '表のセルやフォームの項目と値の関係も取り出せるため、それらを一律に手作業で補完する必要はありません。',
++    '1': 'フォームの項目名と入力値の関係も取得できるため、対応関係を一律に手作業で補完する必要はありません。',
++    '2': '文書中の手書きの入力値も抽出対象となるため、手書きだけを一律に別入力する必要はありません。',
++}
++d['hints']['qd-pf7-03'] = '文字そのものと文書内の構造の両方を扱えるか、また抽出後の業務上の確認をどう設けるかに注目します。'
++x = q['qd-pf7-05']
++x['question'] = '新設したカスタマーサポート部門では、既成の感情分析機能が問い合わせ文章の要件を満たすと確認できました。導入と運用の方針として、最も適切なものはどれですか。'
++x['choices'] = [
++    '既成機能を利用し、精度やアクセス権、費用を確認しながら重要な結果を点検する',
++    '既成機能を利用し、アクセス権と費用を確認して、重要な結果の点検は省く',
++    '独自モデルを先に学習し、精度やアクセス権を確認しながら重要な結果を点検する',
++    '独自モデルを先に学習し、アクセス権と費用を確認して、提供後の品質監視は省く',
++]
++x['wrongChoiceExplanations'] = {
++    '1': '既成の分析結果も推定であり、重要な業務判断に使う出力の確認は利用者側で行う必要があります。',
++    '2': '用意された機能で要件を満たすと分かっているため、独自学習を先に進めると開発と維持の負担が増えます。',
++    '3': '独自モデルは構築後も評価や品質の監視が必要であり、既成機能で満たせる要件に先行して学習する必要もありません。',
++}
++d['hints']['qd-pf7-07'] = '各サービスが担当する処理の範囲に注目し、選択肢の説明が本来の役割と一致するか照らし合わせます。'
++x = q['qd-pf7-08']
++x['choices'] = [
++    '英語の文章を日本語に翻訳してから検出し、対応言語と検出結果を確認して共有する',
++    '英語の文章をそのまま検出し、文章ごとの有無だけを使って該当箇所と結果を確認する',
++    '英語の文章をそのまま検出し、組織名の抽出結果だけを使って個人情報の箇所を確認する',
++    '英語の文章をそのまま検出し、対応範囲と検出された開始・終了位置を確認して共有する',
++]
++x['wrongChoiceExplanations'] = {
++    '0': '英語の個人情報検出に対応しているため、検出前に別言語へ翻訳する工程は必要ありません。',
++    '1': '有無だけでなく文章中の開始位置と終了位置も取得でき、該当箇所の確認に活用できます。',
++    '2': '組織名などのエンティティ抽出と、個人を識別し得る情報の検出は目的が異なります。',
++}
++x = q['qd-pf7-09']
++x['choices'] = [
++    '失敗時に再処理し、同じ通知の再配信でも文書ごとに新しい項目を登録して結果を点検する',
++    '失敗時に再処理し、同じ通知の再配信でも重複登録しないようにして結果を点検する',
++    '失敗時に再処理し、入力ファイルとの対応を記録せずに抽出結果の誤りを点検する',
++    '失敗時に再処理し、抽出できなかった項目は空のまま確定して後から結果を点検する',
++]
++x['wrongChoiceExplanations'] = {
++    '0': '同じ文書の通知が再配信されるたびに新規登録すると、同じ内容が重複して保存されます。',
++    '2': '入力と結果の対応を残さないと、誤抽出を元の文書に戻って確認し、再処理することが難しくなります。',
++    '3': '抽出できなかった項目を確認せず業務データとして確定すると、欠けた情報が後続処理へ渡ります。',
++}
++p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 'C:/Users/user/AppData/Roaming/uv/python/cpython-3.14-windows-x86_64-none/python.exe' -I _repair_pf7.py; & 'C:/Users/user/AppData/Roaming/uv/python/cpython-3.14-windows-x86_64-none/python.exe' -I design/new_exams/saa2026/check_drill.py l-pf7; Remove-Item -LiteralPath '_repair_pf7.py'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 539ms:
+l-pf7 OK {0: 3, 1: 3, 2: 2, 3: 2}
+
+codex
+l-pf7 修正完了・直した件数：6件（チェック OK）
+tokens used
+51,436
+l-pf7 修正完了・直した件数：6件（チェック OK）

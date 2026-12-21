@@ -1,0 +1,1 @@
+l-co4 完了・10問・正解位置の分布（0始まり）：0＝3問、1＝3問、2＝2問、3＝2問。機械チェック OK。 [l-co4.json](C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/saa2026/drill_out/l-co4.json)

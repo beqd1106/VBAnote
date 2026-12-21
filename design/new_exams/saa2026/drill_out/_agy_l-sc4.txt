@@ -1,0 +1,1 @@
+l-sc4 完了・10問・正解位置の分布 {0: 3, 1: 2, 2: 2, 3: 3}（保存先: [l-sc4.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/saa2026/drill_out/l-sc4.json)）

@@ -1,0 +1,1 @@
+`l-rs2` 完了・10問（`qd-rs2-01`〜`qd-rs2-10`）・正解位置の分布 `{0: 3, 1: 2, 2: 3, 3: 2}`（保存先: [l-rs2.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/saa2026/drill_out/l-rs2.json)）
