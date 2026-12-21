@@ -56,6 +56,10 @@ for k in NEW:
     Q += d['questions']; C[k] = d['cards']; H.update(d['hints'])
     for g in d.get('glossary', []):
         if g['term'] not in {x['term'] for x in G}: G.append({'term': g['term'], 'explanation': g['explanation']})
+    # 新しいレッスンの追加ドリル（drill_out/<id>.json があれば足して20問に）
+    dp = os.path.join(D, 'drill_out', k + '.json')
+    if os.path.exists(dp) and os.path.exists(os.path.join(D, 'drill_judge', k + '.md')):
+        dd = load(dp); Q += dd['questions']; H.update(dd['hints']); new['drillQuizIds'] += [q['id'] for q in dd['questions']]; nd += len(dd['questions'])
     added.append(k)
 
 # 検査
