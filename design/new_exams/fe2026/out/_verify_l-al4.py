@@ -20,17 +20,18 @@ def q_after(n, out):                   # 前の出力が無い場合
     return out
 assert q_after(3, []) == [1, 2, 3]
 
-# 03 f(n): n≦1 なら n、それ以外 f(n-1)+f(n-2)。f(5) の呼出し回数
-calls = {'all': 0, 'base': 0}
-def f(n):
-    calls['all'] += 1
-    if n <= 1:
-        calls['base'] += 1; return n
-    return f(n - 1) + f(n - 2)
-v = f(5)
-assert v == 5 and calls['all'] == 15
-assert calls['all'] - 1 == 14
-assert calls['all'] - calls['base'] == 7
+# 03 範囲を半分に分けて合計する s(1, 7) の呼出し回数
+a3 = [6, 2, 9, 4, 7, 1, 5]
+c3 = {'all': 0, 'leaf': 0}
+def s3(lo, hi):
+    c3['all'] += 1
+    if lo == hi:
+        c3['leaf'] += 1; return a3[lo - 1]
+    mid = (lo + hi) // 2
+    return s3(lo, mid) + s3(mid + 1, hi)
+assert s3(1, 7) == sum(a3)
+assert c3['all'] == 13 == 2 * 7 - 1
+assert c3['leaf'] == 7 and c3['all'] - c3['leaf'] == 6 and 2 * 7 == 14
 
 # 04 木：出力 1,4,3,9,8,5 になる本体の並び
 val = [5, 3, 8, 1, 4, 9]; lc = [2, 4, 0, 0, 0, 0]; rc = [3, 5, 6, 0, 0, 0]
@@ -48,15 +49,19 @@ assert res['lor'] == [1, 3, 4, 5, 8, 9]
 assert res['rlo'] == [9, 8, 4, 1, 3, 5]
 assert sum(r == [1, 4, 3, 9, 8, 5] for r in res.values()) == 1
 
-# 05 高さ
-lc5 = [2, 0, 4, 6, 0, 0, 0]; rc5 = [3, 0, 5, 0, 0, 7, 0]
+# 05 葉の数を返す lf(1)
+lc5 = [2, 4, 0, 0, 7, 0, 0]; rc5 = [3, 5, 6, 0, 0, 0, 0]
+def lf(p):
+    if p == 0: return 0
+    if lc5[p - 1] == 0 and rc5[p - 1] == 0: return 1
+    return lf(lc5[p - 1]) + lf(rc5[p - 1])
 def h(p):
     if p == 0: return 0
-    l = h(lc5[p - 1]); r = h(rc5[p - 1])
-    return l + 1 if l > r else r + 1
-assert h(1) == 5
-leaves = sum(1 for i in range(7) if lc5[i] == 0 and rc5[i] == 0)
-assert leaves == 3 and len(lc5) == 7 and h(1) - 1 == 4
+    return max(h(lc5[p - 1]), h(rc5[p - 1])) + 1
+assert lf(1) == 3
+assert len(lc5) == 7 and h(1) == 4
+assert sum(1 for i in range(7) if lc5[i] == 0 or rc5[i] == 0) == 5   # or にした場合
+assert [i + 1 for i in range(7) if lc5[i] == 0 and rc5[i] == 0] == [4, 6, 7]
 
 # 06 二分探索木で 45 を探す（見つからない）
 v6 = [50, 30, 70, 20, 40, 60, 80]; l6 = [2, 4, 6, 0, 0, 0, 0]; r6 = [3, 5, 7, 0, 0, 0, 0]
@@ -116,19 +121,15 @@ assert cnt8(1, n - 2) == 2                    # 最後の組を調べない
 assert cnt8(1, n, off=-1) == 'range'          # a[i-1] は i=1 で a[0]
 assert cnt8(1, n, ge=True) == 'range'         # ≧ にしても a[6] を参照
 
-# 09 最頻値（≧ で更新）
-data = [4, 1, 4, 3, 1, 2, 1, 4]
+# 09 mode ← v の実行回数（> で更新）
+data = [2, 4, 3, 2, 4, 1, 4, 2, 3, 4]
 cnt = [0] * 5
 for x in data: cnt[x] += 1
-best = mode = 0
+assert cnt[1:] == [1, 3, 2, 4]
+best = mode = 0; upd = 0
 for v in range(1, 5):
-    if cnt[v] >= best: best, mode = cnt[v], v
-assert (mode, best) == (4, 3)
-best = mode = 0
-for v in range(1, 5):
-    if cnt[v] > best: best, mode = cnt[v], v
-assert (mode, best) == (1, 3)
-assert len(data) == 8
+    if cnt[v] > best: best, mode = cnt[v], v; upd += 1
+assert upd == 3 and (mode, best) == (4, 4) and len(data) == 10
 
 # 10 or の条件つき回数
 c_or = sum(1 for i in range(1, 6) for j in range(1, 6) if i < j or i + j == 6)
@@ -143,6 +144,4 @@ print('l-al4 verify: all OK')
 # 07 の問題文に載せた隣接行列が辺の並びと一致するか
 m_text = [[0, 1, 0, 1, 0, 0], [1, 0, 1, 0, 1, 0], [0, 1, 0, 0, 0, 1], [1, 0, 0, 0, 1, 0], [0, 1, 0, 1, 0, 1], [0, 0, 1, 0, 1, 0]]
 assert all(m_text[i - 1][j - 1] == m[i][j] for i in range(1, 7) for j in range(1, 7))
-# 05 の葉が 2, 5, 7 であること
-assert [i + 1 for i in range(7) if lc5[i] == 0 and rc5[i] == 0] == [2, 5, 7]
 print('l-al4 verify (matrix/leaves): OK')
