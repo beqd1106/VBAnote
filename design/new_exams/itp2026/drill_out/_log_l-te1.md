@@ -1,0 +1,1 @@
+l-te1 完了・14問・正解位置の分布：0＝4問、1＝4問、2＝3問、3＝3問。指定チェッカーはOK。[l-te1.json](</C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/itp2026/drill_out/l-te1.json>) に保存しました。

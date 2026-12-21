@@ -1,0 +1,2393 @@
+Reading additional input from stdin...
+OpenAI Codex v0.164.0
+--------
+workdir: C:\Users\user\Desktop\note系アプリ\VBAnote
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2971d-bc25-75f1-baaf-1304397fdfd0
+--------
+user
+design/new_exams/itp2026/FIX_DRILL.md を読み、その指示どおりにレッスン l-md1 の追加ドリルを直してください。日本語で。
+codex
+指示書と既存のレッスン・ドリル構成を確認し、指定範囲を修正して動作を検証します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw 'C:/Users/user/.agents/rules/ai-common-rules.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw 'design/new_exams/itp2026/FIX_DRILL.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files -g 'AGENTS.md' -g '*md1*' -g '*drill*' -g 'package.json'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 0ms:
+# AI蜈ｱ騾壹Ν繝ｼ繝ｫ
+
+譖ｴ譁ｰ譌･・・026-10-28・丞ｯｾ雎｡・夂浹莠募蕪螟ｪ縺輔ｓ縺ｨ縺ｮ菴懈･ｭ
+驕主悉縺ｮ繝ｦ繝ｼ繧ｶ繝ｼ謖・､ｺ繝ｻ險俶・縺九ｉ謨ｴ逅・＠縺溷・迚医ょ・螻･豁ｴ縺ｮ螳悟・縺ｪ譖ｸ縺榊・縺励〒縺ｯ縺ｪ縺・・迴ｾ蝨ｨ縺ｮ萓晞ｼ縺ｨ遏帷崟縺吶ｋ縺ｨ縺阪・迴ｾ蝨ｨ縺ｮ譏守､ｺ謖・､ｺ繧貞━蜈医☆繧九ょ推繧ｵ繝ｼ繝薙せ縺ｮ荳贋ｽ崎ｦ丞援縺ｮ遽・峇縺ｧ驕ｩ逕ｨ縺吶ｋ縲・
+## 蟇ｾ隧ｱ
+- 譌･譛ｬ隱槭〒縲∝・蠢・・↓繧ら炊隗｣縺ｧ縺阪ｋ蜈ｷ菴鍋噪縺ｪ隱ｬ譏弱ｒ縺吶ｋ縲・- 髻ｳ螢ｰ縺ｧ縺ｯ隧ｱ繧帝・繧峨★縲√Θ繝ｼ繧ｶ繝ｼ縺瑚ｩｱ縺礼ｵゅ∴繧九∪縺ｧ蠕・▽縲ゑｼ・026-10-19縺ｮ蟶梧悍・・- 荳肴・縺ｪ莠句ｮ溘ｒ陬懊▲縺ｦ譁ｭ螳壹＠縺ｪ縺・ゆｸ崎ｶｳ諠・ｱ縺ｯ縲御ｻｮ螳壹阪瑚ｦ∫｢ｺ隱阪阪↑縺ｩ縺ｨ譏手ｨ倥☆繧九・
+## 隱ｿ譟ｻ縺ｨ菴懈･ｭ
+- 縺・″縺ｪ繧雁ｮ溯｣・○縺壹∬ｪｿ譟ｻ竊定ｦ∽ｻｶ謨ｴ逅・・MVP遽・峇竊呈ｧ区・竊貞ｮ溯｣・・讀懆ｨｼ縺ｮ鬆・↓騾ｲ繧√ｋ縲ゑｼ・026-06-12・・- 譛蛻昴°繧牙ｮ檎挑繧堤漁繧上★縲∝娼縺榊床繧剃ｽ懊▲縺ｦ蟇ｾ隧ｱ縺ｧ謾ｹ蝟・☆繧九・- 蜈ｬ蠑上・荳谺｡諠・ｱ繧貞━蜈医＠縲∝・蜈ｸ繝ｻ譌･莉倥・譚｡莉ｶ繝ｻ蛻ｩ逕ｨ蜿ｯ蜷ｦ繧堤｢ｺ隱阪☆繧九よ悴遒ｺ隱阪・讖溯・繧・｣謳ｺ繧貞茜逕ｨ蜿ｯ閭ｽ縺ｨ譁ｭ螳壹＠縺ｪ縺・・- 騾比ｸｭ縺ｧ霑ｽ蜉謖・､ｺ縺梧擂縺ｦ繧ゅ∵里蟄倥・萓晞ｼ繧剃ｿ晄戟縺励∵欠遉ｺ縺輔ｌ縺溯ｦ∫ｴ繧呈ｼ上ｉ縺輔★謇ｱ縺・ゆｸｭ豁｢繝ｻ螟画峩縺ｮ譏守､ｺ縺後≠繧後・蜿肴丐縺吶ｋ縲・- 蟇ｾ雎｡遽・峇縲∵ｨｩ髯舌∝・蜉帛ｽ｢蠑上∫ｦ∵ｭ｢謫堺ｽ懊∝ｮ梧・譚｡莉ｶ繧貞・菴灘喧縺吶ｋ縲・- 螟夜Κ縺ｸ縺ｮ騾∽ｿ｡繧・･ｭ蜍吩ｸ翫・讓ｩ髯先桃菴懊・縲∵悽莠ｺ縺ｮ蜷梧э繝ｻ蠢・ｦ√↑邂｡逅・・価隱阪ｒ雕上∪縺医ｋ縲ら┌譁ｭ繝｡繝ｼ繝ｫ髢ｲ隕ｧ繧・・蜍暮∽ｿ｡繧貞匡繧√↑縺・・
+## 隕∽ｻｶ繧偵・繝ｭ繝ｳ繝励ヨ縺ｫ謨ｴ逅・☆繧句ｽ｢蠑・谺｡縺ｮ鬆・岼縺ｫ謨ｴ逅・＠縲∵悴遒ｺ螳壻ｺ矩・・莉ｮ螳壹→蛹ｺ蛻･縺吶ｋ縲ゑｼ・026-06-12・・縲舌ち繝ｼ繧ｲ繝・ヨ縲代千岼逧・代先・譫懃黄縲代舌ざ繝ｼ繝ｫ繧､繝｡繝ｼ繧ｸ縲代舌ョ繧ｶ繧､繝ｳ譁ｹ蜷第ｧ縲代仙盾閠・代宣∩縺代◆縺・ｂ縺ｮ縲代仙ｿ・郁ｦ∫ｴ縲代仙━蜈磯・ｽ阪代先ュ蝣ｱ險ｭ險医代先枚菴薙・繝医・繝ｳ縲代仙ｮ溯｣・擅莉ｶ縲代仙・蜉帛ｽ｢蠑上代仙ｮ梧・譚｡莉ｶ縲代宣ｲ繧∵婿縲・
+## 雉・侭繝ｻ繝・じ繧､繝ｳ
+- 繧ｳ繝ｳ繧ｵ繝ｫ雉・侭縺ｯ縲・繧ｹ繝ｩ繧､繝・繝｡繝・そ繝ｼ繧ｸ縲阪ｒ蝓ｺ譛ｬ縺ｨ縺吶ｋ縲ゑｼ・026-09-26・・- 謨ｰ蛟､繧・ｮ溽ｸｾ繧貞卸菴懊＠縺ｪ縺・・- UI蛻ｶ菴懊〒縺ｯ縲∵ｴ礼ｷｴ繝ｻ繝｢繝繝ｳ繝ｻ繧ｷ繝ｳ繝励Ν繝ｻ繝昴ャ繝励・讌ｽ縺励＆繧貞･ｽ繧縲ょ商縺・ｺｻ髮繧｢繝励Μ鬚ｨ縺ｮ隕九◆逶ｮ縺ｯ驕ｿ縺代ｋ縲ゑｼ・026-06-12縺ｮ蛻ｶ菴懈凾縺ｮ蟶梧悍縲よ｡井ｻｶ縺ｮ謖・ｮ壹ｒ蜆ｪ蜈茨ｼ・- HTML蜊倅ｽ薙・繝ｬ繧ｹ繝昴Φ繧ｷ繝悶↑雉・侭繧呈ｱゅａ縺溷ｮ溽ｸｾ縺後≠繧九′縲∝・譯井ｻｶ縺ｧ蠑ｷ蛻ｶ縺励↑縺・・
+## 驕主悉縺ｮ髢狗匱髢｢騾｣雉・侭縺九ｉ謚ｽ蜃ｺ縺励◆譚｡莉ｶ
+莉･荳九・驕主悉雉・侭縺ｫ險倩ｼ峨＆繧後◆譚｡莉ｶ縺ｧ縺ゅｊ縲∝・譯井ｻｶ縺ｸ縺ｮ諱貞ｸｸ逧・←逕ｨ縺ｯ譛ｪ遒ｺ隱阪る幕逋ｺ譯井ｻｶ縺ｮ蛻晄悄譁ｹ驥昴→縺励※蜿ら・縺吶ｋ縲・- 萓晞ｼ遽・峇螟悶・讖溯・霑ｽ蜉繧・Μ繝輔ぃ繧ｯ繧ｿ繧定｡後ｏ縺ｪ縺・・- 譌｢蟄倥さ繝ｳ繝昴・繝阪Φ繝医・蜻ｽ蜷崎ｦ丞援繧貞━蜈医＠縲∵眠繝ｩ繧､繝悶Λ繝ｪ縺ｮ霑ｽ蜉縺ｯ譏守､ｺ險ｱ蜿ｯ繧貞ｾ励ｋ縲・- 繝・せ繝医√ン繝ｫ繝峨∫判髱｢遒ｺ隱阪↑縺ｩ縲∝､画峩縺ｫ蜷医▲縺滓婿豕輔〒讀懆ｨｼ縺吶ｋ縲・- 螳御ｺ・ｱ蜻翫・縲∝､画峩轤ｹ繝ｻ讀懆ｨｼ邨先棡繝ｻ谿玖ｪｲ鬘後ｒ邁｡貎斐↓遉ｺ縺吶・- 繧ｳ繝溘ャ繝医ｄ驟堺ｿ｡縺ｾ縺ｧ豎ゅａ繧峨ｌ縺滓｡井ｻｶ縺ｧ縺ｯ縲∵欠遉ｺ縺輔ｌ縺溷ｮ御ｺ・ｯ・峇縺ｾ縺ｧ騾ｲ繧√ｋ縲ょ・譯井ｻｶ縺ｮ閾ｪ蜍暮・菫｡險ｱ蜿ｯ縺ｨ縺ｯ謇ｱ繧上↑縺・・
+## 譬ｹ諡縺ｨ謇ｱ縺・繝ｦ繝ｼ繧ｶ繝ｼ縺ｮ驕主悉謖・､ｺ・井ｸｻ縺ｫ2026-06-12縲・6-17縲・9-26縲・0-19・峨→縲・℃蜴ｻ雉・侭縲粂ouserule_謖・､ｺ荳隕ｧ.txt縲阪靴laude_Code_Fable5_Tips.pdf縲阪・讀懃ｴ｢邨先棡縺九ｉ謨ｴ逅・る℃蜴ｻAI縺梧署譯医＠縺溘□縺代・譁・擇縺ｯ縲∵価隱肴ｸ医∩繝ｫ繝ｼ繝ｫ縺ｨ縺励※霑ｽ蜉縺励※縺・↑縺・ょ次雉・侭蜈ｨ譁・→縺ｮ騾占ｪ樒・蜷医・譛ｪ螳滓命縲・
+
+ succeeded in 0ms:
+# 謗｡轤ｹ邨先棡繧貞女縺代※霑ｽ蜉繝峨Μ繝ｫ繧堤峩縺呻ｼ・T繝代せ繝昴・繝郁ｩｦ鬨難ｼ・
+蟇ｾ雎｡・啻design/new_exams/itp2026/drill_out/<lessonId>.json`縲∵治轤ｹ邨先棡・啻design/new_exams/itp2026/drill_judge/<lessonId>.md`
+縺ｾ縺・`design/new_exams/itp2026/DRILL_SPEC.md` 縺ｨ `design/HINT_SPEC.md`・育ｬｬ2迚医Ν繝ｼ繝ｫ8縲・3・峨ｒ隱ｭ縺ｿ逶ｴ縺吶・
+- 謖・遭縺ｯ1莉ｶ縺壹▽閾ｪ蛻・〒遒ｺ縺九ａ縲∵ｭ｣縺励＞繧ゅ・縺縺醍峩縺吶・
+- C・井ｺ句ｮ滂ｼ峨ｒ譛蜆ｪ蜈医よｪ縺励￠繧後・驕ｸ謚櫁い縺斐→遒ｺ縺九↑繧ゅ・縺ｫ譖ｿ縺医ｋ縲・
+- A繝ｻE繝ｻ譛ｬ譁・〒隗｣縺代↑縺・ｼ壼ｿ・★逶ｴ縺吶よ悽譁・↓譬ｹ諡縺後↑縺・撫鬘後・縲∵悽譁・〒隗｣縺代ｋ蛻･縺ｮ蝠城｡後↓菴懊ｊ譖ｿ縺医ｋ・域悽譁・・譖ｸ縺肴鋤縺医↑縺・ｼ峨・
+- D・壹ヲ繝ｳ繝医・豕ｨ逶ｮ轤ｹ縺縺代↓縺吶ｋ縲・・夊ｪ､遲斐ｒ蜷後§蛻・㍽縺ｮ縺ゅｊ縺昴≧縺ｪ險倩ｿｰ縺ｫ縺励・聞縺輔・蜈ｷ菴捺ｧ繧偵◎繧阪∴繧九・
+- 蝠城｡栗D縺ｨ蝠城｡梧焚縺ｯ螟峨∴縺ｪ縺・る∈謚櫁い繧貞・繧梧崛縺医◆繧・correctAnswers 縺ｨ ﾃ励・逅・罰縺ｮ繧ｭ繝ｼ繧ょ粋繧上○繧九・
+邨ゅｏ縺｣縺溘ｉ `python -I design/new_exams/itp2026/check_drill.py <lessonId>` 縺・OK 縺ｫ縺ｪ繧九％縺ｨ繧堤｢ｺ縺九ａ縲√・lessonId> 菫ｮ豁｣螳御ｺ・・逶ｴ縺励◆莉ｶ謨ｰ縲阪ｒ1陦後〒蝣ｱ蜻翫・
+
+
+ succeeded in 0ms:
+design\card_pack\_runs\itp\l-md1.convert.md
+design\card_pack\_runs\itp\l-md1.convert.log
+design\order_judge\pass1\itp__l-md1.json
+design\new_exams\tailfix\g_drill_patch01.json
+design\new_exams\saa2026\drill_pipeline.sh
+design\new_exams\saa2026\drill_pipeline.log
+design\new_exams\saa2026\drill_new.log
+design\order_judge\out_after\itp__l-md1.json
+design\new_exams\saa2026\check_drill.py
+design\new_exams\saa\_build_sc7\__pycache__\p4_drill.cpython-311.pyc
+design\new_exams\saa\_build_sc7\p4_drill.py
+design\card_pack\itp\l-md1.md
+design\order_judge\out\itp__l-md1.raw
+design\order_judge\out\itp__l-md1.json
+design\card_judge\itp\l-md1.result.json
+design\card_judge\itp\l-md1.md
+design\card_judge\itp\l-md1.key.json
+design\card_judge\itp\l-md1.judge_out.md
+design\card_judge\itp\l-md1.judge_out.log
+design\new_exams\itp2026\out\_parts_l-tb5\q_drill.py
+design\lesson_v2\itp\l-md1.json
+design\new_exams\itp2026\out\_parts_l-tb4\__pycache__\q_drill.cpython-311.pyc
+design\new_exams\itp2026\out\_parts_l-tb4\q_drill.py
+design\order_judge\after_pass1\itp__l-md1.json
+design\cards_old\itp_l-md1_20261209.json
+design\new_exams\itp2026\drill_pipeline.sh
+design\new_exams\itp2026\drill_pipeline.log
+design\new_exams\itp2026\drill_out\_run_l-md1.txt
+design\new_exams\itp2026\drill_out\_agy_l-md1.txt
+design\new_exams\itp2026\drill_out\l-md1.json
+design\new_exams\itp2026\drill_judge\_fixrun_l-md1.txt
+design\new_exams\itp2026\drill_judge\req_l-md1.md
+design\new_exams\itp2026\drill_judge\l-md1.md
+design\new_exams\itp2026\check_drill.py
+design\lesson_pack\itp\l-md1.md
+design\cards_v1\itp\l-md1.json
+design\new_exams\g2024\drill_agy.log
+design\new_exams\g2024\check_drill.py
+design\new_exams\g2024\BRIEF_drill_curio.md
+design\new_exams\g2024\drill_pipeline_agy.sh
+design\new_exams\g2024\drill_pipeline.sh
+design\new_exams\g2024\drill_pipeline.log
+design\new_exams\g2024\drill_pilot.log
+design\new_exams\fe2026\check_drill.py
+design\new_exams\fe2026\drill_pipeline.sh
+design\new_exams\fe2026\drill_pipeline.log
+design\new_exams\fe2026\out\_parts_l-te8\__pycache__\p4_drill.cpython-311.pyc
+design\new_exams\fe2026\out\_parts_l-te8\p4_drill.py
+design\new_exams\fe2026\out\_parts_l-te7\p6_drill.py
+design\new_exams\fe2026\out\_parts_l-dv4\p6_drill.py
+design\new_exams\fe2026\out\_parts_l-st8\__pycache__\q_drill.cpython-311.pyc
+design\new_exams\fe2026\out\_parts_l-st8\q_drill.py
+design\new_exams\fe2026\out\_parts_l-dv5\__pycache__\q_drill.cpython-311.pyc
+design\new_exams\fe2026\out\_parts_l-dv5\q_drill.py
+design\new_exams\fe2026\out\_parts_l-st5\p4_drill.py
+design\new_exams\fe2026\out\_parts_l-st7\p4_drill.py
+design\new_exams\fe2026\out\_parts_l-st7\__pycache__\p4_drill.cpython-311.pyc
+design\new_exams\fe2026\out\_parts_l-st5\__pycache__\p4_drill.cpython-311.pyc
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 962ms:
+ M design/new_exams/fe2026/drill_pipeline.sh
+ M design/new_exams/itp2026/drill_pipeline.sh
+?? _fix_st6_tmp.py
+?? _fix_st8_temp.py
+?? design/card_judge/
+?? design/card_pack/
+?? design/card_run.log
+?? design/card_run_status.json
+?? design/fe_audit/jobs/
+?? design/fe_audit/src/
+?? design/fe_audit/verify_out_0.jsonl
+?? design/fe_audit/verify_out_1.jsonl
+?? design/heading_fix/
+?? design/hint_leak/flagged.json
+?? design/hint_leak/held.json
+?? design/hint_leak/jobs/jobs.txt
+?? design/hint_leak/jobs/log_aip_00.txt
+?? design/hint_leak/jobs/log_aip_01.txt
+?? design/hint_leak/jobs/log_aip_02.txt
+?? design/hint_leak/jobs/log_aip_03.txt
+?? design/hint_leak/jobs/log_aip_04.txt
+?? design/hint_leak/jobs/log_aip_05.txt
+?? design/hint_leak/jobs/log_aip_06.txt
+?? design/hint_leak/jobs/log_aip_07.txt
+?? design/hint_leak/jobs/log_aip_08.txt
+?? design/hint_leak/jobs/log_aip_09.txt
+?? design/hint_leak/jobs/log_aip_10.txt
+?? design/hint_leak/jobs/log_aws_00.txt
+?? design/hint_leak/jobs/log_aws_01.txt
+?? design/hint_leak/jobs/log_aws_02.txt
+?? design/hint_leak/jobs/log_aws_03.txt
+?? design/hint_leak/jobs/log_aws_04.txt
+?? design/hint_leak/jobs/log_aws_05.txt
+?? design/hint_leak/jobs/log_aws_06.txt
+?? design/hint_leak/jobs/log_aws_07.txt
+?? design/hint_leak/jobs/log_aws_08.txt
+?? design/hint_leak/jobs/log_aws_09.txt
+?? design/hint_leak/jobs/log_aws_10.txt
+?? design/hint_leak/jobs/log_aws_11.txt
+?? design/hint_leak/jobs/log_aws_12.txt
+?? design/hint_leak/jobs/log_aws_13.txt
+?? design/hint_leak/jobs/log_aws_14.txt
+?? design/hint_leak/jobs/log_aws_15.txt
+?? design/hint_leak/jobs/log_aws_16.txt
+?? design/hint_leak/jobs/log_aws_17.txt
+?? design/hint_leak/jobs/log_aws_18.txt
+?? design/hint_leak/jobs/log_aws_19.txt
+?? design/hint_leak/jobs/log_aws_20.txt
+?? design/hint_leak/jobs/log_aws_21.txt
+?? design/hint_leak/jobs/log_aws_22.txt
+?? design/hint_leak/jobs/log_dify_00.txt
+?? design/hint_leak/jobs/log_dify_01.txt
+?? design/hint_leak/jobs/log_fe_00.txt
+?? design/hint_leak/jobs/log_fe_01.txt
+?? design/hint_leak/jobs/log_fe_02.txt
+?? design/hint_leak/jobs/log_fe_03.txt
+?? design/hint_leak/jobs/log_fe_04.txt
+?? design/hint_leak/jobs/log_fe_05.txt
+?? design/hint_leak/jobs/log_fe_06.txt
+?? design/hint_leak/jobs/log_fe_07.txt
+?? design/hint_leak/jobs/log_fe_08.txt
+?? design/hint_leak/jobs/log_fe_09.txt
+?? design/hint_leak/jobs/log_g_00.txt
+?? design/hint_leak/jobs/log_g_01.txt
+?? design/hint_leak/jobs/log_g_02.txt
+?? design/hint_leak/jobs/log_g_03.txt
+?? design/hint_leak/jobs/log_g_04.txt
+?? design/hint_leak/jobs/log_g_05.txt
+?? design/hint_leak/jobs/log_g_06.txt
+?? design/hint_leak/jobs/log_g_07.txt
+?? design/hint_leak/jobs/log_itp_00.txt
+?? design/hint_leak/jobs/log_itp_01.txt
+?? design/hint_leak/jobs/log_itp_02.txt
+?? design/hint_leak/jobs/log_itp_03.txt
+?? design/hint_leak/jobs/log_itp_04.txt
+?? design/hint_leak/jobs/log_itp_05.txt
+?? design/hint_leak/jobs/log_itp_06.txt
+?? design/hint_leak/jobs/log_itp_07.txt
+?? design/hint_leak/jobs/log_itp_08.txt
+?? design/hint_leak/jobs/log_mos_00.txt
+?? design/hint_leak/jobs/log_mos_01.txt
+?? design/hint_leak/jobs/log_mos_02.txt
+?? design/hint_leak/jobs/log_mos_03.txt
+?? design/hint_leak/jobs/log_mos_04.txt
+?? design/hint_leak/jobs/log_mos_05.txt
+?? design/hint_leak/jobs/log_mos_06.txt
+?? design/hint_leak/jobs/log_mos_07.txt
+?? design/hint_leak/jobs/log_mos_08.txt
+?? design/hint_leak/jobs/log_pmos_00.txt
+?? design/hint_leak/jobs/log_pmos_01.txt
+?? design/hint_leak/jobs/log_pmos_02.txt
+?? design/hint_leak/jobs/log_pmos_03.txt
+?? design/hint_leak/jobs/log_pmos_04.txt
+?? design/hint_leak/jobs/log_pmos_05.txt
+?? design/hint_leak/jobs/log_vba_00.txt
+?? design/hint_leak/jobs/log_vba_01.txt
+?? design/hint_leak/jobs/log_vba_02.txt
+?? design/hint_leak/jobs/log_vba_03.txt
+?? design/hint_leak/jobs/log_vba_04.txt
+?? design/hint_leak/jobs/log_vba_05.txt
+?? design/hint_leak/jobs/log_wia_00.txt
+?? design/hint_leak/jobs/log_wia_01.txt
+?? design/hint_leak/jobs/log_wia_02.txt
+?? design/hint_leak/jobs/log_wia_03.txt
+?? design/hint_leak/jobs/log_wia_04.txt
+?? design/hint_leak/jobs/log_wia_05.txt
+?? design/hint_leak/jobs/log_wia_06.txt
+?? design/hint_leak/jobs/log_wia_07.txt
+?? design/hint_leak/jobs/log_wia_08.txt
+?? design/hint_leak/jobs/log_wia_09.txt
+?? design/hint_leak/jobs/log_wia_10.txt
+?? design/hint_leak/jobs/log_wia_11.txt
+?? design/hint_leak/jobs/out_aip_00.md
+?? design/hint_leak/jobs/out_aip_01.md
+?? design/hint_leak/jobs/out_aip_02.md
+?? design/hint_leak/jobs/out_aip_03.md
+?? design/hint_leak/jobs/out_aip_04.md
+?? design/hint_leak/jobs/out_aip_05.md
+?? design/hint_leak/jobs/out_aip_06.md
+?? design/hint_leak/jobs/out_aip_07.md
+?? design/hint_leak/jobs/out_aip_08.md
+?? design/hint_leak/jobs/out_aip_09.md
+?? design/hint_leak/jobs/out_aip_10.md
+?? design/hint_leak/jobs/out_aws_00.md
+?? design/hint_leak/jobs/out_aws_01.md
+?? design/hint_leak/jobs/out_aws_02.md
+?? design/hint_leak/jobs/out_aws_03.md
+?? design/hint_leak/jobs/out_aws_04.md
+?? design/hint_leak/jobs/out_aws_05.md
+?? design/hint_leak/jobs/out_aws_06.md
+?? design/hint_leak/jobs/out_aws_07.md
+?? design/hint_leak/jobs/out_aws_08.md
+?? design/hint_leak/jobs/out_aws_09.md
+?? design/hint_leak/jobs/out_aws_10.md
+?? design/hint_leak/jobs/out_aws_11.md
+?? design/hint_leak/jobs/out_aws_12.md
+?? design/hint_leak/jobs/out_aws_13.md
+?? design/hint_leak/jobs/out_aws_14.md
+?? design/hint_leak/jobs/out_aws_15.md
+?? design/hint_leak/jobs/out_aws_16.md
+?? design/hint_leak/jobs/out_aws_17.md
+?? design/hint_leak/jobs/out_aws_18.md
+?? design/hint_leak/jobs/out_aws_19.md
+?? design/hint_leak/jobs/out_aws_20.md
+?? design/hint_leak/jobs/out_aws_21.md
+?? design/hint_leak/jobs/out_aws_22.md
+?? design/hint_leak/jobs/out_dify_00.md
+?? design/hint_leak/jobs/out_dify_01.md
+?? design/hint_leak/jobs/out_fe_00.md
+?? design/hint_leak/jobs/out_fe_01.md
+?? design/hint_leak/jobs/out_fe_02.md
+?? design/hint_leak/jobs/out_fe_03.md
+?? design/hint_leak/jobs/out_fe_04.md
+?? design/hint_leak/jobs/out_fe_05.md
+?? design/hint_leak/jobs/out_fe_06.md
+?? design/hint_leak/jobs/out_fe_07.md
+?? design/hint_leak/jobs/out_fe_08.md
+?? design/hint_leak/jobs/out_fe_09.md
+?? design/hint_leak/jobs/out_g_00.md
+?? design/hint_leak/jobs/out_g_01.md
+?? design/hint_leak/jobs/out_g_02.md
+?? design/hint_leak/jobs/out_g_03.md
+?? design/hint_leak/jobs/out_g_04.md
+?? design/hint_leak/jobs/out_g_05.md
+?? design/hint_leak/jobs/out_g_06.md
+?? design/hint_leak/jobs/out_g_07.md
+?? design/hint_leak/jobs/out_itp_00.md
+?? design/hint_leak/jobs/out_itp_01.md
+?? design/hint_leak/jobs/out_itp_02.md
+?? design/hint_leak/jobs/out_itp_03.md
+?? design/hint_leak/jobs/out_itp_04.md
+?? design/hint_leak/jobs/out_itp_05.md
+?? design/hint_leak/jobs/out_itp_06.md
+?? design/hint_leak/jobs/out_itp_07.md
+?? design/hint_leak/jobs/out_itp_08.md
+?? design/hint_leak/jobs/out_mos_00.md
+?? design/hint_leak/jobs/out_mos_01.md
+?? design/hint_leak/jobs/out_mos_02.md
+?? design/hint_leak/jobs/out_mos_03.md
+?? design/hint_leak/jobs/out_mos_04.md
+?? design/hint_leak/jobs/out_mos_05.md
+?? design/hint_leak/jobs/out_mos_06.md
+?? design/hint_leak/jobs/out_mos_07.md
+?? design/hint_leak/jobs/out_mos_08.md
+?? design/hint_leak/jobs/out_pmos_00.md
+?? design/hint_leak/jobs/out_pmos_01.md
+?? design/hint_leak/jobs/out_pmos_02.md
+?? design/hint_leak/jobs/out_pmos_03.md
+?? design/hint_leak/jobs/out_pmos_04.md
+?? design/hint_leak/jobs/out_pmos_05.md
+?? design/hint_leak/jobs/out_vba_00.md
+?? design/hint_leak/jobs/out_vba_01.md
+?? design/hint_leak/jobs/out_vba_02.md
+?? design/hint_leak/jobs/out_vba_03.md
+?? design/hint_leak/jobs/out_vba_04.md
+?? design/hint_leak/jobs/out_vba_05.md
+?? design/hint_leak/jobs/out_wia_00.md
+?? design/hint_leak/jobs/out_wia_01.md
+?? design/hint_leak/jobs/out_wia_02.md
+?? design/hint_leak/jobs/out_wia_03.md
+?? design/hint_leak/jobs/out_wia_04.md
+?? design/hint_leak/jobs/out_wia_05.md
+?? design/hint_leak/jobs/out_wia_06.md
+?? design/hint_leak/jobs/out_wia_07.md
+?? design/hint_leak/jobs/out_wia_08.md
+?? design/hint_leak/jobs/out_wia_09.md
+?? design/hint_leak/jobs/out_wia_10.md
+?? design/hint_leak/jobs/out_wia_11.md
+?? design/hint_leak/jobs/req_aip_00.md
+?? design/hint_leak/jobs/req_aip_01.md
+?? design/hint_leak/jobs/req_aip_02.md
+?? design/hint_leak/jobs/req_aip_03.md
+?? design/hint_leak/jobs/req_aip_04.md
+?? design/hint_leak/jobs/req_aip_05.md
+?? design/hint_leak/jobs/req_aip_06.md
+?? design/hint_leak/jobs/req_aip_07.md
+?? design/hint_leak/jobs/req_aip_08.md
+?? design/hint_leak/jobs/req_aip_09.md
+?? design/hint_leak/jobs/req_aip_10.md
+?? design/hint_leak/jobs/req_aws_00.md
+?? design/hint_leak/jobs/req_aws_01.md
+?? design/hint_leak/jobs/req_aws_02.md
+?? design/hint_leak/jobs/req_aws_03.md
+?? design/hint_leak/jobs/req_aws_04.md
+?? design/hint_leak/jobs/req_aws_05.md
+?? design/hint_leak/jobs/req_aws_06.md
+?? design/hint_leak/jobs/req_aws_07.md
+?? design/hint_leak/jobs/req_aws_08.md
+?? design/hint_leak/jobs/req_aws_09.md
+?? design/hint_leak/jobs/req_aws_10.md
+?? design/hint_leak/jobs/req_aws_11.md
+?? design/hint_leak/jobs/req_aws_12.md
+?? design/hint_leak/jobs/req_aws_13.md
+?? design/hint_leak/jobs/req_aws_14.md
+?? design/hint_leak/jobs/req_aws_15.md
+?? design/hint_leak/jobs/req_aws_16.md
+?? design/hint_leak/jobs/req_aws_17.md
+?? design/hint_leak/jobs/req_aws_18.md
+?? design/hint_leak/jobs/req_aws_19.md
+?? design/hint_leak/jobs/req_aws_20.md
+?? design/hint_leak/jobs/req_aws_21.md
+?? design/hint_leak/jobs/req_aws_22.md
+?? design/hint_leak/jobs/req_dify_00.md
+?? design/hint_leak/jobs/req_dify_01.md
+?? design/hint_leak/jobs/req_fe_00.md
+?? design/hint_leak/jobs/req_fe_01.md
+?? design/hint_leak/jobs/req_fe_02.md
+?? design/hint_leak/jobs/req_fe_03.md
+?? design/hint_leak/jobs/req_fe_04.md
+?? design/hint_leak/jobs/req_fe_05.md
+?? design/hint_leak/jobs/req_fe_06.md
+?? design/hint_leak/jobs/req_fe_07.md
+?? design/hint_leak/jobs/req_fe_08.md
+?? design/hint_leak/jobs/req_fe_09.md
+?? design/hint_leak/jobs/req_g_00.md
+?? design/hint_leak/jobs/req_g_01.md
+?? design/hint_leak/jobs/req_g_02.md
+?? design/hint_leak/jobs/req_g_03.md
+?? design/hint_leak/jobs/req_g_04.md
+?? design/hint_leak/jobs/req_g_05.md
+?? design/hint_leak/jobs/req_g_06.md
+?? design/hint_leak/jobs/req_g_07.md
+?? design/hint_leak/jobs/req_itp_00.md
+?? design/hint_leak/jobs/req_itp_01.md
+?? design/hint_leak/jobs/req_itp_02.md
+?? design/hint_leak/jobs/req_itp_03.md
+?? design/hint_leak/jobs/req_itp_04.md
+?? design/hint_leak/jobs/req_itp_05.md
+?? design/hint_leak/jobs/req_itp_06.md
+?? design/hint_leak/jobs/req_itp_07.md
+?? design/hint_leak/jobs/req_itp_08.md
+?? design/hint_leak/jobs/req_mos_00.md
+?? design/hint_leak/jobs/req_mos_01.md
+?? design/hint_leak/jobs/req_mos_02.md
+?? design/hint_leak/jobs/req_mos_03.md
+?? design/hint_leak/jobs/req_mos_04.md
+?? design/hint_leak/jobs/req_mos_05.md
+?? design/hint_leak/jobs/req_mos_06.md
+?? design/hint_leak/jobs/req_mos_07.md
+?? design/hint_leak/jobs/req_mos_08.md
+?? design/hint_leak/jobs/req_pmos_00.md
+?? design/hint_leak/jobs/req_pmos_01.md
+?? design/hint_leak/jobs/req_pmos_02.md
+?? design/hint_leak/jobs/req_pmos_03.md
+?? design/hint_leak/jobs/req_pmos_04.md
+?? design/hint_leak/jobs/req_pmos_05.md
+?? design/hint_leak/jobs/req_vba_00.md
+?? design/hint_leak/jobs/req_vba_01.md
+?? design/hint_leak/jobs/req_vba_02.md
+?? design/hint_leak/jobs/req_vba_03.md
+?? design/hint_leak/jobs/req_vba_04.md
+?? design/hint_leak/jobs/req_vba_05.md
+?? design/hint_leak/jobs/req_wia_00.md
+?? design/hint_leak/jobs/req_wia_01.md
+?? design/hint_leak/jobs/req_wia_02.md
+?? design/hint_leak/jobs/req_wia_03.md
+?? design/hint_leak/jobs/req_wia_04.md
+?? design/hint_leak/jobs/req_wia_05.md
+?? design/hint_leak/jobs/req_wia_06.md
+?? design/hint_leak/jobs/req_wia_07.md
+?? design/hint_leak/jobs/req_wia_08.md
+?? design/hint_leak/jobs/req_wia_09.md
+?? design/hint_leak/jobs/req_wia_10.md
+?? design/hint_leak/jobs/req_wia_11.md
+?? design/hint_leak/jobs/run.sh
+?? design/hint_leak/jobs2/
+?? design/hint_leak/shift_suspects.json
+?? design/hint_pack/aip/
+?? design/hint_pack/aws/
+?? design/hint_pack/dify/
+?? design/hint_pack/fe/
+?? design/hint_pack/g/
+?? design/hint_pack/itp/
+?? design/hint_pack/mos/
+?? design/hint_pack/pmos/
+?? design/hint_pack/vba/
+?? design/hint_pack/wia/
+?? design/judge/_old_itp/
+?? design/judge/_old_wia/
+?? design/judge/aip/
+?? design/judge/aws/
+?? design/judge/fe/
+?? design/judge/g/
+?? design/judge/itp/
+?? design/judge/mos/
+?? design/judge/wia/
+?? design/leak_audit/applied.json
+?? design/leak_audit/flagged.json
+?? design/leak_audit/held.json
+?? design/leak_audit/jobs/
+?? design/leak_audit/jobs2/
+?? design/lesson_pack/aip/
+?? design/lesson_pack/aws/
+?? design/lesson_pack/dify/
+?? design/lesson_pack/fe/
+?? design/lesson_pack/g/
+?? design/lesson_pack/itp/
+?? design/lesson_pack/mos/
+?? design/lesson_pack/pmos/
+?? design/lesson_pack/vba/
+?? design/lesson_pack/wia/
+?? design/new_exams/HANDOFF2_curio_claude.md
+?? design/new_exams/HANDOFF3_curio_claude.md
+?? design/new_exams/HANDOFF4_curio_claude.md
+?? design/new_exams/HANDOFF5_curio_claude.md
+?? design/new_exams/__pycache__/
+?? design/new_exams/_bak_tail/
+?? design/new_exams/fe2026/HANDOFF_curio_claude.md
+?? design/new_exams/fe2026/base/
+?? design/new_exams/fe2026/drill_judge/
+?? design/new_exams/fe2026/drill_out/
+?? design/new_exams/fe2026/judge/
+?? design/new_exams/fe2026/out/
+?? design/new_exams/itp2026/BRIEF_curio.md
+?? design/new_exams/itp2026/base/
+?? design/new_exams/itp2026/drill_judge/
+?? design/new_exams/itp2026/drill_out/
+?? design/new_exams/itp2026/judge/
+?? design/new_exams/itp2026/make_sc6_tmp.py
+?? design/new_exams/itp2026/out/
+?? design/new_exams/python/judge/
+?? design/new_exams/python/out/
+?? design/new_exams/saa/_build_sc6/
+?? design/new_exams/saa/_build_sc7/
+?? design/new_exams/saa/judge/l-pf3_fix3.md
+?? design/new_exams/saa/judge/l-rs1_fix3.md
+?? design/new_exams/saa/judge/l-rs2_fix3.md
+?? design/new_exams/saa/judge/l-rs3_fix3.md
+?? design/new_exams/saa/judge/l-rs4_fix3.md
+?? design/new_exams/saa/judge/l-rs5_fix3.md
+?? design/new_exams/saa/judge/l-rs7_fix3.md
+?? design/new_exams/saa/judge/l-sc1_fix3.md
+?? design/new_exams/saa/judge/l-sc2_fix3.md
+?? design/new_exams/saa/judge/l-sc3_fix3.md
+?? design/new_exams/saa/judge/l-sc5_fix3.md
+?? design/new_exams/saa/out/_notes_l-sc6.md
+?? design/new_exams/saa/out/_notes_l-sc7.md
+?? design/new_exams/saa2026/_tailfix_l-rs8.md
+?? design/new_exams/saa2026/_tailfix_l-rs8.txt
+?? design/new_exams/saa2026/drill_judge/
+?? design/new_exams/saa2026/drill_out/_agy_l-co1.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-co2.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-co3.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-co4.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-cs1.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-pf1.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-pf2.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-pf3.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-pf4.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-pf5.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-pf6.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-pf7.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-rs1.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-rs2.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-rs3.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-rs4.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-rs5.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-rs6.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-rs7.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-rs8.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-sc1.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-sc2.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-sc3.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-sc4.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-sc5.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-sc6.txt
+?? design/new_exams/saa2026/drill_out/_agy_l-sc7.txt
+?? design/new_exams/saa2026/drill_out/_log_l-co2.md
+?? design/new_exams/saa2026/drill_out/_log_l-co3.md
+?? design/new_exams/saa2026/drill_out/_log_l-co4.md
+?? design/new_exams/saa2026/drill_out/_log_l-cs1.md
+?? design/new_exams/saa2026/drill_out/_repair_l-rs1_write_1.txt
+?? design/new_exams/saa2026/drill_out/_repair_l-rs1_write_2.txt
+?? design/new_exams/saa2026/drill_out/_repair_l-rs1_write_3.txt
+?? design/new_exams/saa2026/drill_out/_repairlog_l-rs1.md
+?? design/new_exams/saa2026/drill_out/_run_l-co1.txt
+?? design/new_exams/saa2026/drill_out/_run_l-co2.txt
+?? design/new_exams/saa2026/drill_out/_run_l-co3.txt
+?? design/new_exams/saa2026/drill_out/_run_l-co4.txt
+?? design/new_exams/saa2026/drill_out/_run_l-cs1.txt
+?? design/new_exams/saa2026/drill_out/_run_l-pf1.txt
+?? design/new_exams/saa2026/drill_out/_run_l-pf2.txt
+?? design/new_exams/saa2026/drill_out/_run_l-pf3.txt
+?? design/new_exams/saa2026/drill_out/_run_l-pf4.txt
+?? design/new_exams/saa2026/drill_out/_run_l-pf5.txt
+?? design/new_exams/saa2026/drill_out/_run_l-pf6.txt
+?? design/new_exams/saa2026/drill_out/_run_l-pf7.txt
+?? design/new_exams/saa2026/drill_out/_run_l-rs6.txt
+?? design/new_exams/saa2026/drill_out/_run_l-rs7.txt
+?? design/new_exams/saa2026/drill_out/_run_l-rs8.txt
+?? design/new_exams/saa2026/drill_out/l-pf7.json
+?? design/new_exams/saa2026/drill_out/l-rs8.json
+?? design/new_exams/saa2026/judge/
+?? design/new_exams/tailfix/
+?? design/order_judge/__pycache__/
+?? design/order_judge/add_pass1/
+?? design/order_judge/after_pass1/
+?? design/order_judge/after_pass2/
+?? design/order_judge/after_pass3/
+?? design/order_judge/g_add.log
+?? design/order_judge/missing.json
+?? design/order_judge/moved.log
+?? design/order_judge/out/
+?? design/order_judge/out_add/
+?? design/order_judge/out_add_done/
+?? design/order_judge/out_after/
+?? design/order_judge/pass1/
+?? design/order_judge/run.log
+?? design/order_judge/run2.log
+?? design/order_judge/run3.log
+?? design/order_judge/run_add.log
+?? design/order_judge/run_add2.log
+?? design/order_judge/run_after.log
+?? design/order_judge/run_after2.log
+?? design/order_judge/run_after3.log
+?? design/order_judge/run_after4.log
+?? design/order_judge/run_after5.log
+?? design/order_judge/run_after_g.log
+?? design/order_judge/run_g.log
+?? design/pmos_new/judge/log_l-cs1.txt
+?? design/pmos_new/judge/log_l-pr1.txt
+?? design/pmos_new/judge/log_l-ps1.txt
+?? design/pmos_new/judge/log_l-ps2.txt
+?? design/pmos_new/judge/log_l-ps3.txt
+?? design/pmos_new/judge/log_l-ps4.txt
+?? design/remake_batch.log
+?? fix_ex6_tmp.py
+?? make_dlt2_tmp.py
+?? store/appeal_4.3a.txt
+?? store/reply_4.0_design.txt
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 'design/new_exams/itp2026/FIX_DRILL.md','design/new_exams/itp2026/DRILL_SPEC.md','design/HINT_SPEC.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 'design/new_exams/itp2026/drill_judge/l-md1.md','design/new_exams/itp2026/drill_out/l-md1.json'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 'design/new_exams/itp2026/out/l-md1.json'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 0ms:
+# 採点結果を受けて追加ドリルを直す（ITパスポート試験）
+対象：`design/new_exams/itp2026/drill_out/<lessonId>.json`、採点結果：`design/new_exams/itp2026/drill_judge/<lessonId>.md`
+まず `design/new_exams/itp2026/DRILL_SPEC.md` と `design/HINT_SPEC.md`（第2版ルール8〜13）を読み直す。
+- 指摘は1件ずつ自分で確かめ、正しいものだけ直す。
+- C（事実）を最優先。怪しければ選択肢ごと確かなものに替える。
+- A・E・本文で解けない：必ず直す。本文に根拠がない問題は、本文で解ける別の問題に作り替える（本文は書き換えない）。
+- D：ヒントは注目点だけにする。B：誤答を同じ分野のありそうな記述にし、長さ・具体性をそろえる。
+- 問題IDと問題数は変えない。選択肢を入れ替えたら correctAnswers と ×の理由のキーも合わせる。
+終わったら `python -I design/new_exams/itp2026/check_drill.py <lessonId>` が OK になることを確かめ、「<lessonId> 修正完了・直した件数」を1行で報告。
+
+# ITパスポート試験 既存レッスンのランダム問題（ドリル）を増やす（資格note・2026-12-21）
+
+非公式の学習アプリ「資格note」の ITパスポート試験。各レッスンの「ランダム問題」は、そのレッスンのドリル問題（drillQuizIds）からシャッフルで出る。今は1レッスン0〜13問と少なく偏っているので、**1レッスン20問**になるように新しいドリル問題を書き足す。読者は社内の新入社員中心。**正確さが最優先。**
+**あなたの担当は1レッスン。**
+
+## 必ず読むもの
+- `Resources/itp_lessons.json` の担当レッスン（title・summary・sections の本文）
+- `Resources/itp_cards.json` の担当レッスンのカード
+- `Resources/itp_questions.json` のうち、担当レッスンの basicQuizIds・quizIds・drillQuizIds の問題（**これらと同じことを同じ形で聞かない**）
+- `design/new_exams/itp2026/src/syllabus.txt`（IPA「ITパスポート試験 シラバス Ver.6.5」（2026年1月）。担当レッスンに当たる項目）
+- `design/HINT_SPEC.md`（ヒント・第2版ルール8〜13まで全部）、`design/leak_audit/prompt_head.md`（「選択肢だけで答えが分かる」の型A〜D。**これを作らない**）
+
+## 作るもの
+- 問題数：`20 − 今のドリル問題数`（依頼文に書く）。ID は `qd-<略>-01` から連番（<略> はレッスンIDの l- の後ろ。l-hist3 → `qd-hist3-01`）。
+- **すべて、そのレッスンの本文だけで解け、カードだけでも解けること。** 本文にない知識が要る問題は作らない（本文を書き換えるのは今回の作業に含まない）。
+- 本文の言い回しをそのまま問題文にしない。同じ知識を**別の具体例・場面**で問う、**紛らわしい2つの違い**を問う、**「適切でないもの」**（全体の2割まで）を混ぜる。
+- 本文の大事な内容に広く散らす。同じ用語ばかり聞かない。今ある問題が薄い節を優先する。
+- 難易度 difficulty は 2〜3。
+
+## 形式（既存の ITパスポート試験の問題と同じ）
+```json
+{"id":"qd-hist3-01","question":"…","choices":["…","…","…","…"],"correctAnswers":[2],
+ "explanation":"正解の理由と、紛らわしい点（80〜220字）",
+ "wrongChoiceExplanations":{"0":"…","1":"…","3":"…"},
+ "domain":"<レッスンの domain>","service":"小分類名（6〜14字）","difficulty":3,"tags":["…","…"],"beginnerNote":null}
+```
+- 選択肢は4つ、correctAnswers は0始まり・1つ。**正解の位置は0〜3にほぼ均等に散らす**。
+- 解説は「正解が何か・問題文のどの言葉で決まるか・紛らわしい誤答との違い」を80〜180字で。同じ締めの文を使い回さない。
+- wrongChoiceExplanations は誤答3つすべてに1文（25〜80字）。**選択肢の番号に触れない。×の理由に正解の語を書かない**（2段目のヒントとして表示される）。
+- 誤答は「実在する、でもこの問題には合わない用語・手法・説明」。存在しない手法や無関係な語は使わない。
+- **選択肢だけで答えが分からないこと**：長さ・形・具体性をそろえる、正解だけ問題文の言葉を使わない、括弧書きで補足しない。
+- 定説だけを書く。自信がない人名・年・数値は正解の決め手にしない。「すべての」「必ず」「決して」で断定しない。
+- ヒントは HINT_SPEC.md のとおり（12〜100字・正解の語を含めない・どこに注目するかだけ）。
+
+## 問題の質で特に気をつけること（試作の反省・2026-12-19）
+- **本番に近い素直な問い方にする。** 場面は「会社・業務の状況（1〜3文）」。作り物の場面設定をしない。計算問題は答えを自分で検算する。
+- **並べ順だけが違う選択肢を作らない**（「AとB」「BとA」）。年代順の問題は、どの出来事も年代がはっきりしているものだけにする（期間をもつ「ブーム」は並べる対象にしない）。
+- **正解だけが否定形・誤答3つが同じ型の肯定形、のような形の違いで当たる選択肢にしない。**
+- 解説・×の理由に、どの問題にも付けられる締めの文（「問題で示された対象や目的を手掛かりに判断します」「違いを確認することが大切です」など）を足さない。字数が足りなければ、その問題に固有の根拠を足す。check.py は同じ文を4問以上で使うと NG にする。
+
+## 出力
+`design/new_exams/itp2026/drill_out/<lessonId>.json`（UTF-8。Pythonで書く。PowerShellで日本語を書かない）
+```json
+{"lessonId":"l-hist3","questions":[ … ],"hints":{"qd-hist3-01":"…", …}}
+```
+
+## 出す前に自分で確かめる
+1. `python -I design/new_exams/itp2026/check_drill.py <lessonId>` を実行して OK になるまで直す。
+2. 全問、本文だけで解けるか・カードだけで解けるかを頭の中で解く。
+3. 事実の誤り・断定しすぎがないか読み直す。
+
+終わったら「<lessonId> 完了・問題数・正解位置の分布」を1行で報告。
+
+- 根拠にしてはいけない資料：公式教材（有料の書籍・PDF）を無断で公開している疑いのあるサイトの資料。リンクも書かない。
+
+- 解説・×の理由で問題文を「」で引用して当てはめるだけの文（「〜という条件には合いません」）を書かない。
+
+# ヒント（1段目「考え方」）の書き方
+
+資格note の問題画面で「ヒント」を押すと最初に出る1文。押した人は「答えが分からない・何から考えればいいか分からない」状態。
+
+## 目的
+**読んだ人が、自分の頭で正解にたどり着ける取っかかりを1つ渡す。** 答えは言わない。
+
+## 良いヒントの型（どれか1つ）
+- **何で決まるかを示す**：「“いつ”通知したいかに注目。過去の分析か、超える前の知らせか。」
+- **比べる軸を示す**：「DRAMとSRAMは“速さ”と“値段”が逆。主記憶に大量に使うならどちらか。」
+- **問題文の決め手の語を指す**：「“すぐ洗い出したい”がカギ。機器ごとの使用状況を一覧で持つ仕組みは？」
+- **計算は最初の一手**：「2進数は右から1・2・4・8の重み。1が立つ桁の重みを足す。」
+- **手順・画面問題はどこを見るか**：「ノードの“プロパティ”画面のどのタブか、を思い出す。」
+
+## 決まり
+1. 正解の名前・正解とすぐ分かる言い換えを書かない（例：答えが「AWS Budgets」なら「Budgets」「予算アラートのサービス」も×）。「使ってはいけない語」が書いてあればそれは絶対に入れない。
+2. 「正解は」「答えは」「選択肢A」「①」などの言い回しを使わない。
+3. 「〜の基本を思い出しましょう」のような、どの問題にも言える中身のない文は×。**その問題にしか言えないこと**を書く。
+3b. **問題文の言い換えだけは×**（例：問題「DDoSから守るサービスは？」→「大量アクセスの攻撃から守るサービスです」は役に立たない）。必ず問題文に無い手がかりを1つ入れる：紛らわしい相手との違い（「Webの中身を検査する仕組みとは別物」）、決め手の性質、思い出し方、計算の最初の一手。
+4. 不正解の選択肢を名指しで「これは違う」と言わない（それは2段目の仕事）。
+5. 事実は入力（問題・選択肢・解説）にあるものだけ。自分の知識で足さない。
+6. 15〜90字・1〜2文・改行なし・です/ます か である のどちらでもよいが束の中でそろえる。
+7. 「今のヒント」が良ければ活かしてよいが、答えを言っている・中身がないものは書き直す。
+
+## 出力
+`design/hints_v2/<exam>/<束>.json` に `{"問題ID": "ヒント", ...}` を、その束の**全問ぶん**。
+
+## 第2版の追加ルール（2026-11-17 抜き取り確認で 31% しか良くなかったため）
+抜き取りで多かった失敗は「答えの説明を書く」51%・「問題文の言い換え」18%。次を必ず守る。
+
+8. **正解の選択肢の説明・定義・式・結論を書かない。** ヒントを読んだだけで正解が1つに決まるなら失格。
+   - ×「損益分岐点は固定費を(1−変動費率)で割る」→ ○「損益がゼロ＝売上と費用が等しい点。売上をS、変動費率をvとして S＝固定費＋vS を整理します。」
+   - ×「名前はキーボードのタブキーに由来します」（vbTab）→ ○「特殊文字の定数は『vb』の後に文字の呼び名が続く形。横の区切りに使う文字の呼び名を考えます。」
+9. **名前の由来・頭文字・含まれる語で答えを指さない。**（×「名前に『複数』が付く」「3つの頭文字が名前」「勾配・降下が手がかり」）
+10. **ほかの選択肢を名前や説明で2つ以上消さない。**「Aとは別、Bとも別」で残りが1つになる書き方は2段目の仕事。紛らわしい相手に触れるのは1つまで、しかも違いの“軸”だけ。
+11. **「誤っているもの」を選ぶ問題で、誤りの箇所を指さない。**「どの記述が何の性質を言っているか、1つずつ定義と照らす。特に◯◯の数・時期に注意」程度まで。
+12. **良い型は3つ。** ①計算・手順の最初の一手（式の“立て方”まで、答えの式は書かない）②何で決まるかの軸（過去か未来か・内か外か・誰が設計するか）③どこを見るか（問題文の決め手の語・画面のどの場所）。
+13. 迷ったら「このヒントを読んで、まだ自分で考える一歩が残っているか」で判断する。残っていなければ言いすぎ、何も足していなければ弱すぎ。
+
+
+ exited 1 in 0ms:
+Get-Content : パス 'C:\Users\user\Desktop\note系アプリ\VBAnote\design\new_exams\itp2026\out\l-md1.json' が存在しないため検出できません。
+発生場所 行:2 文字:1
++ Get-Content -Raw -Encoding UTF8 'design/new_exams/itp2026/out/l-md1.j ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\user\D...\out\l-md1.json:String) [Get-Content], ItemNotFoundEx 
+   ception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 
+
+ succeeded in 0ms:
+本文だけで解けた: 20/20
+qd-md1-07 | D | ヒントの「長所と弱点の組み合わせ」に合う文構造が正解の選択肢だけで、知識なしに特定できる。 | ヒントを「上流から下流へ一方向に進む性質から、計画や変更対応の特徴を考える」に改める。
+qd-md1-11 | B | 他の3択が「〇〇図」表記なのに正解だけ英字略称で「図」が付かず、見た目の仲間外れで分かる。 | 正解を「E-R図」や「PERT図」に替えるか、「データフロー図（DFD）」のように全選択肢の表記を揃える。
+qd-md1-12 | B | 他3択が全てカタカナで正解のみ漢字な上、問題文の「枠外」と「外部実体」の言葉合わせで分かる。 | 問題文の「枠外」を削り「システムとやり取りする発生源や受け取り先」とするか、説明文を選ぶ形式にする。
+
+{
+  "lessonId": "l-md1",
+  "questions": [
+    {
+      "id": "qd-md1-01",
+      "question": "社内で新しい経費精算システムを開発することになった。一般的なシステム開発の工程を、最初から順に並べたものはどれか。",
+      "choices": [
+        "要件定義→プログラミング→設計→テスト→運用・保守",
+        "要件定義→設計→プログラミング→テスト→運用・保守",
+        "設計→要件定義→プログラミング→テスト→運用・保守",
+        "要件定義→設計→テスト→プログラミング→運用・保守"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "システム開発は、何を作るか決める要件定義から始まり、どう実現するか決める設計、コードを書くプログラミング、動作を確かめるテスト、稼働後に使い続け修正する運用・保守の順に進みます。前の工程の成果をもとに次の作業へ進む流れを押さえます。",
+      "wrongChoiceExplanations": {
+        "0": "仕様を決める前にコードを書く流れになっており、方針が定まらないまま実装に入る誤った手順です。",
+        "2": "何を作るかを利用者と合意する前段より先に実現方法を考えてしまい、出発点が逆転しています。",
+        "3": "動作する部品をコードで作り上げる前に検証工程を置いており、確認対象がまだ存在しません。"
+      },
+      "domain": "mgmtDev",
+      "service": "開発工程の流れ",
+      "difficulty": 2,
+      "tags": [
+        "開発工程",
+        "要件定義",
+        "運用・保守"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-md1-02",
+      "question": "稼働中の給与計算システムで、法改正に伴う計算処理の修正や日々の障害対応、使い勝手の改善を継続して行っている。これらを担う開発工程はどれか。",
+      "choices": [
+        "要件定義",
+        "外部設計",
+        "システムテスト",
+        "運用・保守"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "システムが稼働したあとも日々の業務で使い続けながら、障害対応や法改正・業務変更に合わせた修正、使い勝手の改善を行うのが運用・保守です。開発工程の最後に位置しますが、稼働後も長く続く点が、稼働前に完了する要件定義やシステムテストとの違いです。",
+      "wrongChoiceExplanations": {
+        "0": "開発の最上流で利用者の要求を整理し、必要な機能や性能を合意する最初の段階です。",
+        "1": "画面や帳票、操作方法など利用者から見える仕様を稼働前に決める作業にあたります。",
+        "2": "本番稼働に入る前、システム全体が要件や仕様どおりに動くかを開発側が検証する段階です。"
+      },
+      "domain": "mgmtDev",
+      "service": "開発工程の流れ",
+      "difficulty": 2,
+      "tags": [
+        "開発工程",
+        "運用・保守"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-md1-03",
+      "question": "社内システムの開発における、上流工程の成果物確認やレビューとテストの関係についての記述として、適切でないものはどれか。",
+      "choices": [
+        "上流工程の成果物を十分にレビューすれば、下流のテスト工程は省略できる。",
+        "上流工程の誤りは後で見つかるほど、設計やコードの手戻りが大きくなる。",
+        "レビューは成果物を人が見て確認し、テストは実際に動かして確認する。",
+        "上流工程で作成した成果物は、後の工程でも参照しながら作業を進められる。"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "レビューは人が成果物を読んで誤りを探す活動、テストは作成したプログラムを実際に動かして確かめる活動であり、目的の異なる別の確認手段です。そのため、上流工程のレビューを十分に行っても、下流のテスト工程を省略することはできません。",
+      "wrongChoiceExplanations": {
+        "1": "プログラミングやテストの段階で要件の誤りが判明するとやり直す範囲が広がり、正しい説明です。",
+        "2": "人の目で読み合わせる確認と動作させて確かめる確認の違いを述べており、事実に沿っています。",
+        "3": "要件定義や設計の文書は後続の実装や検証の拠り所として引き続き使うため、妥当な内容です。"
+      },
+      "domain": "mgmtDev",
+      "service": "開発工程の流れ",
+      "difficulty": 3,
+      "tags": [
+        "レビュー",
+        "テスト",
+        "上流工程"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-md1-04",
+      "question": "販売管理システムの開発で、画面や帳票の仕様が固まったあと、機能分割やデータ構造、プログラム間のやり取りを開発者の視点で決める工程はどれか。",
+      "choices": [
+        "概要設計",
+        "テスト設計",
+        "詳細設計",
+        "要件定義"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "詳細設計は内部設計の別名で、外部設計で決めた画面や帳票の仕様を実現するため、利用者からは見えない機能分割やデータ構造、プログラム間のやり取りを開発者視点で決めます。利用者に見える側を扱う概要設計（外部設計）と対になる工程です。",
+      "wrongChoiceExplanations": {
+        "0": "画面や帳票、操作方法など利用者から直接見える部分の仕様を決める外部設計の別名です。",
+        "1": "動作確認で使う手順やテストケースを決める作業であり、システム内部の構造は設計しません。",
+        "3": "開発の最上流で利用者の要求を整理して何を作るか合意する工程で、設計段階の前の作業です。"
+      },
+      "domain": "mgmtDev",
+      "service": "外部・内部設計",
+      "difficulty": 2,
+      "tags": [
+        "内部設計",
+        "詳細設計",
+        "外部設計"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-md1-05",
+      "question": "システム内部の機能分割やデータ構造を内部設計で定めたあと、それをさらに細分化してモジュール単位の処理手順を決める工程はどれか。",
+      "choices": [
+        "外部設計",
+        "プログラム設計",
+        "テスト設計",
+        "要件定義"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "プログラム設計は、内部設計をさらに細分化して、モジュールと呼ばれる部品ごとの具体的な処理手順を決める工程です。画面や帳票を扱う外部設計や、何を作るかを決める要件定義、検証手順を作るテスト設計とは、決める対象と粒度が異なります。",
+      "wrongChoiceExplanations": {
+        "0": "画面レイアウトや帳票、操作方法など利用者から見える仕様を決める上流側の設計です。",
+        "2": "作成したシステムを検証するための手順やテストケースを策定する作業を指します。",
+        "3": "利用者の要求を整理して必要な機能や性能を合意する、開発の出発点となる工程です。"
+      },
+      "domain": "mgmtDev",
+      "service": "外部・内部設計",
+      "difficulty": 3,
+      "tags": [
+        "プログラム設計",
+        "内部設計"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-md1-06",
+      "question": "新しい業務システムの開発で、設計・開発・評価のサイクルを何度も繰り返しながら、少しずつ完成度を高めていく進め方はどれか。",
+      "choices": [
+        "ウォーターフォールモデル",
+        "プロトタイピング",
+        "DevOps",
+        "スパイラルモデル"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "スパイラルモデルは、設計・開発・評価を繰り返すことで段階的に完成度を高めていく開発モデルです。原則として前の工程へ戻らないウォーターフォールモデルや、初期に試作品を作って要求を固めるプロトタイピングとは、進め方の特徴が異なります。",
+      "wrongChoiceExplanations": {
+        "0": "上流から下流へ一方向に工程を進め、原則として前の段階には戻らない順次型の進め方です。",
+        "1": "開発の早い段階で試作品を利用者に見せ、要求との食い違いを早期に減らすことに重点を置きます。",
+        "2": "開発担当と運用担当が協力し、自動化ツールも活用してリリースの迅速化と品質向上を図る考え方です。"
+      },
+      "domain": "mgmtDev",
+      "service": "開発モデル手法",
+      "difficulty": 2,
+      "tags": [
+        "開発モデル",
+        "スパイラルモデル"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-md1-07",
+      "question": "要件が最初から明確に定まっている大規模な社内システムの刷新で、ウォーターフォールモデルを採用した。このモデルの特徴として適切なものはどれか。",
+      "choices": [
+        "全体の計画を立てやすい反面、後の工程から前の工程への後戻りが難しい。",
+        "開発の初期に画面だけの試作品を作り、利用者の反応を見ながら要件を決める。",
+        "数週間ごとに設計からテストまでを一巡させ、変化する要求を随時取り込む。",
+        "開発担当と運用担当が一体となって協力し、変更を頻繁に統合して確認する。"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "ウォーターフォールモデルは、要件定義からテストまで上流から下流へ工程ごとに成果物を確認しながら一方向に進みます。そのため全体の計画を立てやすい長所がある一方、後の工程で変更が生じた際に前の工程へ後戻りしにくい点が特徴です。",
+      "wrongChoiceExplanations": {
+        "1": "早い段階で試作品を作って利用者の認識を合わせる進め方は、プロトタイピングの特徴です。",
+        "2": "短い反復で動くものを少しずつ増やし、要求の変化に柔軟に対応する進め方はアジャイル開発です。",
+        "3": "開発と運用が連携して継続的インテグレーションを進め、サイクルを縮めるのはDevOpsの考え方です。"
+      },
+      "domain": "mgmtDev",
+      "service": "開発モデル手法",
+      "difficulty": 2,
+      "tags": [
+        "開発モデル",
+        "ウォーターフォール"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-md1-08",
+      "question": "営業部門から新しい顧客管理画面の要望が出たが、細かな操作感が固まっていない。そこで開発の初期に画面だけの仮モデルを提示して確認してもらい、完成後の手戻りを減らす手法はどれか。",
+      "choices": [
+        "ウォーターフォールモデル",
+        "スパイラルモデル",
+        "プロトタイピング",
+        "DevOps"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "プロトタイピングは、開発の早い段階で実際に動くものや画面だけの試作品を作り、利用者に見てもらいながら要求を固める手法です。認識のずれを初期に解消できるため、完成後に食い違いが判明する大きな手戻りを減らせる点が利点です。",
+      "wrongChoiceExplanations": {
+        "0": "要件定義からテストまでを順に一方向で進めるモデルであり、初期の仮モデルによる確認は前提としません。",
+        "1": "設計・開発・評価を繰り返して全体の完成度を段階的に上げるモデルで、画面の試作に特化した手法ではありません。",
+        "3": "開発と運用の協力や自動化ツールの活用によって、迅速なリリースと品質向上を目指す考え方です。"
+      },
+      "domain": "mgmtDev",
+      "service": "開発モデル手法",
+      "difficulty": 3,
+      "tags": [
+        "開発モデル",
+        "プロトタイピング"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-md1-09",
+      "question": "Webサービスの開発と運用が協力して迅速にリリースを行うDevOpsの現場で、自動化ツールを使い、修正したプログラムを頻繁に一つへまとめて確認する取り組みはどれか。",
+      "choices": [
+        "プロトタイピング",
+        "継続的インテグレーション",
+        "ペアプログラミング",
+        "モジュール分割"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "継続的インテグレーションは、DevOpsなどで自動化ツールを活用し、変更を頻繁に統合して確認する取り組みです。こまめにまとめて検証することで、開発から運用までのサイクルを短縮し、品質を高めます。試作や部品分割とは役割が異なります。",
+      "wrongChoiceExplanations": {
+        "0": "開発の早い段階で試作品を利用者に見せ、要求との認識のずれを減らす開発手法です。",
+        "2": "2人で1つのコードを一緒に書いていく開発手法であり、自動化ツールによる頻繁な統合の仕組みとは別です。",
+        "3": "大きなプログラムを機能ごとの小さな部品に分け、開発や修正、再利用をしやすくする設計の考え方です。"
+      },
+      "domain": "mgmtDev",
+      "service": "開発モデル手法",
+      "difficulty": 3,
+      "tags": [
+        "DevOps",
+        "継続的インテグレーション"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-md1-10",
+      "question": "経費の申請から上長の承認、経理部門での精算に至る一連の業務や処理の流れを、UMLを使って順番に図示したい。この目的に最も適した図はどれか。",
+      "choices": [
+        "アクティビティ図",
+        "クラス図",
+        "ユースケース図",
+        "シーケンス図"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "アクティビティ図は、業務や処理の流れを順番に表すUMLの図です。クラス図は属性や操作などの構造、ユースケース図は利用者と機能の関係、シーケンス図はオブジェクト間のメッセージのやり取りを時間順に示す点で使い分けます。",
+      "wrongChoiceExplanations": {
+        "1": "クラスの属性と操作、継承や関連といったシステムの構造を示す図であり、業務の手順は描きません。",
+        "2": "利用者や外部システムがどの機能を使うかを線で結ぶ図で、処理の順番を表す用途とは異なります。",
+        "3": "オブジェクトや部品どうしが交わすメッセージを上から下への時間軸で並べる図で、業務フロー全般とは別です。"
+      },
+      "domain": "mgmtDev",
+      "service": "UMLと設計の図",
+      "difficulty": 2,
+      "tags": [
+        "UML",
+        "アクティビティ図"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-md1-11",
+      "question": "システム設計の表現を統一するため、UMLで定義された図を使って設計書を作成することになった。次のうち、UMLの図に含まれないものはどれか。",
+      "choices": [
+        "クラス図",
+        "ユースケース図",
+        "シーケンス図",
+        "DFD"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "UML（統一モデリング言語）にはクラス図、ユースケース図、シーケンス図、アクティビティ図などが含まれます。一方、データの流れを表すDFDやデータ構造を表すE-R図は、設計で広く使われるもののUMLの一部ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "クラスの属性や操作、クラス間の関係を表す構造の図であり、UMLの代表的な図の一つです。",
+        "1": "アクターとシステムの機能との結びつきを整理する図で、要件整理によく使われるUMLの図です。",
+        "2": "オブジェクトどうしがやり取りするメッセージを時間の流れに沿って表す、UMLの図に含まれます。"
+      },
+      "domain": "mgmtDev",
+      "service": "UMLと設計の図",
+      "difficulty": 3,
+      "tags": [
+        "UML",
+        "DFD"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-md1-12",
+      "question": "受注処理のデータの動きをDFDで表す際、注文を送る「顧客」や出荷指示を受け取る「配送業者」のように、システムの枠外にあるデータの発生源や受け取り先を示す要素はどれか。",
+      "choices": [
+        "プロセス",
+        "データフロー",
+        "外部実体",
+        "データストア"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "DFDは4つの要素でデータの流れを表し、システムの外にあるデータの発生源や受け取り先を外部実体と呼びます。データの加工処理はプロセス、移動を表す矢印はデータフロー、ファイルやデータベースなどの保管場所はデータストアです。",
+      "wrongChoiceExplanations": {
+        "0": "受け取ったデータを加工したり変換したりする処理そのものを表す要素で、システム外の相手ではありません。",
+        "1": "要素と要素の間をデータが移動する向きを示す矢印であり、発生源や受け取り先の存在を指す語ではありません。",
+        "3": "ファイルやデータベースなど、システム内でデータを保管しておく場所を表す要素です。"
+      },
+      "domain": "mgmtDev",
+      "service": "UMLと設計の図",
+      "difficulty": 2,
+      "tags": [
+        "DFD",
+        "外部実体"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-md1-13",
+      "question": "社内研修の管理システムをE-R図で設計したところ、1人の社員は複数の研修を受講でき、1つの研修にも複数の社員が参加できる多対多の関連になった。これを実際のデータベースで設計する一般的な方法はどれか。",
+      "choices": [
+        "社員と研修を1つの実体に統合し、関連を持たせずに管理する。",
+        "間に別の実体を置き、1対多の関連2つに分けて設計する。",
+        "多対多の関連をそのまま1対1の関連に書き換えて設計する。",
+        "双方をデータストアに変更し、関連の線を消して管理する。"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "E-R図で双方が複数に対応する多対多の関連は、実際のデータベースではそのまま扱いにくいため、間に「受講」のような別の実体を置き、1対多の関連2つに分けて設計するのが一般的です。統合や1対1への変更では複数対応を表せません。",
+      "wrongChoiceExplanations": {
+        "0": "異なる管理対象を1つにまとめるとデータの重複や更新漏れが生じやすく、一般的な手法ではありません。",
+        "2": "双方が互いに1つとだけ結びつく形に変えてしまうと、複数回の受講や複数名の参加を記録できなくなります。",
+        "3": "データストアはDFDで保管場所を示す要素であり、E-R図の実体どうしの関連を解決する方法ではありません。"
+      },
+      "domain": "mgmtDev",
+      "service": "UMLと設計の図",
+      "difficulty": 3,
+      "tags": [
+        "E-R図",
+        "多対多"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-md1-14",
+      "question": "システム開発の現場で使われる各種の図のうち、作業どうしの順序関係と所要日数を表し、日程管理に用いる図はどれか。",
+      "choices": [
+        "PERT図",
+        "ガントチャート",
+        "フローチャート",
+        "E-R図"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "PERT図は、作業の順序と所要日数を表す日程管理のための図です。同じ日程管理でも作業期間を横棒で示すのはガントチャート、処理手順の流れを表すのはフローチャート、管理対象と関連の構造を表すのはE-R図と役割が分かれます。",
+      "wrongChoiceExplanations": {
+        "1": "作業ごとの開始から終了までの期間を横棒で並べて示す日程管理の図であり、順序と日数の関係図とは異なります。",
+        "2": "プログラムや業務の処理手順を流れで表す図で、日程や所要日数の管理には使いません。",
+        "3": "顧客や商品などの実体とその関連を示すデータ構造の図であり、作業の日程管理に用いる図ではありません。"
+      },
+      "domain": "mgmtDev",
+      "service": "UMLと設計の図",
+      "difficulty": 2,
+      "tags": [
+        "PERT図",
+        "設計の図"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-md1-15",
+      "question": "オブジェクト指向で社員管理システムを設計し、氏名や部署の属性と処理をまとめた設計図から、「田中さん」「佐藤さん」といった個々の具体的な実体を作り出した。この個々の実体を何と呼ぶか。",
+      "choices": [
+        "クラス",
+        "メソッド",
+        "モジュール",
+        "インスタンス"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "インスタンスは、設計図であるクラスから作られた具体的な実体（オブジェクト）を指します。家の設計図がクラス、実際に建てられた個々の家がインスタンスにあたります。実体を生み出す行為自体はインスタンス化、処理手順はメソッドと呼びます。",
+      "wrongChoiceExplanations": {
+        "0": "どのような属性や処理を持つかを定義した設計図の側を指し、そこから作られた個別の実体ではありません。",
+        "1": "オブジェクトが実行できる処理の手順を表す用語であり、データと処理を備えた実体そのものではありません。",
+        "2": "プログラムを機能ごとに分けた部品を指す一般的な言葉で、オブジェクト指向の設計図から生まれる実体とは別です。"
+      },
+      "domain": "mgmtDev",
+      "service": "オブジェクト指向",
+      "difficulty": 2,
+      "tags": [
+        "オブジェクト指向",
+        "インスタンス"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-md1-16",
+      "question": "文書管理ソフトの設計で、「PDF」「表計算」「画像」の各オブジェクトに同じ「印刷する」という操作名で指示を送ると、それぞれの種類に応じた印刷処理が実行される。呼び出し側が中身の違いを意識せずに済むこの性質はどれか。",
+      "choices": [
+        "カプセル化",
+        "継承",
+        "ポリモーフィズム",
+        "インスタンス化"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "ポリモーフィズム（多相性・多態性）は、同じ名前の操作を送っても受け取るオブジェクトの種類によって異なる動作をする性質です。指示を出す側が受け手の中身を意識せずに済みます。内部を隠すカプセル化や性質を引き継ぐ継承とは別の概念です。",
+      "wrongChoiceExplanations": {
+        "0": "データとそれを操作する処理を1つにまとめて内部の詳細を外部から隠す仕組みであり、動作の切り替えとは異なります。",
+        "1": "既存の親クラスが持つ性質を引き継いで新しい子クラスを作る仕組みを指し、同じ指示で動きを変える性質ではありません。",
+        "3": "クラスという設計図から具体的なオブジェクトを生成する処理のことで、操作に応じた動作の違いを表す語ではありません。"
+      },
+      "domain": "mgmtDev",
+      "service": "オブジェクト指向",
+      "difficulty": 3,
+      "tags": [
+        "オブジェクト指向",
+        "ポリモーフィズム"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-md1-17",
+      "question": "大きなプログラムを機能ごとの部品に分割するモジュール分割で、ある部品の修正が他に影響しにくい「独立性の高い設計」を目指している。この方針として適切でないものはどれか。",
+      "choices": [
+        "モジュール間のデータの受け渡しを少なく抑える。",
+        "全モジュールで同じ変数を共有して値を読み書きする。",
+        "1つのモジュールが担う役割を1つに絞り込む。",
+        "機能ごとの小さな部品に分けて修正しやすくする。"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "全モジュールで同じ変数を共有すると、1か所の変更がプログラム全体に波及して結びつきが強くなり、モジュールの独立性が下がります。独立性を高めるには、部品間のデータの受け渡しを減らし、1つの部品には1つの役割だけを持たせるのが基本です。",
+      "wrongChoiceExplanations": {
+        "0": "部品どうしのつながりを弱めて変更の波及を抑えられるため、独立性を高める適切な方針です。",
+        "2": "役割を明確に絞ることで他の処理と絡みにくくなり、保守や再利用がしやすくなる望ましい設計です。",
+        "3": "機能単位の小さな部品にすれば担当者で分担でき、不具合時も該当箇所だけ直せる利点があります。"
+      },
+      "domain": "mgmtDev",
+      "service": "モジュール設計",
+      "difficulty": 3,
+      "tags": [
+        "モジュール分割",
+        "独立性"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-md1-18",
+      "question": "在庫管理システムの開発で、入庫処理や出庫処理といった最小単位の部品ごとの動作確認を終えた。次の段階として、開発側がこれらの部品同士を組み合わせて連携を確かめるテストはどれか。",
+      "choices": [
+        "結合テスト",
+        "単体テスト",
+        "システムテスト",
+        "受入テスト"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "結合テストは、単体テストを終えた部品（モジュール）同士を組み合わせて、部品間の連携が正しく動くかを開発側が確認するテストです。最小単位を1つずつ調べる単体テストの次、システム全体を確認するシステムテストの前に実施します。",
+      "wrongChoiceExplanations": {
+        "1": "最小単位の部品を1つずつ取り出して設計どおりに動くか調べる最初の段階であり、部品どうしはまだつなぎません。",
+        "2": "部品の連携確認を終えたあとに、システム全体が要件や仕様どおりに動くかを開発側で検証する段階です。",
+        "3": "発注者や利用者が実業務を想定して要求を満たすか確認し、検収の判断を行う最終段階のテストです。"
+      },
+      "domain": "mgmtDev",
+      "service": "テストの種類と順",
+      "difficulty": 2,
+      "tags": [
+        "テスト工程",
+        "結合テスト"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-md1-19",
+      "question": "受注管理システムの開発で、部品同士の連携確認が終わったあと、納品に先立って開発側がシステム全体を対象に要件や仕様どおり動くかを検証するテストはどれか。",
+      "choices": [
+        "結合テスト",
+        "受入テスト",
+        "ベンチマークテスト",
+        "システムテスト"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "システムテストは、部品間の連携を確認する結合テストのあとに、開発側がシステム全体を対象として要件・仕様どおりに動くかを確認するテストです。同じく全体を確認する受入テストは、発注者や利用者が検収のために行う点が異なります。",
+      "wrongChoiceExplanations": {
+        "0": "単体テストを終えた部品同士を組み合わせて連携を確認する段階であり、全体の検証より手前に行います。",
+        "1": "発注者や利用者が実業務を想定して要求を満たすか確認し、検収へ進む最終段階のテストで主体が異なります。",
+        "2": "処理速度などの性能を測って比較するためのテストであり、要件や仕様どおりかを全体で検証する工程とは別です。"
+      },
+      "domain": "mgmtDev",
+      "service": "テストの種類と順",
+      "difficulty": 2,
+      "tags": [
+        "テスト工程",
+        "システムテスト"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-md1-20",
+      "question": "成果物を人が確認するレビュー技法や関連する手法の特徴についての記述として、適切なものはどれか。",
+      "choices": [
+        "ウォークスルーは、第三者の司会者が役割分担と公式手順で厳密に欠陥を検出する。",
+        "インスペクションは、作成者が主催し説明役を務めながら形式ばらずに誤りを探す。",
+        "デザインレビューは、設計内容を確認する会議全般を指しインスペクションほど厳格でない。",
+        "ペアプログラミングは、作成済みの設計書を2人で読み合わせて欠陥を洗い出す技法である。"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "デザインレビューは設計内容を確認する会議全般を指し、公式な手順を定めるインスペクションほど厳格ではありません。作成者が説明しながら進めるのがウォークスルー、熟練のモデレータと公式手順で厳密に確認するのがインスペクションです。",
+      "wrongChoiceExplanations": {
+        "0": "第三者の司会者を中心に役割分担と公式手順で厳密に欠陥を検出するのはインスペクションの説明です。",
+        "1": "作成者が主催し説明役を務めながら形式ばらずに進めるのはウォークスルーの説明で、厳格さの向きが逆です。",
+        "3": "2人で1つのコードを一緒に書く開発手法であり、設計書を読み合わせるレビュー技法ではありません。"
+      },
+      "domain": "mgmtDev",
+      "service": "レビューの技法",
+      "difficulty": 3,
+      "tags": [
+        "レビュー",
+        "デザインレビュー",
+        "インスペクション"
+      ],
+      "beginnerNote": null
+    }
+  ],
+  "hints": {
+    "qd-md1-01": "最初に「何を作るか」を決め、次に「どう作るか」を整理してから実際の制作と確認へ進みます。各工程の前後関係に注目します。",
+    "qd-md1-02": "システムがすでに稼働したあとの活動である点に注目します。稼働前に終わる工程か、稼働後も長く続く工程かで分けます。",
+    "qd-md1-03": "人の目で読む確認と実際に動かして確かめる確認は、役割が同じか別物かを軸に各記述を見直します。",
+    "qd-md1-04": "設計は「利用者に見える側」と「見えない中身」の2つに分かれ、それぞれ別の呼び名もあります。どちらの別名かを考えます。",
+    "qd-md1-05": "画面を決める段階、内部構造を決める段階、そのさらに細かい部品ごとの手順を決める段階の3段構えで考えます。",
+    "qd-md1-06": "一方向に進むか、初期の試作で要求を固めるか、サイクルを繰り返して段階的に仕上げるかの違いで選びます。",
+    "qd-md1-07": "滝の水が上から下へ流れ落ちるように一方向へ進む性質から、生まれる長所と弱点の組み合わせを考えます。",
+    "qd-md1-08": "完成前に利用者の目で画面や動きを確かめてもらい、要求の食い違いを早期に解消する狙いに注目します。",
+    "qd-md1-09": "DevOpsで開発から運用までのサイクルを縮めるために、自動化ツールと組み合わせて行う取り組みの名前を思い出します。",
+    "qd-md1-10": "UMLの図の中で「構造」「利用者と機能」「部品間のメッセージ順」「業務や処理の流れ」のどれを描くかを整理します。",
+    "qd-md1-11": "設計でよく使われる図には、UMLに属する図と、UMLとは別の体系の図があります。それぞれが何を表す図かを1つずつ確認します。",
+    "qd-md1-12": "DFDの4要素を「加工する処理」「移動の矢印」「保管場所」「システムの外の相手」の4つに割り当てて考えます。",
+    "qd-md1-13": "多対多のままでは実際のデータベースで表しにくいため、関連の数をより扱いやすい形へ分解する考え方を思い出します。",
+    "qd-md1-14": "日程管理に使う図が2つありますが、作業期間を横棒で示す図と、順序と所要日数を表す図の違いで選びます。",
+    "qd-md1-15": "家の「設計図」と、そこから建てられた1軒1軒の「家」にたとえたとき、建てられた家の側に当たる用語を考えます。",
+    "qd-md1-16": "オブジェクト指向の性質を「内部を隠す」「性質を引き継ぐ」「同じ指示で種類ごとに動きが変わる」の3軸で整理します。",
+    "qd-md1-17": "ある部品を直したときに別の部品まで巻き込まれないか、という視点で各設計案の結びつきの強さを比べます。",
+    "qd-md1-18": "テストは範囲を小さい方から大きい方へ広げる順に進みます。部品1つの確認の次、全体確認の前の段階を考えます。",
+    "qd-md1-19": "確認する対象が「システム全体」である点と、実施する主体が「開発側」か「発注側」かの2軸で切り分けます。",
+    "qd-md1-20": "作成者主導か第三者司会かというレビューの厳格さの違いと、開発手法かレビュー技法かの区別に注目します。"
+  }
+}
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Path 'design/new_exams/itp2026' -Filter AGENTS.md -Recurse | Select-Object -ExpandProperty FullName" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 374ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -X utf8 -c \"import json; p=json.load(open('design/new_exams/itp2026/drill_out/l-md1.json',encoding='utf-8')); [print(json.dumps(q,ensure_ascii=False,indent=2),p['hints'][q['id']]) for q in p['questions'] if q['id'] in ['qd-md1-07','qd-md1-11','qd-md1-12']]\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -X utf8 -c \"import json; p=json.load(open('Resources/itp_lessons.json',encoding='utf-8')); print(type(p)); print(str(p)[:500])\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 0ms:
+プログラム 'python.exe' の実行に失敗しました: 指定されたログオン セッションは存在しません。そのセッションは既に終了している可能性があります。発生場所 行:2 文字:1
++ python -X utf8 -c "import json; p=json.load(open('design/new_exams/it ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~。
+発生場所 行:2 文字:1
++ python -X utf8 -c "import json; p=json.load(open('design/new_exams/it ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+ exited 1 in 0ms:
+プログラム 'python.exe' の実行に失敗しました: 指定されたログオン セッションは存在しません。そのセッションは既に終了している可能性があります。発生場所 行:2 文字:1
++ python -X utf8 -c "import json; p=json.load(open('Resources/itp_lesso ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~。
+発生場所 行:2 文字:1
++ python -X utf8 -c "import json; p=json.load(open('Resources/itp_lesso ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 'design/lesson_pack/itp/l-md1.md','design/card_pack/itp/l-md1.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 328ms:
+# ITパスポート（iパス）／レッスン l-md1「開発の流れと設計」
+
+## 現在の本文
+要点: 開発工程の流れとオブジェクト指向などの設計手法を学びます。
+
+### 開発の流れ
+要件定義→設計→プログラミング→テスト→運用・保守と進みます。最上流の要件定義で「何を作るか」を固めることが重要です。
+
+### 設計の考え方
+オブジェクト指向（クラス・継承・カプセル化・多相性）、モジュール分割、UML・DFD・E-R図など設計の基礎を押さえます。
+
+## このレッスンの問題（30問）
+
+### b-md1-01
+問: オブジェクト指向で、同じ指示を送っても、受け取るオブジェクトの種類によって異なる動作をする性質はどれか。
+  ×1. 継承
+  ◎2. 多相性
+  ×3. カプセル化
+  ×4. インスタンス化
+解説: 正解は多相性（ポリモーフィズム）です。たとえば「描く」という同じ指示を円と四角に送ると、それぞれの形が描かれます。指示を出す側は中身の違いを意識せずに済みます。性質を引き継ぐ継承や、内部を隠すカプセル化とは別の性質です。
+  ×1の理由: 継承は、既存のクラスの性質を引き継いで新しいクラスを作る仕組みで、動作の切り替えとは別の話です。
+  ×3の理由: カプセル化は、データと処理をまとめて内部の詳細を外部から隠す仕組みです。
+  ×4の理由: インスタンス化は、クラスから具体的なオブジェクト（実体）を生成することです。
+ひとこと: 同じ指示を別々の相手に送ったとき、結果が同じか違うかを考えましょう。
+
+### b-md1-02
+問: オブジェクト指向で、オブジェクトを作るための設計図にあたり、データと処理の定義をまとめたものはどれか。
+  ×1. インスタンス
+  ×2. メソッド
+  ×3. モジュール
+  ◎4. クラス
+解説: 正解はクラスです。クラスはオブジェクトの設計図で、どんなデータ（属性）を持ち、どんな処理（メソッド）ができるかを定義します。この設計図から作られた個々の実体がインスタンス（オブジェクト）です。属性やメソッドはクラスを構成する部品にすぎません。
+  ×1の理由: インスタンスは、クラスという設計図から作られた具体的な実体のことです。
+  ×2の理由: メソッドは、オブジェクトが行う処理の手順のことで、クラスの一部です。
+  ×3の理由: モジュールは、プログラムを機能ごとに分けた部品のことで、オブジェクト指向に限らない用語です。
+ひとこと: 家を建てるときの設計図と、建てられた家の関係に置き換えて考えましょう。
+
+### b-md1-03
+問: システムの設計内容を図で表すための、ソフトウェア開発で広く使われる統一的な表記法はどれか。
+  ◎1. UML
+  ×2. DFD
+  ×3. E-R図
+  ×4. PERT図
+解説: 正解はUML（統一モデリング言語）です。クラス図、シーケンス図、ユースケース図など複数の図を使い、システムの構造や動きを開発者どうしが共通の書き方で表せます。DFDやE-R図は別の目的で使う図で、UMLの一部ではありません。
+  ×2の理由: DFDは、データの流れと処理・保管の関係を表す図です。
+  ×3の理由: E-R図は、管理する対象（実体）とその関連を表す、データ構造の図です。
+  ×4の理由: PERT図は、作業の順序と所要日数を表す、日程管理のための図です。
+ひとこと: 複数の種類の図をまとめた、共通の書き方の決まりを探しましょう。
+
+### b-md1-04
+問: データがどこから来て、どの処理を通り、どこに蓄積されるかという流れを表す図はどれか。
+  ×1. E-R図
+  ×2. クラス図
+  ◎3. DFD
+  ×4. ガントチャート
+解説: 正解はDFD（データフローダイアグラム）です。業務やシステムの中をデータがどう流れ、どの処理で加工され、どこに保管されるかを、プロセス・データストア・データフローなどの記号で表します。E-R図はデータの構造を表す図で、流れは表しません。
+  ×1の理由: E-R図は、実体どうしの関連を表すもので、データの流れは表しません。
+  ×2の理由: クラス図は、クラスの属性や操作、クラス間の関係を表すUMLの図です。
+  ×4の理由: ガントチャートは、作業ごとの期間を横棒で示す、日程管理の図です。
+ひとこと: データの動きを追う図と、データの構造を示す図を区別しましょう。
+
+### b-md1-05
+問: 管理する対象（実体）とその間の関連を表し、データベースの設計などに使う図はどれか。
+  ×1. DFD
+  ◎2. E-R図
+  ×3. ユースケース図
+  ×4. フローチャート
+解説: 正解はE-R図（実体関連図）です。顧客や商品といった管理対象を実体、その結びつきを関連として表し、データベースのテーブル設計の土台になります。処理の流れを表すDFDや、操作の順序を表す流れ図とは役割が違います。
+  ×1の理由: DFDは、データの流れと処理を表す図で、実体どうしの関連は表しません。
+  ×3の理由: ユースケース図は、利用者とシステムの機能の関係を表すUMLの図です。
+  ×4の理由: フローチャートは、処理の手順を流れ図で表す図です。
+ひとこと: データの構造を表す図か、データの流れを表す図かを考えましょう。
+
+### b-md1-06
+問: プログラムを機能ごとの部品に分けるモジュール分割の目的として、適切なものはどれか。
+  ◎1. 部品ごとに開発や修正、再利用をしやすくする
+  ×2. 処理内容を利用者から見えなくして安全にする
+  ×3. 入力された誤りを自動で見つけて直せるようにする
+  ×4. 開発に使うデータベースの容量を小さくする
+解説: 正解は、部品ごとの開発・修正・再利用をしやすくすることです。大きなプログラムを機能ごとの小さな部品（モジュール）に分けると、担当者で分担して作れ、不具合があっても該当部品だけ直せます。処理内容を隠す目的はカプセル化の考え方に近いものです。
+  ×2の理由: 処理内容を隠す話はカプセル化に近く、モジュール分割の目的ではありません。
+  ×3の理由: 入力の誤りの検出は、入力チェックの機能で実現するもので、分割の目的ではありません。
+  ×4の理由: データベースの容量は、データの持ち方の設計で決まるもので、分割とは直接関係しません。
+ひとこと: 大きな物を小さな部品に分けると、作る人や直す人にとって何が楽になるかを考えましょう。
+
+### b-md1-07
+問: システム開発で、利用者からは見えない内部の構造やプログラム間の連携を設計する工程はどれか。
+  ×1. 外部設計
+  ×2. 要件定義
+  ×3. 運用・保守
+  ◎4. 内部設計
+解説: 正解は内部設計です。外部設計で決めた画面や帳票などの仕様を実現するために、システム内部の機能分割、データの持ち方、プログラム間のやり取りを決めます。利用者に見える部分を決める外部設計とは、設計の対象が違います。
+  ×1の理由: 外部設計は、画面や帳票、操作方法など利用者の目に触れる部分を設計する工程です。
+  ×2の理由: 要件定義は、利用者の要求を整理して何を作るかを決める、最初の工程です。
+  ×3の理由: 運用・保守は、稼働後のシステムを使い続け、直し続ける工程で、設計ではありません。
+ひとこと: 「外から見える設計」と対になる言葉を考えましょう。
+
+### b-md1-08
+問: システムが稼働した後に、障害への対応や機能の改善、修正を続けていく工程はどれか。
+  ×1. プログラミング
+  ×2. 要件定義
+  ◎3. 運用・保守
+  ×4. システムテスト
+解説: 正解は運用・保守です。システムを稼働させて日々の業務で使い続けながら、障害への対応、法改正や業務変更に合わせた修正、使い勝手の改善を行います。開発の最後に位置しますが、稼働後も長く続く点が、他の工程との違いです。
+  ×1の理由: プログラミングは、設計に基づいてコードを書く工程で、稼働前に行います。
+  ×2の理由: 要件定義は、何を作るかを決める開発の最初の工程で、稼働後の作業ではありません。
+  ×4の理由: システムテストは、稼働前にシステム全体が要件を満たすかを確認する工程です。
+ひとこと: 開発の流れの一番最後に置かれている工程を確認しましょう。
+
+### b-md1-09
+問: 各工程を上流から下流へ順番に進め、原則として前の工程には戻らない開発モデルはどれか。
+  ◎1. ウォーターフォールモデル
+  ×2. プロトタイピングモデル
+  ×3. スパイラルモデル
+  ×4. アジャイル開発
+解説: 正解はウォーターフォールモデルです。滝の水が流れ落ちるように、要件定義から設計、プログラミング、テストへと一方向に進み、工程ごとに成果物を確認して次へ進みます。計画を立てやすい反面、後戻りが難しい点が、繰り返し型の開発手法との違いです。
+  ×2の理由: プロトタイピングは、試作品を作って利用者に確認してもらいながら要求を固める手法です。
+  ×3の理由: スパイラルモデルは、設計・開発・評価を繰り返しながら少しずつ完成度を上げる手法です。
+  ×4の理由: アジャイル開発は、短い期間の開発を繰り返し、変更に柔軟に対応する手法です。
+ひとこと: 工程を後戻りしない点が、他の3つの繰り返し型との違いです。
+
+### b-md1-10
+問: 開発の早い段階で試作品を作って利用者に見てもらい、要求とのずれを減らす手法はどれか。
+  ×1. ウォーターフォールモデル
+  ◎2. プロトタイピング
+  ×3. インスペクション
+  ×4. 結合テスト
+解説: 正解はプロトタイピングです。実際に動く、または画面だけの試作品を早めに作って利用者に確認してもらうことで、要求の食い違いを早期に見つけられます。完成後に判明する手戻りを減らせる点が利点です。作成者が説明して誤りを探すレビュー技法とは別物です。
+  ×1の理由: ウォーターフォールモデルは、工程を一方向に進める開発モデルで、試作は前提としません。
+  ×3の理由: インスペクションは、成果物の欠陥を厳密な手順で検出するレビュー技法です。
+  ×4の理由: 結合テストは、複数のモジュールを組み合わせて連携を確認するテスト工程です。
+ひとこと: 完成してから確認するのではなく、途中の段階で確認する方法を探しましょう。
+
+### b-md1-11
+問: 短い期間の開発サイクルを繰り返し、変化する要求に柔軟に対応しながら進める開発手法はどれか。
+  ×1. ウォーターフォールモデル
+  ×2. ウォークスルー
+  ×3. ブラックボックステスト
+  ◎4. アジャイル開発
+解説: 正解はアジャイル開発です。数週間程度の短い期間で設計からテストまでを一巡させ、動くものを少しずつ増やしながら、利用者の反応や要求の変化を次の開発に取り込みます。工程を順に進めて後戻りしないウォーターフォールモデルとは対照的な考え方です。
+  ×1の理由: ウォーターフォールモデルは、工程を上流から下流へ順に進め、原則として後戻りしない開発モデルです。
+  ×2の理由: ウォークスルーは、成果物を関係者で見直して誤りを探すレビューの技法で、開発手法ではありません。
+  ×3の理由: ブラックボックステストは、内部構造を見ずに入力と出力だけで確認するテストの技法です。
+ひとこと: 繰り返しの単位の短さと、変更への強さがキーワードです。
+
+### b-md1-12
+問: UMLの図のうち、システムの利用者と、システムが提供する機能との関係を表す図はどれか。
+  ×1. クラス図
+  ×2. アクティビティ図
+  ◎3. ユースケース図
+  ×4. シーケンス図
+解説: 正解はユースケース図です。利用者や外部システム（アクター）が、システムのどの機能（ユースケース）を使うのかを線で結んで表し、要件を整理するときによく使います。クラス図は構造、アクティビティ図は処理の流れ、シーケンス図はやり取りの順序を表します。
+  ×1の理由: クラス図は、クラスの属性や操作、クラス間の関係を表す図です。
+  ×2の理由: アクティビティ図は、業務や処理の流れを順に表す図です。
+  ×4の理由: シーケンス図は、オブジェクト間のメッセージのやり取りを時間順に表す図です。
+ひとこと: 「誰が」「何を使えるか」を整理する図を探しましょう。
+
+### b-md1-13
+問: 作成者が参加者に成果物を説明しながら、複数人で誤りや改善点を見つけていくレビューの技法はどれか。
+  ◎1. ウォークスルー
+  ×2. インスペクション
+  ×3. ベンチマークテスト
+  ×4. 結合テスト
+解説: 正解はウォークスルーです。作成者が成果物を順に説明し、参加者が質問や指摘をして、誤りや改善点を見つけます。進行や役割を厳密に決めて欠陥を検出するインスペクションに比べ、比較的形式ばらない進め方である点が違いです。
+  ×2の理由: インスペクションは、司会者と役割分担のもと、決まった手順で欠陥を厳密に検出するレビューです。
+  ×3の理由: ベンチマークテストは、処理速度などの性能を測って比較するテストです。
+  ×4の理由: 結合テストは、複数のモジュールを組み合わせて連携を確認するテスト工程で、レビューではありません。
+ひとこと: 作成者自身が説明役を務める点に注目しましょう。
+
+### b-md1-14
+問: プログラムを機能ごとの最小単位に分けた部品が、それぞれ正しく動くかを確認するテストはどれか。
+  ×1. 結合テスト
+  ◎2. 単体テスト
+  ×3. システムテスト
+  ×4. 受入テスト
+解説: 正解は単体テストです。モジュールなど最小単位の部品を一つずつ取り出し、設計どおりに動作するかを確認します。部品どうしを組み合わせて連携を調べるのは結合テスト、システム全体を調べるのはシステムテストで、確認する範囲が違います。
+  ×1の理由: 結合テストは、単体テストを終えた部品を組み合わせ、部品間の連携を確認するテストです。
+  ×3の理由: システムテストは、システム全体が要件どおりに動くかを確認するテストです。
+  ×4の理由: 受入テストは、発注者や利用者が要求どおりのシステムかを確認する最終のテストです。
+ひとこと: 確認する範囲が一番小さいテストを探しましょう。
+
+### b-md1-15
+問: 設計の結果をもとに、コードを書いてシステムの部品を実際に作っていく工程はどれか。
+  ×1. 要件定義
+  ×2. システムテスト
+  ◎3. プログラミング
+  ×4. 運用・保守
+解説: 正解はプログラミングです。設計工程で決めた仕様に従ってプログラム言語でコードを書き、動作する部品を作り上げます。この後にテスト工程が続き、作った部品の確認を行います。何を作るかを決める要件定義や、仕様を決める設計とは、役割が違います。
+  ×1の理由: 要件定義は、利用者の要求を明確にして何を作るかを決める、最初の工程です。
+  ×2の理由: システムテストは、作り終えたシステム全体が要件を満たすか確認する工程です。
+  ×4の理由: 運用・保守は、稼働後に障害対応や改善を続ける工程で、コードを新しく書く工程ではありません。
+ひとこと: 設計が終わった後、テストに入る前に行う作業です。
+
+### q-md-003
+問: システム開発の最初の工程で、利用者の要求を明確にして「何を作るか」を決める作業はどれですか。
+  ◎1. 要件定義
+  ×2. プログラミング
+  ×3. 運用・保守
+  ×4. 結合テスト
+解説: 要件定義は開発の最上流で、利用者の要求を整理して実現すべき機能・性能を明確化する工程です。
+  ×2の理由: プログラミングは設計に基づきコードを書く工程です。
+  ×3の理由: 運用・保守は稼働後の維持管理の工程です。
+  ×4の理由: 結合テストはモジュールを組み合わせて検証する工程です。
+
+### q-md-006
+問: システム開発の設計工程のうち、利用者の目に触れる画面や帳票、操作方法などを設計する工程はどれですか。
+  ×1. テスト設計
+  ×2. プログラム設計
+  ◎3. 外部設計
+  ×4. 内部設計
+解説: 外部設計（概要設計ともいう）は、利用者から見える画面・帳票・操作方法など、システムの外部から見た仕様を決める工程です。
+  ×1の理由: テスト設計はテストケースや手順を決める工程で、外部設計とは異なる工程です。
+  ×2の理由: プログラム設計はさらに内部設計を細分化し、モジュール単位の処理手順を決める工程です。
+  ×4の理由: 内部設計（詳細設計）は、外部設計を受けてプログラム内部の処理やデータ構造など、開発者側の視点で詳細化する工程です。
+ひとこと: 外部設計は「利用者から見た仕様」、内部設計は「開発者から見た仕様」と覚えると区別しやすいです。
+
+### q-md-007
+問: オブジェクト指向プログラミングにおいて、データとそれを操作する処理をひとつにまとめ、外部から内部の詳細を隠す仕組みはどれですか。
+  ×1. 多相性（ポリモーフィズム）
+  ×2. インスタンス化
+  ×3. 継承
+  ◎4. カプセル化
+解説: カプセル化は、データ（属性）とそれを操作するメソッドをオブジェクトとしてひとつにまとめ、内部構造を外部から隠蔽する仕組みです。
+  ×1の理由: 多相性は同じ名前の操作が、対象のクラスによって異なる動作をする仕組みです。
+  ×2の理由: インスタンス化はクラスの定義から実際のオブジェクト（実体）を生成することです。
+  ×3の理由: 継承は既存のクラスの特性を引き継いで、新しいクラスを定義する仕組みです。
+
+### q-md-011
+問: 第三者である熟練した司会者（モデレータ）が中心となり、あらかじめ定めた役割分担と手順に沿って、開発成果物の欠陥を厳密に検出するレビュー技法はどれですか。
+  ×1. デザインレビュー
+  ×2. ウォークスルー
+  ×3. ペアプログラミング
+  ◎4. インスペクション
+解説: インスペクションは、モデレータが司会を務め、役割分担や公式な手順に沿って厳密に成果物をチェックする、最もフォーマルなレビュー技法です。
+  ×1の理由: デザインレビューは設計内容を確認する会議全般を指し、インスペクションほど手順が厳格に定められていません。
+  ×2の理由: ウォークスルーは作成者が主催し、比較的簡易な形式で参加者に説明しながら進めるレビューです。
+  ×3の理由: ペアプログラミングは2人でひとつのコードを書く開発手法であり、レビュー技法ではありません。
+ひとこと: レビューの厳格さは「インスペクション＞ウォークスルー」の順に強いと覚えましょう。
+
+### d-md-008
+問: DevOpsの説明として誤っているものはどれか。
+  ×1. 自動化ツールを活用して継続的インテグレーションを実現する
+  ◎2. 開発担当者と運用担当者を明確に分離し、互いの業務に関与させない考え方である
+  ×3. 開発から運用までのサイクルを短縮し品質向上を図る
+  ×4. 開発と運用が協力し合いシステムのリリースを迅速に行う考え方である
+解説: DevOpsは開発（Development）と運用（Operations）が協力し合うことでリリースの迅速化と品質向上を目指す考え方である。
+
+### d-md-004
+問: 開発工程のテストを実施順に並べたものはどれか。
+  ×1. 受入テスト→システムテスト→結合テスト→単体テスト
+  ◎2. 単体テスト→結合テスト→システムテスト→受入テスト
+  ×3. システムテスト→単体テスト→結合テスト→受入テスト
+  ×4. 結合テスト→単体テスト→受入テスト→システムテスト
+解説: テストは小さい単位から確認する単体テストに始まり、結合テスト、システムテスト、最後に利用者が確認する受入テストの順に進める。
+
+### d-md-007
+問: オブジェクト指向で、既存のクラスが持つ性質を引き継いで新しいクラスを作ることを何というか。
+  ◎1. 継承
+  ×2. カプセル化
+  ×3. 抽象化
+  ×4. 多態性（ポリモーフィズム）
+解説: 継承は既存クラス（親クラス）の性質を引き継いで新しいクラス（子クラス）を作る仕組みである。
+
+### d-md-003
+問: 要件定義工程で行うことは次のうちどれか。
+  ◎1. システムに必要な機能や性能を利用者と合意して明確にする
+  ×2. プログラムのソースコードを実際に記述する
+  ×3. 完成したシステムを本番環境へ移行する
+  ×4. 個々のプログラムを単体でテストする
+解説: 要件定義は開発の最上流工程であり、利用者が求める機能や性能を明確にして合意する作業である。
+
+### qc-md1-01
+問: 履修管理で、1人の学生は複数の科目を履修でき、1つの科目には複数の学生が登録できる。E-R図で学生と科目の関連はどれで表すか。
+  ×1. 1対1
+  ×2. 1対多
+  ×3. 多対1
+  ◎4. 多対多
+解説: 1人の学生が複数の科目を、1つの科目が複数の学生を持つので、双方が複数に対応する多対多の関連です。実際のデータベースでは、履修という別の実体を間に置いて、1対多の関連2つに分けて設計するのが一般的です。1対多は、一方だけが複数に対応する場合です。
+  ×1の理由: 1対1は、双方が互いに1つとだけ対応する関連で、今回は双方が複数に対応します。
+  ×2の理由: 1対多は、一方（学生）が複数の科目と対応しても、科目側は1人の学生にしか対応しない関連です。
+  ×3の理由: 多対1は、多い側が1つにだけ結びつく関連で、科目が複数の学生を持てる今回の条件に合いません。
+ひとこと: 学生側から見た数と、科目側から見た数の両方を確認しましょう。
+
+### qc-md1-02
+問: UMLのクラス図で表現するものとして、適切なものはどれか。
+  ◎1. クラスが持つ属性と操作、およびクラス間の関係
+  ×2. データが加工されて保管されるまでの経路
+  ×3. オブジェクト間で交わされるメッセージの順序
+  ×4. 利用者がシステムの各機能を使う場面の一覧
+解説: クラス図は、システムを構成するクラスの属性（データ）と操作（処理）、継承や関連といったクラス間の関係を表す、構造を示す図です。処理の時間的な順序はシーケンス図、データの流れはDFD、利用場面の整理はユースケース図で表します。
+  ×2の理由: データの流れと保管を表すのはDFDで、UMLのクラス図ではありません。
+  ×3の理由: メッセージを時間順に並べて表すのは、シーケンス図の役割です。
+  ×4の理由: 利用者と機能の関係を表すのは、ユースケース図の役割です。
+ひとこと: クラス図は動きではなく、システムの「構造」を表す図です。
+
+### qc-md1-03
+問: モジュール分割で、モジュールどうしの独立性を高める方針として、適切なものはどれか。
+  ×1. 一つのモジュールにできるだけ多くの機能を詰め込む
+  ×2. モジュール間で互いの内部処理を直接呼び出せるようにする
+  ◎3. モジュール間のデータの受け渡しを減らし、一つのモジュールの役割を絞る
+  ×4. 全モジュールが同じ変数を共有して使うようにする
+解説: 独立性を高めるには、他のモジュールとのつながり（データの受け渡し）を少なくし、一つのモジュールには一つの役割だけを持たせます。こうすると、あるモジュールを修正しても他に影響が及びにくく、再利用もしやすくなります。
+  ×1の理由: 多くの機能を詰め込むと役割が曖昧になり、修正の影響が広がって独立性が下がります。
+  ×2の理由: 内部処理を直接呼び出すと、互いの変更の影響を受けやすくなり、独立性が下がります。
+  ×4の理由: 共通の変数を共有すると、一か所の変更が全体に波及し、結びつきが強くなります。
+ひとこと: 他のモジュールの変更に巻き込まれにくい状態を目指す方針です。
+
+### qc-md1-04
+問: システム開発で、要件定義などの上流工程のレビューを重視する理由として、最も適切なものはどれか。
+  ×1. 上流工程の成果物は、後の工程では確認できなくなるから
+  ◎2. 後の工程で誤りが見つかるほど、手戻りの費用と時間が増えるから
+  ×3. レビューで欠陥を取り除けば、テスト工程は省略できるから
+  ×4. 上流工程のほうが、関わる担当者が多く費用がかかるから
+解説: 要件の誤りがプログラミングやテストの段階で見つかると、設計や作ったコードまでやり直すことになり、費用と時間が大きく膨らみます。そのため、影響範囲が小さい上流のうちにレビューで欠陥を見つけておくことが効果的です。
+  ×1の理由: 上流の成果物は後の工程でも参照され、確認できなくなるわけではありません。
+  ×3の理由: レビューとテストは別の確認手段で、レビューだけでテストを省略することはできません。
+  ×4の理由: 担当者の数ではなく、誤りの修正にかかる手戻りの大きさがレビューを重視する理由です。
+ひとこと: 誤りが見つかるタイミングによって、やり直す範囲がどう変わるかを考えましょう。
+
+### qc-md1-05
+問: 画面、注文管理、在庫管理の各部が、どの順番でメッセージをやり取りするかを時間の流れに沿って整理したい。使う図はどれか。
+  ×1. ユースケース図
+  ×2. クラス図
+  ×3. E-R図
+  ◎4. シーケンス図
+解説: シーケンス図は、オブジェクトや部品どうしが交わすメッセージを、上から下への時間の流れに沿って並べて表すUMLの図です。処理の順序や呼び出し関係を確認するのに向いています。ユースケース図やクラス図は、順序ではなく機能や構造を表します。
+  ×1の理由: ユースケース図は、利用者とシステムの機能の関係を表すもので、メッセージの順序は表しません。
+  ×2の理由: クラス図は、クラスの構造と関係を表すもので、時間順のやり取りは表しません。
+  ×3の理由: E-R図は、データの実体とその関連を表すもので、処理間のメッセージは表しません。
+ひとこと: 「時間の流れに沿って」「やり取りの順番」という条件がヒントです。
+
+### qc-md1-06
+問: 開発を終えた販売管理システムを、発注元の利用者が実際の業務の流れで使い、契約した要求を満たしているか確認する。このテストはどれか。
+  ◎1. 受入テスト
+  ×2. 単体テスト
+  ×3. 結合テスト
+  ×4. システムテスト
+解説: 受入テストは、発注者や利用者が、実際の業務を想定してシステムを使い、要件定義で合意した要求を満たしているかを確認する、最終段階のテストです。結果に問題がなければ検収し、システムを受け取ります。開発側が行う他のテストとは、確認する主体が異なります。
+  ×2の理由: 単体テストは、開発側がモジュール単位で動作を確認するテストです。
+  ×3の理由: 結合テストは、開発側がモジュールを組み合わせて連携を確認するテストです。
+  ×4の理由: システムテストは、開発側がシステム全体が仕様どおりに動くかを確認するテストです。
+ひとこと: 確認を行う人が、開発側か、発注する側かに注目しましょう。
+
+### qc-md1-07
+問: DFDで、処理の結果として作られたデータを保管しておく場所を表す要素はどれか。
+  ×1. プロセス
+  ×2. データフロー
+  ◎3. データストア
+  ×4. 外部実体
+解説: DFDではデータストアが、ファイルやデータベースなどデータの保管場所を表します。処理（プロセス）がデータを書き込んだり読み出したりします。データの移動を表す矢印はデータフロー、データの発生源や受け取り先となる外部の存在は外部実体と呼びます。
+  ×1の理由: プロセスは、データを受け取って加工や変換を行う処理を表す要素です。
+  ×2の理由: データフローは、データの移動を表す矢印で、保管場所ではありません。
+  ×4の理由: 外部実体は、システムの外にあるデータの発生源や受け取り先を表す要素です。
+ひとこと: 処理でも矢印でもなく、データを置いておく場所に当たる要素です。
+
+# レッスン l-md1「開発の流れと設計」
+
+## 今の本文（長文）
+要点: 開発工程の流れ、開発モデル、設計の図（UML・DFD・E-R図）、オブジェクト指向、レビューとテストの違いを整理して説明します。
+
+### 開発工程の流れと各工程の役割
+システム開発は「要件定義→設計→プログラミング→テスト→運用・保守」の順に進みます。工程ごとに役割が違うので、何をする工程かで区別します。
+・要件定義：開発の最初（最上流）の工程。利用者の要求を整理し、システムに必要な機能や性能を利用者と合意して明確にし、「何を作るか」を決める
+・設計：決まった要件をどう実現するかを決める工程。外部設計と内部設計に分かれる
+・プログラミング：設計で決めた仕様に従って、プログラム言語でコードを書き、動作する部品を作る工程。設計の後、テストの前に行う
+・テスト：作った部品やシステムが正しく動くかを確認する工程（種類は後の節で整理する）
+・運用・保守：システムが稼働した後の工程。日々の業務で使い続けながら、障害への対応、法改正や業務変更に合わせた修正、使い勝手の改善を続ける。開発の最後に位置するが、稼働後も長く続く点が他の工程との違い
+たとえば「コードを書く」のはプログラミング、「何を作るかを決める」のは要件定義、「稼働後に直し続ける」のは運用・保守です。
+上流の要件定義やその成果物のレビューを重視するのは、後の工程で誤りが見つかるほど、設計や作ったコードまでやり直すことになり、手戻りの費用と時間が大きく膨らむからです。影響範囲が小さい上流のうちに欠陥を見つけておくのが効果的です。なお、レビューとテストは別の確認手段で、レビューをしたからといってテストを省略することはできません。
+
+### 外部設計と内部設計
+設計工程は、誰の目線で決めるかで2つに分けます。
+・外部設計（概要設計ともいう）：利用者から見える部分を決める。画面、帳票、操作方法など、システムの外部から見た仕様が対象
+・内部設計（詳細設計ともいう）：利用者からは見えない部分を決める。外部設計で決めた仕様を実現するために、システム内部の機能分割、データの持ち方（データ構造）、プログラム間のやり取りを、開発者側の視点で詳細化する
+外部設計は「利用者から見た仕様」、内部設計は「開発者から見た仕様」と覚えます。プログラム設計は、内部設計をさらに細分化して、モジュール単位の処理手順を決める工程です。
+間違えやすい点を整理します。
+・テスト設計：テストの手順やテストケースを決める工程であり、画面や帳票を決める外部設計とは別
+・要件定義：何を作るかを決める最初の工程。設計ではない
+・運用・保守：稼働後に使い続け、直し続ける工程。設計ではない
+内部設計の「内部」は利用者に見えない側、外部設計の「外部」は利用者に見える側、と対にして覚えます。
+
+### 開発モデル（ウォーターフォール・アジャイルほか）
+開発をどんな進め方で行うかを開発モデルといいます。後戻りするかどうか、繰り返すかどうかで区別します。
+・ウォーターフォールモデル：滝の水が流れ落ちるように、要件定義、設計、プログラミング、テストへと上流から下流へ順番に進め、原則として前の工程には戻らない。工程ごとに成果物を確認して次へ進む。計画を立てやすい反面、後戻りが難しい
+・プロトタイピング：開発の早い段階で試作品（実際に動くもの、または画面だけのもの）を作り、利用者に見てもらいながら要求を固める手法。要求とのずれを早期に見つけられ、完成後に判明する手戻りを減らせる
+・スパイラルモデル：設計・開発・評価を繰り返しながら、少しずつ完成度を上げていく手法
+・アジャイル開発：数週間程度の短い期間で設計からテストまでを一巡させ、動くものを少しずつ増やす手法。利用者の反応や要求の変化を次の開発に取り込め、変化する要求に柔軟に対応できる。工程を後戻りせず順に進めるウォーターフォールとは対照的
+・DevOps：開発（Development）と運用（Operations）が協力し合い、リリースを迅速に行って品質向上を目指す考え方。自動化ツールを活用して継続的インテグレーション（変更を頻繁に統合して確認する取り組み）を実現し、開発から運用までのサイクルを短縮する。開発担当者と運用担当者を分離して互いに関与させない、という説明は誤り
+見分け方は、後戻りしないのがウォーターフォール、試作品で確認するのがプロトタイピング、短い期間の繰り返しで変化に強いのがアジャイルです。
+
+### UMLとDFD・E-R図などの設計の図
+設計内容は図で表します。図ごとに「何を表すか」が違うので、表すものとセットで覚えます。
+まずUML（統一モデリング言語）は、ソフトウェア開発で広く使われる統一的な表記法で、複数の種類の図をまとめた共通の書き方の決まりです。システムの構造や動きを、開発者どうしが共通の書き方で表せます。UMLに含まれる主な図は次の3つです。
+・クラス図：クラスの属性（データ）と操作（処理）、継承や関連などクラス間の関係を表す。動きではなくシステムの「構造」を示す
+・ユースケース図：利用者や外部システム（アクター）が、システムのどの機能（ユースケース）を使うかを線で結んで表す。「誰が何を使えるか」を整理するときに使い、要件整理でよく使う
+・シーケンス図：オブジェクトや部品どうしが交わすメッセージを、上から下への時間の流れに沿って並べて表す。処理の順序や呼び出し関係を確認できる
+・アクティビティ図：業務や処理の流れを順に表す
+UMLとは別に、よく使う図があります。DFDやE-R図はUMLの一部ではありません。
+・DFD（データフローダイアグラム）：データがどこから来て、どの処理を通り、どこに蓄積されるかというデータの流れを表す図。構成要素は、データを加工・変換する処理を表すプロセス、データの移動を表す矢印のデータフロー、ファイルやデータベースなど保管場所を表すデータストア、システムの外にあるデータの発生源や受け取り先を表す外部実体
+・E-R図（実体関連図）：顧客や商品など管理する対象を実体、その結びつきを関連として表す、データ構造の図。データベースのテーブル設計の土台になる
+・フローチャート（流れ図）：処理の手順を流れ図で表す
+・PERT図：作業の順序と所要日数を表す、日程管理のための図
+・ガントチャート：作業ごとの期間を横棒で示す、日程管理の図
+区別の軸は、データの流れならDFD、データの構造ならE-R図、日程管理ならPERT図やガントチャートです。「流れ」と「構造」を取り違えないようにします。
+E-R図で実体どうしの関連を表すときは、数の対応も見ます。1対1は双方が互いに1つとだけ対応、1対多は一方だけが複数に対応、多対多は双方が複数に対応する場合です。たとえば履修管理で、1人の学生が複数の科目を履修でき、1つの科目にも複数の学生が登録できるなら、学生と科目は多対多です。学生側から見た数と科目側から見た数の両方を確認して決めます。実際のデータベースでは、履修という別の実体を間に置き、1対多の関連2つに分けて設計するのが一般的です。
+
+### オブジェクト指向の基本用語
+オブジェクト指向は、データとそれを操作する処理をひとまとまり（オブジェクト）として扱う考え方です。用語を、家の設計図にたとえながら整理します。
+・クラス：オブジェクトを作るための設計図。どんなデータ（属性）を持ち、どんな処理（メソッド）ができるかをまとめて定義する。属性やメソッドは、クラスを構成する部品
+・インスタンス（オブジェクト）：クラスという設計図から作られた、具体的な実体。設計図が「クラス」、建てられた家が「インスタンス」にあたる
+・インスタンス化：クラスから実際のオブジェクト（実体）を生成すること
+・メソッド：オブジェクトが行う処理の手順
+・継承：既存のクラス（親クラス）の性質を引き継いで、新しいクラス（子クラス）を作る仕組み
+・カプセル化：データ（属性）とそれを操作する処理（メソッド）をオブジェクトとしてひとつにまとめ、内部の詳細を外部から隠す仕組み
+・多相性（ポリモーフィズム、多態性ともいう）：同じ指示（同じ名前の操作）を送っても、受け取るオブジェクトの種類によって異なる動作をする性質。たとえば「描く」という同じ指示を円と四角に送ると、それぞれの形が描かれる。指示を出す側は中身の違いを意識せずに済む
+混同しやすい組み合わせは次のとおりです。
+・性質を引き継ぐのは継承、内部を隠すのはカプセル化、同じ指示で動作が変わるのは多相性
+・設計図はクラス、そこから作られた実体はインスタンス
+・モジュールは、プログラムを機能ごとに分けた部品のこと。オブジェクト指向に限らない用語で、クラスとは別
+
+### モジュール分割と独立性
+モジュール分割は、大きなプログラムを機能ごとの小さな部品（モジュール）に分けることです。目的は、部品ごとに開発や修正、再利用をしやすくすることです。担当者で分担して作れ、不具合があっても該当部品だけを直せます。
+モジュール分割の目的は、次のものではありません。
+・処理内容を利用者から見えなくする：これはカプセル化に近い考え方
+・入力の誤りを自動で見つけて直す：入力チェックの機能で実現するもの
+・データベースの容量を小さくする：データの持ち方の設計で決まるもので、分割とは直接関係しない
+モジュールどうしの独立性を高める方針は、他のモジュールとのつながり（データの受け渡し）を減らし、一つのモジュールには一つの役割だけを持たせることです。こうすると、あるモジュールを修正しても他に影響が及びにくく、再利用もしやすくなります。
+逆に、独立性を下げる方法は次のとおりです。
+・一つのモジュールに多くの機能を詰め込む：役割が曖昧になり、修正の影響が広がる
+・他のモジュールの内部処理を直接呼び出せるようにする：互いの変更の影響を受けやすくなる
+・全モジュールで同じ変数を共有する：一か所の変更が全体に波及し、結びつきが強くなる
+「他のモジュールの変更に巻き込まれにくい状態」を目指すと覚えます。
+
+### テストの種類と実施順
+テストは、確認する範囲が小さいものから大きいものへ順に進めます。実施順は「単体テスト→結合テスト→システムテスト→受入テスト」です。
+・単体テスト：プログラムを機能ごとの最小単位に分けた部品（モジュールなど）を一つずつ取り出し、設計どおりに動作するかを確認する。確認範囲が最も小さい。開発側が行う
+・結合テスト：単体テストを終えた部品を組み合わせて、部品間の連携を確認する。開発側が行う
+・システムテスト：システム全体が要件・仕様どおりに動くかを確認する。開発側が行う
+・受入テスト：発注者や利用者が、実際の業務を想定してシステムを使い、要件定義で合意した要求を満たしているかを確認する最終段階のテスト。問題がなければ検収（システムを受け取ること）する
+受入テストだけは、確認する主体が発注する側（利用者）です。ほかの3つは開発側が行います。たとえば、開発を終えた販売管理システムを、発注元の利用者が実際の業務の流れで使って確認するのは受入テストです。
+なお、ブラックボックステストは、内部構造を見ずに入力と出力だけで確認するテストの技法で、開発手法ではありません。ベンチマークテストは、処理速度などの性能を測って比較するテストです。
+
+### レビューの技法（ウォークスルーとインスペクション）
+レビューは、成果物を人が見て誤りを見つける手法で、実際に動かすテストとは別です。代表的な2つの違いを押さえます。
+・ウォークスルー：作成者が参加者に成果物を順に説明しながら、複数人で質問や指摘をして、誤りや改善点を見つける。比較的形式ばらない簡易な進め方で、作成者が主催し、説明役も務める
+・インスペクション：第三者である熟練した司会者（モデレータ）が中心となり、あらかじめ定めた役割分担と公式な手順に沿って、成果物の欠陥を厳密に検出する。最もフォーマルなレビュー技法
+厳格さは「インスペクション＞ウォークスルー」の順に強いと覚えます。「作成者が説明する」ならウォークスルー、「司会者と役割分担と決まった手順で厳密に」ならインスペクションです。
+関連する言葉との違いは次のとおりです。
+・デザインレビュー：設計内容を確認する会議全般を指し、インスペクションほど手順が厳格に定められていない
+・ペアプログラミング：2人でひとつのコードを書く開発手法で、レビュー技法ではない
+・結合テスト、ベンチマークテスト：テストであり、レビューではない
+・インスペクション、ウォークスルー：開発手法ではなくレビューの技法（開発の進め方を表すウォーターフォールやアジャイルとは別物）
+
+## 基礎問題（b-・全15問をカードの間にはさむ）
+
+### b-md1-01
+問: オブジェクト指向で、同じ指示を送っても、受け取るオブジェクトの種類によって異なる動作をする性質はどれか。
+  ×1. 継承
+  ◎2. 多相性
+  ×3. カプセル化
+  ×4. インスタンス化
+解説: 正解は多相性（ポリモーフィズム）です。たとえば「描く」という同じ指示を円と四角に送ると、それぞれの形が描かれます。指示を出す側は中身の違いを意識せずに済みます。性質を引き継ぐ継承や、内部を隠すカプセル化とは別の性質です。
+×1の理由: 継承は、既存のクラスの性質を引き継いで新しいクラスを作る仕組みで、動作の切り替えとは別の話です。
+×3の理由: カプセル化は、データと処理をまとめて内部の詳細を外部から隠す仕組みです。
+×4の理由: インスタンス化は、クラスから具体的なオブジェクト（実体）を生成することです。
+
+### b-md1-02
+問: オブジェクト指向で、オブジェクトを作るための設計図にあたり、データと処理の定義をまとめたものはどれか。
+  ×1. インスタンス
+  ×2. メソッド
+  ×3. モジュール
+  ◎4. クラス
+解説: 正解はクラスです。クラスはオブジェクトの設計図で、どんなデータ（属性）を持ち、どんな処理（メソッド）ができるかを定義します。この設計図から作られた個々の実体がインスタンス（オブジェクト）です。属性やメソッドはクラスを構成する部品にすぎません。
+×1の理由: インスタンスは、クラスという設計図から作られた具体的な実体のことです。
+×2の理由: メソッドは、オブジェクトが行う処理の手順のことで、クラスの一部です。
+×3の理由: モジュールは、プログラムを機能ごとに分けた部品のことで、オブジェクト指向に限らない用語です。
+
+### b-md1-03
+問: システムの設計内容を図で表すための、ソフトウェア開発で広く使われる統一的な表記法はどれか。
+  ◎1. UML
+  ×2. DFD
+  ×3. E-R図
+  ×4. PERT図
+解説: 正解はUML（統一モデリング言語）です。クラス図、シーケンス図、ユースケース図など複数の図を使い、システムの構造や動きを開発者どうしが共通の書き方で表せます。DFDやE-R図は別の目的で使う図で、UMLの一部ではありません。
+×2の理由: DFDは、データの流れと処理・保管の関係を表す図です。
+×3の理由: E-R図は、管理する対象（実体）とその関連を表す、データ構造の図です。
+×4の理由: PERT図は、作業の順序と所要日数を表す、日程管理のための図です。
+
+### b-md1-04
+問: データがどこから来て、どの処理を通り、どこに蓄積されるかという流れを表す図はどれか。
+  ×1. E-R図
+  ×2. クラス図
+  ◎3. DFD
+  ×4. ガントチャート
+解説: 正解はDFD（データフローダイアグラム）です。業務やシステムの中をデータがどう流れ、どの処理で加工され、どこに保管されるかを、プロセス・データストア・データフローなどの記号で表します。E-R図はデータの構造を表す図で、流れは表しません。
+×1の理由: E-R図は、実体どうしの関連を表すもので、データの流れは表しません。
+×2の理由: クラス図は、クラスの属性や操作、クラス間の関係を表すUMLの図です。
+×4の理由: ガントチャートは、作業ごとの期間を横棒で示す、日程管理の図です。
+
+### b-md1-05
+問: 管理する対象（実体）とその間の関連を表し、データベースの設計などに使う図はどれか。
+  ×1. DFD
+  ◎2. E-R図
+  ×3. ユースケース図
+  ×4. フローチャート
+解説: 正解はE-R図（実体関連図）です。顧客や商品といった管理対象を実体、その結びつきを関連として表し、データベースのテーブル設計の土台になります。処理の流れを表すDFDや、操作の順序を表す流れ図とは役割が違います。
+×1の理由: DFDは、データの流れと処理を表す図で、実体どうしの関連は表しません。
+×3の理由: ユースケース図は、利用者とシステムの機能の関係を表すUMLの図です。
+×4の理由: フローチャートは、処理の手順を流れ図で表す図です。
+
+### b-md1-06
+問: プログラムを機能ごとの部品に分けるモジュール分割の目的として、適切なものはどれか。
+  ◎1. 部品ごとに開発や修正、再利用をしやすくする
+  ×2. 処理内容を利用者から見えなくして安全にする
+  ×3. 入力された誤りを自動で見つけて直せるようにする
+  ×4. 開発に使うデータベースの容量を小さくする
+解説: 正解は、部品ごとの開発・修正・再利用をしやすくすることです。大きなプログラムを機能ごとの小さな部品（モジュール）に分けると、担当者で分担して作れ、不具合があっても該当部品だけ直せます。処理内容を隠す目的はカプセル化の考え方に近いものです。
+×2の理由: 処理内容を隠す話はカプセル化に近く、モジュール分割の目的ではありません。
+×3の理由: 入力の誤りの検出は、入力チェックの機能で実現するもので、分割の目的ではありません。
+×4の理由: データベースの容量は、データの持ち方の設計で決まるもので、分割とは直接関係しません。
+
+### b-md1-07
+問: システム開発で、利用者からは見えない内部の構造やプログラム間の連携を設計する工程はどれか。
+  ×1. 外部設計
+  ×2. 要件定義
+  ×3. 運用・保守
+  ◎4. 内部設計
+解説: 正解は内部設計です。外部設計で決めた画面や帳票などの仕様を実現するために、システム内部の機能分割、データの持ち方、プログラム間のやり取りを決めます。利用者に見える部分を決める外部設計とは、設計の対象が違います。
+×1の理由: 外部設計は、画面や帳票、操作方法など利用者の目に触れる部分を設計する工程です。
+×2の理由: 要件定義は、利用者の要求を整理して何を作るかを決める、最初の工程です。
+×3の理由: 運用・保守は、稼働後のシステムを使い続け、直し続ける工程で、設計ではありません。
+
+### b-md1-08
+問: システムが稼働した後に、障害への対応や機能の改善、修正を続けていく工程はどれか。
+  ×1. プログラミング
+  ×2. 要件定義
+  ◎3. 運用・保守
+  ×4. システムテスト
+解説: 正解は運用・保守です。システムを稼働させて日々の業務で使い続けながら、障害への対応、法改正や業務変更に合わせた修正、使い勝手の改善を行います。開発の最後に位置しますが、稼働後も長く続く点が、他の工程との違いです。
+×1の理由: プログラミングは、設計に基づいてコードを書く工程で、稼働前に行います。
+×2の理由: 要件定義は、何を作るかを決める開発の最初の工程で、稼働後の作業ではありません。
+×4の理由: システムテストは、稼働前にシステム全体が要件を満たすかを確認する工程です。
+
+### b-md1-09
+問: 各工程を上流から下流へ順番に進め、原則として前の工程には戻らない開発モデルはどれか。
+  ◎1. ウォーターフォールモデル
+  ×2. プロトタイピングモデル
+  ×3. スパイラルモデル
+  ×4. アジャイル開発
+解説: 正解はウォーターフォールモデルです。滝の水が流れ落ちるように、要件定義から設計、プログラミング、テストへと一方向に進み、工程ごとに成果物を確認して次へ進みます。計画を立てやすい反面、後戻りが難しい点が、繰り返し型の開発手法との違いです。
+×2の理由: プロトタイピングは、試作品を作って利用者に確認してもらいながら要求を固める手法です。
+×3の理由: スパイラルモデルは、設計・開発・評価を繰り返しながら少しずつ完成度を上げる手法です。
+×4の理由: アジャイル開発は、短い期間の開発を繰り返し、変更に柔軟に対応する手法です。
+
+### b-md1-10
+問: 開発の早い段階で試作品を作って利用者に見てもらい、要求とのずれを減らす手法はどれか。
+  ×1. ウォーターフォールモデル
+  ◎2. プロトタイピング
+  ×3. インスペクション
+  ×4. 結合テスト
+解説: 正解はプロトタイピングです。実際に動く、または画面だけの試作品を早めに作って利用者に確認してもらうことで、要求の食い違いを早期に見つけられます。完成後に判明する手戻りを減らせる点が利点です。作成者が説明して誤りを探すレビュー技法とは別物です。
+×1の理由: ウォーターフォールモデルは、工程を一方向に進める開発モデルで、試作は前提としません。
+×3の理由: インスペクションは、成果物の欠陥を厳密な手順で検出するレビュー技法です。
+×4の理由: 結合テストは、複数のモジュールを組み合わせて連携を確認するテスト工程です。
+
+### b-md1-11
+問: 短い期間の開発サイクルを繰り返し、変化する要求に柔軟に対応しながら進める開発手法はどれか。
+  ×1. ウォーターフォールモデル
+  ×2. ウォークスルー
+  ×3. ブラックボックステスト
+  ◎4. アジャイル開発
+解説: 正解はアジャイル開発です。数週間程度の短い期間で設計からテストまでを一巡させ、動くものを少しずつ増やしながら、利用者の反応や要求の変化を次の開発に取り込みます。工程を順に進めて後戻りしないウォーターフォールモデルとは対照的な考え方です。
+×1の理由: ウォーターフォールモデルは、工程を上流から下流へ順に進め、原則として後戻りしない開発モデルです。
+×2の理由: ウォークスルーは、成果物を関係者で見直して誤りを探すレビューの技法で、開発手法ではありません。
+×3の理由: ブラックボックステストは、内部構造を見ずに入力と出力だけで確認するテストの技法です。
+
+### b-md1-12
+問: UMLの図のうち、システムの利用者と、システムが提供する機能との関係を表す図はどれか。
+  ×1. クラス図
+  ×2. アクティビティ図
+  ◎3. ユースケース図
+  ×4. シーケンス図
+解説: 正解はユースケース図です。利用者や外部システム（アクター）が、システムのどの機能（ユースケース）を使うのかを線で結んで表し、要件を整理するときによく使います。クラス図は構造、アクティビティ図は処理の流れ、シーケンス図はやり取りの順序を表します。
+×1の理由: クラス図は、クラスの属性や操作、クラス間の関係を表す図です。
+×2の理由: アクティビティ図は、業務や処理の流れを順に表す図です。
+×4の理由: シーケンス図は、オブジェクト間のメッセージのやり取りを時間順に表す図です。
+
+### b-md1-13
+問: 作成者が参加者に成果物を説明しながら、複数人で誤りや改善点を見つけていくレビューの技法はどれか。
+  ◎1. ウォークスルー
+  ×2. インスペクション
+  ×3. ベンチマークテスト
+  ×4. 結合テスト
+解説: 正解はウォークスルーです。作成者が成果物を順に説明し、参加者が質問や指摘をして、誤りや改善点を見つけます。進行や役割を厳密に決めて欠陥を検出するインスペクションに比べ、比較的形式ばらない進め方である点が違いです。
+×2の理由: インスペクションは、司会者と役割分担のもと、決まった手順で欠陥を厳密に検出するレビューです。
+×3の理由: ベンチマークテストは、処理速度などの性能を測って比較するテストです。
+×4の理由: 結合テストは、複数のモジュールを組み合わせて連携を確認するテスト工程で、レビューではありません。
+
+### b-md1-14
+問: プログラムを機能ごとの最小単位に分けた部品が、それぞれ正しく動くかを確認するテストはどれか。
+  ×1. 結合テスト
+  ◎2. 単体テスト
+  ×3. システムテスト
+  ×4. 受入テスト
+解説: 正解は単体テストです。モジュールなど最小単位の部品を一つずつ取り出し、設計どおりに動作するかを確認します。部品どうしを組み合わせて連携を調べるのは結合テスト、システム全体を調べるのはシステムテストで、確認する範囲が違います。
+×1の理由: 結合テストは、単体テストを終えた部品を組み合わせ、部品間の連携を確認するテストです。
+×3の理由: システムテストは、システム全体が要件どおりに動くかを確認するテストです。
+×4の理由: 受入テストは、発注者や利用者が要求どおりのシステムかを確認する最終のテストです。
+
+### b-md1-15
+問: 設計の結果をもとに、コードを書いてシステムの部品を実際に作っていく工程はどれか。
+  ×1. 要件定義
+  ×2. システムテスト
+  ◎3. プログラミング
+  ×4. 運用・保守
+解説: 正解はプログラミングです。設計工程で決めた仕様に従ってプログラム言語でコードを書き、動作する部品を作り上げます。この後にテスト工程が続き、作った部品の確認を行います。何を作るかを決める要件定義や、仕様を決める設計とは、役割が違います。
+×1の理由: 要件定義は、利用者の要求を明確にして何を作るかを決める、最初の工程です。
+×2の理由: システムテストは、作り終えたシステム全体が要件を満たすか確認する工程です。
+×4の理由: 運用・保守は、稼働後に障害対応や改善を続ける工程で、コードを新しく書く工程ではありません。
+
+## そのほかの問題（15問・はさまないが、カードだけで解けるようにする）
+
+### q-md-003
+問: システム開発の最初の工程で、利用者の要求を明確にして「何を作るか」を決める作業はどれですか。
+  ◎1. 要件定義
+  ×2. プログラミング
+  ×3. 運用・保守
+  ×4. 結合テスト
+解説: 要件定義は開発の最上流で、利用者の要求を整理して実現すべき機能・性能を明確化する工程です。
+×2の理由: プログラミングは設計に基づきコードを書く工程です。
+×4の理由: 結合テストはモジュールを組み合わせて検証する工程です。
+×3の理由: 運用・保守は稼働後の維持管理の工程です。
+
+### q-md-006
+問: システム開発の設計工程のうち、利用者の目に触れる画面や帳票、操作方法などを設計する工程はどれですか。
+  ×1. テスト設計
+  ×2. プログラム設計
+  ◎3. 外部設計
+  ×4. 内部設計
+解説: 外部設計（概要設計ともいう）は、利用者から見える画面・帳票・操作方法など、システムの外部から見た仕様を決める工程です。
+×4の理由: 内部設計（詳細設計）は、外部設計を受けてプログラム内部の処理やデータ構造など、開発者側の視点で詳細化する工程です。
+×2の理由: プログラム設計はさらに内部設計を細分化し、モジュール単位の処理手順を決める工程です。
+×1の理由: テスト設計はテストケースや手順を決める工程で、外部設計とは異なる工程です。
+
+### q-md-007
+問: オブジェクト指向プログラミングにおいて、データとそれを操作する処理をひとつにまとめ、外部から内部の詳細を隠す仕組みはどれですか。
+  ×1. 多相性（ポリモーフィズム）
+  ×2. インスタンス化
+  ×3. 継承
+  ◎4. カプセル化
+解説: カプセル化は、データ（属性）とそれを操作するメソッドをオブジェクトとしてひとつにまとめ、内部構造を外部から隠蔽する仕組みです。
+×3の理由: 継承は既存のクラスの特性を引き継いで、新しいクラスを定義する仕組みです。
+×1の理由: 多相性は同じ名前の操作が、対象のクラスによって異なる動作をする仕組みです。
+×2の理由: インスタンス化はクラスの定義から実際のオブジェクト（実体）を生成することです。
+
+### q-md-011
+問: 第三者である熟練した司会者（モデレータ）が中心となり、あらかじめ定めた役割分担と手順に沿って、開発成果物の欠陥を厳密に検出するレビュー技法はどれですか。
+  ×1. デザインレビュー
+  ×2. ウォークスルー
+  ×3. ペアプログラミング
+  ◎4. インスペクション
+解説: インスペクションは、モデレータが司会を務め、役割分担や公式な手順に沿って厳密に成果物をチェックする、最もフォーマルなレビュー技法です。
+×2の理由: ウォークスルーは作成者が主催し、比較的簡易な形式で参加者に説明しながら進めるレビューです。
+×3の理由: ペアプログラミングは2人でひとつのコードを書く開発手法であり、レビュー技法ではありません。
+×1の理由: デザインレビューは設計内容を確認する会議全般を指し、インスペクションほど手順が厳格に定められていません。
+
+### d-md-008
+問: DevOpsの説明として誤っているものはどれか。
+  ×1. 自動化ツールを活用して継続的インテグレーションを実現する
+  ◎2. 開発担当者と運用担当者を明確に分離し、互いの業務に関与させない考え方である
+  ×3. 開発から運用までのサイクルを短縮し品質向上を図る
+  ×4. 開発と運用が協力し合いシステムのリリースを迅速に行う考え方である
+解説: DevOpsは開発（Development）と運用（Operations）が協力し合うことでリリースの迅速化と品質向上を目指す考え方である。
+
+### d-md-004
+問: 開発工程のテストを実施順に並べたものはどれか。
+  ×1. 受入テスト→システムテスト→結合テスト→単体テスト
+  ◎2. 単体テスト→結合テスト→システムテスト→受入テスト
+  ×3. システムテスト→単体テスト→結合テスト→受入テスト
+  ×4. 結合テスト→単体テスト→受入テスト→システムテスト
+解説: テストは小さい単位から確認する単体テストに始まり、結合テスト、システムテスト、最後に利用者が確認する受入テストの順に進める。
+
+### d-md-007
+問: オブジェクト指向で、既存のクラスが持つ性質を引き継いで新しいクラスを作ることを何というか。
+  ◎1. 継承
+  ×2. カプセル化
+  ×3. 抽象化
+  ×4. 多態性（ポリモーフィズム）
+解説: 継承は既存クラス（親クラス）の性質を引き継いで新しいクラス（子クラス）を作る仕組みである。
+
+### d-md-003
+問: 要件定義工程で行うことは次のうちどれか。
+  ◎1. システムに必要な機能や性能を利用者と合意して明確にする
+  ×2. プログラムのソースコードを実際に記述する
+  ×3. 完成したシステムを本番環境へ移行する
+  ×4. 個々のプログラムを単体でテストする
+解説: 要件定義は開発の最上流工程であり、利用者が求める機能や性能を明確にして合意する作業である。
+
+### qc-md1-01
+問: 履修管理で、1人の学生は複数の科目を履修でき、1つの科目には複数の学生が登録できる。E-R図で学生と科目の関連はどれで表すか。
+  ×1. 1対1
+  ×2. 1対多
+  ×3. 多対1
+  ◎4. 多対多
+解説: 1人の学生が複数の科目を、1つの科目が複数の学生を持つので、双方が複数に対応する多対多の関連です。実際のデータベースでは、履修という別の実体を間に置いて、1対多の関連2つに分けて設計するのが一般的です。1対多は、一方だけが複数に対応する場合です。
+×1の理由: 1対1は、双方が互いに1つとだけ対応する関連で、今回は双方が複数に対応します。
+×2の理由: 1対多は、一方（学生）が複数の科目と対応しても、科目側は1人の学生にしか対応しない関連です。
+×3の理由: 多対1は、多い側が1つにだけ結びつく関連で、科目が複数の学生を持てる今回の条件に合いません。
+
+### qc-md1-02
+問: UMLのクラス図で表現するものとして、適切なものはどれか。
+  ◎1. クラスが持つ属性と操作、およびクラス間の関係
+  ×2. データが加工されて保管されるまでの経路
+  ×3. オブジェクト間で交わされるメッセージの順序
+  ×4. 利用者がシステムの各機能を使う場面の一覧
+解説: クラス図は、システムを構成するクラスの属性（データ）と操作（処理）、継承や関連といったクラス間の関係を表す、構造を示す図です。処理の時間的な順序はシーケンス図、データの流れはDFD、利用場面の整理はユースケース図で表します。
+×2の理由: データの流れと保管を表すのはDFDで、UMLのクラス図ではありません。
+×3の理由: メッセージを時間順に並べて表すのは、シーケンス図の役割です。
+×4の理由: 利用者と機能の関係を表すのは、ユースケース図の役割です。
+
+### qc-md1-03
+問: モジュール分割で、モジュールどうしの独立性を高める方針として、適切なものはどれか。
+  ×1. 一つのモジュールにできるだけ多くの機能を詰め込む
+  ×2. モジュール間で互いの内部処理を直接呼び出せるようにする
+  ◎3. モジュール間のデータの受け渡しを減らし、一つのモジュールの役割を絞る
+  ×4. 全モジュールが同じ変数を共有して使うようにする
+解説: 独立性を高めるには、他のモジュールとのつながり（データの受け渡し）を少なくし、一つのモジュールには一つの役割だけを持たせます。こうすると、あるモジュールを修正しても他に影響が及びにくく、再利用もしやすくなります。
+×1の理由: 多くの機能を詰め込むと役割が曖昧になり、修正の影響が広がって独立性が下がります。
+×2の理由: 内部処理を直接呼び出すと、互いの変更の影響を受けやすくなり、独立性が下がります。
+×4の理由: 共通の変数を共有すると、一か所の変更が全体に波及し、結びつきが強くなります。
+
+### qc-md1-04
+問: システム開発で、要件定義などの上流工程のレビューを重視する理由として、最も適切なものはどれか。
+  ×1. 上流工程の成果物は、後の工程では確認できなくなるから
+  ◎2. 後の工程で誤りが見つかるほど、手戻りの費用と時間が増えるから
+  ×3. レビューで欠陥を取り除けば、テスト工程は省略できるから
+  ×4. 上流工程のほうが、関わる担当者が多く費用がかかるから
+解説: 要件の誤りがプログラミングやテストの段階で見つかると、設計や作ったコードまでやり直すことになり、費用と時間が大きく膨らみます。そのため、影響範囲が小さい上流のうちにレビューで欠陥を見つけておくことが効果的です。
+×1の理由: 上流の成果物は後の工程でも参照され、確認できなくなるわけではありません。
+×3の理由: レビューとテストは別の確認手段で、レビューだけでテストを省略することはできません。
+×4の理由: 担当者の数ではなく、誤りの修正にかかる手戻りの大きさがレビューを重視する理由です。
+
+### qc-md1-05
+問: 画面、注文管理、在庫管理の各部が、どの順番でメッセージをやり取りするかを時間の流れに沿って整理したい。使う図はどれか。
+  ×1. ユースケース図
+  ×2. クラス図
+  ×3. E-R図
+  ◎4. シーケンス図
+解説: シーケンス図は、オブジェクトや部品どうしが交わすメッセージを、上から下への時間の流れに沿って並べて表すUMLの図です。処理の順序や呼び出し関係を確認するのに向いています。ユースケース図やクラス図は、順序ではなく機能や構造を表します。
+×1の理由: ユースケース図は、利用者とシステムの機能の関係を表すもので、メッセージの順序は表しません。
+×2の理由: クラス図は、クラスの構造と関係を表すもので、時間順のやり取りは表しません。
+×3の理由: E-R図は、データの実体とその関連を表すもので、処理間のメッセージは表しません。
+
+### qc-md1-06
+問: 開発を終えた販売管理システムを、発注元の利用者が実際の業務の流れで使い、契約した要求を満たしているか確認する。このテストはどれか。
+  ◎1. 受入テスト
+  ×2. 単体テスト
+  ×3. 結合テスト
+  ×4. システムテスト
+解説: 受入テストは、発注者や利用者が、実際の業務を想定してシステムを使い、要件定義で合意した要求を満たしているかを確認する、最終段階のテストです。結果に問題がなければ検収し、システムを受け取ります。開発側が行う他のテストとは、確認する主体が異なります。
+×2の理由: 単体テストは、開発側がモジュール単位で動作を確認するテストです。
+×3の理由: 結合テストは、開発側がモジュールを組み合わせて連携を確認するテストです。
+×4の理由: システムテストは、開発側がシステム全体が仕様どおりに動くかを確認するテストです。
+
+### qc-md1-07
+問: DFDで、処理の結果として作られたデータを保管しておく場所を表す要素はどれか。
+  ×1. プロセス
+  ×2. データフロー
+  ◎3. データストア
+  ×4. 外部実体
+解説: DFDではデータストアが、ファイルやデータベースなどデータの保管場所を表します。処理（プロセス）がデータを書き込んだり読み出したりします。データの移動を表す矢印はデータフロー、データの発生源や受け取り先となる外部の存在は外部実体と呼びます。
+×1の理由: プロセスは、データを受け取って加工や変換を行う処理を表す要素です。
+×2の理由: データフローは、データの移動を表す矢印で、保管場所ではありません。
+×4の理由: 外部実体は、システムの外にあるデータの発生源や受け取り先を表す要素です。
+
+
+codex
+採点の3件を確認しました。ヒントの誘導と選択肢の表記差を解消し、問題の意味と正解位置を維持します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d = Get-Content -Raw -Encoding UTF8 '"'design/new_exams/itp2026/drill_out/l-md1.json' | ConvertFrom-Json; "'$d.questions | Where-Object { $_.id -in @('"'qd-md1-07','qd-md1-11','qd-md1-12') } | ConvertTo-Json -Depth 10" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command python,py,python3 -All | Format-List Name,Source,CommandType' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 0ms:
+[
+    {
+        "id":  "qd-md1-07",
+        "question":  "要件が最初から明確に定まっている大規模な社内システムの刷新で、ウォーターフォールモデルを採用した。このモデルの特徴として適切なものはどれか。",
+        "choices":  [
+                        "全体の計画を立てやすい反面、後の工程から前の工程への後戻りが難しい。",
+                        "開発の初期に画面だけの試作品を作り、利用者の反応を見ながら要件を決める。",
+                        "数週間ごとに設計からテストまでを一巡させ、変化する要求を随時取り込む。",
+                        "開発担当と運用担当が一体となって協力し、変更を頻繁に統合して確認する。"
+                    ],
+        "correctAnswers":  [
+                               0
+                           ],
+        "explanation":  "ウォーターフォールモデルは、要件定義からテストまで上流から下流へ工程ごとに成果物を確認しながら一方向に進みます。そのため全体の計画を立てやすい長所がある一方、後の工程で変更が生じた際に前の工程へ後戻りしにくい点が特徴です。",
+        "wrongChoiceExplanations":  {
+                                        "1":  "早い段階で試作品を作って利用者の認識を合わせる進め方は、プロトタイピングの特徴です。",
+                                        "2":  "短い反復で動くものを少しずつ増やし、要求の変化に柔軟に対応する進め方はアジャイル開発です。",
+                                        "3":  "開発と運用が連携して継続的インテグレーションを進め、サイクルを縮めるのはDevOpsの考え方です。"
+                                    },
+        "domain":  "mgmtDev",
+        "service":  "開発モデル手法",
+        "difficulty":  2,
+        "tags":  [
+                     "開発モデル",
+                     "ウォーターフォール"
+                 ],
+        "beginnerNote":  null
+    },
+    {
+        "id":  "qd-md1-11",
+        "question":  "システム設計の表現を統一するため、UMLで定義された図を使って設計書を作成することになった。次のうち、UMLの図に含まれないものはどれか。",
+        "choices":  [
+                        "クラス図",
+                        "ユースケース図",
+                        "シーケンス図",
+                        "DFD"
+                    ],
+        "correctAnswers":  [
+                               3
+                           ],
+        "explanation":  "UML（統一モデリング言語）にはクラス図、ユースケース図、シーケンス図、アクティビティ図などが含まれます。一方、データの流れを表すDFDやデータ構造を表すE-R図は、設計で広く使われるもののUMLの一部ではありません。",
+        "wrongChoiceExplanations":  {
+                                        "0":  "クラスの属性や操作、クラス間の関係を表す構造の図であり、UMLの代表的な図の一つです。",
+                                        "1":  "アクターとシステムの機能との結びつきを整理する図で、要件整理によく使われるUMLの図です。",
+                                        "2":  "オブジェクトどうしがやり取りするメッセージを時間の流れに沿って表す、UMLの図に含まれます。"
+                                    },
+        "domain":  "mgmtDev",
+        "service":  "UMLと設計の図",
+        "difficulty":  3,
+        "tags":  [
+                     "UML",
+                     "DFD"
+                 ],
+        "beginnerNote":  null
+    },
+    {
+        "id":  "qd-md1-12",
+        "question":  "受注処理のデータの動きをDFDで表す際、注文を送る「顧客」や出荷指示を受け取る「配送業者」のように、システムの枠外にあるデータの発生源や受け取り先を示す要素はどれか。",
+        "choices":  [
+                        "プロセス",
+                        "データフロー",
+                        "外部実体",
+                        "データストア"
+                    ],
+        "correctAnswers":  [
+                               2
+                           ],
+        "explanation":  "DFDは4つの要素でデータの流れを表し、システムの外にあるデータの発生源や受け取り先を外部実体と呼びます。データの加工処理はプロセス、移動を表す矢印はデータフロー、ファイルやデータベースなどの保管場所はデータストアです。",
+        "wrongChoiceExplanations":  {
+                                        "0":  "受け取ったデータを加工したり変換したりする処理そのものを表す要素で、システム外の相手ではありません。",
+                                        "1":  "要素と要素の間をデータが移動する向きを示す矢印であり、発生源や受け取り先の存在を指す語ではありません。",
+                                        "3":  "ファイルやデータベースなど、システム内でデータを保管しておく場所を表す要素です。"
+                                    },
+        "domain":  "mgmtDev",
+        "service":  "UMLと設計の図",
+        "difficulty":  2,
+        "tags":  [
+                     "DFD",
+                     "外部実体"
+                 ],
+        "beginnerNote":  null
+    }
+]
+
+ exited 1 in 0ms:
+Get-Command : 用語 'py' は、コマンドレット、関数、スクリプト ファイル、または操作可能なプログラムの名前として認識されません。名前が正しく記述されていることを確認し、パスが含まれている場合はそのパスが正しいことを確認し
+てから、再試行してください。
+発生場所 行:2 文字:1
++ Get-Command python,py,python3 -All | Format-List Name,Source,CommandT ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (py:String) [Get-Command], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException,Microsoft.PowerShell.Commands.GetCommandCommand
+ 
+
+
+Name        : python.exe
+Source      : C:\Users\user\AppData\Local\Microsoft\WindowsApps\python.exe
+CommandType : Application
+
+Name        : python3.exe
+Source      : C:\Users\user\AppData\Local\Microsoft\WindowsApps\python3.exe
+CommandType : Application
+
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 'design/new_exams/itp2026/check_drill.py'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 324ms:
+# G検定 既存レッスンの追加ドリル（drill_out/<lessonId>.json）の機械チェック
+#   python -I check_drill.py            … 全部
+#   python -I check_drill.py l-hist3    … 1本だけ
+import json, os, re, sys, collections, glob
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..')); from tailcheck import bad as _tail
+sys.stdout.reconfigure(encoding='utf-8')
+D = os.path.dirname(os.path.abspath(__file__))
+R = os.path.join(D, '..', '..', '..', 'Resources')
+TARGET = 20
+
+def norm(s): return re.sub(r'[\s、。「」（）()？?]', '', s)
+L = {l['id']: l for l in json.load(open(os.path.join(R, 'itp_lessons.json'), encoding='utf-8'))}
+OLDQ = json.load(open(os.path.join(R, 'itp_questions.json'), encoding='utf-8'))
+old_text = {norm(q['question']): q['id'] for q in OLDQ}
+old_ids = {q['id'] for q in OLDQ}
+BAD = re.compile(r'[#*|◎]|\*\*')
+NUMREF = re.compile(r'[0-9０-９]番目?の(選択肢|記述)|[0-9０-９]番[はがのをで、。]|選択肢[0-9０-９ア-エA-D]')
+
+def need(lid): return max(0, TARGET - len(L[lid].get('drillQuizIds') or []))
+
+def filler(Q):
+    """3問以上で同じ文（10字以上）を使い回していたら指摘する"""
+    c = collections.Counter()
+    for q in Q:
+        texts = [q.get('explanation', '')] + list((q.get('wrongChoiceExplanations') or {}).values())
+        for s in set(x.strip() for t in texts for x in re.split(r'(?<=[。．])', t) if len(x.strip()) >= 10):
+            c[s] += 1
+    return [f'定型文の使い回し（{n}問）: {s[:40]}' for s, n in c.items() if n >= 4]
+
+def check(lid):
+    e = []
+    p = os.path.join(D, 'drill_out', lid + '.json')
+    try: d = json.load(open(p, encoding='utf-8'))
+    except Exception as x: return [f'JSONが読めない: {x}'], None
+    Q, H = d.get('questions', []), d.get('hints', {})
+    ab = lid[2:]; n = need(lid)
+    want = [f'qd-{ab}-{i:02d}' for i in range(1, n + 1)]
+    ids = [q.get('id') for q in Q]
+    if ids != want: e.append(f'問題IDが規定と違う（{len(ids)}問・必要{n}問）: 不足{sorted(set(want)-set(ids))[:5]} 余分{sorted(set(ids)-set(want))[:5]}')
+    if set(ids) & old_ids: e.append(f'既存IDと重複: {sorted(set(ids) & old_ids)[:5]}')
+    e += filler(Q)
+    pos = collections.Counter(); seen = set()
+    for q in Q:
+        qi = q.get('id'); ch = q.get('choices', []); ca = q.get('correctAnswers', [])
+        if len(ch) != 4 or len(set(ch)) != 4: e.append(f'{qi} 選択肢が4つでない/重複')
+        if len(ca) != 1 or not (0 <= ca[0] < 4): e.append(f'{qi} 正解番号'); continue
+        pos[ca[0]] += 1
+        w = q.get('wrongChoiceExplanations') or {}
+        if sorted(w) != sorted(str(i) for i in range(4) if i != ca[0]): e.append(f'{qi} ×の理由のキー {sorted(w)}')
+        for k in ['explanation', 'domain', 'service', 'difficulty', 'tags']:
+            if not q.get(k): e.append(f'{qi} {k} が無い')
+        if q.get('domain') != L[lid]['domain']: e.append(f'{qi} domain がレッスンと違う')
+        ex = q.get('explanation', '')
+        if not (60 <= len(ex) <= 260): e.append(f'{qi} 解説 {len(ex)}字')
+        if any(BAD.search(x) for x in ch + [q.get('question', '')]): e.append(f'{qi} 禁止記号')
+        nt = norm(q.get('question', ''))
+        if nt in old_text: e.append(f'{qi} 既存 {old_text[nt]} と同じ問題文')
+        if nt in seen: e.append(f'{qi} 同じ問題文が2つ')
+        seen.add(nt)
+        alltext = q['question'] + ''.join(ch) + ex + ''.join(w.values())
+        mm = NUMREF.search(alltext)
+        if mm: e.append(f'{qi} 選択肢番号: {mm.group(0)}')
+        exq = q.get('explanation', '')
+        if any(len(v) >= 10 and v.strip() in exq for v in (q.get('wrongChoiceExplanations') or {}).values()): e.append(f'{qi} 解説に×の理由の文をそのまま混ぜている（字数合わせ禁止）')
+        stem = re.sub(r'(はどれ.*|として.*適切.*)$', '', q.get('question', ''))
+        texts = list((q.get('wrongChoiceExplanations') or {}).values()) + [q.get('explanation', '')]
+        if (len(stem) >= 12 and sum(stem[:12] in t for t in texts) >= 2) or sum(('条件には合いません' in t or '条件に合います' in t) for t in texts) >= 2:
+            e.append(f'{qi} 解説・×の理由が問題文を引用して当てはめるだけの型（「〜という条件には合いません」）。その選択肢が何で、なぜ合わないかを自分の言葉で書く')
+        lens = [len(c) for c in ch]
+        if lens[ca[0]] == max(lens) and max(lens) > 1.6 * sorted(lens)[-2]: e.append(f'{qi} 正解だけ長い {lens}')
+        if any(re.search(r'[（(][^（）()]+[)）]\s*$', c) for c in ch): e.append(f'{qi} 選択肢末尾の括弧書き')
+        cw = ch[ca[0]] if ch else ''
+        for k, v in w.items():
+            if len(cw) >= 4 and cw in v: e.append(f'{qi} ×の理由に正解の文言')
+        if _tail(q): e.append(f'{qi} ×の理由が同じ節で終わる（選択肢ごとに違う理由を書く）: {_tail(q)}')
+        h = H.get(qi, '')
+        if not (12 <= len(h) <= 100): e.append(f'{qi} ヒント {len(h)}字')
+        if h and len(cw) >= 4 and cw in h: e.append(f'{qi} ヒントに正解の文言')
+    if n >= 8 and pos and (max(pos.values()) > n * 0.4 + 1 or min(pos[i] for i in range(4)) < n * 0.15 - 1):
+        e.append(f'正解位置の偏り {dict(sorted(pos.items()))}')
+    if set(H) != set(ids): e.append('ヒントの抜け/余分')
+    return e, dict(sorted(pos.items()))
+
+targets = sys.argv[1:] or list(L)
+allok = True
+for t in targets:
+    if t not in L: print(t, '知らないレッスン'); allok = False; continue
+    if need(t) == 0: print(t, '追加不要'); continue
+    if not os.path.exists(os.path.join(D, 'drill_out', t + '.json')): print(t, 'まだ無い', f'（必要{need(t)}問）'); allok = False; continue
+    e, pos = check(t)
+    print(t, 'OK' if not e else f'NG {len(e)}件', pos)
+    for x in e[:25]: print('  -', x)
+    allok &= not e
+sys.exit(0 if allok else 1)
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "where.exe /R C:\\Python python.exe" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "where.exe /R C:\\Users\\user\\AppData\\Local\\Programs python.exe" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 0ms:
+ERROR: The system cannot find the file specified.
+
+ exited 1 in 0ms:
+ERROR: Access is denied.
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command node,bash,uv -ErrorAction SilentlyContinue | Select-Object Name,Source' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 323ms:
+
+Name     Source                               
+----     ------                               
+node.exe C:\Program Files\nodejs\node.exe     
+bash.exe C:\Program Files\Git\usr\bin\bash.exe
+uv.exe   C:\Users\user\.local\bin\uv.exe      
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'uv python find' in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 'C:\\Users\\user\\.local\\share\\uv\\python' -Filter python.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 0ms:
+error: Failed to initialize cache at `C:\Users\user\AppData\Local\uv\cache`
+  Caused by: failed to open file `C:\Users\user\AppData\Local\uv\cache\sdists-v9\.git`: アクセスが拒否されました。 (os error 5)
+
+ exited 1 in 0ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 'C:\\Users\\user\\AppData\\Local\\Programs\\Python' -Filter python.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 2409ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files -g 'python.exe' -g 'python3.exe' -g 'pyvenv.cfg'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:UV_CACHE_DIR = "$env:TEMP'"\\codex-uv-cache\"; uv python find" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 471ms:
+ succeeded in 573ms:
+C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\python.exe
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 'C:\\Users\\user\\.conda\\envs','C:\\tools','C:\\Program Files' -Filter python.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 15 -ExpandProperty FullName" in C:\Users\user\Desktop\note系アプリ\VBAnote
+apply patch
+patch: completed
+C:\Users\user\Desktop\note系アプリ\VBAnote\_fix_md1_temp.py
+diff --git a/_fix_md1_temp.py b/_fix_md1_temp.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..dfc5a7fd565db2e3676b234df4fdd294582dc5b0
+--- /dev/null
++++ b/_fix_md1_temp.py
+@@ -0,0 +1,15 @@
++import json
++from pathlib import Path
++
++path = Path('design/new_exams/itp2026/drill_out/l-md1.json')
++data = json.loads(path.read_text(encoding='utf-8'))
++questions = {q['id']: q for q in data['questions']}
++data['hints']['qd-md1-07'] = '工程を一方向に進める場合、計画の立てやすさと途中の変更への対応をどう両立できるか考えます。'
++q = questions['qd-md1-11']
++q['choices'][3] = 'E-R図'
++q['tags'] = ['UML', 'E-R図']
++q = questions['qd-md1-12']
++q['question'] = '受注処理のデータの動きをDFDで表す際、注文を送る顧客や出荷指示を受け取る配送業者を示す要素の説明はどれか。'
++q['choices'] = ['データを受け取って加工や変換を行う処理', '要素の間をデータが移動する向きを示す矢印', 'システムとデータをやり取りする外部の相手', 'データを保存して読み出すファイルなどの場所']
++data['hints']['qd-md1-12'] = 'DFDの要素を、処理・移動・相手・保管場所という役割の違いで比べます。'
++path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 'C:\\Users\\user\\AppData\\Roaming\\uv\\python\\cpython-3.14-windows-x86_64-none\\python.exe' -I _fix_md1_temp.py" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 965ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 'C:\\Users\\user\\AppData\\Roaming\\uv\\python\\cpython-3.14-windows-x86_64-none\\python.exe' -I design/new_exams/itp2026/check_drill.py l-md1" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 1191ms:
+l-md1 OK {0: 5, 1: 5, 2: 5, 3: 5}
+
+apply patch
+patch: completed
+C:\Users\user\Desktop\note系アプリ\VBAnote\_fix_md1_temp.py
+codex
+l-md1 修正完了・直した件数：3件（チェック OK）
+2026-12-21T05:45:18.507886Z ERROR codex_core::session: failed to record rollout items: thread 01a2971d-bc25-75f1-baaf-1304397fdfd0 not found
+tokens used
+59,037
+l-md1 修正完了・直した件数：3件（チェック OK）

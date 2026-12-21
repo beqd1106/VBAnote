@@ -1,0 +1,1 @@
+l-tb2 完了・20問・正解位置の分布：0〜3に各5問（[保存先](design/new_exams/itp2026/drill_out/l-tb2.json)・チェック済み）

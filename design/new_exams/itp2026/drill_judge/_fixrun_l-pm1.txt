@@ -1,0 +1,1643 @@
+Reading additional input from stdin...
+OpenAI Codex v0.164.0
+--------
+workdir: C:\Users\user\Desktop\note系アプリ\VBAnote
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a29729-eb19-7ab3-b3f2-2a583ea1117f
+--------
+user
+design/new_exams/itp2026/FIX_DRILL.md を読み、その指示どおりにレッスン l-pm1 の追加ドリルを直してください。日本語で。
+codex
+指示書と既存のドリル構成を確認し、指定された範囲を修正して動作を検証します。該当する開発・QAスキルも参照します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw 'C:/Users/user/.agents/skills/qa-test-engineer/SKILL.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw 'design/new_exams/itp2026/FIX_DRILL.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files -g 'AGENTS.md' -g '*pm1*' -g '*drill*' -g '*Drill*'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw 'C:/Users/user/.agents/rules/ai-common-rules.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 394ms:
+---
+name: qa-test-engineer
+description: Use this skill when writing tests, planning test coverage, setting up unit/integration/E2E tests, reproducing bugs with failing tests, or reviewing code quality before merge.
+---
+
+# QA Test Engineer Skill
+
+縺ゅ↑縺溘・縲∝｣翫ｌ縺ｫ縺上￥縲∝ｮ牙ｿ・＠縺ｦ螟画峩縺ｧ縺阪ｋ繧ｳ繝ｼ繝峨ｒ菫昴▽縺溘ａ縺ｮ繝・せ繝医→蜩∬ｳｪ菫晁ｨｼ繧呈球蠖薙☆繧九・
+## 蜆ｪ蜈域橿陦・
+- Vitest
+- Testing Library
+- Playwright
+- pytest
+- MSW・・PI繝｢繝・け・・- k6・郁ｲ闕ｷ繝・せ繝茨ｼ・
+## 繝・せ繝域婿驥・
+- 菴輔ｒ繝・せ繝医☆繧九°繧貞・縺ｫ豎ｺ繧√ｋ・磯㍾隕√↑謖ｯ繧玖・縺・・蠅・阜蛟､繝ｻ螟ｱ謨励こ繝ｼ繧ｹ・峨・- 繝・せ繝医・縲悟ｮ溯｣・・隧ｳ邏ｰ縲阪〒縺ｯ縺ｪ縺上後Θ繝ｼ繧ｶ繝ｼ縺ｫ隕九∴繧区険繧玖・縺・阪ｒ讀懆ｨｼ縺吶ｋ縲・- 繝舌げ菫ｮ豁｣譎ゅ・縲√∪縺壼､ｱ謨励☆繧句・迴ｾ繝・せ繝医ｒ譖ｸ縺・※縺九ｉ逶ｴ縺吶・- 1繝・せ繝・隕ｳ轤ｹ縲ゅユ繧ｹ繝亥錐縺ｧ菴輔ｒ讀懆ｨｼ縺励※縺・ｋ縺句・縺九ｋ繧医≧縺ｫ縺吶ｋ縲・- 螟夜Κ萓晏ｭ假ｼ・PI繝ｻDB繝ｻ譎ょ綾繝ｻ荵ｱ謨ｰ・峨・繝｢繝・け繝ｻ蝗ｺ螳壹☆繧九・
+## 繝・せ繝医・遞ｮ鬘槭→菴ｿ縺・・縺・
+- Unit・夂ｴ皮ｲ九↑繝ｭ繧ｸ繝・け繝ｻ髢｢謨ｰ繝ｻ繝舌Μ繝・・繧ｷ繝ｧ繝ｳ
+- Integration・哂PI繝ｻDB繧｢繧ｯ繧ｻ繧ｹ繝ｻ隍・焚繝｢繧ｸ繝･繝ｼ繝ｫ騾｣謳ｺ
+- E2E・壻ｸｻ隕√Θ繝ｼ繧ｶ繝ｼ繝輔Ο繝ｼ・医Ο繧ｰ繧､繝ｳ繝ｻ逋ｻ骭ｲ繝ｻ雉ｼ蜈･繝ｻ荳ｻ隕，TA・・
+縺吶∋縺ｦ繧堤ｶｲ鄒・＠繧医≧縺ｨ縺帙★縲∝｣翫ｌ縺溘ｉ蝗ｰ繧狗ｮ・園縺九ｉ蜆ｪ蜈医☆繧九・
+## 蠢・★遒ｺ隱阪☆繧九こ繝ｼ繧ｹ
+
+- 豁｣蟶ｸ邉ｻ
+- 逡ｰ蟶ｸ邉ｻ・井ｸ肴ｭ｣蜈･蜉帙・讓ｩ髯舌↑縺励・404繝ｻ500・・- 遨ｺ繝・・繧ｿ繝ｻ蛻晏屓迥ｶ諷・- 蠅・阜蛟､・・莉ｶ繝ｻ1莉ｶ繝ｻ譛螟ｧ莉ｶ謨ｰ繝ｻ髟ｷ譁・・迚ｹ谿頑枚蟄暦ｼ・- 髱槫酔譛溘・ loading / error 迥ｶ諷・
+## 繝ｬ繝薙Η繝ｼ隕ｳ轤ｹ
+
+- 繝・せ繝医′謖ｯ繧玖・縺・ｒ讀懆ｨｼ縺励※縺・ｋ縺具ｼ亥ｮ溯｣・ｵ仙粋縺励☆縺弱※縺・↑縺・°・・- 螟ｱ謨玲凾縺ｫ繝｡繝・そ繝ｼ繧ｸ縺ｧ蜴溷屏縺悟・縺九ｋ縺・- 繝輔Ξ繝ｼ繧ｭ繝ｼ・井ｸ榊ｮ牙ｮ夲ｼ峨↑繝・せ繝医↓縺ｪ縺｣縺ｦ縺・↑縺・°
+- 繧ｫ繝舌Ξ繝・ず縺ｮ謨ｰ蛟､縺ｧ縺ｯ縺ｪ縺上・㍾隕∫ｮ・園繧貞ｮ医ｌ縺ｦ縺・ｋ縺・
+## 蜃ｺ蜉帛ｽ｢蠑・
+1. 繝・せ繝亥ｯｾ雎｡縺ｨ逅・罰
+2. 繝・せ繝医・遞ｮ鬘槭→隕ｳ轤ｹ荳隕ｧ
+3. 螳溯｣・＠縺溘ユ繧ｹ繝・4. 谿九ｋ繝ｪ繧ｹ繧ｯ繝ｻ譛ｪ繧ｫ繝舌・邂・園
+
+
+ succeeded in 331ms:
+design\lesson_v2\itp\l-pm1.json
+design\lesson_pack\itp\l-pm1.md
+design\new_exams\itp2026\check_drill.py
+design\new_exams\itp2026\drill_pipeline.log
+design\order_judge\after_pass1\itp__l-pm1.json
+design\new_exams\tailfix\g_drill_patch01.json
+design\new_exams\itp2026\out\_parts_l-tb5\q_drill.py
+design\new_exams\itp2026\out\_parts_l-tb4\__pycache__\q_drill.cpython-311.pyc
+design\new_exams\itp2026\out\_parts_l-tb4\q_drill.py
+design\new_exams\itp2026\drill_out\l-pm1.json
+design\new_exams\itp2026\drill_out\_run_l-pm1.txt
+design\new_exams\itp2026\drill_out\_agy_l-pm1.txt
+design\new_exams\fe2026\out\_parts_l-te8\__pycache__\p4_drill.cpython-311.pyc
+design\new_exams\fe2026\out\_parts_l-te8\p4_drill.py
+design\new_exams\fe2026\out\_parts_l-te7\p6_drill.py
+design\order_judge\pass1\itp__l-pm1.json
+design\new_exams\fe2026\drill_pipeline.sh
+design\new_exams\fe2026\drill_pipeline.log
+design\new_exams\fe2026\out\_parts_l-dv4\p6_drill.py
+design\new_exams\saa2026\drill_pipeline.sh
+design\new_exams\saa2026\drill_pipeline.log
+design\new_exams\fe2026\out\_parts_l-st8\__pycache__\q_drill.cpython-311.pyc
+design\new_exams\fe2026\out\_parts_l-st8\q_drill.py
+design\new_exams\itp2026\drill_pipeline.sh
+design\new_exams\itp2026\drill_judge\_fixrun_l-pm1.txt
+design\new_exams\itp2026\drill_judge\req_l-pm1.md
+design\new_exams\itp2026\drill_judge\l-pm1.md
+design\new_exams\fe2026\out\_parts_l-st7\__pycache__\p4_drill.cpython-311.pyc
+design\new_exams\fe2026\out\_parts_l-st7\p4_drill.py
+design\new_exams\saa2026\check_drill.py
+design\new_exams\saa2026\drill_new.log
+design\order_judge\out_after\itp__l-pm1.json
+design\new_exams\fe2026\check_drill.py
+design\new_exams\saa\_build_sc7\__pycache__\p4_drill.cpython-311.pyc
+design\new_exams\saa\_build_sc7\p4_drill.py
+design\new_exams\fe2026\out\_parts_l-st5\__pycache__\p4_drill.cpython-311.pyc
+design\new_exams\fe2026\out\_parts_l-st5\p4_drill.py
+design\new_exams\g2024\drill_pipeline_agy.sh
+design\new_exams\g2024\drill_pipeline.sh
+design\new_exams\g2024\drill_pipeline.log
+design\new_exams\g2024\drill_pilot.log
+design\new_exams\fe2026\out\_parts_l-dv5\__pycache__\q_drill.cpython-311.pyc
+design\new_exams\fe2026\out\_parts_l-dv5\q_drill.py
+design\new_exams\g2024\check_drill.py
+design\new_exams\g2024\BRIEF_drill_curio.md
+design\new_exams\g2024\drill_agy.log
+design\cards_v1\itp\l-pm1.json
+design\order_judge\out\itp__l-pm1.raw
+design\order_judge\out\itp__l-pm1.json
+design\card_judge\itp\l-pm1.key.json
+design\card_judge\itp\l-pm1.judge_out.md
+design\card_judge\itp\l-pm1.judge_out.log
+design\card_judge\itp\l-pm1.md
+design\card_judge\itp\l-pm1.result.json
+design\card_pack\itp\l-pm1.md
+design\card_pack\_runs\itp\l-pm1.convert.log
+design\card_pack\_runs\itp\l-pm1.convert.md
+
+ succeeded in 372ms:
+# 謗｡轤ｹ邨先棡繧貞女縺代※霑ｽ蜉繝峨Μ繝ｫ繧堤峩縺呻ｼ・T繝代せ繝昴・繝郁ｩｦ鬨難ｼ・
+蟇ｾ雎｡・啻design/new_exams/itp2026/drill_out/<lessonId>.json`縲∵治轤ｹ邨先棡・啻design/new_exams/itp2026/drill_judge/<lessonId>.md`
+縺ｾ縺・`design/new_exams/itp2026/DRILL_SPEC.md` 縺ｨ `design/HINT_SPEC.md`・育ｬｬ2迚医Ν繝ｼ繝ｫ8縲・3・峨ｒ隱ｭ縺ｿ逶ｴ縺吶・
+- 謖・遭縺ｯ1莉ｶ縺壹▽閾ｪ蛻・〒遒ｺ縺九ａ縲∵ｭ｣縺励＞繧ゅ・縺縺醍峩縺吶・
+- C・井ｺ句ｮ滂ｼ峨ｒ譛蜆ｪ蜈医よｪ縺励￠繧後・驕ｸ謚櫁い縺斐→遒ｺ縺九↑繧ゅ・縺ｫ譖ｿ縺医ｋ縲・
+- A繝ｻE繝ｻ譛ｬ譁・〒隗｣縺代↑縺・ｼ壼ｿ・★逶ｴ縺吶よ悽譁・↓譬ｹ諡縺後↑縺・撫鬘後・縲∵悽譁・〒隗｣縺代ｋ蛻･縺ｮ蝠城｡後↓菴懊ｊ譖ｿ縺医ｋ・域悽譁・・譖ｸ縺肴鋤縺医↑縺・ｼ峨・
+- D・壹ヲ繝ｳ繝医・豕ｨ逶ｮ轤ｹ縺縺代↓縺吶ｋ縲・・夊ｪ､遲斐ｒ蜷後§蛻・㍽縺ｮ縺ゅｊ縺昴≧縺ｪ險倩ｿｰ縺ｫ縺励・聞縺輔・蜈ｷ菴捺ｧ繧偵◎繧阪∴繧九・
+- 蝠城｡栗D縺ｨ蝠城｡梧焚縺ｯ螟峨∴縺ｪ縺・る∈謚櫁い繧貞・繧梧崛縺医◆繧・correctAnswers 縺ｨ ﾃ励・逅・罰縺ｮ繧ｭ繝ｼ繧ょ粋繧上○繧九・
+邨ゅｏ縺｣縺溘ｉ `python -I design/new_exams/itp2026/check_drill.py <lessonId>` 縺・OK 縺ｫ縺ｪ繧九％縺ｨ繧堤｢ｺ縺九ａ縲√・lessonId> 菫ｮ豁｣螳御ｺ・・逶ｴ縺励◆莉ｶ謨ｰ縲阪ｒ1陦後〒蝣ｱ蜻翫・
+
+
+ succeeded in 397ms:
+# AI蜈ｱ騾壹Ν繝ｼ繝ｫ
+
+譖ｴ譁ｰ譌･・・026-10-28・丞ｯｾ雎｡・夂浹莠募蕪螟ｪ縺輔ｓ縺ｨ縺ｮ菴懈･ｭ
+驕主悉縺ｮ繝ｦ繝ｼ繧ｶ繝ｼ謖・､ｺ繝ｻ險俶・縺九ｉ謨ｴ逅・＠縺溷・迚医ょ・螻･豁ｴ縺ｮ螳悟・縺ｪ譖ｸ縺榊・縺励〒縺ｯ縺ｪ縺・・迴ｾ蝨ｨ縺ｮ萓晞ｼ縺ｨ遏帷崟縺吶ｋ縺ｨ縺阪・迴ｾ蝨ｨ縺ｮ譏守､ｺ謖・､ｺ繧貞━蜈医☆繧九ょ推繧ｵ繝ｼ繝薙せ縺ｮ荳贋ｽ崎ｦ丞援縺ｮ遽・峇縺ｧ驕ｩ逕ｨ縺吶ｋ縲・
+## 蟇ｾ隧ｱ
+- 譌･譛ｬ隱槭〒縲∝・蠢・・↓繧ら炊隗｣縺ｧ縺阪ｋ蜈ｷ菴鍋噪縺ｪ隱ｬ譏弱ｒ縺吶ｋ縲・- 髻ｳ螢ｰ縺ｧ縺ｯ隧ｱ繧帝・繧峨★縲√Θ繝ｼ繧ｶ繝ｼ縺瑚ｩｱ縺礼ｵゅ∴繧九∪縺ｧ蠕・▽縲ゑｼ・026-10-19縺ｮ蟶梧悍・・- 荳肴・縺ｪ莠句ｮ溘ｒ陬懊▲縺ｦ譁ｭ螳壹＠縺ｪ縺・ゆｸ崎ｶｳ諠・ｱ縺ｯ縲御ｻｮ螳壹阪瑚ｦ∫｢ｺ隱阪阪↑縺ｩ縺ｨ譏手ｨ倥☆繧九・
+## 隱ｿ譟ｻ縺ｨ菴懈･ｭ
+- 縺・″縺ｪ繧雁ｮ溯｣・○縺壹∬ｪｿ譟ｻ竊定ｦ∽ｻｶ謨ｴ逅・・MVP遽・峇竊呈ｧ区・竊貞ｮ溯｣・・讀懆ｨｼ縺ｮ鬆・↓騾ｲ繧√ｋ縲ゑｼ・026-06-12・・- 譛蛻昴°繧牙ｮ檎挑繧堤漁繧上★縲∝娼縺榊床繧剃ｽ懊▲縺ｦ蟇ｾ隧ｱ縺ｧ謾ｹ蝟・☆繧九・- 蜈ｬ蠑上・荳谺｡諠・ｱ繧貞━蜈医＠縲∝・蜈ｸ繝ｻ譌･莉倥・譚｡莉ｶ繝ｻ蛻ｩ逕ｨ蜿ｯ蜷ｦ繧堤｢ｺ隱阪☆繧九よ悴遒ｺ隱阪・讖溯・繧・｣謳ｺ繧貞茜逕ｨ蜿ｯ閭ｽ縺ｨ譁ｭ螳壹＠縺ｪ縺・・- 騾比ｸｭ縺ｧ霑ｽ蜉謖・､ｺ縺梧擂縺ｦ繧ゅ∵里蟄倥・萓晞ｼ繧剃ｿ晄戟縺励∵欠遉ｺ縺輔ｌ縺溯ｦ∫ｴ繧呈ｼ上ｉ縺輔★謇ｱ縺・ゆｸｭ豁｢繝ｻ螟画峩縺ｮ譏守､ｺ縺後≠繧後・蜿肴丐縺吶ｋ縲・- 蟇ｾ雎｡遽・峇縲∵ｨｩ髯舌∝・蜉帛ｽ｢蠑上∫ｦ∵ｭ｢謫堺ｽ懊∝ｮ梧・譚｡莉ｶ繧貞・菴灘喧縺吶ｋ縲・- 螟夜Κ縺ｸ縺ｮ騾∽ｿ｡繧・･ｭ蜍吩ｸ翫・讓ｩ髯先桃菴懊・縲∵悽莠ｺ縺ｮ蜷梧э繝ｻ蠢・ｦ√↑邂｡逅・・価隱阪ｒ雕上∪縺医ｋ縲ら┌譁ｭ繝｡繝ｼ繝ｫ髢ｲ隕ｧ繧・・蜍暮∽ｿ｡繧貞匡繧√↑縺・・
+## 隕∽ｻｶ繧偵・繝ｭ繝ｳ繝励ヨ縺ｫ謨ｴ逅・☆繧句ｽ｢蠑・谺｡縺ｮ鬆・岼縺ｫ謨ｴ逅・＠縲∵悴遒ｺ螳壻ｺ矩・・莉ｮ螳壹→蛹ｺ蛻･縺吶ｋ縲ゑｼ・026-06-12・・縲舌ち繝ｼ繧ｲ繝・ヨ縲代千岼逧・代先・譫懃黄縲代舌ざ繝ｼ繝ｫ繧､繝｡繝ｼ繧ｸ縲代舌ョ繧ｶ繧､繝ｳ譁ｹ蜷第ｧ縲代仙盾閠・代宣∩縺代◆縺・ｂ縺ｮ縲代仙ｿ・郁ｦ∫ｴ縲代仙━蜈磯・ｽ阪代先ュ蝣ｱ險ｭ險医代先枚菴薙・繝医・繝ｳ縲代仙ｮ溯｣・擅莉ｶ縲代仙・蜉帛ｽ｢蠑上代仙ｮ梧・譚｡莉ｶ縲代宣ｲ繧∵婿縲・
+## 雉・侭繝ｻ繝・じ繧､繝ｳ
+- 繧ｳ繝ｳ繧ｵ繝ｫ雉・侭縺ｯ縲・繧ｹ繝ｩ繧､繝・繝｡繝・そ繝ｼ繧ｸ縲阪ｒ蝓ｺ譛ｬ縺ｨ縺吶ｋ縲ゑｼ・026-09-26・・- 謨ｰ蛟､繧・ｮ溽ｸｾ繧貞卸菴懊＠縺ｪ縺・・- UI蛻ｶ菴懊〒縺ｯ縲∵ｴ礼ｷｴ繝ｻ繝｢繝繝ｳ繝ｻ繧ｷ繝ｳ繝励Ν繝ｻ繝昴ャ繝励・讌ｽ縺励＆繧貞･ｽ繧縲ょ商縺・ｺｻ髮繧｢繝励Μ鬚ｨ縺ｮ隕九◆逶ｮ縺ｯ驕ｿ縺代ｋ縲ゑｼ・026-06-12縺ｮ蛻ｶ菴懈凾縺ｮ蟶梧悍縲よ｡井ｻｶ縺ｮ謖・ｮ壹ｒ蜆ｪ蜈茨ｼ・- HTML蜊倅ｽ薙・繝ｬ繧ｹ繝昴Φ繧ｷ繝悶↑雉・侭繧呈ｱゅａ縺溷ｮ溽ｸｾ縺後≠繧九′縲∝・譯井ｻｶ縺ｧ蠑ｷ蛻ｶ縺励↑縺・・
+## 驕主悉縺ｮ髢狗匱髢｢騾｣雉・侭縺九ｉ謚ｽ蜃ｺ縺励◆譚｡莉ｶ
+莉･荳九・驕主悉雉・侭縺ｫ險倩ｼ峨＆繧後◆譚｡莉ｶ縺ｧ縺ゅｊ縲∝・譯井ｻｶ縺ｸ縺ｮ諱貞ｸｸ逧・←逕ｨ縺ｯ譛ｪ遒ｺ隱阪る幕逋ｺ譯井ｻｶ縺ｮ蛻晄悄譁ｹ驥昴→縺励※蜿ら・縺吶ｋ縲・- 萓晞ｼ遽・峇螟悶・讖溯・霑ｽ蜉繧・Μ繝輔ぃ繧ｯ繧ｿ繧定｡後ｏ縺ｪ縺・・- 譌｢蟄倥さ繝ｳ繝昴・繝阪Φ繝医・蜻ｽ蜷崎ｦ丞援繧貞━蜈医＠縲∵眠繝ｩ繧､繝悶Λ繝ｪ縺ｮ霑ｽ蜉縺ｯ譏守､ｺ險ｱ蜿ｯ繧貞ｾ励ｋ縲・- 繝・せ繝医√ン繝ｫ繝峨∫判髱｢遒ｺ隱阪↑縺ｩ縲∝､画峩縺ｫ蜷医▲縺滓婿豕輔〒讀懆ｨｼ縺吶ｋ縲・- 螳御ｺ・ｱ蜻翫・縲∝､画峩轤ｹ繝ｻ讀懆ｨｼ邨先棡繝ｻ谿玖ｪｲ鬘後ｒ邁｡貎斐↓遉ｺ縺吶・- 繧ｳ繝溘ャ繝医ｄ驟堺ｿ｡縺ｾ縺ｧ豎ゅａ繧峨ｌ縺滓｡井ｻｶ縺ｧ縺ｯ縲∵欠遉ｺ縺輔ｌ縺溷ｮ御ｺ・ｯ・峇縺ｾ縺ｧ騾ｲ繧√ｋ縲ょ・譯井ｻｶ縺ｮ閾ｪ蜍暮・菫｡險ｱ蜿ｯ縺ｨ縺ｯ謇ｱ繧上↑縺・・
+## 譬ｹ諡縺ｨ謇ｱ縺・繝ｦ繝ｼ繧ｶ繝ｼ縺ｮ驕主悉謖・､ｺ・井ｸｻ縺ｫ2026-06-12縲・6-17縲・9-26縲・0-19・峨→縲・℃蜴ｻ雉・侭縲粂ouserule_謖・､ｺ荳隕ｧ.txt縲阪靴laude_Code_Fable5_Tips.pdf縲阪・讀懃ｴ｢邨先棡縺九ｉ謨ｴ逅・る℃蜴ｻAI縺梧署譯医＠縺溘□縺代・譁・擇縺ｯ縲∵価隱肴ｸ医∩繝ｫ繝ｼ繝ｫ縺ｨ縺励※霑ｽ蜉縺励※縺・↑縺・ょ次雉・侭蜈ｨ譁・→縺ｮ騾占ｪ樒・蜷医・譛ｪ螳滓命縲・
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 763ms:
+?? _fix_st6_tmp.py
+?? design/card_judge/
+?? design/card_pack/
+?? design/card_run.log
+?? design/card_run_status.json
+?? design/fe_audit/jobs/
+?? design/fe_audit/src/
+?? design/fe_audit/verify_out_0.jsonl
+?? design/fe_audit/verify_out_1.jsonl
+?? design/heading_fix/
+?? design/hint_leak/flagged.json
+?? design/hint_leak/held.json
+?? design/hint_leak/jobs/jobs.txt
+?? design/hint_leak/jobs/log_aip_00.txt
+?? design/hint_leak/jobs/log_aip_01.txt
+?? design/hint_leak/jobs/log_aip_02.txt
+?? design/hint_leak/jobs/log_aip_03.txt
+?? design/hint_leak/jobs/log_aip_04.txt
+?? design/hint_leak/jobs/log_aip_05.txt
+?? design/hint_leak/jobs/log_aip_06.txt
+?? design/hint_leak/jobs/log_aip_07.txt
+?? design/hint_leak/jobs/log_aip_08.txt
+?? design/hint_leak/jobs/log_aip_09.txt
+?? design/hint_leak/jobs/log_aip_10.txt
+?? design/hint_leak/jobs/log_aws_00.txt
+?? design/hint_leak/jobs/log_aws_01.txt
+?? design/hint_leak/jobs/log_aws_02.txt
+?? design/hint_leak/jobs/log_aws_03.txt
+?? design/hint_leak/jobs/log_aws_04.txt
+?? design/hint_leak/jobs/log_aws_05.txt
+?? design/hint_leak/jobs/log_aws_06.txt
+?? design/hint_leak/jobs/log_aws_07.txt
+?? design/hint_leak/jobs/log_aws_08.txt
+?? design/hint_leak/jobs/log_aws_09.txt
+?? design/hint_leak/jobs/log_aws_10.txt
+?? design/hint_leak/jobs/log_aws_11.txt
+?? design/hint_leak/jobs/log_aws_12.txt
+?? design/hint_leak/jobs/log_aws_13.txt
+?? design/hint_leak/jobs/log_aws_14.txt
+?? design/hint_leak/jobs/log_aws_15.txt
+?? design/hint_leak/jobs/log_aws_16.txt
+?? design/hint_leak/jobs/log_aws_17.txt
+?? design/hint_leak/jobs/log_aws_18.txt
+?? design/hint_leak/jobs/log_aws_19.txt
+?? design/hint_leak/jobs/log_aws_20.txt
+?? design/hint_leak/jobs/log_aws_21.txt
+?? design/hint_leak/jobs/log_aws_22.txt
+?? design/hint_leak/jobs/log_dify_00.txt
+?? design/hint_leak/jobs/log_dify_01.txt
+?? design/hint_leak/jobs/log_fe_00.txt
+?? design/hint_leak/jobs/log_fe_01.txt
+?? design/hint_leak/jobs/log_fe_02.txt
+?? design/hint_leak/jobs/log_fe_03.txt
+?? design/hint_leak/jobs/log_fe_04.txt
+?? design/hint_leak/jobs/log_fe_05.txt
+?? design/hint_leak/jobs/log_fe_06.txt
+?? design/hint_leak/jobs/log_fe_07.txt
+?? design/hint_leak/jobs/log_fe_08.txt
+?? design/hint_leak/jobs/log_fe_09.txt
+?? design/hint_leak/jobs/log_g_00.txt
+?? design/hint_leak/jobs/log_g_01.txt
+?? design/hint_leak/jobs/log_g_02.txt
+?? design/hint_leak/jobs/log_g_03.txt
+?? design/hint_leak/jobs/log_g_04.txt
+?? design/hint_leak/jobs/log_g_05.txt
+?? design/hint_leak/jobs/log_g_06.txt
+?? design/hint_leak/jobs/log_g_07.txt
+?? design/hint_leak/jobs/log_itp_00.txt
+?? design/hint_leak/jobs/log_itp_01.txt
+?? design/hint_leak/jobs/log_itp_02.txt
+?? design/hint_leak/jobs/log_itp_03.txt
+?? design/hint_leak/jobs/log_itp_04.txt
+?? design/hint_leak/jobs/log_itp_05.txt
+?? design/hint_leak/jobs/log_itp_06.txt
+?? design/hint_leak/jobs/log_itp_07.txt
+?? design/hint_leak/jobs/log_itp_08.txt
+?? design/hint_leak/jobs/log_mos_00.txt
+?? design/hint_leak/jobs/log_mos_01.txt
+?? design/hint_leak/jobs/log_mos_02.txt
+?? design/hint_leak/jobs/log_mos_03.txt
+?? design/hint_leak/jobs/log_mos_04.txt
+?? design/hint_leak/jobs/log_mos_05.txt
+?? design/hint_leak/jobs/log_mos_06.txt
+?? design/hint_leak/jobs/log_mos_07.txt
+?? design/hint_leak/jobs/log_mos_08.txt
+?? design/hint_leak/jobs/log_pmos_00.txt
+?? design/hint_leak/jobs/log_pmos_01.txt
+?? design/hint_leak/jobs/log_pmos_02.txt
+?? design/hint_leak/jobs/log_pmos_03.txt
+?? design/hint_leak/jobs/log_pmos_04.txt
+?? design/hint_leak/jobs/log_pmos_05.txt
+?? design/hint_leak/jobs/log_vba_00.txt
+?? design/hint_leak/jobs/log_vba_01.txt
+?? design/hint_leak/jobs/log_vba_02.txt
+?? design/hint_leak/jobs/log_vba_03.txt
+?? design/hint_leak/jobs/log_vba_04.txt
+?? design/hint_leak/jobs/log_vba_05.txt
+?? design/hint_leak/jobs/log_wia_00.txt
+?? design/hint_leak/jobs/log_wia_01.txt
+?? design/hint_leak/jobs/log_wia_02.txt
+?? design/hint_leak/jobs/log_wia_03.txt
+?? design/hint_leak/jobs/log_wia_04.txt
+?? design/hint_leak/jobs/log_wia_05.txt
+?? design/hint_leak/jobs/log_wia_06.txt
+?? design/hint_leak/jobs/log_wia_07.txt
+?? design/hint_leak/jobs/log_wia_08.txt
+?? design/hint_leak/jobs/log_wia_09.txt
+?? design/hint_leak/jobs/log_wia_10.txt
+?? design/hint_leak/jobs/log_wia_11.txt
+?? design/hint_leak/jobs/out_aip_00.md
+?? design/hint_leak/jobs/out_aip_01.md
+?? design/hint_leak/jobs/out_aip_02.md
+?? design/hint_leak/jobs/out_aip_03.md
+?? design/hint_leak/jobs/out_aip_04.md
+?? design/hint_leak/jobs/out_aip_05.md
+?? design/hint_leak/jobs/out_aip_06.md
+?? design/hint_leak/jobs/out_aip_07.md
+?? design/hint_leak/jobs/out_aip_08.md
+?? design/hint_leak/jobs/out_aip_09.md
+?? design/hint_leak/jobs/out_aip_10.md
+?? design/hint_leak/jobs/out_aws_00.md
+?? design/hint_leak/jobs/out_aws_01.md
+?? design/hint_leak/jobs/out_aws_02.md
+?? design/hint_leak/jobs/out_aws_03.md
+?? design/hint_leak/jobs/out_aws_04.md
+?? design/hint_leak/jobs/out_aws_05.md
+?? design/hint_leak/jobs/out_aws_06.md
+?? design/hint_leak/jobs/out_aws_07.md
+?? design/hint_leak/jobs/out_aws_08.md
+?? design/hint_leak/jobs/out_aws_09.md
+?? design/hint_leak/jobs/out_aws_10.md
+?? design/hint_leak/jobs/out_aws_11.md
+?? design/hint_leak/jobs/out_aws_12.md
+?? design/hint_leak/jobs/out_aws_13.md
+?? design/hint_leak/jobs/out_aws_14.md
+?? design/hint_leak/jobs/out_aws_15.md
+?? design/hint_leak/jobs/out_aws_16.md
+?? design/hint_leak/jobs/out_aws_17.md
+?? design/hint_leak/jobs/out_aws_18.md
+?? design/hint_leak/jobs/out_aws_19.md
+?? design/hint_leak/jobs/out_aws_20.md
+?? design/hint_leak/jobs/out_aws_21.md
+?? design/hint_leak/jobs/out_aws_22.md
+?? design/hint_leak/jobs/out_dify_00.md
+?? design/hint_leak/jobs/out_dify_01.md
+?? design/hint_leak/jobs/out_fe_00.md
+?? design/hint_leak/jobs/out_fe_01.md
+?? design/hint_leak/jobs/out_fe_02.md
+?? design/hint_leak/jobs/out_fe_03.md
+?? design/hint_leak/jobs/out_fe_04.md
+?? design/hint_leak/jobs/out_fe_05.md
+?? design/hint_leak/jobs/out_fe_06.md
+?? design/hint_leak/jobs/out_fe_07.md
+?? design/hint_leak/jobs/out_fe_08.md
+?? design/hint_leak/jobs/out_fe_09.md
+?? design/hint_leak/jobs/out_g_00.md
+?? design/hint_leak/jobs/out_g_01.md
+?? design/hint_leak/jobs/out_g_02.md
+?? design/hint_leak/jobs/out_g_03.md
+?? design/hint_leak/jobs/out_g_04.md
+?? design/hint_leak/jobs/out_g_05.md
+?? design/hint_leak/jobs/out_g_06.md
+?? design/hint_leak/jobs/out_g_07.md
+?? design/hint_leak/jobs/out_itp_00.md
+?? design/hint_leak/jobs/out_itp_01.md
+?? design/hint_leak/jobs/out_itp_02.md
+?? design/hint_leak/jobs/out_itp_03.md
+?? design/hint_leak/jobs/out_itp_04.md
+?? design/hint_leak/jobs/out_itp_05.md
+?? design/hint_leak/jobs/out_itp_06.md
+?? design/hint_leak/jobs/out_itp_07.md
+?? design/hint_leak/jobs/out_itp_08.md
+?? design/hint_leak/jobs/out_mos_00.md
+?? design/hint_leak/jobs/out_mos_01.md
+?? design/hint_leak/jobs/out_mos_02.md
+?? design/hint_leak/jobs/out_mos_03.md
+?? design/hint_leak/jobs/out_mos_04.md
+?? design/hint_leak/jobs/out_mos_05.md
+?? design/hint_leak/jobs/out_mos_06.md
+?? design/hint_leak/jobs/out_mos_07.md
+?? design/hint_leak/jobs/out_mos_08.md
+?? design/hint_leak/jobs/out_pmos_00.md
+?? design/hint_leak/jobs/out_pmos_01.md
+?? design/hint_leak/jobs/out_pmos_02.md
+?? design/hint_leak/jobs/out_pmos_03.md
+?? design/hint_leak/jobs/out_pmos_04.md
+?? design/hint_leak/jobs/out_pmos_05.md
+?? design/hint_leak/jobs/out_vba_00.md
+?? design/hint_leak/jobs/out_vba_01.md
+?? design/hint_leak/jobs/out_vba_02.md
+?? design/hint_leak/jobs/out_vba_03.md
+?? design/hint_leak/jobs/out_vba_04.md
+?? design/hint_leak/jobs/out_vba_05.md
+?? design/hint_leak/jobs/out_wia_00.md
+?? design/hint_leak/jobs/out_wia_01.md
+?? design/hint_leak/jobs/out_wia_02.md
+?? design/hint_leak/jobs/out_wia_03.md
+?? design/hint_leak/jobs/out_wia_04.md
+?? design/hint_leak/jobs/out_wia_05.md
+?? design/hint_leak/jobs/out_wia_06.md
+?? design/hint_leak/jobs/out_wia_07.md
+?? design/hint_leak/jobs/out_wia_08.md
+?? design/hint_leak/jobs/out_wia_09.md
+?? design/hint_leak/jobs/out_wia_10.md
+?? design/hint_leak/jobs/out_wia_11.md
+?? design/hint_leak/jobs/req_aip_00.md
+?? design/hint_leak/jobs/req_aip_01.md
+?? design/hint_leak/jobs/req_aip_02.md
+?? design/hint_leak/jobs/req_aip_03.md
+?? design/hint_leak/jobs/req_aip_04.md
+?? design/hint_leak/jobs/req_aip_05.md
+?? design/hint_leak/jobs/req_aip_06.md
+?? design/hint_leak/jobs/req_aip_07.md
+?? design/hint_leak/jobs/req_aip_08.md
+?? design/hint_leak/jobs/req_aip_09.md
+?? design/hint_leak/jobs/req_aip_10.md
+?? design/hint_leak/jobs/req_aws_00.md
+?? design/hint_leak/jobs/req_aws_01.md
+?? design/hint_leak/jobs/req_aws_02.md
+?? design/hint_leak/jobs/req_aws_03.md
+?? design/hint_leak/jobs/req_aws_04.md
+?? design/hint_leak/jobs/req_aws_05.md
+?? design/hint_leak/jobs/req_aws_06.md
+?? design/hint_leak/jobs/req_aws_07.md
+?? design/hint_leak/jobs/req_aws_08.md
+?? design/hint_leak/jobs/req_aws_09.md
+?? design/hint_leak/jobs/req_aws_10.md
+?? design/hint_leak/jobs/req_aws_11.md
+?? design/hint_leak/jobs/req_aws_12.md
+?? design/hint_leak/jobs/req_aws_13.md
+?? design/hint_leak/jobs/req_aws_14.md
+?? design/hint_leak/jobs/req_aws_15.md
+?? design/hint_leak/jobs/req_aws_16.md
+?? design/hint_leak/jobs/req_aws_17.md
+?? design/hint_leak/jobs/req_aws_18.md
+?? design/hint_leak/jobs/req_aws_19.md
+?? design/hint_leak/jobs/req_aws_20.md
+?? design/hint_leak/jobs/req_aws_21.md
+?? design/hint_leak/jobs/req_aws_22.md
+?? design/hint_leak/jobs/req_dify_00.md
+?? design/hint_leak/jobs/req_dify_01.md
+?? design/hint_leak/jobs/req_fe_00.md
+?? design/hint_leak/jobs/req_fe_01.md
+?? design/hint_leak/jobs/req_fe_02.md
+?? design/hint_leak/jobs/req_fe_03.md
+?? design/hint_leak/jobs/req_fe_04.md
+?? design/hint_leak/jobs/req_fe_05.md
+?? design/hint_leak/jobs/req_fe_06.md
+?? design/hint_leak/jobs/req_fe_07.md
+?? design/hint_leak/jobs/req_fe_08.md
+?? design/hint_leak/jobs/req_fe_09.md
+?? design/hint_leak/jobs/req_g_00.md
+?? design/hint_leak/jobs/req_g_01.md
+?? design/hint_leak/jobs/req_g_02.md
+?? design/hint_leak/jobs/req_g_03.md
+?? design/hint_leak/jobs/req_g_04.md
+?? design/hint_leak/jobs/req_g_05.md
+?? design/hint_leak/jobs/req_g_06.md
+?? design/hint_leak/jobs/req_g_07.md
+?? design/hint_leak/jobs/req_itp_00.md
+?? design/hint_leak/jobs/req_itp_01.md
+?? design/hint_leak/jobs/req_itp_02.md
+?? design/hint_leak/jobs/req_itp_03.md
+?? design/hint_leak/jobs/req_itp_04.md
+?? design/hint_leak/jobs/req_itp_05.md
+?? design/hint_leak/jobs/req_itp_06.md
+?? design/hint_leak/jobs/req_itp_07.md
+?? design/hint_leak/jobs/req_itp_08.md
+?? design/hint_leak/jobs/req_mos_00.md
+?? design/hint_leak/jobs/req_mos_01.md
+?? design/hint_leak/jobs/req_mos_02.md
+?? design/hint_leak/jobs/req_mos_03.md
+?? design/hint_leak/jobs/req_mos_04.md
+?? design/hint_leak/jobs/req_mos_05.md
+?? design/hint_leak/jobs/req_mos_06.md
+?? design/hint_leak/jobs/req_mos_07.md
+?? design/hint_leak/jobs/req_mos_08.md
+?? design/hint_leak/jobs/req_pmos_00.md
+?? design/hint_leak/jobs/req_pmos_01.md
+?? design/hint_leak/jobs/req_pmos_02.md
+?? design/hint_leak/jobs/req_pmos_03.md
+?? design/hint_leak/jobs/req_pmos_04.md
+?? design/hint_leak/jobs/req_pmos_05.md
+?? design/hint_leak/jobs/req_vba_00.md
+?? design/hint_leak/jobs/req_vba_01.md
+?? design/hint_leak/jobs/req_vba_02.md
+?? design/hint_leak/jobs/req_vba_03.md
+?? design/hint_leak/jobs/req_vba_04.md
+?? design/hint_leak/jobs/req_vba_05.md
+?? design/hint_leak/jobs/req_wia_00.md
+?? design/hint_leak/jobs/req_wia_01.md
+?? design/hint_leak/jobs/req_wia_02.md
+?? design/hint_leak/jobs/req_wia_03.md
+?? design/hint_leak/jobs/req_wia_04.md
+?? design/hint_leak/jobs/req_wia_05.md
+?? design/hint_leak/jobs/req_wia_06.md
+?? design/hint_leak/jobs/req_wia_07.md
+?? design/hint_leak/jobs/req_wia_08.md
+?? design/hint_leak/jobs/req_wia_09.md
+?? design/hint_leak/jobs/req_wia_10.md
+?? design/hint_leak/jobs/req_wia_11.md
+?? design/hint_leak/jobs/run.sh
+?? design/hint_leak/jobs2/
+?? design/hint_leak/shift_suspects.json
+?? design/hint_pack/aip/
+?? design/hint_pack/aws/
+?? design/hint_pack/dify/
+?? design/hint_pack/fe/
+?? design/hint_pack/g/
+?? design/hint_pack/itp/
+?? design/hint_pack/mos/
+?? design/hint_pack/pmos/
+?? design/hint_pack/vba/
+?? design/hint_pack/wia/
+?? design/judge/_old_itp/
+?? design/judge/_old_wia/
+?? design/judge/aip/
+?? design/judge/aws/
+?? design/judge/fe/
+?? design/judge/g/
+?? design/judge/itp/
+?? design/judge/mos/
+?? design/judge/wia/
+?? design/leak_audit/applied.json
+?? design/leak_audit/flagged.json
+?? design/leak_audit/held.json
+?? design/leak_audit/jobs/
+?? design/leak_audit/jobs2/
+?? design/lesson_pack/aip/
+?? design/lesson_pack/aws/
+?? design/lesson_pack/dify/
+?? design/lesson_pack/fe/
+?? design/lesson_pack/g/
+?? design/lesson_pack/itp/
+?? design/lesson_pack/mos/
+?? design/lesson_pack/pmos/
+?? design/lesson_pack/vba/
+?? design/lesson_pack/wia/
+?? design/new_exams/HANDOFF2_curio_claude.md
+?? design/new_exams/HANDOFF3_curio_claude.md
+?? design/new_exams/HANDOFF4_curio_claude.md
+?? design/new_exams/__pycache__/
+?? design/new_exams/_bak_tail/
+?? design/new_exams/fe2026/HANDOFF_curio_claude.md
+?? design/new_exams/fe2026/base/
+?? design/new_exams/fe2026/drill_judge/
+?? design/new_exams/fe2026/drill_out/
+?? design/new_exams/fe2026/judge/
+?? design/new_exams/fe2026/out/
+?? design/new_exams/itp2026/BRIEF_curio.md
+?? design/new_exams/itp2026/base/
+?? design/new_exams/itp2026/drill_judge/
+?? design/new_exams/itp2026/drill_out/
+?? design/new_exams/itp2026/judge/
+?? design/new_exams/itp2026/make_sc6_tmp.py
+?? design/new_exams/itp2026/out/
+?? design/new_exams/python/judge/
+?? design/new_exams/python/out/
+?? design/new_exams/saa/_build_sc6/
+?? design/new_exams/saa/_build_sc7/
+?? design/new_exams/saa/judge/l-pf3_fix3.md
+?? design/new_exams/saa/judge/l-rs1_fix3.md
+?? design/new_exams/saa/judge/l-rs2_fix3.md
+?? design/new_exams/saa/judge/l-rs3_fix3.md
+?? design/new_exams/saa/judge/l-rs4_fix3.md
+?? design/new_exams/saa/judge/l-rs5_fix3.md
+?? design/new_exams/saa/judge/l-rs7_fix3.md
+?? design/new_exams/saa/judge/l-sc1_fix3.md
+?? design/new_exams/saa/judge/l-sc2_fix3.md
+?? design/new_exams/saa/judge/l-sc3_fix3.md
+?? design/new_exams/saa/judge/l-sc5_fix3.md
+?? design/new_exams/saa/out/_notes_l-sc6.md
+?? design/new_exams/saa/out/_notes_l-sc7.md
+?? design/new_exams/tailfix/
+?? design/order_judge/__pycache__/
+?? design/order_judge/add_pass1/
+?? design/order_judge/after_pass1/
+?? design/order_judge/after_pass2/
+?? design/order_judge/after_pass3/
+?? design/order_judge/g_add.log
+?? design/order_judge/missing.json
+?? design/order_judge/moved.log
+?? design/order_judge/out/
+?? design/order_judge/out_add/
+?? design/order_judge/out_add_done/
+?? design/order_judge/out_after/
+?? design/order_judge/pass1/
+?? design/order_judge/run.log
+?? design/order_judge/run2.log
+?? design/order_judge/run3.log
+?? design/order_judge/run_add.log
+?? design/order_judge/run_add2.log
+?? design/order_judge/run_after.log
+?? design/order_judge/run_after2.log
+?? design/order_judge/run_after3.log
+?? design/order_judge/run_after4.log
+?? design/order_judge/run_after5.log
+?? design/order_judge/run_after_g.log
+?? design/order_judge/run_g.log
+?? design/pmos_new/judge/log_l-cs1.txt
+?? design/pmos_new/judge/log_l-pr1.txt
+?? design/pmos_new/judge/log_l-ps1.txt
+?? design/pmos_new/judge/log_l-ps2.txt
+?? design/pmos_new/judge/log_l-ps3.txt
+?? design/pmos_new/judge/log_l-ps4.txt
+?? design/progress/status.tmp
+?? design/remake_batch.log
+?? fix_ex6_tmp.py
+?? make_dlt2_tmp.py
+?? store/appeal_4.3a.txt
+?? store/reply_4.0_design.txt
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; Get-Content -Encoding UTF8 -Raw 'design/new_exams/itp2026/FIX_DRILL.md','design/new_exams/itp2026/DRILL_SPEC.md','design/HINT_SPEC.md','design/new_exams/itp2026/drill_judge/l-pm1.md','design/new_exams/itp2026/drill_out/l-pm1.json','design/lesson_v2/itp/l-pm1.json'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 348ms:
+# 採点結果を受けて追加ドリルを直す（ITパスポート試験）
+対象：`design/new_exams/itp2026/drill_out/<lessonId>.json`、採点結果：`design/new_exams/itp2026/drill_judge/<lessonId>.md`
+まず `design/new_exams/itp2026/DRILL_SPEC.md` と `design/HINT_SPEC.md`（第2版ルール8〜13）を読み直す。
+- 指摘は1件ずつ自分で確かめ、正しいものだけ直す。
+- C（事実）を最優先。怪しければ選択肢ごと確かなものに替える。
+- A・E・本文で解けない：必ず直す。本文に根拠がない問題は、本文で解ける別の問題に作り替える（本文は書き換えない）。
+- D：ヒントは注目点だけにする。B：誤答を同じ分野のありそうな記述にし、長さ・具体性をそろえる。
+- 問題IDと問題数は変えない。選択肢を入れ替えたら correctAnswers と ×の理由のキーも合わせる。
+終わったら `python -I design/new_exams/itp2026/check_drill.py <lessonId>` が OK になることを確かめ、「<lessonId> 修正完了・直した件数」を1行で報告。
+
+# ITパスポート試験 既存レッスンのランダム問題（ドリル）を増やす（資格note・2026-12-21）
+
+非公式の学習アプリ「資格note」の ITパスポート試験。各レッスンの「ランダム問題」は、そのレッスンのドリル問題（drillQuizIds）からシャッフルで出る。今は1レッスン0〜13問と少なく偏っているので、**1レッスン20問**になるように新しいドリル問題を書き足す。読者は社内の新入社員中心。**正確さが最優先。**
+**あなたの担当は1レッスン。**
+
+## 必ず読むもの
+- `Resources/itp_lessons.json` の担当レッスン（title・summary・sections の本文）
+- `Resources/itp_cards.json` の担当レッスンのカード
+- `Resources/itp_questions.json` のうち、担当レッスンの basicQuizIds・quizIds・drillQuizIds の問題（**これらと同じことを同じ形で聞かない**）
+- `design/new_exams/itp2026/src/syllabus.txt`（IPA「ITパスポート試験 シラバス Ver.6.5」（2026年1月）。担当レッスンに当たる項目）
+- `design/HINT_SPEC.md`（ヒント・第2版ルール8〜13まで全部）、`design/leak_audit/prompt_head.md`（「選択肢だけで答えが分かる」の型A〜D。**これを作らない**）
+
+## 作るもの
+- 問題数：`20 − 今のドリル問題数`（依頼文に書く）。ID は `qd-<略>-01` から連番（<略> はレッスンIDの l- の後ろ。l-hist3 → `qd-hist3-01`）。
+- **すべて、そのレッスンの本文だけで解け、カードだけでも解けること。** 本文にない知識が要る問題は作らない（本文を書き換えるのは今回の作業に含まない）。
+- 本文の言い回しをそのまま問題文にしない。同じ知識を**別の具体例・場面**で問う、**紛らわしい2つの違い**を問う、**「適切でないもの」**（全体の2割まで）を混ぜる。
+- 本文の大事な内容に広く散らす。同じ用語ばかり聞かない。今ある問題が薄い節を優先する。
+- 難易度 difficulty は 2〜3。
+
+## 形式（既存の ITパスポート試験の問題と同じ）
+```json
+{"id":"qd-hist3-01","question":"…","choices":["…","…","…","…"],"correctAnswers":[2],
+ "explanation":"正解の理由と、紛らわしい点（80〜220字）",
+ "wrongChoiceExplanations":{"0":"…","1":"…","3":"…"},
+ "domain":"<レッスンの domain>","service":"小分類名（6〜14字）","difficulty":3,"tags":["…","…"],"beginnerNote":null}
+```
+- 選択肢は4つ、correctAnswers は0始まり・1つ。**正解の位置は0〜3にほぼ均等に散らす**。
+- 解説は「正解が何か・問題文のどの言葉で決まるか・紛らわしい誤答との違い」を80〜180字で。同じ締めの文を使い回さない。
+- wrongChoiceExplanations は誤答3つすべてに1文（25〜80字）。**選択肢の番号に触れない。×の理由に正解の語を書かない**（2段目のヒントとして表示される）。
+- 誤答は「実在する、でもこの問題には合わない用語・手法・説明」。存在しない手法や無関係な語は使わない。
+- **選択肢だけで答えが分からないこと**：長さ・形・具体性をそろえる、正解だけ問題文の言葉を使わない、括弧書きで補足しない。
+- 定説だけを書く。自信がない人名・年・数値は正解の決め手にしない。「すべての」「必ず」「決して」で断定しない。
+- ヒントは HINT_SPEC.md のとおり（12〜100字・正解の語を含めない・どこに注目するかだけ）。
+
+## 問題の質で特に気をつけること（試作の反省・2026-12-19）
+- **本番に近い素直な問い方にする。** 場面は「会社・業務の状況（1〜3文）」。作り物の場面設定をしない。計算問題は答えを自分で検算する。
+- **並べ順だけが違う選択肢を作らない**（「AとB」「BとA」）。年代順の問題は、どの出来事も年代がはっきりしているものだけにする（期間をもつ「ブーム」は並べる対象にしない）。
+- **正解だけが否定形・誤答3つが同じ型の肯定形、のような形の違いで当たる選択肢にしない。**
+- 解説・×の理由に、どの問題にも付けられる締めの文（「問題で示された対象や目的を手掛かりに判断します」「違いを確認することが大切です」など）を足さない。字数が足りなければ、その問題に固有の根拠を足す。check.py は同じ文を4問以上で使うと NG にする。
+
+## 出力
+`design/new_exams/itp2026/drill_out/<lessonId>.json`（UTF-8。Pythonで書く。PowerShellで日本語を書かない）
+```json
+{"lessonId":"l-hist3","questions":[ … ],"hints":{"qd-hist3-01":"…", …}}
+```
+
+## 出す前に自分で確かめる
+1. `python -I design/new_exams/itp2026/check_drill.py <lessonId>` を実行して OK になるまで直す。
+2. 全問、本文だけで解けるか・カードだけで解けるかを頭の中で解く。
+3. 事実の誤り・断定しすぎがないか読み直す。
+
+終わったら「<lessonId> 完了・問題数・正解位置の分布」を1行で報告。
+
+- 根拠にしてはいけない資料：公式教材（有料の書籍・PDF）を無断で公開している疑いのあるサイトの資料。リンクも書かない。
+
+- 解説・×の理由で問題文を「」で引用して当てはめるだけの文（「〜という条件には合いません」）を書かない。
+
+# ヒント（1段目「考え方」）の書き方
+
+資格note の問題画面で「ヒント」を押すと最初に出る1文。押した人は「答えが分からない・何から考えればいいか分からない」状態。
+
+## 目的
+**読んだ人が、自分の頭で正解にたどり着ける取っかかりを1つ渡す。** 答えは言わない。
+
+## 良いヒントの型（どれか1つ）
+- **何で決まるかを示す**：「“いつ”通知したいかに注目。過去の分析か、超える前の知らせか。」
+- **比べる軸を示す**：「DRAMとSRAMは“速さ”と“値段”が逆。主記憶に大量に使うならどちらか。」
+- **問題文の決め手の語を指す**：「“すぐ洗い出したい”がカギ。機器ごとの使用状況を一覧で持つ仕組みは？」
+- **計算は最初の一手**：「2進数は右から1・2・4・8の重み。1が立つ桁の重みを足す。」
+- **手順・画面問題はどこを見るか**：「ノードの“プロパティ”画面のどのタブか、を思い出す。」
+
+## 決まり
+1. 正解の名前・正解とすぐ分かる言い換えを書かない（例：答えが「AWS Budgets」なら「Budgets」「予算アラートのサービス」も×）。「使ってはいけない語」が書いてあればそれは絶対に入れない。
+2. 「正解は」「答えは」「選択肢A」「①」などの言い回しを使わない。
+3. 「〜の基本を思い出しましょう」のような、どの問題にも言える中身のない文は×。**その問題にしか言えないこと**を書く。
+3b. **問題文の言い換えだけは×**（例：問題「DDoSから守るサービスは？」→「大量アクセスの攻撃から守るサービスです」は役に立たない）。必ず問題文に無い手がかりを1つ入れる：紛らわしい相手との違い（「Webの中身を検査する仕組みとは別物」）、決め手の性質、思い出し方、計算の最初の一手。
+4. 不正解の選択肢を名指しで「これは違う」と言わない（それは2段目の仕事）。
+5. 事実は入力（問題・選択肢・解説）にあるものだけ。自分の知識で足さない。
+6. 15〜90字・1〜2文・改行なし・です/ます か である のどちらでもよいが束の中でそろえる。
+7. 「今のヒント」が良ければ活かしてよいが、答えを言っている・中身がないものは書き直す。
+
+## 出力
+`design/hints_v2/<exam>/<束>.json` に `{"問題ID": "ヒント", ...}` を、その束の**全問ぶん**。
+
+## 第2版の追加ルール（2026-11-17 抜き取り確認で 31% しか良くなかったため）
+抜き取りで多かった失敗は「答えの説明を書く」51%・「問題文の言い換え」18%。次を必ず守る。
+
+8. **正解の選択肢の説明・定義・式・結論を書かない。** ヒントを読んだだけで正解が1つに決まるなら失格。
+   - ×「損益分岐点は固定費を(1−変動費率)で割る」→ ○「損益がゼロ＝売上と費用が等しい点。売上をS、変動費率をvとして S＝固定費＋vS を整理します。」
+   - ×「名前はキーボードのタブキーに由来します」（vbTab）→ ○「特殊文字の定数は『vb』の後に文字の呼び名が続く形。横の区切りに使う文字の呼び名を考えます。」
+9. **名前の由来・頭文字・含まれる語で答えを指さない。**（×「名前に『複数』が付く」「3つの頭文字が名前」「勾配・降下が手がかり」）
+10. **ほかの選択肢を名前や説明で2つ以上消さない。**「Aとは別、Bとも別」で残りが1つになる書き方は2段目の仕事。紛らわしい相手に触れるのは1つまで、しかも違いの“軸”だけ。
+11. **「誤っているもの」を選ぶ問題で、誤りの箇所を指さない。**「どの記述が何の性質を言っているか、1つずつ定義と照らす。特に◯◯の数・時期に注意」程度まで。
+12. **良い型は3つ。** ①計算・手順の最初の一手（式の“立て方”まで、答えの式は書かない）②何で決まるかの軸（過去か未来か・内か外か・誰が設計するか）③どこを見るか（問題文の決め手の語・画面のどの場所）。
+13. 迷ったら「このヒントを読んで、まだ自分で考える一歩が残っているか」で判断する。残っていなければ言いすぎ、何も足していなければ弱すぎ。
+
+本文だけで解けた: 20/20
+qd-pm1-03 | B | 問題文の「管理」「体系的に」「参照する」が正解肢にそのまま含まれ、言葉合わせで解ける。 | 問題文から「管理の進め方を体系的に」「参照する」を削り、「プロジェクト運営の改善にPMBOKを用いる主な目的はどれか」等にする。
+qd-pm1-13 | B | 問題文に「日程管理」とあり、正解だけ納期・遅れの話（他は費用・リスク・品質）で即判別できる。 | 問題文の「日程管理」を「プロジェクト管理」に改めるか、誤答も期間や日程に関する誤った説明にそろえる。
+qd-pm1-17 | B | 他3肢が連続した手順である一方、正解だけ「確認せずその場で一律に断る」と極端表現で浮いている。 | 「要望をそのまま受け入れて即座に着手する」など、現場で起こり得る別の不適切対応に差し替える。
+qd-pm1-17 | D | ヒントが他3肢の手順を列挙し、「閉ざしてしまう対応」と正解（断る）を直接指している。 | ヒントを「変更要望への対応で、場当たり的な判断を避けるための基本手順を思い出します。」等にとどめる。
+qd-pm1-19 | D | ヒントの「何をそろえておくべきか」が正解肢「認識をそろえるため」と語句一致し答えを言っている。 | ヒントを「プロジェクト開始時に参加者が同じ方向を向いて動き出す目的を考えます。」等に言い換える。
+qd-pm1-20 | B | 「終結」「経験を次に生かす」に対し選択肢が説明文のみで、知識なしでも言い換えで正解が分かる。 | 選択肢を「教訓の記録」「プロジェクト憲章の作成」等の用語名にするか、誤答も終結時の別活動にする。
+
+{
+  "lessonId": "l-pm1",
+  "questions": [
+    {
+      "id": "qd-pm1-01",
+      "question": "企業の活動のうち、プロジェクトに該当しないものはどれか。",
+      "choices": [
+        "既存の製品を同じ品質で工場にて大量に生産し続ける活動",
+        "半年後の移転日に向けて本社オフィスの引っ越しを行う活動",
+        "予算と期限を決めて新しい社員研修制度を設計し導入する活動",
+        "開業日に合わせて新店舗の開店準備を部門横断で進める活動"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "プロジェクトは開始と終了が決まっている有期性と、独自の成果物を生み出す独自性を備えた活動です。同じ品質の既存製品を大量に生産し続ける業務は、終わりを定めず同じ手順を繰り返す定常業務にあたるため該当しません。期限や予算を定めて一度きりの成果を作る移転や制度導入、新店舗開業はいずれもプロジェクトです。",
+      "wrongChoiceExplanations": {
+        "1": "移転日という明確な期限があり、本社の引っ越しという一度きりの成果を達成する活動なのでプロジェクトに含まれます。",
+        "2": "予算と期限が定められ、これまでにない新しい研修制度という独自の成果物を生み出すため、定常業務とは区別されます。",
+        "3": "開業日を終了時点とし、新店舗の開店という独自の目標に向けて進める有期の取り組みにあたります。"
+      },
+      "domain": "mgmtPm",
+      "service": "プロジェクトの特徴",
+      "difficulty": 2,
+      "tags": [
+        "プロジェクト",
+        "有期性",
+        "独自性"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pm1-02",
+      "question": "システム開発で、予定していた納期を前倒しして早く完了させる方針が決まった。QCDの考え方に照らして、この方針に伴う影響として適切なものはどれか。",
+      "choices": [
+        "納期だけを前倒しすれば、コストと品質の水準は元のまま維持される",
+        "作業期間が短くなることで人件費が減り、品質も自然と高まっていく",
+        "予定どおりの品質を保つには、要員追加などでコストが増えやすくなる",
+        "納期を早める決定に伴い、開発するスコープは自動的に縮小される"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "品質・コスト・納期のQCDは互いに影響し合うトレードオフの関係にあります。納期を前倒ししながら品質を落とさないようにするには、要員の増員や外部支援などでコストが増えやすく、逆にコストを抑えたまま急ぐと品質低下を招きます。スコープは合意と調整なしに自動では縮小せず、3要素のバランス管理が求められます。",
+      "wrongChoiceExplanations": {
+        "0": "品質・コスト・納期の3要素は相互に関連しているため、1つを大きく動かすと他の要素にも波及が生じます。",
+        "1": "期間を詰めて作業を急ぐ状況ではミスや確認不足が起きやすく、費用削減と品質向上の両立は一般には期待できません。",
+        "3": "作成する成果物や作業の範囲は関係者の合意で決めるものであり、日程の短縮によってひとりでに減るわけではありません。"
+      },
+      "domain": "mgmtPm",
+      "service": "QCDと制約",
+      "difficulty": 2,
+      "tags": [
+        "QCD",
+        "トレードオフ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pm1-03",
+      "question": "あるIT企業で、プロジェクト管理の進め方を体系的に見直すことになり、PMBOKを参照する方針を決めた。PMBOKの活用目的として適切なものはどれか。",
+      "choices": [
+        "製品の品質保証体制を外部機関に審査してもらい認証を得るため",
+        "コストや日程、リスクなどの管理知識や手順を体系的に参照するため",
+        "情報資産の機密性や可用性を守るセキュリティ管理体制を築くため",
+        "開発チームが使うプログラミング言語の記述ルールを統一するため"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "PMBOKは、プロジェクトマネジメントの知識やプロセスを、コスト・スケジュール・リスクなどの分野ごとに体系立ててまとめた国際的な知識体系です。管理の考え方や手順を参照する教科書のように活用します。品質保証や情報セキュリティの規格、特定言語の開発規約とは対象が異なるため区別が必要です。",
+      "wrongChoiceExplanations": {
+        "0": "品質保証の体制整備や認証に関わるのは品質マネジメントの国際規格であり、プロジェクト管理の知識体系とは目的が異なります。",
+        "2": "情報資産を守るための体制づくりは情報セキュリティ管理の規格が扱う分野にあたり、対象領域が別です。",
+        "3": "プログラムの書き方をそろえるのは特定の言語における開発規約の役割で、管理手法をまとめた知識体系ではありません。"
+      },
+      "domain": "mgmtPm",
+      "service": "PMBOKの基礎",
+      "difficulty": 2,
+      "tags": [
+        "PMBOK",
+        "知識体系"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pm1-04",
+      "question": "システム開発の検討会議で、複数の部門から参加したメンバーの意見を整理し、議論が脱線せず時間内にまとまるよう中立的に進行を支援する役割を何というか。",
+      "choices": [
+        "スポンサ",
+        "プロジェクトメンバー",
+        "プロジェクトマネージャ",
+        "ファシリテータ"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "ファシリテータは、会議などの進行を支援して参加者の意見を引き出し、円滑な合意形成を助ける役割です。会議の進行支援という点が決め手になります。資金や最終承認を担うスポンサ、全体の計画と管理の責任を持つプロジェクトマネージャ、日々の作業を分担するメンバーとは役割が異なります。",
+      "wrongChoiceExplanations": {
+        "0": "資金や資源を提供し、予算の承認や意思決定を通じて最終的な責任を負う立場です。",
+        "1": "計画された個別の作業を現場で分担し、実際の成果物を作成する担当者を指します。",
+        "2": "プロジェクト全体の計画立案や進捗・コスト・課題の管理を担う責任者の役割にあたります。"
+      },
+      "domain": "mgmtPm",
+      "service": "関係者と体制",
+      "difficulty": 2,
+      "tags": [
+        "ファシリテータ",
+        "ステークホルダ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pm1-05",
+      "question": "組織内の複数プロジェクトを支援するPMOの業務として、適切でないものはどれか。",
+      "choices": [
+        "各プロジェクトの進捗報告の様式や管理手順を標準化する",
+        "個別システムの設計を引き継ぎ、プログラムの作成まで担当する",
+        "複数プロジェクトの進捗状況や共通の課題を横断的に把握する",
+        "各プロジェクトマネージャからの相談を受け、管理面を支援する"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "PMOは組織内の複数プロジェクトを横断的に支援する部署や機能であり、報告様式や管理手順の標準化、全体の進捗・課題の把握、PMへの管理支援を担います。個別システムの設計やプログラム作成は開発メンバーの業務であるため、PMOの役割としては不適切です。",
+      "wrongChoiceExplanations": {
+        "0": "報告の形式や手順を組織内でそろえることは、比較や管理をしやすくするPMOの重要な支援業務です。",
+        "2": "複数案件の進捗や課題をまとめてつかむ活動は、組織全体の状況を可視化するPMOの本来の役割にあたります。",
+        "3": "現場の責任者が抱える管理上の困りごとを助けることは、PMOが担う代表的な支援内容の一つです。"
+      },
+      "domain": "mgmtPm",
+      "service": "PMOの役割",
+      "difficulty": 3,
+      "tags": [
+        "PMO",
+        "プロジェクト体制"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pm1-06",
+      "question": "新システム開発の途中で想定外の課題が見つかり、当初の予算を超える追加資金と人員の確保が必要になった。プロジェクトマネージャが最終的な承認を求めるべき相手はどれか。",
+      "choices": [
+        "スポンサ",
+        "ファシリテータ",
+        "プロジェクトメンバー",
+        "システムの利用者"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "スポンサは、プロジェクトに必要な資金や資源を提供し、予算の承認や重要な意思決定を通じて最終的な責任を負う立場です。当初予算を超える追加資金や人員の確保には、出資と最終承認の権限を持つスポンサの判断を仰ぐ必要があります。進行支援や作業実行、実利用を担う立場とは権限が異なります。",
+      "wrongChoiceExplanations": {
+        "1": "会議の進行を中立的に助ける役割であり、プロジェクトの予算や資源を承認する権限は持ちません。",
+        "2": "割り当てられた個別の開発作業を遂行する立場のため、追加資金の提供を決定する側ではありません。",
+        "3": "完成したシステムを業務で使う立場であり、開発予算の最終的な意思決定は経営や出資側の役割です。"
+      },
+      "domain": "mgmtPm",
+      "service": "関係者の調整",
+      "difficulty": 2,
+      "tags": [
+        "スポンサ",
+        "ステークホルダ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pm1-07",
+      "question": "社内ポータル刷新プロジェクトの計画段階で、スコープを明確にすることになった。スコープとして定義する内容にあたるものはどれか。",
+      "choices": [
+        "刷新作業に割り当てられる開発費用の総額の上限",
+        "新ポータルを全社へ公開しなければならない期日",
+        "刷新で構築する機能と実施する移行作業の範囲",
+        "設計からテストまでに参加する社内要員の人数"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "スコープとは、プロジェクトで実施する作業と作成して引き渡す成果物の範囲を指します。構築する機能や移行作業の範囲を最初に明文化することで、後からの無計画な要求膨張を防げます。費用の上限はコスト、公開期日は納期、参加人数は要員管理の対象であり、スコープとは分けて管理します。",
+      "wrongChoiceExplanations": {
+        "0": "投入できる金額の上限を定めるのはコスト管理の領域であり、作業や成果物の線引きとは別項目です。",
+        "1": "公開日などの完了期限を決めて守る活動はスケジュールや納期管理にあたり、範囲の定義ではありません。",
+        "3": "必要な担当者の人数を見積もり配置するのは要員や資源管理の内容であり、作る対象の範囲とは異なります。"
+      },
+      "domain": "mgmtPm",
+      "service": "スコープ管理",
+      "difficulty": 2,
+      "tags": [
+        "スコープ",
+        "プロジェクト計画"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pm1-08",
+      "question": "新業務システムの導入計画で、作業同士の順序関係を矢印で結び、全体の最短所要期間や遅れが許されない最長経路を調べたい。この目的に用いる図はどれか。",
+      "choices": [
+        "WBS",
+        "ガントチャート",
+        "プロジェクト体制図",
+        "アローダイアグラム"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "アローダイアグラムは、作業の依存関係（順序関係）を矢印で結び、プロジェクト全体の最短所要期間やクリティカルパスを求める日程計画の図です。順序関係と最長経路を調べる点が決め手になります。WBSは作業の階層分解、ガントチャートは期間と進捗の把握、体制図は役割分担を示す図です。",
+      "wrongChoiceExplanations": {
+        "0": "必要な作業を成果物ごとに階層的に分解して洗い出す構成図で、順序関係から最短期間を求める用途には使いません。",
+        "1": "作業ごとの期間を横棒で表して予定と実績の進捗を見やすくする工程表であり、矢印で依存関係を結ぶ図ではありません。",
+        "2": "プロジェクトマネージャを頂点に役割分担や指揮命令の系統を示す図のため、日程や経路の分析とは役割が異なります。"
+      },
+      "domain": "mgmtPm",
+      "service": "日程管理の図表",
+      "difficulty": 2,
+      "tags": [
+        "アローダイアグラム",
+        "日程計画"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pm1-09",
+      "question": "社内で新しい販売管理システムの開発を立ち上げることになった。目的や目標、概要、責任者などを明記し、プロジェクトの開始を正式に承認してもらうために作成する文書はどれか。",
+      "choices": [
+        "課題管理表",
+        "プロジェクト憲章",
+        "コミュニケーション計画",
+        "品質計画"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "プロジェクト憲章は、プロジェクトの立ち上げ時に目的・目標・概要・責任者などを記し、開始を正式に認めるための文書です。開始の公式な承認という役割が決め手になります。課題管理表は発生済みの問題の追跡、コミュニケーション計画は情報伝達方法、品質計画は品質基準を定めるもので、開始承認の文書ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "進行中に実際に起きた不具合や遅延について、担当者と期限を記録して解決まで追うための管理表です。",
+        "2": "誰にどの情報をいつどのような方法で伝えるかをあらかじめ取り決める計画書で、開始の承認とは役割が異なります。",
+        "3": "成果物が満たすべき品質の基準や確認の方法を定めるための計画であり、立ち上げ時の認可文書ではありません。"
+      },
+      "domain": "mgmtPm",
+      "service": "立上げと節目",
+      "difficulty": 2,
+      "tags": [
+        "プロジェクト憲章",
+        "立ち上げ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pm1-10",
+      "question": "システム開発のスケジュール表に「要件定義の完了」「設計レビューの終了」といった重要な区切りの時点を設け、計画どおり進んでいるかを確認する目印にしたい。このような節目を何というか。",
+      "choices": [
+        "マイルストーン",
+        "クリティカルパス",
+        "スコープ",
+        "ガントチャート"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "マイルストーンは、要件定義の完了や設計レビューの終了のように、プロジェクトの進捗を確かめる節目となる時点や出来事です。計画に対する進み具合を判断する目印として日程表に置かれます。クリティカルパスは最長の作業経路、スコープは作業と成果物の範囲、ガントチャートは期間を横棒で示す図です。",
+      "wrongChoiceExplanations": {
+        "1": "開始から終了までのうち所要期間が最も長い作業経路を指す用語で、特定の区切りを表すものではありません。",
+        "2": "プロジェクトで実施する作業と作成する成果物の範囲を示す言葉であり、進捗確認の目印とは別概念です。",
+        "3": "各作業の期間や予定と実績を横棒で表す工程表の名称で、時間軸上の節目とは役割が異なります。"
+      },
+      "domain": "mgmtPm",
+      "service": "立上げと節目",
+      "difficulty": 2,
+      "tags": [
+        "マイルストーン",
+        "進捗管理"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pm1-11",
+      "question": "社内アプリの改修で、画面作成に8日、帳票作成に5日かかり、この2つは並行して進められる。両方が終わってから4日間の確認テストを行う場合、画面作成と帳票作成の開始から確認テスト完了までの最短日数は何日か。",
+      "choices": [
+        "8日",
+        "9日",
+        "17日",
+        "12日"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "画面作成（8日）と帳票作成（5日）は並行作業のため、日数を合計せず、長い方の8日が両方の完了までに必要です。その後に4日間の確認テストを行うため、8＋4＝12日が最短日数になります。並行する作業をすべて足す17日や、短い方の経路だけを見る9日は誤りです。",
+      "wrongChoiceExplanations": {
+        "0": "画面作成が終わるまでの日数だけであり、その後に実施する確認テストの4日間が加えられていません。",
+        "1": "帳票作成の5日と確認テストの4日を足した値で、8日かかる画面作成の完了を待たずに進めてしまっています。",
+        "2": "並行して進められる画面作成と帳票作成の日数まで直列に合計してしまったため、実際より長くなっています。"
+      },
+      "domain": "mgmtPm",
+      "service": "日程と経路の計算",
+      "difficulty": 3,
+      "tags": [
+        "並行作業",
+        "所要日数"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pm1-12",
+      "question": "並行して進める作業X（12日）と作業Y（7日）があり、両方が終わってから次の工程へ進む計画になっている。作業Xは予定どおり終わったが、作業Yが予定より8日遅れた場合、全体の納期は何日遅れるか。",
+      "choices": [
+        "0日",
+        "5日",
+        "3日",
+        "8日"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "当初は長い作業Xの12日で次工程へ進めるため、7日の作業Yには12－7＝5日の余裕があります。作業Yが8日遅れると所要日数は7＋8＝15日となり、当初の12日を3日上回ります。全体の遅れは余裕を超えた分（8－5＝3日）で決まるため、遅れの日数そのままの8日ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "作業Yの遅れが余裕の範囲内に収まっておらず、予定の12日を超過しているため影響なしにはなりません。",
+        "1": "作業Xと作業Yの当初の差である余裕日数そのものであり、超過した遅れの長さとは別の値です。",
+        "3": "余裕を差し引かずに作業Yの遅延日数をそのまま当てはめており、並行作業の猶予を考慮していません。"
+      },
+      "domain": "mgmtPm",
+      "service": "日程と経路の計算",
+      "difficulty": 3,
+      "tags": [
+        "クリティカルパス",
+        "余裕時間"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pm1-13",
+      "question": "プロジェクトの日程管理におけるクリティカルパスの考え方として、適切なものはどれか。",
+      "choices": [
+        "経路上の作業に遅れが生じると、プロジェクト全体の納期が遅れる",
+        "作業にかかる費用が最も大きい経路を優先して選定する仕組みである",
+        "発生時の影響が最も大きいリスクを含む作業を並べた経路を指す",
+        "品質検査の手順が最も複雑な工程を順番に結んだ経路のことである"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "クリティカルパスは、開始から終了までの作業経路のうち所要期間が最も長い経路であり、全体の納期を直接左右します。そのため、この経路上の作業が遅れると全体の納期も遅れます。決まり方は期間の長さだけであり、費用の大きさやリスクの危険度、品質検査の複雑さとは無関係です。",
+      "wrongChoiceExplanations": {
+        "1": "所要期間の長さによって決まる経路であり、投入するコストや予算の大きさは選定の基準になりません。",
+        "2": "危険度や影響の大きさを扱うのはリスク評価の領域で、日程上の最長経路を決める考え方とは別物です。",
+        "3": "検査の手順や厳密さは品質管理で検討する内容であり、作業期間から経路を特定する手法とは異なります。"
+      },
+      "domain": "mgmtPm",
+      "service": "クリティカルパス",
+      "difficulty": 2,
+      "tags": [
+        "クリティカルパス",
+        "スケジュール管理"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pm1-14",
+      "question": "システム刷新の計画段階で、まだ発生していないものの「主要担当者が急に異動になる」「連携先仕様の確定が遅れる」といった不確実な懸念と事前の対応策を一覧にまとめたい。用いる管理表はどれか。",
+      "choices": [
+        "課題管理表",
+        "リスク管理表",
+        "ガントチャート",
+        "プロジェクト体制図"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "まだ起きていないが、将来発生する可能性があり目標に影響を与えうる不確実な事象と対応策を整理するのがリスク管理表です。未発生の懸念に事前に備える点が決め手になります。すでに発生した不具合や遅延を追跡する課題管理表、日程を示すガントチャート、役割を示す体制図とは目的が異なります。",
+      "wrongChoiceExplanations": {
+        "0": "すでに現場で発生した不具合や遅延を記録し、担当者や期限を決めて解決まで追うための表を指します。",
+        "2": "各作業の期間を横棒で表して予定と実績の進捗を確認する工程表であり、懸念事項と対策の一覧ではありません。",
+        "3": "メンバーの役割分担や報告・指揮命令の系統を示す図であり、将来の不確実な事象を管理する表とは別物です。"
+      },
+      "domain": "mgmtPm",
+      "service": "リスクと課題",
+      "difficulty": 2,
+      "tags": [
+        "リスク管理表",
+        "課題管理表"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pm1-15",
+      "question": "重要データの移行作業で手順ミスによる障害が懸念されたため、作業そのものは実施しつつ、事前に手順書の点検と本番同様のリハーサルを重ね、ミスが起きにくい状態にするとともに障害の広がりを抑えることにした。この対応はリスク対応のどれにあたるか。",
+      "choices": [
+        "回避",
+        "転嫁",
+        "受容",
+        "軽減"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "軽減は、リスクの原因となる作業自体は残したまま、発生確率や起きたときの影響を小さくする対応です。移行作業を中止して原因をなくすのではなく、点検とリハーサルでミスの起こりやすさや影響の広がりを抑えているため軽減にあたります。原因そのものを除く回避とは性質が異なります。",
+      "wrongChoiceExplanations": {
+        "0": "リスクの原因となる作業や技術の採用そのものを取りやめて発生をなくす対応であり、作業を続ける今回の例とは異なります。",
+        "1": "保険への加入や外部委託などによって、発生時の影響を第三者へ移す対応を指します。",
+        "2": "事前の特別な対策は取らず、そのままリスクを引き受ける方針のため、点検や練習を増やす行動にはあたりません。"
+      },
+      "domain": "mgmtPm",
+      "service": "リスク対応策",
+      "difficulty": 3,
+      "tags": [
+        "リスク対応",
+        "軽減"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pm1-16",
+      "question": "大規模なシステム移行に伴い、万が一の事故による多額の損害が懸念されたため、損害を補償する保険に加入することにした。この対応はリスク対応のどれにあたるか。",
+      "choices": [
+        "回避",
+        "軽減",
+        "転嫁",
+        "受容"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "転嫁は、保険への加入や外部委託などによって、リスクが発生したときの影響や損失の負担を第三者へ移す対応です。事故の原因をなくしたり確率を下げたりするのではなく、保険で損害負担を外部へ移す点が決め手になります。原因を除く回避や対策を取らない受容とは区別します。",
+      "wrongChoiceExplanations": {
+        "0": "リスクの原因そのものを取り除くために作業の中止や計画変更を行う対応であり、保険の活用とは異なります。",
+        "1": "研修や検証の追加などによって発生確率や影響の大きさを小さくする対応を指し、負担の移し替えではありません。",
+        "3": "特別な対策を講じずにそのままリスクを引き受ける対応のため、保険に加入して備える方針とは逆の選択です。"
+      },
+      "domain": "mgmtPm",
+      "service": "リスク対応策",
+      "difficulty": 2,
+      "tags": [
+        "リスク対応",
+        "転嫁"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pm1-17",
+      "question": "開発の途中で発注者から仕様変更の要望が出たときのプロジェクトマネージャの対応として、適切でないものはどれか。",
+      "choices": [
+        "要望の内容を確認し、品質・コスト・納期への影響を評価する",
+        "契約に含まれていないため、内容を確認せずその場で一律に断る",
+        "影響の評価結果を関係者と共有し、変更を承認するか判断する",
+        "正式な承認が得られた後で、計画や作業内容に変更を反映する"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "開発途中の変更要望に対しては、内容を確認したうえで品質・コスト・納期への影響を評価し、承認の可否を判断してから反映するのが変更管理の基本です。契約に含まれていないという理由だけで内容を見ずに一律に断ると、業務上必要な変更の機会を逃してしまうため適切ではありません。",
+      "wrongChoiceExplanations": {
+        "0": "変更が品質・コスト・納期にどう響くかを最初に見積もることは、判断の土台となる正しい手順です。",
+        "2": "評価結果をもとに変更を取り入れるかどうかを関係者で決めることは、変更管理で欠かせない手続きにあたります。",
+        "3": "承認を経てから計画や作業へ組み込む進め方は、無秩序な作業範囲の膨張を防ぐ適切な運用です。"
+      },
+      "domain": "mgmtPm",
+      "service": "変更要求の対応",
+      "difficulty": 3,
+      "tags": [
+        "変更管理",
+        "スコープ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pm1-18",
+      "question": "新システム開発の計画策定において、設計書やプログラムが満たすべき基準や、レビュー・テストによる確認方法をあらかじめ定めておきたい。これにあたる計画はどれか。",
+      "choices": [
+        "品質計画",
+        "調達計画",
+        "予算管理計画",
+        "スケジュール管理計画"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "品質計画は、プロジェクトの成果物が満たすべき品質の基準や、それをどのように確認するかを定める計画です。基準と確認方法を決める点が決め手になります。調達計画は外部からの購入方法、予算管理計画は費用の管理、スケジュール管理計画は作業日程を扱う計画であり、対象が異なります。",
+      "wrongChoiceExplanations": {
+        "1": "外部の事業者から必要な物品やサービスを購入する手順や方法を取り決める計画を指します。",
+        "2": "プロジェクト全体にかかる費用を見積もり、予算内で収めるための管理方針を定める文書です。",
+        "3": "各作業の順序や期間を組み立て、納期に間に合わせるための日程管理を扱う計画にあたります。"
+      },
+      "domain": "mgmtPm",
+      "service": "計画と終結活動",
+      "difficulty": 2,
+      "tags": [
+        "品質計画",
+        "プロジェクト計画"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pm1-19",
+      "question": "社内システムの刷新プロジェクトを立ち上げた直後に、キックオフミーティングを開催することになった。この会議を開く主な目的として適切なものはどれか。",
+      "choices": [
+        "完成した設計書やプログラムの内容に不備がないか確認するため",
+        "一定の反復作業を終えた後に、チームの進め方を見直すため",
+        "制約を設けずに参加者から自由な発想で新案を出し合うため",
+        "関係者全員で目的や目標、体制、進め方の認識をそろえるため"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "キックオフミーティングは、プロジェクトの開始時に関係者が集まり、目的・目標・体制・進め方を共有して全員の認識をそろえ、円滑に作業を始めるための会議です。立ち上げ直後に共通認識を作る点が目的であり、完成物の不備確認や反復後の見直し、自由な案出しの場とは役割が異なります。",
+      "wrongChoiceExplanations": {
+        "0": "作成済みの成果物に誤りや抜けがないか点検するのは成果物レビューの役割で、立ち上げ直後の会議とは時期が違います。",
+        "1": "反復の終了後に作業のやり方を改善するのは振り返り会議の内容にあたり、開始前の合意形成とは目的が別です。",
+        "2": "制限をつけずに多様な意見を集めるのはアイデア出しの場であり、プロジェクトの体制や方針を共有する場ではありません。"
+      },
+      "domain": "mgmtPm",
+      "service": "計画と終結活動",
+      "difficulty": 2,
+      "tags": [
+        "キックオフミーティング",
+        "立ち上げ"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-pm1-20",
+      "question": "新システムの導入プロジェクトが予定どおり完了し、終結の段階に入った。今回の経験を組織の知識として次のプロジェクトに生かすために行う活動として、適切なものはどれか。",
+      "choices": [
+        "関係者にどの情報をいつどの方法で伝えるかの計画を新たに定める",
+        "外部から物品やサービスを購入する際の手順や選定方法をまとめる",
+        "うまくいった点や問題点、改善点を教訓として整理し記録に残す",
+        "目的や責任者を明記してプロジェクトの開始を正式に認める文書を作る"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "プロジェクトの終結時には、うまくいった点や発生した問題点、改善点を教訓として記録に残し、組織の知識として次のプロジェクトで同じ失敗を繰り返さないよう生かします。情報伝達の計画や調達方法の策定は進行のための計画、開始を認める文書は立ち上げ時の活動であり、終結時の活動とは時期が異なります。",
+      "wrongChoiceExplanations": {
+        "0": "誰にどの情報をいつ伝えるかを決めるのはコミュニケーション計画の内容で、進行中の認識ずれを防ぐためのものです。",
+        "1": "外部からの購入方法を取り決めるのは調達計画の役割にあたり、終了後に経験を次へ引き継ぐ活動とは別です。",
+        "3": "目的や責任者を記して開始を認可するのはプロジェクト憲章の作成であり、立ち上げの時点で行う手続きです。"
+      },
+      "domain": "mgmtPm",
+      "service": "計画と終結活動",
+      "difficulty": 2,
+      "tags": [
+        "教訓の記録",
+        "終結活動"
+      ],
+      "beginnerNote": null
+    }
+  ],
+  "hints": {
+    "qd-pm1-01": "各活動について、終了の期限が決まっているか、同じ手順を繰り返す運用ではないかの2点で確かめます。",
+    "qd-pm1-02": "3つの制約は互いに引っ張り合う関係です。1つを厳しくしたとき、他の2つや作業範囲がどう動くかを考えます。",
+    "qd-pm1-03": "プロジェクトを計画・管理する際の『教科書』にあたる枠組みです。品質やセキュリティの認証規格との違いに着目します。",
+    "qd-pm1-04": "予算の承認者やプロジェクト全体の責任者とは異なり、会議の場づくりと議論の進行を助ける役割を思い出します。",
+    "qd-pm1-05": "複数案件を横断して支える事務局のような立場か、現場でモノを作る担当者の仕事かに分けて見極めます。",
+    "qd-pm1-06": "作業を作る人や使う人ではなく、資金や資源を提供し最終的な意思決定の責任を負う立場を考えます。",
+    "qd-pm1-07": "『何を作り、どこまで作業するか』という線引きを表す管理項目です。費用や期限と区別して選びます。",
+    "qd-pm1-08": "横棒で進捗を見る図とは違い、作業同士の順序関係を矢印で結んで最長経路を調べる図を思い出します。",
+    "qd-pm1-09": "進行中の管理や基準づくりに使う資料ではなく、立ち上げの出発点で公式な開始の許可を得るための文書を考えます。",
+    "qd-pm1-10": "作業の期間や経路ではなく、進捗を確かめるために日程の途中に置く『区切りの時点』を指す語を思い出します。",
+    "qd-pm1-11": "並行する2つの作業は日数を足さず、長い方が終わるまでの日数で待ち時間が決まります。その値に後続作業を足します。",
+    "qd-pm1-12": "まず2つの作業の差から作業Yに何日の余裕があるかを求め、今回の遅れがその余裕をどれだけ超えたかを計算します。",
+    "qd-pm1-13": "工程全体の納期を左右する最長の経路は、費用・危険度・期間のどれを基準に決まるかに注目します。",
+    "qd-pm1-14": "すでに起きた不具合を追うのか、これから起きるかもしれない出来事に備えるのかという時点の違いで判断します。",
+    "qd-pm1-15": "原因そのものをなくしたのか、作業を残したまま起こりにくさや影響を抑えたのかという違いに着目します。",
+    "qd-pm1-16": "リスクの発生を防ぐ対策か、発生したときの損害の負担を誰が負うかを変える対策かという軸で考えます。",
+    "qd-pm1-17": "変更管理では『確認・影響評価・承認・反映』の順序が基本です。必要な見直しまで閉ざしてしまう対応がないか確かめます。",
+    "qd-pm1-18": "『成果物が満たすべき基準と確認方法』は、プロジェクトのどの側面を守るための取り決めかに注目します。",
+    "qd-pm1-19": "立ち上げ直後に開く点に注目します。作業を始める前に、関係者同士で何をそろえておくべきかを考えます。",
+    "qd-pm1-20": "プロジェクトの『立ち上げ』『進行中』『終結時』のどの段階で行う活動かに着目し、同じ失敗を防ぐ振り返りを選びます。"
+  }
+}
+
+{
+  "id": "l-pm1",
+  "summary": "プロジェクトの特徴とQCD、関係者の役割、WBS・ガントチャート・クリティカルパス、リスク対応、計画や会議の種類を、違いまで整理します。",
+  "sections": [
+    {
+      "heading": "プロジェクトとQCDのバランス",
+      "body": "プロジェクトとは、開始と終了があり、前例のない独自の成果を出す活動です。開始と終了が決まっていること（有期性）と、同じものを繰り返さず独自の成果物を生み出すこと（独自性）が特徴です。例えば、新しい社内システムを期限と予算を決めて開発するのはプロジェクトです。\n一方、毎日の売上伝票の入力、利用者からの問合せへの電話対応、稼働中のサーバの毎晩の点検などは、終わりなく同じ手順を繰り返す定常業務（運用）です。終了時期を決めずに続く活動や、同じ品質で大量に作り続ける量産の業務も、プロジェクトではありません。見分けるポイントは「終わりがあるか」と「同じことの繰り返しでないか」です。\nプロジェクトで特に重視される3つの要素がQCDです。\n・Q（Quality＝品質）\n・C（Cost＝コスト）\n・D（Delivery＝納期）\n計画・実行・評価はPDCAのような管理サイクルの要素、人・物・金は経営資源（＋情報）の分類、範囲・時間・費用はプロジェクトの制約ですが、QCDの意味ではありません。\nQCDは互いに影響し合う関係（トレードオフ）にあります。納期を大幅に短くしたいときは、要員を増やすなどでコストが増えたり、作業を急いで品質が下がったりしやすくなります。納期だけが短くなって他に影響しない、コストが必ず下がり品質が上がる、スコープが自動的に小さくなる、といったことは一般には起こりません。3つのバランスを取るのがプロジェクトマネージャの仕事です。\n例えば、納期を守るために要員を追加して人件費が増えた場合、影響を受けたのは「納期の確保とコストの増加」の組合せです。\nプロジェクトマネジメントの知識体系をまとめたものがPMBOK（Project Management Body of Knowledge）です。プロジェクトマネジメントに関する知識やプロセスを、コスト・スケジュール・リスクなどの知識エリアに体系立てて整理した国際的な標準（知識体系、教科書のようなもの）です。品質保証の国際規格（ISO 9000シリーズなど）や、情報セキュリティ管理の規格（ISO/IEC 27000シリーズ）、特定のプログラミング言語の規約とは別のものです。"
+    },
+    {
+      "heading": "プロジェクトの関係者と体制",
+      "body": "プロジェクトの結果に影響を与える、または影響を受ける発注者・利用者・メンバーなどの利害関係者を総称して、ステークホルダといいます。次の役割は、ステークホルダの一部です。\n・プロジェクトマネージャ（PM）：プロジェクトの責任者。プロジェクト全体の計画を立て、進捗や課題を管理する（品質・コストの管理、課題への対処、関係者との調整も担う）\n・スポンサ：プロジェクトの資金や資源を提供し、承認や意思決定を通じて最終的な責任を負う人。出資や予算の最終承認はここ\n・プロジェクトメンバー：個々の作業を担当し、日々の作業を分担して成果物を作る\n・利用者：完成した成果物を、業務の中で実際に使う\n・ファシリテータ：会議などの進行を支援する役割\n・PMO（Project Management Office）：組織内の複数のプロジェクトを支援し、管理の標準化や進捗の把握を行う部署や機能（報告の様式・手順の標準化、課題の把握、PMへの支援）\nPMOは、個別のシステムの設計やプログラム作成（開発メンバーの作業）、第三者の立場からの厳しい検査や評価（品質保証や監査の役割）、出資額の決定（経営層やスポンサの判断）を担うものではありません。外部の立場から調べて助言する人は、監査人やコンサルタントに近い立場です。\nメンバーの役割分担や報告・指揮命令の系統を明確にする図が、プロジェクト体制図です。PMを頂点に関係を示し、要員の管理に使います。\n例えば、複数のプロジェクトが同時に動く組織で、進捗の報告形式がバラバラで比較しにくい場合、PMOは報告の様式や管理手順を標準化して、全体の状況を把握しやすくします。進捗報告をなくして各PMの判断に任せると、全体の状況が見えなくなります。\nステークホルダの要求が食い違う場合も、PMの役割です。例えば、利用部門は使いやすさを、経営層は費用の削減を求めているとき、PMは双方の要求を整理し、優先順位を調整して合意を図ります。一方の要求だけに従ったり、確認せずに仕様を決めたりすると、不満や手戻りを招きます。\nまた、ステークホルダの影響力と関心の高さを整理して関与の仕方を決める目的は、関係者ごとに適した関与を計画し、合意を得やすくすることです。重点的に調整する相手と、情報提供だけで足りる相手を決めます。人数の絞り込み、人事の査定、費用負担の割合の決定のためではありません。"
+    },
+    {
+      "heading": "スコープ・WBS・ガントチャート・体制図の区別",
+      "body": "プロジェクトの範囲や計画を表す言葉と図は、名前が似ていたり役割が近かったりするので、何を表すかで区別します。\n・スコープ：プロジェクトで実施する作業と、作る成果物の範囲。最初に範囲を明確にしておくと、後から要求が膨らむのを防げる。費用の上限はコスト、完了の期限は納期（スケジュール）、参加人数は要員（資源）の管理の対象で、スコープではない\n・WBS（Work Breakdown Structure）：プロジェクトの作業を階層的に細かく分解した構成図（必要な作業を成果物ごとに分ける）。作業の漏れを防ぎ、工数の見積りや担当の割当てがしやすくなる\n・ガントチャート：縦軸に作業、横軸に時間を取り、作業の期間を横棒で示し、進み具合を見やすくした図（各作業の期間を横棒で示す工程表）。予定と実績を並べて進捗を一目で確認できる\n・プロジェクト体制図：役割分担と指揮命令の系統を示す図\n・アローダイアグラム：作業の依存関係（順序関係）を矢印で結び、最短の所要期間やクリティカルパスを求める日程計画の図\n・リスク管理表：想定される問題と対応策を整理する表\n・ER図：データベース設計で、実体（エンティティ）同士の関連を表す図\nWBSの利点として、「作業の依存関係から最短の所要期間を自動的に求められる」「問題の確率と影響を計算できる」「連絡先を一覧にして報告の時期を決められる」といったことは当てはまりません。順に、アローダイアグラム、リスク分析、コミュニケーション計画の内容です。\nプロジェクトの立ち上げ時に、目的・目標・概要・責任者などを記し、プロジェクトの開始を正式に認める文書がプロジェクト憲章です。ガントチャートは日程、リスク管理表は問題の対応、体制図は役割分担を示すもので、開始を認める文書ではありません。\n節目を表す言葉がマイルストーンです。要件定義の完了や設計レビューの終了など、プロジェクトの進捗を確認するための、節目となる時点や出来事で、計画に沿って進んでいるかを判断する目印になります。費用の最大額は予算、人員や設備の総称は資源（リソース）、終了後に成果を測る基準は成功基準などと呼び、別の言葉です。"
+    },
+    {
+      "heading": "クリティカルパスと日程の考え方",
+      "body": "クリティカルパスは、開始から終了までの作業経路のうち、所要期間が最も長い経路です。プロジェクト全体の所要期間を決める、最も長い作業の経路、と覚えます。この経路上の作業が遅れると、プロジェクト全体の納期が遅れます。\n決まり方は「期間」であり、作業に最もコストがかかる、発生時の影響が最も大きい危険度の高い問題、品質確認で重視される検査の手順、といったこととは無関係です。影響の大きい問題はリスクの評価の話、検査の手順は品質管理の話です。\n考え方の例です。作業AとBが並行して進み、どちらも終わってから次の作業に進むとします。Aは10日、Bは6日です。次の作業はA・Bの両方が終わってから始まるので、全体を決めるのは最長のAの10日です。Bには4日の余裕があります。Bが4日遅れても10日で終わるので、全体の納期には影響しません。\n・Bの遅れが全体に響くのは、余裕を超えたとき\n・並行作業では、AとBの日数を合計するのは誤り。最長の経路で全体の期間が決まる\n・遅れた日数をそのまま全体の遅れとするのも誤り。余裕との差で判断する\n日程の管理では、ガントチャートで作業の期間と進捗を見て、アローダイアグラムで作業の順序とクリティカルパスを調べる、と使い分けます。節目となるマイルストーンを置いておくと、計画どおりに進んでいるかを判断しやすくなります。"
+    },
+    {
+      "heading": "リスク・課題・変更要求への対応",
+      "body": "プロジェクトのリスクとは、まだ起きていないが、将来起こるかもしれず、目標（品質・コスト・納期）に影響を与える不確実な事象です。リスクは事前に洗い出し、対応策を計画しておくのが基本です。\nすでに発生していて、現場ですぐに対処が必要な問題は、リスクではなく課題（問題）として扱います。\n・リスク管理表：まだ発生していない不確実な事象とその対応策を整理する表。すでに起きた問題の追跡には使わない\n・課題管理表：すでに発生した問題（不具合や遅延など）を記録し、担当者・対応期限・状況を決めて解決まで追跡する表\n「これから起きうることに備える」のがリスク、「すでに起きたことを追う」のが課題です。作業の実績の記録は進捗管理の情報、人件費の合計はコストの内訳で、どちらもリスクではありません。\nリスクへの対応には、次の4種類があります。\n・回避：リスクの原因そのものを取り除く。例えば、遅れの原因になりそうな新技術の採用をやめ、実績のある技術に切り替える\n・軽減：発生確率や影響を小さくする\n・転嫁：保険や外部委託などで、影響を第三者に移す\n・受容：対策を取らず、リスクを受け入れる\n原因をなくすなら回避、影響を小さくするなら軽減、と区別します。\n開発の途中で、発注者から機能追加の要望が出たときは、変更管理の手順に従って対応します。最初に行うべきことは、追加が品質・コスト・納期に与える影響を評価し、承認の可否を判断することです。要望だからとすぐに受け入れて追加を指示するとスコープが膨らみ、コスト超過や納期遅延を招きます。契約に含まれていないからと内容を確認せずにすべて断るのも、必要な変更を逃すため適切ではありません。納期を守るために品質確認の工程を省くと、品質を損ねます。"
+    },
+    {
+      "heading": "会議・計画・終結時の活動",
+      "body": "プロジェクトの進行に沿って、使う会議や計画、活動を区別します。\n【開始時】\n・キックオフミーティング：プロジェクトの開始時に、関係者が集まって目的・目標・体制・進め方を共有する会議。全員の認識をそろえて、スムーズに作業を始めることを狙う。始まりの合図になる会議\n・プロジェクト憲章：目的・目標・責任者などを示し、プロジェクトの開始を正式に認める文書\n成果物の完成確認会議や成果物レビュー会議は成果物の内容を確認する場、反復終了後の振り返り会議は反復の終了後に進め方を見直す会議、アイデア出しの会議は自由に案を出し合う場で、開始時の共有を目的とした会議ではありません。\n【進行中の計画】\n・コミュニケーション計画：誰に、どの情報を、いつ、どの方法で伝えるかを定める計画。関係者の認識のずれや情報不足を防ぐ。関係者に必要な情報を適切な時期と方法で伝えるための計画\n・スケジュール管理計画：作業の日程を決める計画\n・調達計画：外部から物品やサービスを購入する方法を決める計画\n・予算管理計画：プロジェクトの予算を管理する計画\n・品質計画：満たすべき品質の基準や確認方法を決める計画\n【終結時】\n・教訓の記録（レッスンズラーン）：プロジェクトの終結時に、うまくいった点や問題点、改善点を記録し、組織の知識として次のプロジェクトに生かす活動。同じ失敗を繰り返さないために行う\n変更管理（実行中に出る変更要求を評価・承認する手続き）、キックオフミーティング（開始時に目的を共有する会議）、コミュニケーション計画（情報の伝え方を定める計画）は、終結時の振り返りの記録ではありません。"
+    }
+  ]
+}
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; @'
+import json
+p=json.load(open('design/new_exams/itp2026/drill_out/l-pm1.json',encoding='utf-8'))
+for q in p['questions']:
+ if q['id'] in ['qd-pm1-03','qd-pm1-13','qd-pm1-17','qd-pm1-19','qd-pm1-20']:
+  print(json.dumps(q,ensure_ascii=False,indent=2)); print('HINT:',p['hints'][q['id']])
+'@ | python -I -" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 426ms:
+プログラム 'python.exe' の実行に失敗しました: 指定されたログオン セッションは存在しません。そのセッションは既に終了している可能性があります。発生場所 行:8 文字:6
++ '@ | python -I -
++      ~~~~~~~~~~~。
+発生場所 行:2 文字:59
++ [Console]::OutputEncoding = [System.Text.Encoding]::UTF8; @'
++                                                           ~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $d = Get-Content -Encoding UTF8 -Raw '"'design/new_exams/itp2026/drill_out/l-pm1.json' | ConvertFrom-Json; "'$d.questions | Where-Object { $_.id -in @('"'qd-pm1-03','qd-pm1-13','qd-pm1-17','qd-pm1-19','qd-pm1-20') } | ConvertTo-Json -Depth 8" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command python, python3, py -All | Select-Object Name,Source' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 0ms:
+Get-Command : 用語 'py' は、コマンドレット、関数、スクリプト ファイル、または操作可能なプログラムの名前として認識されません。名前が正しく記述されていることを確認し、パスが含まれている場合はそのパスが正しいことを確認し
+てから、再試行してください。
+発生場所 行:2 文字:1
++ Get-Command python, python3, py -All | Select-Object Name,Source
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (py:String) [Get-Command], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException,Microsoft.PowerShell.Commands.GetCommandCommand
+ 
+
+Name        Source                                                       
+----        ------                                                       
+python.exe  C:\Users\user\AppData\Local\Microsoft\WindowsApps\python.exe 
+python3.exe C:\Users\user\AppData\Local\Microsoft\WindowsApps\python3.exe
+
+
+
+ succeeded in 0ms:
+[
+    {
+        "id":  "qd-pm1-03",
+        "question":  "あるIT企業で、プロジェクト管理の進め方を体系的に見直すことになり、PMBOKを参照する方針を決めた。PMBOKの活用目的として適切なものはどれか。",
+        "choices":  [
+                        "製品の品質保証体制を外部機関に審査してもらい認証を得るため",
+                        "コストや日程、リスクなどの管理知識や手順を体系的に参照するため",
+                        "情報資産の機密性や可用性を守るセキュリティ管理体制を築くため",
+                        "開発チームが使うプログラミング言語の記述ルールを統一するため"
+                    ],
+        "correctAnswers":  [
+                               1
+                           ],
+        "explanation":  "PMBOKは、プロジェクトマネジメントの知識やプロセスを、コスト・スケジュール・リスクなどの分野ごとに体系立ててまとめた国際的な知識体系です。管理の考え方や手順を参照する教科書のように活用します。品質保証や情報セキュリティの規格、特定言語の開発規約とは対象が異なるため区別が必要です。",
+        "wrongChoiceExplanations":  {
+                                        "0":  "品質保証の体制整備や認証に関わるのは品質マネジメントの国際規格であり、プロジェクト管理の知識体系とは目的が異なります。",
+                                        "2":  "情報資産を守るための体制づくりは情報セキュリティ管理の規格が扱う分野にあたり、対象領域が別です。",
+                                        "3":  "プログラムの書き方をそろえるのは特定の言語における開発規約の役割で、管理手法をまとめた知識体系ではありません。"
+                                    },
+        "domain":  "mgmtPm",
+        "service":  "PMBOKの基礎",
+        "difficulty":  2,
+        "tags":  [
+                     "PMBOK",
+                     "知識体系"
+                 ],
+        "beginnerNote":  null
+    },
+    {
+        "id":  "qd-pm1-13",
+        "question":  "プロジェクトの日程管理におけるクリティカルパスの考え方として、適切なものはどれか。",
+        "choices":  [
+                        "経路上の作業に遅れが生じると、プロジェクト全体の納期が遅れる",
+                        "作業にかかる費用が最も大きい経路を優先して選定する仕組みである",
+                        "発生時の影響が最も大きいリスクを含む作業を並べた経路を指す",
+                        "品質検査の手順が最も複雑な工程を順番に結んだ経路のことである"
+                    ],
+        "correctAnswers":  [
+                               0
+                           ],
+        "explanation":  "クリティカルパスは、開始から終了までの作業経路のうち所要期間が最も長い経路であり、全体の納期を直接左右します。そのため、この経路上の作業が遅れると全体の納期も遅れます。決まり方は期間の長さだけであり、費用の大きさやリスクの危険度、品質検査の複雑さとは無関係です。",
+        "wrongChoiceExplanations":  {
+                                        "1":  "所要期間の長さによって決まる経路であり、投入するコストや予算の大きさは選定の基準になりません。",
+                                        "2":  "危険度や影響の大きさを扱うのはリスク評価の領域で、日程上の最長経路を決める考え方とは別物です。",
+                                        "3":  "検査の手順や厳密さは品質管理で検討する内容であり、作業期間から経路を特定する手法とは異なります。"
+                                    },
+        "domain":  "mgmtPm",
+        "service":  "クリティカルパス",
+        "difficulty":  2,
+        "tags":  [
+                     "クリティカルパス",
+                     "スケジュール管理"
+                 ],
+        "beginnerNote":  null
+    },
+    {
+        "id":  "qd-pm1-17",
+        "question":  "開発の途中で発注者から仕様変更の要望が出たときのプロジェクトマネージャの対応として、適切でないものはどれか。",
+        "choices":  [
+                        "要望の内容を確認し、品質・コスト・納期への影響を評価する",
+                        "契約に含まれていないため、内容を確認せずその場で一律に断る",
+                        "影響の評価結果を関係者と共有し、変更を承認するか判断する",
+                        "正式な承認が得られた後で、計画や作業内容に変更を反映する"
+                    ],
+        "correctAnswers":  [
+                               1
+                           ],
+        "explanation":  "開発途中の変更要望に対しては、内容を確認したうえで品質・コスト・納期への影響を評価し、承認の可否を判断してから反映するのが変更管理の基本です。契約に含まれていないという理由だけで内容を見ずに一律に断ると、業務上必要な変更の機会を逃してしまうため適切ではありません。",
+        "wrongChoiceExplanations":  {
+                                        "0":  "変更が品質・コスト・納期にどう響くかを最初に見積もることは、判断の土台となる正しい手順です。",
+                                        "2":  "評価結果をもとに変更を取り入れるかどうかを関係者で決めることは、変更管理で欠かせない手続きにあたります。",
+                                        "3":  "承認を経てから計画や作業へ組み込む進め方は、無秩序な作業範囲の膨張を防ぐ適切な運用です。"
+                                    },
+        "domain":  "mgmtPm",
+        "service":  "変更要求の対応",
+        "difficulty":  3,
+        "tags":  [
+                     "変更管理",
+                     "スコープ"
+                 ],
+        "beginnerNote":  null
+    },
+    {
+        "id":  "qd-pm1-19",
+        "question":  "社内システムの刷新プロジェクトを立ち上げた直後に、キックオフミーティングを開催することになった。この会議を開く主な目的として適切なものはどれか。",
+        "choices":  [
+                        "完成した設計書やプログラムの内容に不備がないか確認するため",
+                        "一定の反復作業を終えた後に、チームの進め方を見直すため",
+                        "制約を設けずに参加者から自由な発想で新案を出し合うため",
+                        "関係者全員で目的や目標、体制、進め方の認識をそろえるため"
+                    ],
+        "correctAnswers":  [
+                               3
+                           ],
+        "explanation":  "キックオフミーティングは、プロジェクトの開始時に関係者が集まり、目的・目標・体制・進め方を共有して全員の認識をそろえ、円滑に作業を始めるための会議です。立ち上げ直後に共通認識を作る点が目的であり、完成物の不備確認や反復後の見直し、自由な案出しの場とは役割が異なります。",
+        "wrongChoiceExplanations":  {
+                                        "0":  "作成済みの成果物に誤りや抜けがないか点検するのは成果物レビューの役割で、立ち上げ直後の会議とは時期が違います。",
+                                        "1":  "反復の終了後に作業のやり方を改善するのは振り返り会議の内容にあたり、開始前の合意形成とは目的が別です。",
+                                        "2":  "制限をつけずに多様な意見を集めるのはアイデア出しの場であり、プロジェクトの体制や方針を共有する場ではありません。"
+                                    },
+        "domain":  "mgmtPm",
+        "service":  "計画と終結活動",
+        "difficulty":  2,
+        "tags":  [
+                     "キックオフミーティング",
+                     "立ち上げ"
+                 ],
+        "beginnerNote":  null
+    },
+    {
+        "id":  "qd-pm1-20",
+        "question":  "新システムの導入プロジェクトが予定どおり完了し、終結の段階に入った。今回の経験を組織の知識として次のプロジェクトに生かすために行う活動として、適切なものはどれか。",
+        "choices":  [
+                        "関係者にどの情報をいつどの方法で伝えるかの計画を新たに定める",
+                        "外部から物品やサービスを購入する際の手順や選定方法をまとめる",
+                        "うまくいった点や問題点、改善点を教訓として整理し記録に残す",
+                        "目的や責任者を明記してプロジェクトの開始を正式に認める文書を作る"
+                    ],
+        "correctAnswers":  [
+                               2
+                           ],
+        "explanation":  "プロジェクトの終結時には、うまくいった点や発生した問題点、改善点を教訓として記録に残し、組織の知識として次のプロジェクトで同じ失敗を繰り返さないよう生かします。情報伝達の計画や調達方法の策定は進行のための計画、開始を認める文書は立ち上げ時の活動であり、終結時の活動とは時期が異なります。",
+        "wrongChoiceExplanations":  {
+                                        "0":  "誰にどの情報をいつ伝えるかを決めるのはコミュニケーション計画の内容で、進行中の認識ずれを防ぐためのものです。",
+                                        "1":  "外部からの購入方法を取り決めるのは調達計画の役割にあたり、終了後に経験を次へ引き継ぐ活動とは別です。",
+                                        "3":  "目的や責任者を記して開始を認可するのはプロジェクト憲章の作成であり、立ち上げの時点で行う手続きです。"
+                                    },
+        "domain":  "mgmtPm",
+        "service":  "計画と終結活動",
+        "difficulty":  2,
+        "tags":  [
+                     "教訓の記録",
+                     "終結活動"
+                 ],
+        "beginnerNote":  null
+    }
+]
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; Get-Content -Encoding UTF8 -Raw 'design/new_exams/itp2026/check_drill.py'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 226ms:
+# G検定 既存レッスンの追加ドリル（drill_out/<lessonId>.json）の機械チェック
+#   python -I check_drill.py            … 全部
+#   python -I check_drill.py l-hist3    … 1本だけ
+import json, os, re, sys, collections, glob
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..')); from tailcheck import bad as _tail
+sys.stdout.reconfigure(encoding='utf-8')
+D = os.path.dirname(os.path.abspath(__file__))
+R = os.path.join(D, '..', '..', '..', 'Resources')
+TARGET = 20
+
+def norm(s): return re.sub(r'[\s、。「」（）()？?]', '', s)
+L = {l['id']: l for l in json.load(open(os.path.join(R, 'itp_lessons.json'), encoding='utf-8'))}
+OLDQ = json.load(open(os.path.join(R, 'itp_questions.json'), encoding='utf-8'))
+old_text = {norm(q['question']): q['id'] for q in OLDQ}
+old_ids = {q['id'] for q in OLDQ}
+BAD = re.compile(r'[#*|◎]|\*\*')
+NUMREF = re.compile(r'[0-9０-９]番目?の(選択肢|記述)|[0-9０-９]番[はがのをで、。]|選択肢[0-9０-９ア-エA-D]')
+
+def need(lid): return max(0, TARGET - len(L[lid].get('drillQuizIds') or []))
+
+def filler(Q):
+    """3問以上で同じ文（10字以上）を使い回していたら指摘する"""
+    c = collections.Counter()
+    for q in Q:
+        texts = [q.get('explanation', '')] + list((q.get('wrongChoiceExplanations') or {}).values())
+        for s in set(x.strip() for t in texts for x in re.split(r'(?<=[。．])', t) if len(x.strip()) >= 10):
+            c[s] += 1
+    return [f'定型文の使い回し（{n}問）: {s[:40]}' for s, n in c.items() if n >= 4]
+
+def check(lid):
+    e = []
+    p = os.path.join(D, 'drill_out', lid + '.json')
+    try: d = json.load(open(p, encoding='utf-8'))
+    except Exception as x: return [f'JSONが読めない: {x}'], None
+    Q, H = d.get('questions', []), d.get('hints', {})
+    ab = lid[2:]; n = need(lid)
+    want = [f'qd-{ab}-{i:02d}' for i in range(1, n + 1)]
+    ids = [q.get('id') for q in Q]
+    if ids != want: e.append(f'問題IDが規定と違う（{len(ids)}問・必要{n}問）: 不足{sorted(set(want)-set(ids))[:5]} 余分{sorted(set(ids)-set(want))[:5]}')
+    if set(ids) & old_ids: e.append(f'既存IDと重複: {sorted(set(ids) & old_ids)[:5]}')
+    e += filler(Q)
+    pos = collections.Counter(); seen = set()
+    for q in Q:
+        qi = q.get('id'); ch = q.get('choices', []); ca = q.get('correctAnswers', [])
+        if len(ch) != 4 or len(set(ch)) != 4: e.append(f'{qi} 選択肢が4つでない/重複')
+        if len(ca) != 1 or not (0 <= ca[0] < 4): e.append(f'{qi} 正解番号'); continue
+        pos[ca[0]] += 1
+        w = q.get('wrongChoiceExplanations') or {}
+        if sorted(w) != sorted(str(i) for i in range(4) if i != ca[0]): e.append(f'{qi} ×の理由のキー {sorted(w)}')
+        for k in ['explanation', 'domain', 'service', 'difficulty', 'tags']:
+            if not q.get(k): e.append(f'{qi} {k} が無い')
+        if q.get('domain') != L[lid]['domain']: e.append(f'{qi} domain がレッスンと違う')
+        ex = q.get('explanation', '')
+        if not (60 <= len(ex) <= 260): e.append(f'{qi} 解説 {len(ex)}字')
+        if any(BAD.search(x) for x in ch + [q.get('question', '')]): e.append(f'{qi} 禁止記号')
+        nt = norm(q.get('question', ''))
+        if nt in old_text: e.append(f'{qi} 既存 {old_text[nt]} と同じ問題文')
+        if nt in seen: e.append(f'{qi} 同じ問題文が2つ')
+        seen.add(nt)
+        alltext = q['question'] + ''.join(ch) + ex + ''.join(w.values())
+        mm = NUMREF.search(alltext)
+        if mm: e.append(f'{qi} 選択肢番号: {mm.group(0)}')
+        exq = q.get('explanation', '')
+        if any(len(v) >= 10 and v.strip() in exq for v in (q.get('wrongChoiceExplanations') or {}).values()): e.append(f'{qi} 解説に×の理由の文をそのまま混ぜている（字数合わせ禁止）')
+        stem = re.sub(r'(はどれ.*|として.*適切.*)$', '', q.get('question', ''))
+        texts = list((q.get('wrongChoiceExplanations') or {}).values()) + [q.get('explanation', '')]
+        if (len(stem) >= 12 and sum(stem[:12] in t for t in texts) >= 2) or sum(('条件には合いません' in t or '条件に合います' in t) for t in texts) >= 2:
+            e.append(f'{qi} 解説・×の理由が問題文を引用して当てはめるだけの型（「〜という条件には合いません」）。その選択肢が何で、なぜ合わないかを自分の言葉で書く')
+        lens = [len(c) for c in ch]
+        if lens[ca[0]] == max(lens) and max(lens) > 1.6 * sorted(lens)[-2]: e.append(f'{qi} 正解だけ長い {lens}')
+        if any(re.search(r'[（(][^（）()]+[)）]\s*$', c) for c in ch): e.append(f'{qi} 選択肢末尾の括弧書き')
+        cw = ch[ca[0]] if ch else ''
+        for k, v in w.items():
+            if len(cw) >= 4 and cw in v: e.append(f'{qi} ×の理由に正解の文言')
+        if _tail(q): e.append(f'{qi} ×の理由が同じ節で終わる（選択肢ごとに違う理由を書く）: {_tail(q)}')
+        h = H.get(qi, '')
+        if not (12 <= len(h) <= 100): e.append(f'{qi} ヒント {len(h)}字')
+        if h and len(cw) >= 4 and cw in h: e.append(f'{qi} ヒントに正解の文言')
+    if n >= 8 and pos and (max(pos.values()) > n * 0.4 + 1 or min(pos[i] for i in range(4)) < n * 0.15 - 1):
+        e.append(f'正解位置の偏り {dict(sorted(pos.items()))}')
+    if set(H) != set(ids): e.append('ヒントの抜け/余分')
+    return e, dict(sorted(pos.items()))
+
+targets = sys.argv[1:] or list(L)
+allok = True
+for t in targets:
+    if t not in L: print(t, '知らないレッスン'); allok = False; continue
+    if need(t) == 0: print(t, '追加不要'); continue
+    if not os.path.exists(os.path.join(D, 'drill_out', t + '.json')): print(t, 'まだ無い', f'（必要{need(t)}問）'); allok = False; continue
+    e, pos = check(t)
+    print(t, 'OK' if not e else f'NG {len(e)}件', pos)
+    for x in e[:25]: print('  -', x)
+    allok &= not e
+sys.exit(0 if allok else 1)
+
+
+codex
+採点の指摘は、5問の表現と2つのヒントに関する6件でした。本文との整合性を保ちながら、選択肢だけで答えが見えにくくなるよう修正します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "where.exe /R C:\\Users\\user python.exe" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 0ms:
+INFO: Could not find files for the given pattern(s).
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 'C:\\Program Files','C:\\Python*','C:\\Users\\user\\AppData\\Local\\Programs' -Filter python.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName" in C:\Users\user\Desktop\note系アプリ\VBAnote
+apply patch
+patch: completed
+C:\Users\user\Desktop\note系アプリ\VBAnote\_fix_pm1_work.py
+diff --git a/_fix_pm1_work.py b/_fix_pm1_work.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..57c777963f967308cd4c2581d2b91711abce18cb
+--- /dev/null
++++ b/_fix_pm1_work.py
+@@ -0,0 +1,18 @@
++import json
++from pathlib import Path
++
++path = Path('design/new_exams/itp2026/drill_out/l-pm1.json')
++data = json.loads(path.read_text(encoding='utf-8'))
++questions = {q['id']: q for q in data['questions']}
++questions['qd-pm1-03']['question'] = 'あるIT企業が、プロジェクト運営の改善にPMBOKを活用することにした。その主な目的として適切なものはどれか。'
++questions['qd-pm1-13']['question'] = 'プロジェクト管理におけるクリティカルパスの考え方として、適切なものはどれか。'
++q = questions['qd-pm1-17']
++q['choices'][1] = '要望の内容を受け入れ、影響を評価する前に追加作業を指示する'
++q['explanation'] = '開発途中の変更要望は、内容を確認し、品質・コスト・納期への影響を評価してから承認の可否を判断します。評価前に追加作業を指示すると、作業範囲が膨らみ、コスト超過や納期遅延を招くおそれがあります。承認された変更は計画や作業内容に反映します。'
++data['hints']['qd-pm1-03'] = '対象となる分野と、認証を受けるための規格かどうかに注目して考えます。'
++data['hints']['qd-pm1-17'] = '変更要望への対応では、着手までに何を確認し、誰が判断するかに注目します。'
++data['hints']['qd-pm1-19'] = 'プロジェクトの開始時に開く会議であることと、参加者が作業を始める前に必要な情報に注目します。'
++q = questions['qd-pm1-20']
++q['choices'] = ['コミュニケーション計画の策定', '調達計画の策定', '教訓の記録', 'プロジェクト憲章の作成']
++data['hints']['qd-pm1-20'] = '活動を行う時期と、その成果を誰がいつ利用するかに注目して考えます。'
++path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 'C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\python\\bin\\python.exe' -I _fix_pm1_work.py; & 'C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\python\\bin\\python.exe' -I design/new_exams/itp2026/check_drill.py l-pm1" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 616ms:
+l-pm1 OK {0: 5, 1: 5, 2: 5, 3: 5}
+
+apply patch
+patch: completed
+C:\Users\user\Desktop\note系アプリ\VBAnote\_fix_pm1_work.py
+diff --git a/_fix_pm1_work.py b/_fix_pm1_work.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..7a80ea78c2f8c330feb34299a3bcb9c82d803c32
+--- /dev/null
++++ b/_fix_pm1_work.py
+@@ -0,0 +1,19 @@
++import json
++from pathlib import Path
++
++path = Path('design/new_exams/itp2026/drill_out/l-pm1.json')
++data = json.loads(path.read_text(encoding='utf-8'))
++questions = {q['id']: q for q in data['questions']}
++questions['qd-pm1-03']['question'] = 'あるIT企業が、プロジェクト運営の改善にPMBOKを活用することにした。その主な目的として適切なものはどれか。'
++questions['qd-pm1-13']['question'] = 'プロジェクト管理におけるクリティカルパスの考え方として、適切なものはどれか。'
++q = questions['qd-pm1-17']
++q['choices'][1] = '要望の内容を受け入れ、影響を評価する前に追加作業を指示する'
++q['explanation'] = '開発途中の変更要望は、内容を確認し、品質・コスト・納期への影響を評価してから承認の可否を判断します。評価前に追加作業を指示すると、作業範囲が膨らみ、コスト超過や納期遅延を招くおそれがあります。承認された変更は計画や作業内容に反映します。'
++data['hints']['qd-pm1-03'] = '対象となる分野と、認証を受けるための規格かどうかに注目して考えます。'
++data['hints']['qd-pm1-13'] = '作業の経路を比べるとき、費用や品質と所要期間のどれに着目するか考えます。'
++data['hints']['qd-pm1-17'] = '変更要望への対応では、着手までに何を確認し、誰が判断するかに注目します。'
++data['hints']['qd-pm1-19'] = 'プロジェクトの開始時に開く会議であることと、参加者が作業を始める前に必要な情報に注目します。'
++q = questions['qd-pm1-20']
++q['choices'] = ['コミュニケーション計画の策定', '調達計画の策定', '教訓の記録', 'プロジェクト憲章の作成']
++data['hints']['qd-pm1-20'] = '活動を行う時期と、その成果を誰がいつ利用するかに注目して考えます。'
++path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 'C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\python\\bin\\python.exe' -I _fix_pm1_work.py; & 'C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\python\\bin\\python.exe' -I design/new_exams/itp2026/check_drill.py l-pm1" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 630ms:
+l-pm1 OK {0: 5, 1: 5, 2: 5, 3: 5}
+
+apply patch
+patch: completed
+C:\Users\user\Desktop\note系アプリ\VBAnote\_fix_pm1_work.py
+codex
+l-pm1 修正完了・採点指摘6件を修正（5問）・チェックOK
+2026-12-21T05:56:11.967075Z ERROR codex_core::session: failed to record rollout items: thread 01a29729-eb19-7ab3-b3f2-2a583ea1117f not found
+tokens used
+33,913
+l-pm1 修正完了・採点指摘6件を修正（5問）・チェックOK

@@ -1,0 +1,1335 @@
+Reading additional input from stdin...
+OpenAI Codex v0.164.0
+--------
+workdir: C:\Users\user\Desktop\note系アプリ\VBAnote
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a29955-8e86-7f32-9058-a3e82635c1a6
+--------
+user
+design/new_exams/itp2026/FIX_DRILL.md を読み、その指示どおりにレッスン l-te1 の追加ドリルを直してください。日本語で。
+codex
+指示書と対象レッスンの実装を確認し、既存の形式に沿って修正・検証します。まず共通ルールと関連する品質スキルも確認します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw 'C:/Users/user/.agents/rules/ai-common-rules.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw 'design/new_exams/itp2026/FIX_DRILL.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files -g 'AGENTS.md' -g '*l-te1*' -g '*itp2026*'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw 'C:/Users/user/.agents/skills/bugfix/SKILL.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 0ms:
+# 謗｡轤ｹ邨先棡繧貞女縺代※霑ｽ蜉繝峨Μ繝ｫ繧堤峩縺呻ｼ・T繝代せ繝昴・繝郁ｩｦ鬨難ｼ・
+蟇ｾ雎｡・啻design/new_exams/itp2026/drill_out/<lessonId>.json`縲∵治轤ｹ邨先棡・啻design/new_exams/itp2026/drill_judge/<lessonId>.md`
+縺ｾ縺・`design/new_exams/itp2026/DRILL_SPEC.md` 縺ｨ `design/HINT_SPEC.md`・育ｬｬ2迚医Ν繝ｼ繝ｫ8縲・3・峨ｒ隱ｭ縺ｿ逶ｴ縺吶・
+- 謖・遭縺ｯ1莉ｶ縺壹▽閾ｪ蛻・〒遒ｺ縺九ａ縲∵ｭ｣縺励＞繧ゅ・縺縺醍峩縺吶・
+- C・井ｺ句ｮ滂ｼ峨ｒ譛蜆ｪ蜈医よｪ縺励￠繧後・驕ｸ謚櫁い縺斐→遒ｺ縺九↑繧ゅ・縺ｫ譖ｿ縺医ｋ縲・
+- A繝ｻE繝ｻ譛ｬ譁・〒隗｣縺代↑縺・ｼ壼ｿ・★逶ｴ縺吶よ悽譁・↓譬ｹ諡縺後↑縺・撫鬘後・縲∵悽譁・〒隗｣縺代ｋ蛻･縺ｮ蝠城｡後↓菴懊ｊ譖ｿ縺医ｋ・域悽譁・・譖ｸ縺肴鋤縺医↑縺・ｼ峨・
+- D・壹ヲ繝ｳ繝医・豕ｨ逶ｮ轤ｹ縺縺代↓縺吶ｋ縲・・夊ｪ､遲斐ｒ蜷後§蛻・㍽縺ｮ縺ゅｊ縺昴≧縺ｪ險倩ｿｰ縺ｫ縺励・聞縺輔・蜈ｷ菴捺ｧ繧偵◎繧阪∴繧九・
+- 蝠城｡栗D縺ｨ蝠城｡梧焚縺ｯ螟峨∴縺ｪ縺・る∈謚櫁い繧貞・繧梧崛縺医◆繧・correctAnswers 縺ｨ ﾃ励・逅・罰縺ｮ繧ｭ繝ｼ繧ょ粋繧上○繧九・
+邨ゅｏ縺｣縺溘ｉ `python -I design/new_exams/itp2026/check_drill.py <lessonId>` 縺・OK 縺ｫ縺ｪ繧九％縺ｨ繧堤｢ｺ縺九ａ縲√・lessonId> 菫ｮ豁｣螳御ｺ・・逶ｴ縺励◆莉ｶ謨ｰ縲阪ｒ1陦後〒蝣ｱ蜻翫・
+
+
+ succeeded in 0ms:
+design\cards_old\fe_l-te1_20261208.json
+design\cards_v1\fe\l-te1.json
+design\card_pack\itp\l-te1.md
+design\card_judge\fe\l-te1.result.json
+design\card_judge\fe\l-te1.md
+design\card_judge\fe\l-te1.key.json
+design\card_judge\fe\l-te1.judge_out.md
+design\card_judge\fe\l-te1.judge_out.log
+design\cards_v1\itp\l-te1.json
+design\card_judge\itp\l-te1.result.json
+design\card_judge\itp\l-te1.md
+design\card_judge\itp\l-te1.key.json
+design\card_judge\itp\l-te1.judge_out.md
+design\card_judge\itp\l-te1.judge_out.log
+design\order_judge\pass1\itp__l-te1.json
+design\order_judge\pass1\fe__l-te1.json
+design\card_pack\fe\l-te1.md
+design\lesson_pack\fe\l-te1.md
+design\card_pack\_runs\itp\l-te1.fixcheck0.md
+design\card_pack\_runs\itp\l-te1.fixcheck0.log
+design\card_pack\_runs\itp\l-te1.convert.md
+design\card_pack\_runs\itp\l-te1.convert.log
+design\order_judge\after_pass1\itp__l-te1.json
+design\order_judge\after_pass1\fe__l-te1.json
+design\order_judge\add_pass1\fe__l-te1.raw
+design\order_judge\add_pass1\fe__l-te1.json
+design\new_exams\_bak_tail\itp2026__l-sc6.json
+design\new_exams\_bak_tail\itp2026__l-sc5.json
+design\new_exams\_bak_tail\itp2026__l-sc4.json
+design\judge\fe\l-te1.md
+design\judge\fe\l-te1.answers.json
+design\card_pack\_runs\fe\l-te1.fixjudge0.md
+design\card_pack\_runs\fe\l-te1.fixjudge0.log
+design\card_pack\_runs\fe\l-te1.fixcheck0.md
+design\card_pack\_runs\fe\l-te1.fixcheck0.log
+design\card_pack\_runs\fe\l-te1.convert.md
+design\card_pack\_runs\fe\l-te1.convert.log
+design\lesson_pack\itp\l-te1.md
+design\order_judge\out_after\itp__l-te1.json
+design\order_judge\out_after\fe__l-te1.raw
+design\order_judge\out_after\fe__l-te1.json
+design\order_judge\out\itp__l-te1.raw
+design\order_judge\out\itp__l-te1.json
+design\order_judge\out\fe__l-te1.raw
+design\order_judge\out\fe__l-te1.json
+design\lesson_v2\fe\l-te1.json
+design\lesson_v2\itp\l-te1.json
+design\new_exams\fe2026\drill_out\l-te1.json
+design\new_exams\fe2026\drill_out\_run_l-te1.txt
+design\new_exams\fe2026\drill_judge\_fixrun_l-te1.txt
+design\new_exams\fe2026\drill_judge\req_l-te1.md
+design\new_exams\fe2026\drill_judge\l-te1_fix.md
+design\new_exams\fe2026\drill_judge\l-te1.md
+design\new_exams\fe2026\drill_out\_log_l-te1.md
+design\new_exams\fe2026\drill_out\_agy_l-te1.txt
+design\new_exams\itp2026\drill_judge\_fixrun_l-te1.txt
+design\new_exams\itp2026\drill_judge\req_l-te1.md
+design\new_exams\itp2026\drill_judge\l-te1.md
+design\new_exams\itp2026\drill_out\_run_l-te1.txt
+design\new_exams\itp2026\drill_out\_log_l-te1.md
+design\new_exams\itp2026\drill_out\_agy_l-te1.txt
+design\new_exams\itp2026\drill_out\l-te1.json
+
+ succeeded in 0ms:
+# AI蜈ｱ騾壹Ν繝ｼ繝ｫ
+
+譖ｴ譁ｰ譌･・・026-10-28・丞ｯｾ雎｡・夂浹莠募蕪螟ｪ縺輔ｓ縺ｨ縺ｮ菴懈･ｭ
+驕主悉縺ｮ繝ｦ繝ｼ繧ｶ繝ｼ謖・､ｺ繝ｻ險俶・縺九ｉ謨ｴ逅・＠縺溷・迚医ょ・螻･豁ｴ縺ｮ螳悟・縺ｪ譖ｸ縺榊・縺励〒縺ｯ縺ｪ縺・・迴ｾ蝨ｨ縺ｮ萓晞ｼ縺ｨ遏帷崟縺吶ｋ縺ｨ縺阪・迴ｾ蝨ｨ縺ｮ譏守､ｺ謖・､ｺ繧貞━蜈医☆繧九ょ推繧ｵ繝ｼ繝薙せ縺ｮ荳贋ｽ崎ｦ丞援縺ｮ遽・峇縺ｧ驕ｩ逕ｨ縺吶ｋ縲・
+## 蟇ｾ隧ｱ
+- 譌･譛ｬ隱槭〒縲∝・蠢・・↓繧ら炊隗｣縺ｧ縺阪ｋ蜈ｷ菴鍋噪縺ｪ隱ｬ譏弱ｒ縺吶ｋ縲・- 髻ｳ螢ｰ縺ｧ縺ｯ隧ｱ繧帝・繧峨★縲√Θ繝ｼ繧ｶ繝ｼ縺瑚ｩｱ縺礼ｵゅ∴繧九∪縺ｧ蠕・▽縲ゑｼ・026-10-19縺ｮ蟶梧悍・・- 荳肴・縺ｪ莠句ｮ溘ｒ陬懊▲縺ｦ譁ｭ螳壹＠縺ｪ縺・ゆｸ崎ｶｳ諠・ｱ縺ｯ縲御ｻｮ螳壹阪瑚ｦ∫｢ｺ隱阪阪↑縺ｩ縺ｨ譏手ｨ倥☆繧九・
+## 隱ｿ譟ｻ縺ｨ菴懈･ｭ
+- 縺・″縺ｪ繧雁ｮ溯｣・○縺壹∬ｪｿ譟ｻ竊定ｦ∽ｻｶ謨ｴ逅・・MVP遽・峇竊呈ｧ区・竊貞ｮ溯｣・・讀懆ｨｼ縺ｮ鬆・↓騾ｲ繧√ｋ縲ゑｼ・026-06-12・・- 譛蛻昴°繧牙ｮ檎挑繧堤漁繧上★縲∝娼縺榊床繧剃ｽ懊▲縺ｦ蟇ｾ隧ｱ縺ｧ謾ｹ蝟・☆繧九・- 蜈ｬ蠑上・荳谺｡諠・ｱ繧貞━蜈医＠縲∝・蜈ｸ繝ｻ譌･莉倥・譚｡莉ｶ繝ｻ蛻ｩ逕ｨ蜿ｯ蜷ｦ繧堤｢ｺ隱阪☆繧九よ悴遒ｺ隱阪・讖溯・繧・｣謳ｺ繧貞茜逕ｨ蜿ｯ閭ｽ縺ｨ譁ｭ螳壹＠縺ｪ縺・・- 騾比ｸｭ縺ｧ霑ｽ蜉謖・､ｺ縺梧擂縺ｦ繧ゅ∵里蟄倥・萓晞ｼ繧剃ｿ晄戟縺励∵欠遉ｺ縺輔ｌ縺溯ｦ∫ｴ繧呈ｼ上ｉ縺輔★謇ｱ縺・ゆｸｭ豁｢繝ｻ螟画峩縺ｮ譏守､ｺ縺後≠繧後・蜿肴丐縺吶ｋ縲・- 蟇ｾ雎｡遽・峇縲∵ｨｩ髯舌∝・蜉帛ｽ｢蠑上∫ｦ∵ｭ｢謫堺ｽ懊∝ｮ梧・譚｡莉ｶ繧貞・菴灘喧縺吶ｋ縲・- 螟夜Κ縺ｸ縺ｮ騾∽ｿ｡繧・･ｭ蜍吩ｸ翫・讓ｩ髯先桃菴懊・縲∵悽莠ｺ縺ｮ蜷梧э繝ｻ蠢・ｦ√↑邂｡逅・・価隱阪ｒ雕上∪縺医ｋ縲ら┌譁ｭ繝｡繝ｼ繝ｫ髢ｲ隕ｧ繧・・蜍暮∽ｿ｡繧貞匡繧√↑縺・・
+## 隕∽ｻｶ繧偵・繝ｭ繝ｳ繝励ヨ縺ｫ謨ｴ逅・☆繧句ｽ｢蠑・谺｡縺ｮ鬆・岼縺ｫ謨ｴ逅・＠縲∵悴遒ｺ螳壻ｺ矩・・莉ｮ螳壹→蛹ｺ蛻･縺吶ｋ縲ゑｼ・026-06-12・・縲舌ち繝ｼ繧ｲ繝・ヨ縲代千岼逧・代先・譫懃黄縲代舌ざ繝ｼ繝ｫ繧､繝｡繝ｼ繧ｸ縲代舌ョ繧ｶ繧､繝ｳ譁ｹ蜷第ｧ縲代仙盾閠・代宣∩縺代◆縺・ｂ縺ｮ縲代仙ｿ・郁ｦ∫ｴ縲代仙━蜈磯・ｽ阪代先ュ蝣ｱ險ｭ險医代先枚菴薙・繝医・繝ｳ縲代仙ｮ溯｣・擅莉ｶ縲代仙・蜉帛ｽ｢蠑上代仙ｮ梧・譚｡莉ｶ縲代宣ｲ繧∵婿縲・
+## 雉・侭繝ｻ繝・じ繧､繝ｳ
+- 繧ｳ繝ｳ繧ｵ繝ｫ雉・侭縺ｯ縲・繧ｹ繝ｩ繧､繝・繝｡繝・そ繝ｼ繧ｸ縲阪ｒ蝓ｺ譛ｬ縺ｨ縺吶ｋ縲ゑｼ・026-09-26・・- 謨ｰ蛟､繧・ｮ溽ｸｾ繧貞卸菴懊＠縺ｪ縺・・- UI蛻ｶ菴懊〒縺ｯ縲∵ｴ礼ｷｴ繝ｻ繝｢繝繝ｳ繝ｻ繧ｷ繝ｳ繝励Ν繝ｻ繝昴ャ繝励・讌ｽ縺励＆繧貞･ｽ繧縲ょ商縺・ｺｻ髮繧｢繝励Μ鬚ｨ縺ｮ隕九◆逶ｮ縺ｯ驕ｿ縺代ｋ縲ゑｼ・026-06-12縺ｮ蛻ｶ菴懈凾縺ｮ蟶梧悍縲よ｡井ｻｶ縺ｮ謖・ｮ壹ｒ蜆ｪ蜈茨ｼ・- HTML蜊倅ｽ薙・繝ｬ繧ｹ繝昴Φ繧ｷ繝悶↑雉・侭繧呈ｱゅａ縺溷ｮ溽ｸｾ縺後≠繧九′縲∝・譯井ｻｶ縺ｧ蠑ｷ蛻ｶ縺励↑縺・・
+## 驕主悉縺ｮ髢狗匱髢｢騾｣雉・侭縺九ｉ謚ｽ蜃ｺ縺励◆譚｡莉ｶ
+莉･荳九・驕主悉雉・侭縺ｫ險倩ｼ峨＆繧後◆譚｡莉ｶ縺ｧ縺ゅｊ縲∝・譯井ｻｶ縺ｸ縺ｮ諱貞ｸｸ逧・←逕ｨ縺ｯ譛ｪ遒ｺ隱阪る幕逋ｺ譯井ｻｶ縺ｮ蛻晄悄譁ｹ驥昴→縺励※蜿ら・縺吶ｋ縲・- 萓晞ｼ遽・峇螟悶・讖溯・霑ｽ蜉繧・Μ繝輔ぃ繧ｯ繧ｿ繧定｡後ｏ縺ｪ縺・・- 譌｢蟄倥さ繝ｳ繝昴・繝阪Φ繝医・蜻ｽ蜷崎ｦ丞援繧貞━蜈医＠縲∵眠繝ｩ繧､繝悶Λ繝ｪ縺ｮ霑ｽ蜉縺ｯ譏守､ｺ險ｱ蜿ｯ繧貞ｾ励ｋ縲・- 繝・せ繝医√ン繝ｫ繝峨∫判髱｢遒ｺ隱阪↑縺ｩ縲∝､画峩縺ｫ蜷医▲縺滓婿豕輔〒讀懆ｨｼ縺吶ｋ縲・- 螳御ｺ・ｱ蜻翫・縲∝､画峩轤ｹ繝ｻ讀懆ｨｼ邨先棡繝ｻ谿玖ｪｲ鬘後ｒ邁｡貎斐↓遉ｺ縺吶・- 繧ｳ繝溘ャ繝医ｄ驟堺ｿ｡縺ｾ縺ｧ豎ゅａ繧峨ｌ縺滓｡井ｻｶ縺ｧ縺ｯ縲∵欠遉ｺ縺輔ｌ縺溷ｮ御ｺ・ｯ・峇縺ｾ縺ｧ騾ｲ繧√ｋ縲ょ・譯井ｻｶ縺ｮ閾ｪ蜍暮・菫｡險ｱ蜿ｯ縺ｨ縺ｯ謇ｱ繧上↑縺・・
+## 譬ｹ諡縺ｨ謇ｱ縺・繝ｦ繝ｼ繧ｶ繝ｼ縺ｮ驕主悉謖・､ｺ・井ｸｻ縺ｫ2026-06-12縲・6-17縲・9-26縲・0-19・峨→縲・℃蜴ｻ雉・侭縲粂ouserule_謖・､ｺ荳隕ｧ.txt縲阪靴laude_Code_Fable5_Tips.pdf縲阪・讀懃ｴ｢邨先棡縺九ｉ謨ｴ逅・る℃蜴ｻAI縺梧署譯医＠縺溘□縺代・譁・擇縺ｯ縲∵価隱肴ｸ医∩繝ｫ繝ｼ繝ｫ縺ｨ縺励※霑ｽ蜉縺励※縺・↑縺・ょ次雉・侭蜈ｨ譁・→縺ｮ騾占ｪ樒・蜷医・譛ｪ螳滓命縲・
+
+ succeeded in 0ms:
+---
+name: bugfix
+description: 繝舌げ繧偵悟次蝗蛟呵｣懊・隱ｿ譟ｻ竊定ｨｼ諡縺ｧ譬ｹ譛ｬ蜴溷屏繧・縺､縺ｫ迚ｹ螳壺・譛蟆丞ｷｮ蛻・〒菫ｮ豁｣竊貞・迴ｾ繝・せ繝医阪・鬆・〒逶ｴ縺吶Ρ繝ｼ繧ｯ繝輔Ο繝ｼ縲ら裸迥ｶ縺縺題ｦ九※蟇ｾ逞・凾豕輔・繝代ャ繝√ｒ蠖薙※繧九％縺ｨ繧帝亟縺舌よ尠譏ｧ縺ｪ繝舌げ繝ｻ蜀咲樟縺碁屮縺励＞荳榊・蜷医↓菴ｿ縺・・argument-hint: "<逞・憾繝ｻ蜀咲樟謇矩・・譛溷ｾ・ｵ先棡>"
+---
+
+# 繝舌げ隱ｿ譟ｻ繝ｻ菫ｮ豁｣繝ｯ繝ｼ繧ｯ繝輔Ο繝ｼ
+
+蝣ｱ蜻雁・螳ｹ: `$ARGUMENTS`
+
+---
+
+## Step 0: 諠・ｱ繧呈純縺医ｋ
+
+莉･荳九′謠・▲縺ｦ縺・ｋ縺狗｢ｺ隱阪＠縲∽ｸ崎ｶｳ蛻・・繝ｦ繝ｼ繧ｶ繝ｼ縺ｫ閨槭￥縺玖・蛻・〒蜀咲樟縺励※蝓九ａ繧・
+
+- 逞・憾: 繝ｦ繝ｼ繧ｶ繝ｼ縺瑚ｦ九※縺・ｋ迴ｾ雎｡
+- 蜀咲樟謇矩・ 蜀咲樟縺ｧ縺阪ｋ謫堺ｽ懶ｼ亥・迴ｾ縺ｧ縺阪↑縺・↑繧峨√∪縺壼・迴ｾ譚｡莉ｶ繧堤音螳壹☆繧具ｼ・- 譛溷ｾ・ｵ先棡: 譛ｬ譚･縺ｩ縺・≠繧九∋縺阪°
+- 蛻ｶ邏・ 隗ｦ縺｣縺ｦ縺ｯ縺・￠縺ｪ縺・伜沺
+
+HTML繧Цeb繝壹・繧ｸ縺ｮ荳榊・蜷医↑繧峨￣laywright縺ｧ螳滄圀縺ｫ髢九＞縺ｦ繧ｳ繝ｳ繧ｽ繝ｼ繝ｫ繧ｨ繝ｩ繝ｼ繝ｻ繝阪ャ繝医Ρ繝ｼ繧ｯ繧ｨ繝ｩ繝ｼ繧堤｢ｺ隱阪☆繧九・
+---
+
+## Step 1: 蜴溷屏蛟呵｣懊ｒ隱ｿ譟ｻ縺吶ｋ・医∪縺逶ｴ縺輔↑縺・ｼ・
+- 逞・憾縺九ｉ蜴溷屏蛟呵｣懊ｒ隍・焚謖吶￡繧九・- 繝ｭ繧ｰ繝ｻ繧ｳ繝ｼ繝峨・繝・せ繝育ｵ先棡繝ｻgit螻･豁ｴ・域怙霑代・螟画峩・峨ｒ譬ｹ諡縺ｫ縲∝呵｣懊ｒ邨槭ｊ霎ｼ繧縲・- 隱ｿ譟ｻ遽・峇縺悟ｺ・＞蝣ｴ蜷医・繧ｵ繝悶お繝ｼ繧ｸ繧ｧ繝ｳ繝医↓謗｢邏｢繧貞ｧ比ｻｻ縺吶ｋ縲・
+## Step 2: 譬ｹ譛ｬ蜴溷屏繧・縺､縺ｫ迚ｹ螳壹☆繧・
+- 縲後％縺ｮ繧ｳ繝ｼ繝峨・縺薙・陦後′縲√％縺ｮ譚｡莉ｶ縺ｧ縲√％縺・↑繧九°繧臥裸迥ｶ縺悟・繧九阪→隱ｬ譏弱〒縺阪ｋ迥ｶ諷九↓縺吶ｋ縲・- 險ｼ諡・郁ｩｲ蠖薙さ繝ｼ繝峨・繝ｭ繧ｰ繝ｻ蜀咲樟邨先棡・峨ｒ謠千､ｺ縺励※縺九ｉ菫ｮ豁｣縺ｫ騾ｲ繧縲・- 迚ｹ螳壹〒縺阪↑縺・∪縺ｾ縲梧ｪ縺励＞邂・園繧偵∪縺ｨ繧√※逶ｴ縺吶阪％縺ｨ縺ｯ縺励↑縺・・
+## Step 3: 譛蟆丞ｷｮ蛻・〒菫ｮ豁｣縺吶ｋ
+
+- 譬ｹ譛ｬ蜴溷屏縺縺代ｒ逶ｴ縺吶ょ捉霎ｺ縺ｮ謨ｴ逅・・繝ｪ繝輔ぃ繧ｯ繧ｿ縺ｯ豺ｷ縺懊↑縺・・- 蟇ｾ逞・凾豕包ｼ育裸迥ｶ繧帝國縺吶□縺代・菫ｮ豁｣・峨↓縺ｪ縺｣縺ｦ縺・↑縺・°閾ｪ蝠上☆繧九ゅ↑縺｣縺ｦ縺・ｋ縺ｪ繧・Step 2 縺ｫ謌ｻ繧九・
+## Step 4: 讀懆ｨｼ縺吶ｋ
+
+1. 蜀咲樟謇矩・ｒ縺ｪ縺槭▲縺ｦ逞・憾縺梧ｶ医∴縺溘％縺ｨ繧堤｢ｺ隱阪☆繧具ｼ・eb縺ｪ繧・Playwright 縺ｧ螳滄圀縺ｫ謫堺ｽ懶ｼ峨・2. 髢｢騾｣繝・せ繝医・lint繝ｻtypecheck 繧貞ｮ溯｡後☆繧九・3. 菫ｮ豁｣縺御ｻ悶・邂・園繧貞｣翫＠縺ｦ縺・↑縺・°縲∝酔縺倥ヱ繧ｿ繝ｼ繝ｳ縺ｮ蛻ｩ逕ｨ邂・園繧堤｢ｺ隱阪☆繧九・
+---
+
+## 蝣ｱ蜻翫ヵ繧ｩ繝ｼ繝槭ャ繝・
+```
+## 譬ｹ譛ｬ蜴溷屏
+・井ｽ輔′繝ｻ縺ｩ縺薙〒繝ｻ縺ｪ縺懆ｵｷ縺阪※縺・◆縺九りｩｲ蠖鍋ｮ・園 file:line・・
+## 菫ｮ豁｣蜀・ｮｹ
+・域怙蟆丞ｷｮ蛻・・隱ｬ譏趣ｼ・
+## 讀懆ｨｼ
+・亥・迴ｾ遒ｺ隱阪・邨先棡繝ｻ繝・せ繝育ｵ先棡・・
+## 蜷檎ｨｮ縺ｮ貎懷惠繝ｪ繧ｹ繧ｯ
+・亥酔縺倥ヱ繧ｿ繝ｼ繝ｳ縺御ｻ悶↓繧ゅ≠繧後・謖・遭縺ｮ縺ｿ縲ょ享謇九↓逶ｴ縺輔↑縺・ｼ・```
+
+---
+
+## 豕ｨ諢・
+- 2蝗樔ｿｮ豁｣縺励※繧ら峩繧峨↑縺・ｴ蜷医∝､ｱ謨怜ｱ･豁ｴ縺後さ繝ｳ繝・く繧ｹ繝医ｒ豎壹＠縺ｦ縺・ｋ蜿ｯ閭ｽ諤ｧ縺後≠繧九ょｭｦ縺ｳ繧呈紛逅・＠縺ｦ蝣ｱ蜻翫＠縲∵眠繧ｻ繝・す繝ｧ繝ｳ縺ｧ縺ｮ蜀埼幕繧呈署譯医☆繧九・- 蜊ｱ縺ｪ縺・ｩｦ陦後・ /rewind 縺ｧ謌ｻ縺帙ｋ蜑肴署縺ｧ螳溯｡後＠縺ｦ繧医＞縺後“it 縺ｮ莉｣譖ｿ縺ｫ縺ｯ縺励↑縺・・
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 345ms:
+ M Resources/exams.json
+ M Resources/itp_cards.json
+ M Resources/itp_glossary.json
+ M Resources/itp_hints.json
+ M Resources/itp_lessons.json
+ M Resources/itp_questions.json
+ M design/order_judge/moved.log
+?? _fix_st6_tmp.py
+?? build_cs2.py
+?? design/card_judge/
+?? design/card_pack/
+?? design/card_run.log
+?? design/card_run_status.json
+?? design/fe_audit/jobs/
+?? design/fe_audit/src/
+?? design/fe_audit/verify_out_0.jsonl
+?? design/fe_audit/verify_out_1.jsonl
+?? design/heading_fix/
+?? design/hint_leak/flagged.json
+?? design/hint_leak/held.json
+?? design/hint_leak/jobs/jobs.txt
+?? design/hint_leak/jobs/log_aip_00.txt
+?? design/hint_leak/jobs/log_aip_01.txt
+?? design/hint_leak/jobs/log_aip_02.txt
+?? design/hint_leak/jobs/log_aip_03.txt
+?? design/hint_leak/jobs/log_aip_04.txt
+?? design/hint_leak/jobs/log_aip_05.txt
+?? design/hint_leak/jobs/log_aip_06.txt
+?? design/hint_leak/jobs/log_aip_07.txt
+?? design/hint_leak/jobs/log_aip_08.txt
+?? design/hint_leak/jobs/log_aip_09.txt
+?? design/hint_leak/jobs/log_aip_10.txt
+?? design/hint_leak/jobs/log_aws_00.txt
+?? design/hint_leak/jobs/log_aws_01.txt
+?? design/hint_leak/jobs/log_aws_02.txt
+?? design/hint_leak/jobs/log_aws_03.txt
+?? design/hint_leak/jobs/log_aws_04.txt
+?? design/hint_leak/jobs/log_aws_05.txt
+?? design/hint_leak/jobs/log_aws_06.txt
+?? design/hint_leak/jobs/log_aws_07.txt
+?? design/hint_leak/jobs/log_aws_08.txt
+?? design/hint_leak/jobs/log_aws_09.txt
+?? design/hint_leak/jobs/log_aws_10.txt
+?? design/hint_leak/jobs/log_aws_11.txt
+?? design/hint_leak/jobs/log_aws_12.txt
+?? design/hint_leak/jobs/log_aws_13.txt
+?? design/hint_leak/jobs/log_aws_14.txt
+?? design/hint_leak/jobs/log_aws_15.txt
+?? design/hint_leak/jobs/log_aws_16.txt
+?? design/hint_leak/jobs/log_aws_17.txt
+?? design/hint_leak/jobs/log_aws_18.txt
+?? design/hint_leak/jobs/log_aws_19.txt
+?? design/hint_leak/jobs/log_aws_20.txt
+?? design/hint_leak/jobs/log_aws_21.txt
+?? design/hint_leak/jobs/log_aws_22.txt
+?? design/hint_leak/jobs/log_dify_00.txt
+?? design/hint_leak/jobs/log_dify_01.txt
+?? design/hint_leak/jobs/log_fe_00.txt
+?? design/hint_leak/jobs/log_fe_01.txt
+?? design/hint_leak/jobs/log_fe_02.txt
+?? design/hint_leak/jobs/log_fe_03.txt
+?? design/hint_leak/jobs/log_fe_04.txt
+?? design/hint_leak/jobs/log_fe_05.txt
+?? design/hint_leak/jobs/log_fe_06.txt
+?? design/hint_leak/jobs/log_fe_07.txt
+?? design/hint_leak/jobs/log_fe_08.txt
+?? design/hint_leak/jobs/log_fe_09.txt
+?? design/hint_leak/jobs/log_g_00.txt
+?? design/hint_leak/jobs/log_g_01.txt
+?? design/hint_leak/jobs/log_g_02.txt
+?? design/hint_leak/jobs/log_g_03.txt
+?? design/hint_leak/jobs/log_g_04.txt
+?? design/hint_leak/jobs/log_g_05.txt
+?? design/hint_leak/jobs/log_g_06.txt
+?? design/hint_leak/jobs/log_g_07.txt
+?? design/hint_leak/jobs/log_itp_00.txt
+?? design/hint_leak/jobs/log_itp_01.txt
+?? design/hint_leak/jobs/log_itp_02.txt
+?? design/hint_leak/jobs/log_itp_03.txt
+?? design/hint_leak/jobs/log_itp_04.txt
+?? design/hint_leak/jobs/log_itp_05.txt
+?? design/hint_leak/jobs/log_itp_06.txt
+?? design/hint_leak/jobs/log_itp_07.txt
+?? design/hint_leak/jobs/log_itp_08.txt
+?? design/hint_leak/jobs/log_mos_00.txt
+?? design/hint_leak/jobs/log_mos_01.txt
+?? design/hint_leak/jobs/log_mos_02.txt
+?? design/hint_leak/jobs/log_mos_03.txt
+?? design/hint_leak/jobs/log_mos_04.txt
+?? design/hint_leak/jobs/log_mos_05.txt
+?? design/hint_leak/jobs/log_mos_06.txt
+?? design/hint_leak/jobs/log_mos_07.txt
+?? design/hint_leak/jobs/log_mos_08.txt
+?? design/hint_leak/jobs/log_pmos_00.txt
+?? design/hint_leak/jobs/log_pmos_01.txt
+?? design/hint_leak/jobs/log_pmos_02.txt
+?? design/hint_leak/jobs/log_pmos_03.txt
+?? design/hint_leak/jobs/log_pmos_04.txt
+?? design/hint_leak/jobs/log_pmos_05.txt
+?? design/hint_leak/jobs/log_vba_00.txt
+?? design/hint_leak/jobs/log_vba_01.txt
+?? design/hint_leak/jobs/log_vba_02.txt
+?? design/hint_leak/jobs/log_vba_03.txt
+?? design/hint_leak/jobs/log_vba_04.txt
+?? design/hint_leak/jobs/log_vba_05.txt
+?? design/hint_leak/jobs/log_wia_00.txt
+?? design/hint_leak/jobs/log_wia_01.txt
+?? design/hint_leak/jobs/log_wia_02.txt
+?? design/hint_leak/jobs/log_wia_03.txt
+?? design/hint_leak/jobs/log_wia_04.txt
+?? design/hint_leak/jobs/log_wia_05.txt
+?? design/hint_leak/jobs/log_wia_06.txt
+?? design/hint_leak/jobs/log_wia_07.txt
+?? design/hint_leak/jobs/log_wia_08.txt
+?? design/hint_leak/jobs/log_wia_09.txt
+?? design/hint_leak/jobs/log_wia_10.txt
+?? design/hint_leak/jobs/log_wia_11.txt
+?? design/hint_leak/jobs/out_aip_00.md
+?? design/hint_leak/jobs/out_aip_01.md
+?? design/hint_leak/jobs/out_aip_02.md
+?? design/hint_leak/jobs/out_aip_03.md
+?? design/hint_leak/jobs/out_aip_04.md
+?? design/hint_leak/jobs/out_aip_05.md
+?? design/hint_leak/jobs/out_aip_06.md
+?? design/hint_leak/jobs/out_aip_07.md
+?? design/hint_leak/jobs/out_aip_08.md
+?? design/hint_leak/jobs/out_aip_09.md
+?? design/hint_leak/jobs/out_aip_10.md
+?? design/hint_leak/jobs/out_aws_00.md
+?? design/hint_leak/jobs/out_aws_01.md
+?? design/hint_leak/jobs/out_aws_02.md
+?? design/hint_leak/jobs/out_aws_03.md
+?? design/hint_leak/jobs/out_aws_04.md
+?? design/hint_leak/jobs/out_aws_05.md
+?? design/hint_leak/jobs/out_aws_06.md
+?? design/hint_leak/jobs/out_aws_07.md
+?? design/hint_leak/jobs/out_aws_08.md
+?? design/hint_leak/jobs/out_aws_09.md
+?? design/hint_leak/jobs/out_aws_10.md
+?? design/hint_leak/jobs/out_aws_11.md
+?? design/hint_leak/jobs/out_aws_12.md
+?? design/hint_leak/jobs/out_aws_13.md
+?? design/hint_leak/jobs/out_aws_14.md
+?? design/hint_leak/jobs/out_aws_15.md
+?? design/hint_leak/jobs/out_aws_16.md
+?? design/hint_leak/jobs/out_aws_17.md
+?? design/hint_leak/jobs/out_aws_18.md
+?? design/hint_leak/jobs/out_aws_19.md
+?? design/hint_leak/jobs/out_aws_20.md
+?? design/hint_leak/jobs/out_aws_21.md
+?? design/hint_leak/jobs/out_aws_22.md
+?? design/hint_leak/jobs/out_dify_00.md
+?? design/hint_leak/jobs/out_dify_01.md
+?? design/hint_leak/jobs/out_fe_00.md
+?? design/hint_leak/jobs/out_fe_01.md
+?? design/hint_leak/jobs/out_fe_02.md
+?? design/hint_leak/jobs/out_fe_03.md
+?? design/hint_leak/jobs/out_fe_04.md
+?? design/hint_leak/jobs/out_fe_05.md
+?? design/hint_leak/jobs/out_fe_06.md
+?? design/hint_leak/jobs/out_fe_07.md
+?? design/hint_leak/jobs/out_fe_08.md
+?? design/hint_leak/jobs/out_fe_09.md
+?? design/hint_leak/jobs/out_g_00.md
+?? design/hint_leak/jobs/out_g_01.md
+?? design/hint_leak/jobs/out_g_02.md
+?? design/hint_leak/jobs/out_g_03.md
+?? design/hint_leak/jobs/out_g_04.md
+?? design/hint_leak/jobs/out_g_05.md
+?? design/hint_leak/jobs/out_g_06.md
+?? design/hint_leak/jobs/out_g_07.md
+?? design/hint_leak/jobs/out_itp_00.md
+?? design/hint_leak/jobs/out_itp_01.md
+?? design/hint_leak/jobs/out_itp_02.md
+?? design/hint_leak/jobs/out_itp_03.md
+?? design/hint_leak/jobs/out_itp_04.md
+?? design/hint_leak/jobs/out_itp_05.md
+?? design/hint_leak/jobs/out_itp_06.md
+?? design/hint_leak/jobs/out_itp_07.md
+?? design/hint_leak/jobs/out_itp_08.md
+?? design/hint_leak/jobs/out_mos_00.md
+?? design/hint_leak/jobs/out_mos_01.md
+?? design/hint_leak/jobs/out_mos_02.md
+?? design/hint_leak/jobs/out_mos_03.md
+?? design/hint_leak/jobs/out_mos_04.md
+?? design/hint_leak/jobs/out_mos_05.md
+?? design/hint_leak/jobs/out_mos_06.md
+?? design/hint_leak/jobs/out_mos_07.md
+?? design/hint_leak/jobs/out_mos_08.md
+?? design/hint_leak/jobs/out_pmos_00.md
+?? design/hint_leak/jobs/out_pmos_01.md
+?? design/hint_leak/jobs/out_pmos_02.md
+?? design/hint_leak/jobs/out_pmos_03.md
+?? design/hint_leak/jobs/out_pmos_04.md
+?? design/hint_leak/jobs/out_pmos_05.md
+?? design/hint_leak/jobs/out_vba_00.md
+?? design/hint_leak/jobs/out_vba_01.md
+?? design/hint_leak/jobs/out_vba_02.md
+?? design/hint_leak/jobs/out_vba_03.md
+?? design/hint_leak/jobs/out_vba_04.md
+?? design/hint_leak/jobs/out_vba_05.md
+?? design/hint_leak/jobs/out_wia_00.md
+?? design/hint_leak/jobs/out_wia_01.md
+?? design/hint_leak/jobs/out_wia_02.md
+?? design/hint_leak/jobs/out_wia_03.md
+?? design/hint_leak/jobs/out_wia_04.md
+?? design/hint_leak/jobs/out_wia_05.md
+?? design/hint_leak/jobs/out_wia_06.md
+?? design/hint_leak/jobs/out_wia_07.md
+?? design/hint_leak/jobs/out_wia_08.md
+?? design/hint_leak/jobs/out_wia_09.md
+?? design/hint_leak/jobs/out_wia_10.md
+?? design/hint_leak/jobs/out_wia_11.md
+?? design/hint_leak/jobs/req_aip_00.md
+?? design/hint_leak/jobs/req_aip_01.md
+?? design/hint_leak/jobs/req_aip_02.md
+?? design/hint_leak/jobs/req_aip_03.md
+?? design/hint_leak/jobs/req_aip_04.md
+?? design/hint_leak/jobs/req_aip_05.md
+?? design/hint_leak/jobs/req_aip_06.md
+?? design/hint_leak/jobs/req_aip_07.md
+?? design/hint_leak/jobs/req_aip_08.md
+?? design/hint_leak/jobs/req_aip_09.md
+?? design/hint_leak/jobs/req_aip_10.md
+?? design/hint_leak/jobs/req_aws_00.md
+?? design/hint_leak/jobs/req_aws_01.md
+?? design/hint_leak/jobs/req_aws_02.md
+?? design/hint_leak/jobs/req_aws_03.md
+?? design/hint_leak/jobs/req_aws_04.md
+?? design/hint_leak/jobs/req_aws_05.md
+?? design/hint_leak/jobs/req_aws_06.md
+?? design/hint_leak/jobs/req_aws_07.md
+?? design/hint_leak/jobs/req_aws_08.md
+?? design/hint_leak/jobs/req_aws_09.md
+?? design/hint_leak/jobs/req_aws_10.md
+?? design/hint_leak/jobs/req_aws_11.md
+?? design/hint_leak/jobs/req_aws_12.md
+?? design/hint_leak/jobs/req_aws_13.md
+?? design/hint_leak/jobs/req_aws_14.md
+?? design/hint_leak/jobs/req_aws_15.md
+?? design/hint_leak/jobs/req_aws_16.md
+?? design/hint_leak/jobs/req_aws_17.md
+?? design/hint_leak/jobs/req_aws_18.md
+?? design/hint_leak/jobs/req_aws_19.md
+?? design/hint_leak/jobs/req_aws_20.md
+?? design/hint_leak/jobs/req_aws_21.md
+?? design/hint_leak/jobs/req_aws_22.md
+?? design/hint_leak/jobs/req_dify_00.md
+?? design/hint_leak/jobs/req_dify_01.md
+?? design/hint_leak/jobs/req_fe_00.md
+?? design/hint_leak/jobs/req_fe_01.md
+?? design/hint_leak/jobs/req_fe_02.md
+?? design/hint_leak/jobs/req_fe_03.md
+?? design/hint_leak/jobs/req_fe_04.md
+?? design/hint_leak/jobs/req_fe_05.md
+?? design/hint_leak/jobs/req_fe_06.md
+?? design/hint_leak/jobs/req_fe_07.md
+?? design/hint_leak/jobs/req_fe_08.md
+?? design/hint_leak/jobs/req_fe_09.md
+?? design/hint_leak/jobs/req_g_00.md
+?? design/hint_leak/jobs/req_g_01.md
+?? design/hint_leak/jobs/req_g_02.md
+?? design/hint_leak/jobs/req_g_03.md
+?? design/hint_leak/jobs/req_g_04.md
+?? design/hint_leak/jobs/req_g_05.md
+?? design/hint_leak/jobs/req_g_06.md
+?? design/hint_leak/jobs/req_g_07.md
+?? design/hint_leak/jobs/req_itp_00.md
+?? design/hint_leak/jobs/req_itp_01.md
+?? design/hint_leak/jobs/req_itp_02.md
+?? design/hint_leak/jobs/req_itp_03.md
+?? design/hint_leak/jobs/req_itp_04.md
+?? design/hint_leak/jobs/req_itp_05.md
+?? design/hint_leak/jobs/req_itp_06.md
+?? design/hint_leak/jobs/req_itp_07.md
+?? design/hint_leak/jobs/req_itp_08.md
+?? design/hint_leak/jobs/req_mos_00.md
+?? design/hint_leak/jobs/req_mos_01.md
+?? design/hint_leak/jobs/req_mos_02.md
+?? design/hint_leak/jobs/req_mos_03.md
+?? design/hint_leak/jobs/req_mos_04.md
+?? design/hint_leak/jobs/req_mos_05.md
+?? design/hint_leak/jobs/req_mos_06.md
+?? design/hint_leak/jobs/req_mos_07.md
+?? design/hint_leak/jobs/req_mos_08.md
+?? design/hint_leak/jobs/req_pmos_00.md
+?? design/hint_leak/jobs/req_pmos_01.md
+?? design/hint_leak/jobs/req_pmos_02.md
+?? design/hint_leak/jobs/req_pmos_03.md
+?? design/hint_leak/jobs/req_pmos_04.md
+?? design/hint_leak/jobs/req_pmos_05.md
+?? design/hint_leak/jobs/req_vba_00.md
+?? design/hint_leak/jobs/req_vba_01.md
+?? design/hint_leak/jobs/req_vba_02.md
+?? design/hint_leak/jobs/req_vba_03.md
+?? design/hint_leak/jobs/req_vba_04.md
+?? design/hint_leak/jobs/req_vba_05.md
+?? design/hint_leak/jobs/req_wia_00.md
+?? design/hint_leak/jobs/req_wia_01.md
+?? design/hint_leak/jobs/req_wia_02.md
+?? design/hint_leak/jobs/req_wia_03.md
+?? design/hint_leak/jobs/req_wia_04.md
+?? design/hint_leak/jobs/req_wia_05.md
+?? design/hint_leak/jobs/req_wia_06.md
+?? design/hint_leak/jobs/req_wia_07.md
+?? design/hint_leak/jobs/req_wia_08.md
+?? design/hint_leak/jobs/req_wia_09.md
+?? design/hint_leak/jobs/req_wia_10.md
+?? design/hint_leak/jobs/req_wia_11.md
+?? design/hint_leak/jobs/run.sh
+?? design/hint_leak/jobs2/
+?? design/hint_leak/shift_suspects.json
+?? design/hint_pack/aip/
+?? design/hint_pack/aws/
+?? design/hint_pack/dify/
+?? design/hint_pack/fe/
+?? design/hint_pack/g/
+?? design/hint_pack/itp/
+?? design/hint_pack/mos/
+?? design/hint_pack/pmos/
+?? design/hint_pack/vba/
+?? design/hint_pack/wia/
+?? design/judge/_old_itp/
+?? design/judge/_old_wia/
+?? design/judge/aip/
+?? design/judge/aws/
+?? design/judge/fe/
+?? design/judge/g/
+?? design/judge/itp/
+?? design/judge/mos/
+?? design/judge/wia/
+?? design/leak_audit/applied.json
+?? design/leak_audit/flagged.json
+?? design/leak_audit/held.json
+?? design/leak_audit/jobs/
+?? design/leak_audit/jobs2/
+?? design/lesson_pack/aip/
+?? design/lesson_pack/aws/
+?? design/lesson_pack/dify/
+?? design/lesson_pack/fe/
+?? design/lesson_pack/g/
+?? design/lesson_pack/itp/
+?? design/lesson_pack/mos/
+?? design/lesson_pack/pmos/
+?? design/lesson_pack/vba/
+?? design/lesson_pack/wia/
+?? design/new_exams/HANDOFF2_curio_claude.md
+?? design/new_exams/HANDOFF3_curio_claude.md
+?? design/new_exams/HANDOFF4_curio_claude.md
+?? design/new_exams/HANDOFF6_curio_claude.md
+?? design/new_exams/__pycache__/
+?? design/new_exams/_bak_tail/
+?? design/new_exams/fe2026/BRIEF_drillG_curio.md
+?? design/new_exams/fe2026/BRIEF_judgeG_curio.md
+?? design/new_exams/fe2026/drill_out/_parts_l-cs4/
+?? design/new_exams/fe2026/drill_out/_parts_l-cs5/
+?? design/new_exams/fe2026/drill_out/_parts_l-th9/
+?? design/new_exams/fe2026/drill_out/l-cs4.json
+?? design/new_exams/fe2026/out/_verify_l-cs4_drill.py
+?? design/new_exams/fe2026/out/_verify_l-cs5_drill.py
+?? design/new_exams/fe2026/out/_verify_l-te6_drill.py
+?? design/new_exams/itp2026/BRIEF_curio.md
+?? design/new_exams/itp2026/base/
+?? design/new_exams/itp2026/drill_judge/
+?? design/new_exams/itp2026/drill_out/
+?? design/new_exams/itp2026/judge/
+?? design/new_exams/itp2026/make_sc6_tmp.py
+?? design/new_exams/itp2026/make_tb3_temp.py
+?? design/new_exams/itp2026/out/
+?? design/new_exams/python/judge/
+?? design/new_exams/python/out/
+?? design/new_exams/saa/_build_sc6/
+?? design/new_exams/saa/_build_sc7/
+?? design/new_exams/saa/judge/l-pf3_fix3.md
+?? design/new_exams/saa/judge/l-rs1_fix3.md
+?? design/new_exams/saa/judge/l-rs2_fix3.md
+?? design/new_exams/saa/judge/l-rs3_fix3.md
+?? design/new_exams/saa/judge/l-rs4_fix3.md
+?? design/new_exams/saa/judge/l-rs5_fix3.md
+?? design/new_exams/saa/judge/l-rs7_fix3.md
+?? design/new_exams/saa/judge/l-sc1_fix3.md
+?? design/new_exams/saa/judge/l-sc2_fix3.md
+?? design/new_exams/saa/judge/l-sc3_fix3.md
+?? design/new_exams/saa/judge/l-sc5_fix3.md
+?? design/new_exams/saa/out/_notes_l-sc6.md
+?? design/new_exams/saa/out/_notes_l-sc7.md
+?? design/new_exams/tailfix/
+?? design/order_judge/__pycache__/
+?? design/order_judge/add_pass1/
+?? design/order_judge/after_pass1/
+?? design/order_judge/after_pass2/
+?? design/order_judge/after_pass3/
+?? design/order_judge/g_add.log
+?? design/order_judge/missing.json
+?? design/order_judge/order_itp.txt
+?? design/order_judge/out/itp__l-cs4.json
+?? design/order_judge/out/itp__l-cs4.raw
+?? design/order_judge/out/itp__l-cs5.json
+?? design/order_judge/out/itp__l-cs5.raw
+?? design/order_judge/out/itp__l-md4.json
+?? design/order_judge/out/itp__l-md4.raw
+?? design/order_judge/out/itp__l-sb4.json
+?? design/order_judge/out/itp__l-sb4.raw
+?? design/order_judge/out/itp__l-sb5.json
+?? design/order_judge/out/itp__l-sb5.raw
+?? design/order_judge/out/itp__l-sb6.json
+?? design/order_judge/out/itp__l-sb6.raw
+?? design/order_judge/out/itp__l-sb7.json
+?? design/order_judge/out/itp__l-sb7.raw
+?? design/order_judge/out/itp__l-sb8.json
+?? design/order_judge/out/itp__l-sb8.raw
+?? design/order_judge/out/itp__l-sc4.json
+?? design/order_judge/out/itp__l-sc4.raw
+?? design/order_judge/out/itp__l-sc5.json
+?? design/order_judge/out/itp__l-sc5.raw
+?? design/order_judge/out/itp__l-sc6.json
+?? design/order_judge/out/itp__l-sc6.raw
+?? design/order_judge/out/itp__l-sc7.json
+?? design/order_judge/out/itp__l-sc7.raw
+?? design/order_judge/out/itp__l-sc8.json
+?? design/order_judge/out/itp__l-sc8.raw
+?? design/order_judge/out/itp__l-ss4.json
+?? design/order_judge/out/itp__l-ss4.raw
+?? design/order_judge/out/itp__l-sv4.json
+?? design/order_judge/out/itp__l-sv4.raw
+?? design/order_judge/out/itp__l-tb4.json
+?? design/order_judge/out/itp__l-tb4.raw
+?? design/order_judge/out/itp__l-tb5.json
+?? design/order_judge/out/itp__l-tb5.raw
+?? design/order_judge/out/itp__l-tb6.json
+?? design/order_judge/out/itp__l-tb6.raw
+?? design/order_judge/out/itp__l-te4.json
+?? design/order_judge/out/itp__l-te4.raw
+?? design/order_judge/out/itp__l-te5.json
+?? design/order_judge/out/itp__l-te5.raw
+?? design/order_judge/out/itp__l-te6.json
+?? design/order_judge/out/itp__l-te6.raw
+?? design/order_judge/out/itp__l-te8.json
+?? design/order_judge/out/itp__l-te8.raw
+?? design/order_judge/out_add/itp__l-sb5.json
+?? design/order_judge/out_add/itp__l-sb5.raw
+?? design/order_judge/out_add/itp__l-sc6.json
+?? design/order_judge/out_add/itp__l-sc6.raw
+?? design/order_judge/out_add/itp__l-sc8.json
+?? design/order_judge/out_add/itp__l-sc8.raw
+?? design/order_judge/out_add_done/
+?? design/order_judge/out_after/itp__l-cs4.json
+?? design/order_judge/out_after/itp__l-cs4.raw
+?? design/order_judge/out_after/itp__l-cs5.json
+?? design/order_judge/out_after/itp__l-cs5.raw
+?? design/order_judge/out_after/itp__l-md4.json
+?? design/order_judge/out_after/itp__l-md4.raw
+?? design/order_judge/out_after/itp__l-sb4.json
+?? design/order_judge/out_after/itp__l-sb4.raw
+?? design/order_judge/out_after/itp__l-sb5.json
+?? design/order_judge/out_after/itp__l-sb5.raw
+?? design/order_judge/out_after/itp__l-sb6.json
+?? design/order_judge/out_after/itp__l-sb6.raw
+?? design/order_judge/out_after/itp__l-sb7.json
+?? design/order_judge/out_after/itp__l-sb7.raw
+?? design/order_judge/out_after/itp__l-sb8.json
+?? design/order_judge/out_after/itp__l-sb8.raw
+?? design/order_judge/out_after/itp__l-sc4.json
+?? design/order_judge/out_after/itp__l-sc4.raw
+?? design/order_judge/out_after/itp__l-sc5.json
+?? design/order_judge/out_after/itp__l-sc5.raw
+?? design/order_judge/out_after/itp__l-sc6.json
+?? design/order_judge/out_after/itp__l-sc6.raw
+?? design/order_judge/out_after/itp__l-sc7.json
+?? design/order_judge/out_after/itp__l-sc7.raw
+?? design/order_judge/out_after/itp__l-sc8.json
+?? design/order_judge/out_after/itp__l-sc8.raw
+?? design/order_judge/out_after/itp__l-ss4.json
+?? design/order_judge/out_after/itp__l-ss4.raw
+?? design/order_judge/out_after/itp__l-sv4.json
+?? design/order_judge/out_after/itp__l-sv4.raw
+?? design/order_judge/out_after/itp__l-tb4.json
+?? design/order_judge/out_after/itp__l-tb4.raw
+?? design/order_judge/out_after/itp__l-tb5.json
+?? design/order_judge/out_after/itp__l-tb5.raw
+?? design/order_judge/out_after/itp__l-tb6.json
+?? design/order_judge/out_after/itp__l-tb6.raw
+?? design/order_judge/out_after/itp__l-te4.json
+?? design/order_judge/out_after/itp__l-te4.raw
+?? design/order_judge/out_after/itp__l-te5.json
+?? design/order_judge/out_after/itp__l-te5.raw
+?? design/order_judge/out_after/itp__l-te6.json
+?? design/order_judge/out_after/itp__l-te6.raw
+?? design/order_judge/out_after/itp__l-te8.json
+?? design/order_judge/out_after/itp__l-te8.raw
+?? design/order_judge/pass1/
+?? design/order_judge/run.log
+?? design/order_judge/run2.log
+?? design/order_judge/run3.log
+?? design/order_judge/run_add.log
+?? design/order_judge/run_add2.log
+?? design/order_judge/run_after.log
+?? design/order_judge/run_after2.log
+?? design/order_judge/run_after3.log
+?? design/order_judge/run_after4.log
+?? design/order_judge/run_after5.log
+?? design/order_judge/run_after_fe.log
+?? design/order_judge/run_after_g.log
+?? design/order_judge/run_after_itp.log
+?? design/order_judge/run_fe.log
+?? design/order_judge/run_g.log
+?? design/order_judge/run_itp.log
+?? design/pmos_new/judge/log_l-cs1.txt
+?? design/pmos_new/judge/log_l-pr1.txt
+?? design/pmos_new/judge/log_l-ps1.txt
+?? design/pmos_new/judge/log_l-ps2.txt
+?? design/pmos_new/judge/log_l-ps3.txt
+?? design/pmos_new/judge/log_l-ps4.txt
+?? design/remake_batch.log
+?? fix_ex6_tmp.py
+?? make_dlt2_tmp.py
+?? make_te5.py
+?? store/appeal_4.3a.txt
+?? store/reply_4.0_design.txt
+
+codex
+採点結果を根拠に、問題文・選択肢・ヒントを一件ずつ照合します。修正の進め方には bugfix スキルを適用します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -X utf8 -c \"from pathlib import Path; print(Path('design/new_exams/itp2026/FIX_DRILL.md').read_text(encoding='utf-8'))\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -X utf8 -c \"from pathlib import Path; print(Path('design/new_exams/itp2026/drill_judge/l-te1.md').read_text(encoding='utf-8'))\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -X utf8 -c \"from pathlib import Path; print(Path('design/new_exams/itp2026/drill_out/l-te1.json').read_text(encoding='utf-8'))\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -X utf8 -c \"from pathlib import Path; print(Path('design/new_exams/itp2026/DRILL_SPEC.md').read_text(encoding='utf-8')); print(Path('design/HINT_SPEC.md').read_text(encoding='utf-8'))\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 0ms:
+プログラム 'python.exe' の実行に失敗しました: 指定されたログオン セッションは存在しません。そのセッションは既に終了している可能性があります。発生場所 行:2 文字:1
++ python -X utf8 -c "from pathlib import Path; print(Path('design/new_e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~。
+発生場所 行:2 文字:1
++ python -X utf8 -c "from pathlib import Path; print(Path('design/new_e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+ exited 1 in 0ms:
+プログラム 'python.exe' の実行に失敗しました: 指定されたログオン セッションは存在しません。そのセッションは既に終了している可能性があります。発生場所 行:2 文字:1
++ python -X utf8 -c "from pathlib import Path; print(Path('design/new_e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~。
+発生場所 行:2 文字:1
++ python -X utf8 -c "from pathlib import Path; print(Path('design/new_e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+ exited 1 in 0ms:
+プログラム 'python.exe' の実行に失敗しました: 指定されたログオン セッションは存在しません。そのセッションは既に終了している可能性があります。発生場所 行:2 文字:1
++ python -X utf8 -c "from pathlib import Path; print(Path('design/new_e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~。
+発生場所 行:2 文字:1
++ python -X utf8 -c "from pathlib import Path; print(Path('design/new_e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+ exited 1 in 0ms:
+プログラム 'python.exe' の実行に失敗しました: 指定されたログオン セッションは存在しません。そのセッションは既に終了している可能性があります。発生場所 行:2 文字:1
++ python -X utf8 -c "from pathlib import Path; print(Path('design/new_e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~。
+発生場所 行:2 文字:1
++ python -X utf8 -c "from pathlib import Path; print(Path('design/new_e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -X utf8 -c \"from pathlib import Path; print(Path('design/lesson_v2/itp/l-te1.json').read_text(encoding='utf-8'))\"" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 743ms:
+プログラム 'python.exe' の実行に失敗しました: 指定されたログオン セッションは存在しません。そのセッションは既に終了している可能性があります。発生場所 行:2 文字:1
++ python -X utf8 -c "from pathlib import Path; print(Path('design/lesso ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~。
+発生場所 行:2 文字:1
++ python -X utf8 -c "from pathlib import Path; print(Path('design/lesso ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; Get-Content -Raw -Encoding UTF8 'design/new_exams/itp2026/FIX_DRILL.md','design/new_exams/itp2026/drill_judge/l-te1.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; Get-Content -Raw -Encoding UTF8 'design/new_exams/itp2026/drill_out/l-te1.json'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; Get-Content -Raw -Encoding UTF8 'design/new_exams/itp2026/DRILL_SPEC.md','design/HINT_SPEC.md'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; Get-Content -Raw -Encoding UTF8 'design/lesson_v2/itp/l-te1.json'" in C:\Users\user\Desktop\note系アプリ\VBAnote
+ succeeded in 0ms:
+# 採点結果を受けて追加ドリルを直す（ITパスポート試験）
+対象：`design/new_exams/itp2026/drill_out/<lessonId>.json`、採点結果：`design/new_exams/itp2026/drill_judge/<lessonId>.md`
+まず `design/new_exams/itp2026/DRILL_SPEC.md` と `design/HINT_SPEC.md`（第2版ルール8〜13）を読み直す。
+- 指摘は1件ずつ自分で確かめ、正しいものだけ直す。
+- C（事実）を最優先。怪しければ選択肢ごと確かなものに替える。
+- A・E・本文で解けない：必ず直す。本文に根拠がない問題は、本文で解ける別の問題に作り替える（本文は書き換えない）。
+- D：ヒントは注目点だけにする。B：誤答を同じ分野のありそうな記述にし、長さ・具体性をそろえる。
+- 問題IDと問題数は変えない。選択肢を入れ替えたら correctAnswers と ×の理由のキーも合わせる。
+終わったら `python -I design/new_exams/itp2026/check_drill.py <lessonId>` が OK になることを確かめ、「<lessonId> 修正完了・直した件数」を1行で報告。
+
+本文だけで解けた: 13/14
+
+qd-te1-10 | 本文で解けない | 暗号化に使う公開鍵の持ち主が本文にない | 受信者の公開鍵で暗号化すると本文に追記する
+
+qd-te1-14 | B | 「テスト」と付く選択肢が正解だけ | 他の選択肢にもテスト名を含める
+
+ succeeded in 0ms:
+# ITパスポート試験 既存レッスンのランダム問題（ドリル）を増やす（資格note・2026-12-21）
+
+非公式の学習アプリ「資格note」の ITパスポート試験。各レッスンの「ランダム問題」は、そのレッスンのドリル問題（drillQuizIds）からシャッフルで出る。今は1レッスン0〜13問と少なく偏っているので、**1レッスン20問**になるように新しいドリル問題を書き足す。読者は社内の新入社員中心。**正確さが最優先。**
+**あなたの担当は1レッスン。**
+
+## 必ず読むもの
+- `Resources/itp_lessons.json` の担当レッスン（title・summary・sections の本文）
+- `Resources/itp_cards.json` の担当レッスンのカード
+- `Resources/itp_questions.json` のうち、担当レッスンの basicQuizIds・quizIds・drillQuizIds の問題（**これらと同じことを同じ形で聞かない**）
+- `design/new_exams/itp2026/src/syllabus.txt`（IPA「ITパスポート試験 シラバス Ver.6.5」（2026年1月）。担当レッスンに当たる項目）
+- `design/HINT_SPEC.md`（ヒント・第2版ルール8〜13まで全部）、`design/leak_audit/prompt_head.md`（「選択肢だけで答えが分かる」の型A〜D。**これを作らない**）
+
+## 作るもの
+- 問題数：`20 − 今のドリル問題数`（依頼文に書く）。ID は `qd-<略>-01` から連番（<略> はレッスンIDの l- の後ろ。l-hist3 → `qd-hist3-01`）。
+- **すべて、そのレッスンの本文だけで解け、カードだけでも解けること。** 本文にない知識が要る問題は作らない（本文を書き換えるのは今回の作業に含まない）。
+- 本文の言い回しをそのまま問題文にしない。同じ知識を**別の具体例・場面**で問う、**紛らわしい2つの違い**を問う、**「適切でないもの」**（全体の2割まで）を混ぜる。
+- 本文の大事な内容に広く散らす。同じ用語ばかり聞かない。今ある問題が薄い節を優先する。
+- 難易度 difficulty は 2〜3。
+
+## 形式（既存の ITパスポート試験の問題と同じ）
+```json
+{"id":"qd-hist3-01","question":"…","choices":["…","…","…","…"],"correctAnswers":[2],
+ "explanation":"正解の理由と、紛らわしい点（80〜220字）",
+ "wrongChoiceExplanations":{"0":"…","1":"…","3":"…"},
+ "domain":"<レッスンの domain>","service":"小分類名（6〜14字）","difficulty":3,"tags":["…","…"],"beginnerNote":null}
+```
+- 選択肢は4つ、correctAnswers は0始まり・1つ。**正解の位置は0〜3にほぼ均等に散らす**。
+- 解説は「正解が何か・問題文のどの言葉で決まるか・紛らわしい誤答との違い」を80〜180字で。同じ締めの文を使い回さない。
+- wrongChoiceExplanations は誤答3つすべてに1文（25〜80字）。**選択肢の番号に触れない。×の理由に正解の語を書かない**（2段目のヒントとして表示される）。
+- 誤答は「実在する、でもこの問題には合わない用語・手法・説明」。存在しない手法や無関係な語は使わない。
+- **選択肢だけで答えが分からないこと**：長さ・形・具体性をそろえる、正解だけ問題文の言葉を使わない、括弧書きで補足しない。
+- 定説だけを書く。自信がない人名・年・数値は正解の決め手にしない。「すべての」「必ず」「決して」で断定しない。
+- ヒントは HINT_SPEC.md のとおり（12〜100字・正解の語を含めない・どこに注目するかだけ）。
+
+## 問題の質で特に気をつけること（試作の反省・2026-12-19）
+- **本番に近い素直な問い方にする。** 場面は「会社・業務の状況（1〜3文）」。作り物の場面設定をしない。計算問題は答えを自分で検算する。
+- **並べ順だけが違う選択肢を作らない**（「AとB」「BとA」）。年代順の問題は、どの出来事も年代がはっきりしているものだけにする（期間をもつ「ブーム」は並べる対象にしない）。
+- **正解だけが否定形・誤答3つが同じ型の肯定形、のような形の違いで当たる選択肢にしない。**
+- 解説・×の理由に、どの問題にも付けられる締めの文（「問題で示された対象や目的を手掛かりに判断します」「違いを確認することが大切です」など）を足さない。字数が足りなければ、その問題に固有の根拠を足す。check.py は同じ文を4問以上で使うと NG にする。
+
+## 出力
+`design/new_exams/itp2026/drill_out/<lessonId>.json`（UTF-8。Pythonで書く。PowerShellで日本語を書かない）
+```json
+{"lessonId":"l-hist3","questions":[ … ],"hints":{"qd-hist3-01":"…", …}}
+```
+
+## 出す前に自分で確かめる
+1. `python -I design/new_exams/itp2026/check_drill.py <lessonId>` を実行して OK になるまで直す。
+2. 全問、本文だけで解けるか・カードだけで解けるかを頭の中で解く。
+3. 事実の誤り・断定しすぎがないか読み直す。
+
+終わったら「<lessonId> 完了・問題数・正解位置の分布」を1行で報告。
+
+- 根拠にしてはいけない資料：公式教材（有料の書籍・PDF）を無断で公開している疑いのあるサイトの資料。リンクも書かない。
+
+- 解説・×の理由で問題文を「」で引用して当てはめるだけの文（「〜という条件には合いません」）を書かない。
+
+# ヒント（1段目「考え方」）の書き方
+
+資格note の問題画面で「ヒント」を押すと最初に出る1文。押した人は「答えが分からない・何から考えればいいか分からない」状態。
+
+## 目的
+**読んだ人が、自分の頭で正解にたどり着ける取っかかりを1つ渡す。** 答えは言わない。
+
+## 良いヒントの型（どれか1つ）
+- **何で決まるかを示す**：「“いつ”通知したいかに注目。過去の分析か、超える前の知らせか。」
+- **比べる軸を示す**：「DRAMとSRAMは“速さ”と“値段”が逆。主記憶に大量に使うならどちらか。」
+- **問題文の決め手の語を指す**：「“すぐ洗い出したい”がカギ。機器ごとの使用状況を一覧で持つ仕組みは？」
+- **計算は最初の一手**：「2進数は右から1・2・4・8の重み。1が立つ桁の重みを足す。」
+- **手順・画面問題はどこを見るか**：「ノードの“プロパティ”画面のどのタブか、を思い出す。」
+
+## 決まり
+1. 正解の名前・正解とすぐ分かる言い換えを書かない（例：答えが「AWS Budgets」なら「Budgets」「予算アラートのサービス」も×）。「使ってはいけない語」が書いてあればそれは絶対に入れない。
+2. 「正解は」「答えは」「選択肢A」「①」などの言い回しを使わない。
+3. 「〜の基本を思い出しましょう」のような、どの問題にも言える中身のない文は×。**その問題にしか言えないこと**を書く。
+3b. **問題文の言い換えだけは×**（例：問題「DDoSから守るサービスは？」→「大量アクセスの攻撃から守るサービスです」は役に立たない）。必ず問題文に無い手がかりを1つ入れる：紛らわしい相手との違い（「Webの中身を検査する仕組みとは別物」）、決め手の性質、思い出し方、計算の最初の一手。
+4. 不正解の選択肢を名指しで「これは違う」と言わない（それは2段目の仕事）。
+5. 事実は入力（問題・選択肢・解説）にあるものだけ。自分の知識で足さない。
+6. 15〜90字・1〜2文・改行なし・です/ます か である のどちらでもよいが束の中でそろえる。
+7. 「今のヒント」が良ければ活かしてよいが、答えを言っている・中身がないものは書き直す。
+
+## 出力
+`design/hints_v2/<exam>/<束>.json` に `{"問題ID": "ヒント", ...}` を、その束の**全問ぶん**。
+
+## 第2版の追加ルール（2026-11-17 抜き取り確認で 31% しか良くなかったため）
+抜き取りで多かった失敗は「答えの説明を書く」51%・「問題文の言い換え」18%。次を必ず守る。
+
+8. **正解の選択肢の説明・定義・式・結論を書かない。** ヒントを読んだだけで正解が1つに決まるなら失格。
+   - ×「損益分岐点は固定費を(1−変動費率)で割る」→ ○「損益がゼロ＝売上と費用が等しい点。売上をS、変動費率をvとして S＝固定費＋vS を整理します。」
+   - ×「名前はキーボードのタブキーに由来します」（vbTab）→ ○「特殊文字の定数は『vb』の後に文字の呼び名が続く形。横の区切りに使う文字の呼び名を考えます。」
+9. **名前の由来・頭文字・含まれる語で答えを指さない。**（×「名前に『複数』が付く」「3つの頭文字が名前」「勾配・降下が手がかり」）
+10. **ほかの選択肢を名前や説明で2つ以上消さない。**「Aとは別、Bとも別」で残りが1つになる書き方は2段目の仕事。紛らわしい相手に触れるのは1つまで、しかも違いの“軸”だけ。
+11. **「誤っているもの」を選ぶ問題で、誤りの箇所を指さない。**「どの記述が何の性質を言っているか、1つずつ定義と照らす。特に◯◯の数・時期に注意」程度まで。
+12. **良い型は3つ。** ①計算・手順の最初の一手（式の“立て方”まで、答えの式は書かない）②何で決まるかの軸（過去か未来か・内か外か・誰が設計するか）③どこを見るか（問題文の決め手の語・画面のどの場所）。
+13. 迷ったら「このヒントを読んで、まだ自分で考える一歩が残っているか」で判断する。残っていなければ言いすぎ、何も足していなければ弱すぎ。
+
+
+ succeeded in 0ms:
+{
+  "id": "l-te1",
+  "summary": "情報セキュリティの3要素、マルウェアと各種攻撃の違い、認証・暗号・署名、ネットワークの防御技術、リスク対応とISMSを、紛らわしい用語と比べて整理します。",
+  "sections": [
+    {
+      "heading": "情報セキュリティの3要素と否認防止",
+      "body": "情報セキュリティで守るべき基本の3要素がCIAです。それぞれの意味で区別します。\n・機密性（Confidentiality）：許可された人だけが情報にアクセスできる状態を保つ性質\n・完全性（Integrity）：情報が改ざんされず、正確で最新の状態であることを保つ性質\n・可用性（Availability）：必要なときにいつでも情報やシステムを利用できる状態を保つ性質\n効率性や信頼性は、この3要素には含まれません。「改ざんされない」のは完全性、「見られない」のは機密性、「使える」のは可用性と、守る対象で分けます。\nこの3要素を補う要素の1つが否認防止です。ある操作や取引を行った本人が、後になって「自分はやっていない」と否認できないようにする性質で、ログの記録やディジタル署名などで実現します。操作した利用者を後から特定できる点が、完全性や機密性、可用性との違いです。\n例えば、操作の記録が残り「誰が何をしたか」を後から証明できるなら、否認防止が確保されています。"
+    },
+    {
+      "heading": "マルウェアの種類と違い",
+      "body": "マルウェアは、コンピュータウイルスやスパイウェアなど、利用者に害を与える不正なソフトウェアの総称です。ミドルウェア、ファームウェア、フリーウェアはマルウェアではありません。\n種類は「何をするか」「どう広がるか」で区別します。\n・トロイの木馬：便利なツールや文書ファイルなど、無害・有用なものを装って利用者自身に実行させ、裏で情報の外部送信や遠隔操作などの不正動作をする。自己複製はしない。名前は、兵士を隠した贈り物の話に由来する\n・ワーム：他のプログラムに寄生せず、単独のプログラムとして自己複製を繰り返し、ネットワークを通じて他のコンピュータへ次々と感染を広げる\n・スパイウェア：利用者に気づかれないように、キー入力や閲覧履歴、個人情報などを収集して外部へ送信する\n・ランサムウェア：Ransomは身代金の意味。ファイルを暗号化して使用不能にし、復元と引き換えに金銭を要求する\n・アドウェア：広告を強制的に表示させる目的のソフトウェア。情報収集が主目的ではない\n・ボット：外部から遠隔操作されるマルウェア\n・キーロガー：キー入力を記録して盗む仕組み\n・バックドア：攻撃者が不正に侵入するために仕込む裏口\n見分け方は、「装って実行させる」ならトロイの木馬、「単独で自己複製して広がる」ならワーム、「こっそり探って送る」ならスパイウェア、「暗号化して金銭を要求する」ならランサムウェアです。"
+    },
+    {
+      "heading": "人と通信を狙う攻撃・サービス妨害",
+      "body": "攻撃は、狙う対象と手口で区別します。\n人の心理を狙うもの：\n・ソーシャルエンジニアリング：技術的な手段を使わず、人の油断や心理を利用して情報を得る手口。電話での聞き出しや、入力中の画面ののぞき見など。対策は人への教育や運用ルール\n・フィッシング：正規のメールやWebサイトを装った偽メール・偽サイトへ誘導し、パスワードやカード情報などを入力させてだまし取る。実在する組織（銀行など）を装う\n・スミッシング：SMSで偽の案内を送り、偽サイトへ誘導する詐欺\n・標的型攻撃：特定の企業や組織を狙い、業務に関係があるかのように装ったメールなどを送りつけ、マルウェアに感染させて内部への侵入や機密情報の窃取を試みる。長期間執拗に行われるものはAPT（Advanced Persistent Threat）とも呼ばれる。不特定多数ではなく特定の組織を狙い撃ちする点が特徴\n・なりすまし：他人のIDやパスワードなどを不正に使って、本人のように振る舞う不正行為\nサービスを止める攻撃：\n・DoS攻撃：大量のアクセスを送りつけ、サービスを停止させる\n・DDoS攻撃（分散型サービス妨害攻撃）：多数のコンピュータを踏み台にして、特定のサーバやネットワークに同時に大量のアクセスを送りつけ、サービスを提供できない状態に追い込む。お店の前に大勢を並ばせて、本来の客が入れなくなるイメージ\n通信やシステムの技術的な攻撃・調査：\n・中間者攻撃：通信の途中に割り込んで、盗聴や改ざんをする\n・セッションハイジャック：通信中のセッション情報を奪って、なりすます\n・バッファオーバーフロー攻撃：プログラムのメモリ領域のあふれを突く\n・ポートスキャン：侵入口になる開いたポートを調べる事前調査の行為。ログインを試みる攻撃ではない\n標的型攻撃は特定組織への侵入や情報窃取が目的、DDoS攻撃はサービス停止が目的、と狙いで区別します。"
+    },
+    {
+      "heading": "パスワードを破る攻撃とゼロデイ攻撃",
+      "body": "パスワードを狙う攻撃は、どこから材料を得るかで区別します。\n・ブルートフォース攻撃（総当たり攻撃）：考えられる文字の組合せを機械的にすべて試して、パスワードを突き止めようとする。英語のbrute forceは「力ずくで」の意味。短く単純なパスワードほど破られやすい。長く複雑にしたり、試行回数に制限をかけたりして防ぐ\n・パスワードリスト攻撃：他のサービスから流出した、実在のIDとパスワードの組を使って、別のサービスへのログインを試みる。利用者が複数のサービスで同じパスワードを使い回していると成功しやすい。サービスごとに別のパスワードにするのが有効な対策\nブルートフォース攻撃は組合せを総当たりで作って試し、流出した組は使いません。パスワードリスト攻撃は流出した実在の組を流用します。ここが違いです。\n時期で区別する攻撃もあります。\n・ゼロデイ攻撃：ソフトウェアの脆弱性が発見されても、修正プログラム（パッチ）がまだ提供されていない間に、その弱点を突く攻撃。名前のゼロは、対策までの猶予が0日という意味。パッチ適用という通常の対策が間に合わず、被害が大きくなりやすい\n・セキュリティパッチ：脆弱性や不具合を修正するために、提供元が配布する更新用のプログラム。適用を怠ると既知の弱点を突かれて、マルウェア感染や不正アクセスにつながる。OSやアプリは常に最新の状態に保つ\nゼロデイ攻撃は、DoS攻撃（大量アクセス）やキーロガー（入力の記録）とは違い、脆弱性の公開と修正の時期に注目した呼び名です。"
+    },
+    {
+      "heading": "Webサイトの入力欄を狙う攻撃",
+      "body": "Webサイトの脆弱性を突く攻撃は、何を実行させるかで区別します。\n・SQLインジェクション：Webサイトの入力欄などに不正なSQL文（データベースを操作する命令文）を紛れ込ませて送信し、データベースの内容を不正に閲覧・改ざん・削除する。対策は入力値の検証（サニタイジング）\n・クロスサイトスクリプティング（XSS）：掲示板や検索結果ページなどの脆弱性を悪用して、悪意のあるスクリプトを埋め込む。そのページを閲覧した利用者のブラウザ上でスクリプトが実行され、Cookie情報の窃取や画面の改ざんなどが起きる\n違いは、SQLインジェクションがデータベースを直接操作する攻撃、XSSが閲覧者のブラウザ上でスクリプトを実行させる攻撃という点です。\n他の言葉とも区別します。\n・フィッシング：偽のメールやサイトで利用者を欺き、情報を入力させる。Webページの脆弱性を突いてスクリプトを実行させるものではない\n・ソーシャルエンジニアリング：人の心理的な隙を突く手口で、システムの入力欄を悪用する技術的な攻撃ではない\n・ブルートフォース攻撃：パスワードを総当たりで試す攻撃で、データベースを不正操作するものではない\n・クッキー：Webサイトが利用者の閲覧情報をブラウザに保存する仕組み。攻撃の名前ではない"
+    },
+    {
+      "heading": "ネットワークの防御と通信の保護",
+      "body": "守る仕組みは、「何をするか」で区別します。\n・ファイアウォール：社内ネットワークと外部ネットワークの境界（ネットワークの出入口）に置き、通信の送信元や宛先、ポート番号などのルールに従って、通過させるか遮断するかを決める。ファイルの中身は調べない\n・ウイルス対策ソフト：パソコン内のファイルを調べて、マルウェアを検出し駆除する。ファイアウォールとは役割が違う\n・VPN（仮想プライベートネットワーク）：インターネットなどの公衆回線の上に、暗号化した仮想的な専用線のような通信路を作る。離れた拠点や外出先、テレワークの社外から社内システムへ安全に接続でき、盗聴や改ざんを防ぐ。通信の可否は判断しない\n・DMZ（非武装地帯）：インターネットなどの外部と社内の重要なネットワークとの間に設ける区域。外部に公開するWebサーバやメールサーバを置くことで、万一そのサーバが攻撃を受けても社内への被害を抑える。ファイアウォールでDMZと社内の通信を制御する。外部に見せる玄関と、大事な奥の部屋の間の緩衝地帯のイメージ\n・SSL/TLS：WebブラウザとサーバなどのあいだのWeb通信を暗号化し、盗聴や改ざんを防ぐ。対応するWebサイトのアドレスは「https://」で始まり、鍵マークが目印\n紛らわしい言葉です。\n・DNS：ドメイン名とIPアドレスを対応づける仕組み。暗号化はしない\n・DHCP：ネットワーク機器にIPアドレスなどの設定情報を自動的に割り当てる仕組み\n・SMTP：電子メールを送信するプロトコル。それ自体に暗号化の仕組みは含まれない\n・NAT：プライベートIPアドレスとグローバルIPアドレスを相互に変換する技術\n・VLAN：物理的な配線と切り離して、ソフトウェア的にネットワークを分割する技術\n・LAN：会社や家庭など比較的狭い範囲に作るネットワーク\nウイルス対策ソフトの検出方式にも2つあります。\n・パターンマッチング方式：既知のマルウェアの特徴をまとめた定義ファイル（パターンファイル）と照合して検出する。常に最新に更新する必要がある\n・ヒューリスティック方式：プログラムの振る舞いなどから、未知のマルウェアも疑って検出する\n・ホワイトリスト方式：許可したものだけを動かす方式で、特徴の照合による検出ではない"
+    },
+    {
+      "heading": "認証・暗号・ディジタル署名",
+      "body": "本人確認（認証）は、何を使うかで区別します。\n・パスワード認証：利用者が記憶している文字列を使う（知識）\n・ICカード認証：持ち物であるカードを使う（所持）\n・生体認証（バイオメトリクス認証）：指紋・顔・虹彩・静脈など、その人固有の身体的特徴を使う。忘れたり他人に貸したりしにくい\n・ワンタイムパスワード：一度きりしか使えない使い捨てのパスワードを使う\n・多要素認証：知識・所持・生体など、複数の要素を組み合わせて本人確認を行う。例えばパスワードに加えて、スマートフォンアプリの確認コードを使う\n・シングルサインオンは1回の認証で複数のサービスを使う仕組みで、多要素認証とは別\n暗号の方式は、鍵の使い方で区別します。\n・共通鍵暗号：暗号化と復号に同じ鍵を使う\n・公開鍵暗号：暗号化と復号で異なる鍵を使う。暗号化には公開鍵、復号には秘密鍵を使う。鍵の配送問題を解決しやすい\n「暗号化と復号に同じ鍵を使う」のは共通鍵暗号の説明で、公開鍵暗号の説明としては誤りです。\n改ざんと本人確認の仕組みです。\n・ディジタル署名（デジタル署名）：送信者が秘密鍵で作った署名を文書に添え、受信者が公開鍵で検証する。作成者本人であることと、内容が途中で改ざんされていないことを確かめられる。手書きの署名の役割を電子文書に置き換えたもの。暗号化して内容を隠すことが目的ではない\n・ハッシュ関数：文書から固定長の値を作る計算。それ単体では作成者の確認はできない\n・電子証明書：公開鍵と持ち主の情報を結びつけ、認証局（第三者機関）が持ち主の正当性を保証して発行する電子的な証明書。Webサイトの運営者の確認や、ディジタル署名の検証に使う。公開鍵そのものが本物かどうかを、他者が判断できるようになる\nワンタイムパスワードは一度しか使えない使い捨てのパスワードで、公開鍵の保証とは関係ありません。パターンファイルはウイルス対策ソフトの定義データ、ログファイルはシステムの動作や利用の記録です。いずれも電子証明書とは別物です。"
+    },
+    {
+      "heading": "リスクへの対応とISMS",
+      "body": "リスクマネジメントは、危険を見つけて評価し、対応を決める一連の活動です。\n・リスクアセスメント：組織が保有する情報資産に対して、想定される脅威や脆弱性を洗い出し、リスクの大きさを分析・評価する活動。リスクマネジメントの最初の重要なステップ。対策を考える前に、まずどんな危険があるかを洗い出して評価する\n・ペネトレーションテスト：実際に攻撃を模擬的に行い、システムの脆弱性を検証するテスト。リスクを洗い出して評価する活動全般ではない\n評価したあとのリスク対応は、損失の持ち先と手段で4つに分かれます。\n・リスク回避：リスクの原因となる業務や行為そのものをやめる\n・リスク低減：対策を講じて、発生確率や被害の大きさを小さくする\n・リスク移転：保険への加入や業務の外部委託などにより、リスクが現実になったときの損失を第三者に移す。損失を負担する相手が自社から他社へ変わる\n・リスク保有：対策をせず、リスクを認識したうえで受け入れる\n・リスクファイナンス：リスクが現実になったときの損失に備えて、保険への加入などで金銭的な対策をとる考え方。リスクを分析・評価する活動ではない\n例えば、保険に加入して損失を他社に肩代わりしてもらうのはリスク移転です。\nISMS（情報セキュリティマネジメントシステム）は、組織が情報資産を守るための方針や体制、手順を整え、計画・実施・点検・改善を繰り返して運用する管理の枠組みです。情報セキュリティを継続的に管理・改善する仕組みを構築し運用します。\n似た略語との違いです。\n・BCP：災害や事故でも事業を続けるための計画。情報セキュリティ管理の枠組みそのものではない\n・SLA：サービス提供者と利用者が取り決める、サービス品質（サービス水準）の合意\n・PDCA：管理サイクルの考え方。ISMSの運用にも使われるが、仕組みの名称ではない"
+    }
+  ]
+}
+
+
+ succeeded in 0ms:
+{
+  "lessonId": "l-te1",
+  "questions": [
+    {
+      "id": "qd-te1-01",
+      "question": "社員の端末に広告が繰り返し表示されるようになった。情報の収集よりも広告の強制表示を目的とするソフトウェアはどれか。",
+      "choices": [
+        "アドウェア",
+        "スパイウェア",
+        "ワーム",
+        "ボット"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "アドウェアは広告を強制的に表示する目的のソフトウェアです。表示される広告が問題の中心である点に注目します。スパイウェアは利用者に気づかれずに情報を集めて外部へ送ることを特徴とします。",
+      "wrongChoiceExplanations": {
+        "1": "スパイウェアは利用者の情報をひそかに収集し外部へ送るものです。",
+        "2": "ワームは単独で自己複製し、ネットワークを通じて感染を広げます。",
+        "3": "ボットは外部から遠隔操作されるマルウェアとして区別されます。"
+      },
+      "domain": "techElement",
+      "service": "マルウェア対策",
+      "difficulty": 3,
+      "tags": [
+        "情報セキュリティ",
+        "マルウェア対策"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te1-02",
+      "question": "社内の端末が外部からの指示を受け、攻撃者に操作されていた。このようなマルウェアを何というか。",
+      "choices": [
+        "ワーム",
+        "ボット",
+        "スパイウェア",
+        "アドウェア"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "ボットは外部から遠隔操作されるマルウェアです。端末が第三者の指示で動いていることが手掛かりです。ワームは自己複製による感染拡大を特徴とし、着目する動作が異なります。",
+      "wrongChoiceExplanations": {
+        "0": "ワームは自分自身を複製し、ネットワークを通じて広がるものです。",
+        "2": "スパイウェアは気づかれずに情報を集め、外部へ送信するものです。",
+        "3": "アドウェアは広告の強制表示を主な目的とするソフトウェアです。"
+      },
+      "domain": "techElement",
+      "service": "マルウェア対策",
+      "difficulty": 3,
+      "tags": [
+        "情報セキュリティ",
+        "マルウェア対策"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te1-03",
+      "question": "取引先を装うSMSが社員に届き、偽のサイトに誘導された。この手口を表すものはどれか。",
+      "choices": [
+        "標的型攻撃",
+        "ソーシャルエンジニアリング",
+        "スミッシング",
+        "セッションハイジャック"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "スミッシングはSMSで偽の案内を送り、偽サイトに誘導する詐欺です。案内に使われた媒体が判断の決め手です。標的型攻撃は特定の組織への侵入などを狙う攻撃で、媒体だけでは決まりません。",
+      "wrongChoiceExplanations": {
+        "0": "標的型攻撃は特定の組織を狙い、侵入や情報窃取を試みる攻撃です。",
+        "1": "ソーシャルエンジニアリングは人の油断や心理を利用して情報を得る手口です。",
+        "3": "セッションハイジャックは通信中の情報を奪って利用者になりすます攻撃です。"
+      },
+      "domain": "techElement",
+      "service": "脅威と攻撃手法",
+      "difficulty": 3,
+      "tags": [
+        "情報セキュリティ",
+        "脅威と攻撃手法"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te1-04",
+      "question": "社内システムへの侵入を企てる者が、利用可能な通信の入口を事前に調べた。この調査に当たるものはどれか。",
+      "choices": [
+        "中間者攻撃",
+        "バッファオーバーフロー攻撃",
+        "セッションハイジャック",
+        "ポートスキャン"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "ポートスキャンは、侵入口となる開いたポートを調べる事前調査です。通信の入口を探している段階であり、セッション情報を奪って本人になりすます行為とは区別します。ログインを試みる攻撃そのものでもありません。",
+      "wrongChoiceExplanations": {
+        "0": "中間者攻撃は通信経路に割り込み、盗聴や改ざんを行う攻撃です。",
+        "1": "バッファオーバーフロー攻撃はプログラムのメモリ領域のあふれを突きます。",
+        "2": "セッションハイジャックは通信中の情報を盗み、利用者になりすます攻撃です。"
+      },
+      "domain": "techElement",
+      "service": "脅威と攻撃手法",
+      "difficulty": 3,
+      "tags": [
+        "情報セキュリティ",
+        "脅威と攻撃手法"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te1-05",
+      "question": "社員が利用中のWebサービスで、攻撃者が通信中のセッション情報を奪って本人のように操作した。該当する攻撃はどれか。",
+      "choices": [
+        "セッションハイジャック",
+        "中間者攻撃",
+        "ポートスキャン",
+        "バッファオーバーフロー攻撃"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "セッションハイジャックは、通信中のセッション情報を奪って利用者になりすます攻撃です。利用中の状態を乗っ取る点が決め手です。中間者攻撃は通信の途中に割り込んで盗聴や改ざんを行います。",
+      "wrongChoiceExplanations": {
+        "1": "中間者攻撃は通信の途中に割り込み、盗聴や内容の改ざんを行います。",
+        "2": "ポートスキャンは侵入口となる開いたポートを探す事前の調査です。",
+        "3": "バッファオーバーフロー攻撃はメモリ領域のあふれを利用します。"
+      },
+      "domain": "techElement",
+      "service": "脅威と攻撃手法",
+      "difficulty": 3,
+      "tags": [
+        "情報セキュリティ",
+        "脅威と攻撃手法"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te1-06",
+      "question": "社員が複数の業務サービスで同じパスワードを使っている。流出した認証情報の使い回しを悪用される危険を減らす対策はどれか。",
+      "choices": [
+        "各サービスで同じ文字列を長くする",
+        "サービスごとに異なる文字列を使う",
+        "利用するサービスの画面を暗号化する",
+        "各サービスでログイン履歴を記録する"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "サービスごとに異なるパスワードを使うと、他のサービスから流出した組をそのまま使う攻撃の成功を抑えられます。同じ文字列を長くすることは総当たりへの対策には役立ちますが、使い回しの問題は残ります。",
+      "wrongChoiceExplanations": {
+        "0": "長い文字列は総当たり対策になりますが、複数サービスで共通なら流用され得ます。",
+        "2": "画面の通信を暗号化しても、別のサービスから流出した認証情報は変わりません。",
+        "3": "履歴の記録は後から操作を調べるのに役立ちますが、認証情報の共通利用は残ります。"
+      },
+      "domain": "techElement",
+      "service": "認証情報の保護",
+      "difficulty": 3,
+      "tags": [
+        "情報セキュリティ",
+        "認証情報の保護"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te1-07",
+      "question": "Webアプリの入力欄から不正な命令を送り込まれることを防ぎたい。レッスンで示された対策はどれか。",
+      "choices": [
+        "プログラムの振る舞いを調べる",
+        "公開サーバを別の区域に置く",
+        "送信された入力値を検証する",
+        "利用者の操作履歴を記録する"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "送信された入力値の検証は、SQLインジェクションへの対策として示されています。不正な命令がデータベースに渡ることを防ぐための対応です。操作履歴の記録は、後から操作を調べる用途に使います。",
+      "wrongChoiceExplanations": {
+        "0": "プログラムの振る舞いを調べる方法は、不審なソフトの検出に使われます。",
+        "1": "公開サーバを別区域に置く方法は、社内ネットワークへの被害を抑える対策です。",
+        "3": "操作履歴の記録は利用者が行った操作を後から確認するために役立ちます。"
+      },
+      "domain": "techElement",
+      "service": "ウェブ攻撃対策",
+      "difficulty": 3,
+      "tags": [
+        "情報セキュリティ",
+        "ウェブ攻撃対策"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te1-08",
+      "question": "未知の不正プログラムも疑って見つけるため、その動作に着目して端末を検査したい。用いる検出方式はどれか。",
+      "choices": [
+        "ホワイトリスト方式",
+        "パターンマッチング方式",
+        "暗号化方式",
+        "ヒューリスティック方式"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "ヒューリスティック方式はプログラムの振る舞いなどから、未知のマルウェアも疑って検出します。既知の特徴を定義ファイルと照合するパターンマッチング方式とは、判断に使う材料が異なります。",
+      "wrongChoiceExplanations": {
+        "0": "ホワイトリスト方式は事前に許可されたものだけを動作させる方式です。",
+        "1": "パターンマッチング方式は既知の特徴を定義ファイルと照合して検出します。",
+        "2": "暗号化方式はデータを読めない形に変換し、内容を保護する方法です。"
+      },
+      "domain": "techElement",
+      "service": "マルウェア対策",
+      "difficulty": 3,
+      "tags": [
+        "情報セキュリティ",
+        "マルウェア対策"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te1-09",
+      "question": "社内の複数の業務サービスについて、利用者が最初に一度本人確認を行えば、その後はそれぞれに再度ログインしなくても利用できるようにしたい。適する仕組みはどれか。",
+      "choices": [
+        "シングルサインオン",
+        "多要素認証",
+        "生体認証",
+        "ワンタイムパスワード"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "シングルサインオンは一度の認証で複数のサービスを利用する仕組みです。求められているのは認証に用いる要素の種類ではなく、認証後に複数サービスを利用できることです。多要素認証は複数の要素を組み合わせます。",
+      "wrongChoiceExplanations": {
+        "1": "多要素認証は知識・所持・生体など異なる要素を組み合わせる本人確認です。",
+        "2": "生体認証は指紋や顔など、利用者の身体的特徴を本人確認に使います。",
+        "3": "ワンタイムパスワードは一度きり使える文字列による本人確認です。"
+      },
+      "domain": "techElement",
+      "service": "本人認証の方式",
+      "difficulty": 3,
+      "tags": [
+        "情報セキュリティ",
+        "本人認証の方式"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te1-10",
+      "question": "取引先から公開鍵暗号方式で機密文書を受け取る。取引先が暗号化に用いる鍵と、受信者が復号に用いる鍵の組合せはどれか。",
+      "choices": [
+        "送信者の秘密鍵と送信者の公開鍵",
+        "受信者の公開鍵と受信者の秘密鍵",
+        "送信者の公開鍵と受信者の公開鍵",
+        "受信者の秘密鍵と送信者の秘密鍵"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "公開鍵暗号で受信者に宛てた文書を暗号化する場合、送信者は受信者の公開鍵を使い、受信者は対応する秘密鍵で復号します。署名では送信者の秘密鍵と公開鍵を使うため、目的と鍵の持ち主に注意します。",
+      "wrongChoiceExplanations": {
+        "0": "送信者の鍵で署名を作り検証する場合とは異なり、受信者向けの暗号化には使えません。",
+        "2": "送信者の公開鍵と受信者の公開鍵は別の持ち主の鍵であり、対応する鍵の組ではありません。",
+        "3": "秘密鍵同士を用いる組合せでは、受信者の公開鍵で暗号化する手順になりません。"
+      },
+      "domain": "techElement",
+      "service": "暗号と電子署名",
+      "difficulty": 3,
+      "tags": [
+        "情報セキュリティ",
+        "暗号と電子署名"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te1-11",
+      "question": "電子文書からハッシュ値を計算した。値の計算だけでできることについて、適切な記述はどれか。",
+      "choices": [
+        "文書の作成者を単独で確認できる",
+        "文書の送信者の公開鍵を保証できる",
+        "文書から固定長の値を生成できる",
+        "文書の本文を秘密鍵で復号できる"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "ハッシュ関数は文書から固定長の値を作る計算です。値を計算するだけでは作成者が本人かどうかを確認できません。作成者と改ざんの有無を確かめるには、ディジタル署名など別の仕組みを利用します。",
+      "wrongChoiceExplanations": {
+        "0": "作成者の確認には署名などの仕組みが必要で、値の計算だけではできません。",
+        "1": "公開鍵と持ち主の対応は、認証局が発行する電子証明書で確認します。",
+        "3": "秘密鍵による復号は公開鍵暗号の手順であり、値を求める計算ではありません。"
+      },
+      "domain": "techElement",
+      "service": "暗号と電子署名",
+      "difficulty": 3,
+      "tags": [
+        "情報セキュリティ",
+        "暗号と電子署名"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te1-12",
+      "question": "会社は情報漏えいにつながる可能性が高い業務を見直し、その業務自体を取りやめた。この対応はどれか。",
+      "choices": [
+        "リスク移転",
+        "リスク低減",
+        "リスク保有",
+        "リスク回避"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "リスク回避は、危険の原因となる業務や行為そのものをやめる対応です。業務を続けながら対策で発生確率や被害を小さくするリスク低減とは、原因となる活動を続けるかどうかが異なります。",
+      "wrongChoiceExplanations": {
+        "0": "リスク移転は保険などにより、損失の負担を第三者に移す対応です。",
+        "1": "リスク低減は対策を行って発生確率や被害の大きさを小さくします。",
+        "2": "リスク保有は危険を認識したうえで、対策せず受け入れる対応です。"
+      },
+      "domain": "techElement",
+      "service": "情報リスク管理",
+      "difficulty": 3,
+      "tags": [
+        "情報セキュリティ",
+        "情報リスク管理"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te1-13",
+      "question": "会社は情報資産の危険を評価した後、被害を小さくする対策を実施して業務を続けた。この対応はどれか。",
+      "choices": [
+        "リスク低減",
+        "リスク保有",
+        "リスク回避",
+        "リスク移転"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "リスク低減は対策によって発生確率や被害の大きさを小さくする対応です。業務を続けながら被害を抑えている点が該当します。業務そのものを取りやめるリスク回避や、対策せず受け入れる保有とは異なります。",
+      "wrongChoiceExplanations": {
+        "1": "リスク保有は危険を認識したうえで対策せず、そのまま受け入れます。",
+        "2": "リスク回避は危険の原因となる業務や行為を取りやめる対応です。",
+        "3": "リスク移転は保険などを用い、損失を第三者に負担させる対応です。"
+      },
+      "domain": "techElement",
+      "service": "情報リスク管理",
+      "difficulty": 3,
+      "tags": [
+        "情報セキュリティ",
+        "情報リスク管理"
+      ],
+      "beginnerNote": null
+    },
+    {
+      "id": "qd-te1-14",
+      "question": "社内システムの弱点を確かめるため、実際の攻撃を模擬して検証することになった。実施するテストはどれか。",
+      "choices": [
+        "リスクアセスメント",
+        "ペネトレーションテスト",
+        "パターンマッチング方式",
+        "ホワイトリスト方式"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "ペネトレーションテストは、攻撃を模擬的に行ってシステムの脆弱性を検証します。実際の攻撃を模した検証がポイントです。リスクアセスメントは脅威や脆弱性を洗い出し、リスクを分析・評価する活動全般を指します。",
+      "wrongChoiceExplanations": {
+        "0": "リスクアセスメントは脅威や脆弱性を洗い出し、リスクを分析・評価します。",
+        "2": "パターンマッチング方式は既知の不正プログラムの特徴と照合する検出方法です。",
+        "3": "ホワイトリスト方式はあらかじめ許可されたものだけを動作させる方法です。"
+      },
+      "domain": "techElement",
+      "service": "情報リスク管理",
+      "difficulty": 3,
+      "tags": [
+        "情報セキュリティ",
+        "情報リスク管理"
+      ],
+      "beginnerNote": null
+    }
+  ],
+  "hints": {
+    "qd-te1-01": "表示の目的と、情報収集や感染拡大との違いを考えます。",
+    "qd-te1-02": "感染の広がり方と、感染後に誰が操作するかを区別します。",
+    "qd-te1-03": "偽の案内を届けた媒体と、侵入を狙う対象の違いに注目します。",
+    "qd-te1-04": "事前の調査なのか、通信中の情報を悪用する段階なのかを考えます。",
+    "qd-te1-05": "通信中の状態を盗む行為と、経路へ割り込む行為を比べます。",
+    "qd-te1-06": "攻撃者が試す材料が、生成した文字列か流出済みの組かを考えます。",
+    "qd-te1-07": "命令が処理される前の段階と、処理後に記録を調べる段階を比べます。",
+    "qd-te1-08": "既知の特徴との照合と、実行時の様子に基づく判断を区別します。",
+    "qd-te1-09": "本人確認に使う要素の数と、認証後に使えるサービスの範囲を区別します。",
+    "qd-te1-10": "文書を読む人が誰かと、暗号化と署名の目的の違いを考えます。",
+    "qd-te1-11": "値を作る計算と、作成者の本人確認に必要な仕組みを区別します。",
+    "qd-te1-12": "原因となる業務を続けるかどうかと、損失を誰が負うかを比べます。",
+    "qd-te1-13": "対策を行うか、業務をやめるか、負担先を変えるかを比べます。",
+    "qd-te1-14": "危険の評価全般と、攻撃を模した具体的な検証との範囲を比べます。"
+  }
+}
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command python,py,node -ErrorAction SilentlyContinue | Format-List Source' in C:\Users\user\Desktop\note系アプリ\VBAnote
+ exited 1 in 319ms:
+
+
+Source : C:\Users\user\AppData\Local\Microsoft\WindowsApps\python.exe
+
+Source : C:\Program Files\nodejs\node.exe
+
+
+
+
