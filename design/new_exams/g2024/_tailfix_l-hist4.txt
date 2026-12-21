@@ -1,0 +1,9 @@
+[l-hist4.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-hist4.json) について、指定された6問の `wrongChoiceExplanations` のみを書き直しました。他のキーや他の問題は一切変更していません。
+
+### 変更対象（計6問・18選択肢）
+- **d-hist4-04**（[l-hist4.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-hist4.json#L946-L950)）: `MYCIN`・`SHRDLU`・`インタビューシステム` について、それぞれの定義と有機化合物の構造推定（後者）に当たらない固有の理由へ更新（74〜76字）。
+- **d-hist4-05**（[l-hist4.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-hist4.json#L971-L975)）: `has-a`・`part-of`・`意味ネットワーク` について、属性所有・部分構成・図示形式の総称という違いを明記（70〜77字）。
+- **d-hist4-06**（[l-hist4.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-hist4.json#L996-L1000)）: `STRIPS`・`意味ネットワーク`・`オントロジー` について、計画形式・図式化表現・語彙定義の体系という固有の役割から総当たり探索との違いを記述（80〜83字）。
+- **d-hist4-08**（[l-hist4.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-hist4.json#L1046-L1050)）: `弱いAI`・`AI効果`・`ローブナーコンテスト` について、反対の立場・社会評価の変化・対話競技という異なる軸を明確化（73〜79字）。
+- **d-hist4-09**（[l-hist4.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-hist4.json#L1071-L1075)）: `質問応答`・`ウェブマイニング`・`セマンティックWeb` について、情報の向きの違い・蓄積データの自動解析・データ連携基盤という固有の理由へ更新（78〜82字）。
+- **d-hist4-10**（[l-hist4.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-hist4.json#L1110-L1114)）: `人間の神経回路`・`生成AI`・`オントロジー` について、着想源である生物側・用途による総称・知識表現の体系という違いを記述（78〜81字）。

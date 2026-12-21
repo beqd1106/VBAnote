@@ -1,0 +1,18 @@
+[l-ml4.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-ml4.json) について、ご指定の10問の `wrongChoiceExplanations` のみを書き直しました。
+
+### 更新した対象問題（計10問・30件）
+- `q-ml4-08`（[L630-L654](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-ml4.json#L630-L654)）
+- `q-ml4-09`（[L656-L680](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-ml4.json#L656-L680)）
+- `q-ml4-10`（[L682-L706](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-ml4.json#L682-L706)）
+- `q-ml4-11`（[L708-L732](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-ml4.json#L708-L732)）
+- `q-ml4-12`（[L734-L758](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-ml4.json#L734-L758)）
+- `q-ml4-13`（[L760-L784](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-ml4.json#L760-L784)）
+- `d-ml4-01`（[L838-L862](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-ml4.json#L838-L862)）
+- `d-ml4-02`（[L864-L888](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-ml4.json#L864-L888)）
+- `d-ml4-03`（[L890-L914](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-ml4.json#L890-L914)）
+- `d-ml4-05`（[L942-L966](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-ml4.json#L942-L966)）
+
+### 確認した点
+- すべての×選択肢で「その語の本来の説明（1文）＋その選択肢固有の不正解理由」とし、同一問題内での同一節・定型文の重複を排除しました。
+- 問題文の「」引用当てはめを避け、各理由を 71〜83 字（25〜90 字以内）に収めています。
+- `question`・`choices`・`correctAnswers`・`explanation`・その他のキーおよび他問題には一切変更を加えていません。

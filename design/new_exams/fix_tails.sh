@@ -4,7 +4,7 @@ cd "$(dirname "$0")"; ROOT="$(cd ../.. && pwd)"; D=$1; id=$2; f=$D/out/$id.json
 [ -s $f ] || f=$D/drill_out/$id.json
 chk=check.py; [[ $f == *drill_out* ]] && chk=check_drill.py
 for t in 1 2 3 4 5 6 7 8; do
-  res=$(python -I $D/$chk $id 2>&1 | grep "×の理由が同じ節" | head -n 10)
+  res=$(python -I $D/$chk $id 2>&1 | grep "×の理由が同じ節" | head -n 20)
   [ -z "$res" ] && { echo "$D $id OK"; exit 0; }
   P="design/new_exams/$f の問題のうち、下に挙げたものの wrongChoiceExplanations（×の選択肢ごとの理由）だけを書き直してください。今は各理由の後半が同じ節（例：「〜ますが、装置に入る信号と出る信号の表現を比べます。」）になっていて、選択肢ごとの違いが伝わりません。
 直し方：それぞれの×の選択肢について、『その選択肢の語が本当は何か（1文）＋なぜこの問題の答えにならないか（その選択肢に固有の理由）』を書く。理由どうしで同じ節・同じ言い回しを使わない。問題文を「」で引用して当てはめるだけの文にしない。1つの理由は25〜90字。事実は公式資料・シラバスどおりで、正確さ最優先。question・choices・correctAnswers・explanation・他のキーと他の問題は一切変えない。JSON の形を壊さない。日本語で。

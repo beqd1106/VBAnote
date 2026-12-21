@@ -1,0 +1,9 @@
+[l-law6.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-law6.json) について、対象5問の `wrongChoiceExplanations` のみを書き直しました。各理由を「その選択肢が本来何を指すか＋この問題の答えにならない固有の理由」の2文（67〜82字）で構成し、同じ問題内での節や言い回しの重複をなくしています。
+
+- **`b-law6-08`**（[l-law6.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-law6.json#L238-L242)）：計算資源の見積もり・データセンター冷却の省エネ・短期天気予報の違いをそれぞれ固有の理由で説明
+- **`b-law6-13`**（[l-law6.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-law6.json#L387-L391)）：人間の自律性・透明性・プライバシーそれぞれの定義と、包摂（インクルージョン）との違いを個別に整理
+- **`b-law6-14`**（[l-law6.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-law6.json#L417-L421)）：透明性・インクルージョン・プライバシーそれぞれの役割と、本人の主体的な意思決定との違いを明記
+- **`q-law6-04`**（[l-law6.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-law6.json#L540-L544)）：ソフトローへの賛同・ガイドラインの運用実効性・価値原則の実務化を区別し、法改正の速度課題との違いを記述
+- **`q-law6-14`**（[l-law6.json](file:///C:/Users/user/Desktop/note系アプリ/VBAnote/design/new_exams/g2024/out/l-law6.json#L804-L808)）：読み上げ速度設定・多言語翻訳・音量調節の性質を分け、発声による入力ができない場合の代替操作との違いを説明
+
+他のキーおよび他の問題は変更しておらず、JSON構造も維持しています。

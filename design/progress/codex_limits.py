@@ -25,9 +25,12 @@ def wait_seconds():
                 w = max(w, int(x.get('resets_at', 0) - now) + 120)
     # 枠切れのとき、codex は記録を残さず「try again at 5:06 AM」とだけ出すことがある。直近の出力から読む
     here = os.path.dirname(os.path.abspath(__file__))
+    # 枠切れの表示より後に codex が正常に動いた記録があれば、もう戻っている（リセットの権利を使った場合など）
+    ss = glob.glob(os.path.expanduser('~/.codex/sessions/*/*/*/*.jsonl'))
+    last_ok = max((os.path.getmtime(f) for f in ss if 'usage_limit' not in open(f, encoding='utf-8', errors='replace').read()[-3000:]), default=0) if ss else 0
     for f in glob.glob(os.path.join(here, '..', 'new_exams', '*', '**', '_*.txt'), recursive=True) + glob.glob(os.path.join(here, '..', 'new_exams', '*', '**', '_*.md'), recursive=True):
         try:
-            if now - os.path.getmtime(f) > 3600: continue
+            if now - os.path.getmtime(f) > 3600 or os.path.getmtime(f) < last_ok: continue
             m = re.search(r'usage limit.*?try again at (\d{1,2}):(\d{2}) ?([AP]M)', open(f, encoding='utf-8', errors='replace').read()[-3000:], re.S)
         except OSError: continue
         if not m: continue

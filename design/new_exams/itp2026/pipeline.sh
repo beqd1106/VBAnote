@@ -16,6 +16,7 @@ $res" > "out/_repair_${id}_$2_$t.txt" 2>&1
 }
 one() {
   id=$1; cd "$ROOT/design/new_exams/itp2026"
+  [ -e "out/_claude_$id.lock" ] && { echo "$id キュリオ側が担当中"; return; }
   if [ ! -s "out/$id.json" ]; then
     bash "$ROOT/design/new_exams/itp2026/ai_codex.sh" write "out/_log_$id.md" \
       "design/new_exams/itp2026/SPEC.md を読み、その指示どおりにレッスン $id を1本書いて design/new_exams/itp2026/out/$id.json に保存してください。担当範囲は design/new_exams/itp2026/LESSONS.md の $id の行、公式シラバスは design/new_exams/itp2026/src/syllabus.txt。分量が多くても途中でやめず、必ず最後まで書き切ってファイルを保存すること（スクリプトで節ごと・問題ごとに分けて組み立ててよい）。日本語で。" > "out/_run_$id.txt" 2>&1
