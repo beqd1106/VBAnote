@@ -162,6 +162,8 @@ struct LessonDetailView: View {
     @AppStorage(LessonMode.storageKey) private var modeRaw = LessonMode.card.rawValue
     /// カードのモードで、下の長文を開いているか
     @State private var showLongText = false
+    /// レッスンごとの YouTube 講義動画の対応表
+    @ObservedObject private var videos = LectureVideos.shared
 
     private var mode: LessonMode { LessonMode(rawValue: modeRaw) ?? .card }
     private var cards: LessonCards? {
@@ -213,6 +215,11 @@ struct LessonDetailView: View {
                             Image(systemName: "sparkles").foregroundStyle(Theme.orange)
                             GlossaryText(text: lesson.summary, size: 14, weight: .medium, color: Theme.ink)
                         }
+                    }
+
+                    // 講義動画（このレッスンの動画が YouTube にあるときだけ）
+                    if let v = videos.video(exam: ExamContext.current.key, lesson: lesson.id), let url = LectureVideos.watchURL(v) {
+                        lectureVideoCard(url: url, minutes: v.min)
                     }
 
                     // 本文：カードのモードなら区切りの一覧＋長文（たたんで置く）、じっくりなら今までの長文
@@ -513,10 +520,28 @@ struct LessonDetailView: View {
         }
     }
 
+    /// 同じ回に並べない問題の組（片方を解くと消去法でもう片方が分かってしまうもの。Web と同じ）
+    static let drillApart: [Set<String>] = [["qd-se5-08", "d-se5-07"]]
+
+    /// シャッフル済みの問題から出題分を選ぶ。組の片方がもう入っていれば、もう片方はよける（足りないときだけ埋める）
+    static func pickDrill(_ pool: [QuizQuestion], size: Int) -> [QuizQuestion] {
+        var out: [QuizQuestion] = [], skipped: [QuizQuestion] = []
+        for q in pool where out.count < size {
+            if let pair = drillApart.first(where: { $0.contains(q.id) }),
+               out.contains(where: { $0.id != q.id && pair.contains($0.id) }) {
+                skipped.append(q)
+            } else {
+                out.append(q)
+            }
+        }
+        for q in skipped where out.count < size { out.append(q) }
+        return out
+    }
+
     /// ドリルプールをシャッフルして出題分だけ取り出す
     private func startDrill() {
         let pool = drillIds.compactMap { ContentRepository.shared.question(id: $0) }
-        drillQuestions = Array(pool.shuffled().prefix(drillSessionSize))
+        drillQuestions = Self.pickDrill(pool.shuffled(), size: drillSessionSize)
         showDrill = true
     }
 
@@ -552,6 +577,27 @@ struct LessonDetailView: View {
                 }
             }
         }
+    }
+
+    // 講義動画で聞く（YouTube を開く）
+    private func lectureVideoCard(url: URL, minutes: Int?) -> some View {
+        Link(destination: url) {
+            HStack(spacing: Theme.Space.s) {
+                Image(systemName: "play.rectangle.fill")
+                    .font(.system(size: 22)).foregroundStyle(Theme.red)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("講義動画で聞く").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.navy)
+                    Text("\(minutes.map { "約\($0)分・" } ?? "")YouTube・流し聞きで覚える")
+                        .font(.system(size: 12)).foregroundStyle(Theme.inkSoft)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "arrow.up.right").font(.system(size: 13, weight: .bold)).foregroundStyle(Theme.inkSoft)
+            }
+            .padding(.vertical, 12).padding(.horizontal, 14)
+            .frame(maxWidth: .infinity)
+            .background(RoundedRectangle(cornerRadius: 12).stroke(Theme.red.opacity(0.45), lineWidth: 1.2))
+        }
+        .accessibilityIdentifier("lessonLectureVideo")
     }
 
     // 中級チャレンジ（試験範囲内で、シナリオ型の難問に挑戦）
