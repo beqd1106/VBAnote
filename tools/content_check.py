@@ -23,6 +23,9 @@ for ex in exams:
         if not q.get('correctAnswers') or any(not (0 <= i < n) for i in q['correctAnswers']): err.append(f'{k} {q["id"]}: 正解の番号が範囲外')
         if len(set(q.get('choices', []))) != n: err.append(f'{k} {q["id"]}: 同じ選択肢がある')
         if not q.get('explanation'): err.append(f'{k} {q["id"]}: 解説がない')
+        # アプリ（Swift の Decodable）が読める型か。違うとその資格を開いた時点で落ちる
+        for fld, typ in (('choices', list), ('correctAnswers', list), ('tags', list), ('wrongChoiceExplanations', dict), ('question', str), ('explanation', str), ('service', str), ('difficulty', int)):
+            if fld in q and q[fld] is not None and not isinstance(q[fld], typ): err.append(f'{k} {q["id"]}: {fld} の型が違う（{type(q[fld]).__name__}）')
         if q['id'] not in hs: err.append(f'{k} {q["id"]}: ヒントがない')
     used = set()
     for l in ls:

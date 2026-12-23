@@ -41736,7 +41736,10 @@
   "domain": "dlApp",
   "service": "転移学習の範囲",
   "difficulty": 2,
-  "tags": "転移学習,ファインチューニング",
+  "tags": [
+   "転移学習",
+   "ファインチューニング"
+  ],
   "beginnerNote": null
  },
  {
@@ -41760,7 +41763,10 @@
   "domain": "dlApp",
   "service": "Zero-shot",
   "difficulty": 2,
-  "tags": "Zero-shot,事前学習",
+  "tags": [
+   "Zero-shot",
+   "事前学習"
+  ],
   "beginnerNote": null
  },
  {
@@ -41784,7 +41790,10 @@
   "domain": "dlApp",
   "service": "追加学習の評価",
   "difficulty": 2,
-  "tags": "破滅的忘却,評価",
+  "tags": [
+   "破滅的忘却",
+   "評価"
+  ],
   "beginnerNote": null
  },
  {
@@ -41808,7 +41817,10 @@
   "domain": "dlApp",
   "service": "自己教師あり学習",
   "difficulty": 3,
-  "tags": "自己教師あり学習,半教師あり学習",
+  "tags": [
+   "自己教師あり学習",
+   "半教師あり学習"
+  ],
   "beginnerNote": null
  },
  {
@@ -41832,7 +41844,10 @@
   "domain": "dlApp",
   "service": "マルチタスクとの区別",
   "difficulty": 2,
-  "tags": "マルチタスク学習,マルチモーダル",
+  "tags": [
+   "マルチタスク学習",
+   "マルチモーダル"
+  ],
   "beginnerNote": null
  },
  {
@@ -41856,7 +41871,10 @@
   "domain": "dlApp",
   "service": "マルチモーダルの活用",
   "difficulty": 3,
-  "tags": "マルチモーダル,Unified-IO",
+  "tags": [
+   "マルチモーダル",
+   "Unified-IO"
+  ],
   "beginnerNote": null
  },
  {
@@ -41880,7 +41898,10 @@
   "domain": "dlApp",
   "service": "特徴量の並べ替え",
   "difficulty": 2,
-  "tags": "Permutation Importance,XAI",
+  "tags": [
+   "Permutation Importance",
+   "XAI"
+  ],
   "beginnerNote": null
  },
  {
@@ -41904,7 +41925,10 @@
   "domain": "dlApp",
   "service": "量子化",
   "difficulty": 2,
-  "tags": "量子化,モデル圧縮",
+  "tags": [
+   "量子化",
+   "モデル圧縮"
+  ],
   "beginnerNote": null
  },
  {
@@ -41928,7 +41952,10 @@
   "domain": "dlApp",
   "service": "エッジAIの構成",
   "difficulty": 2,
-  "tags": "エッジAI,クラウド",
+  "tags": [
+   "エッジAI",
+   "クラウド"
+  ],
   "beginnerNote": null
  },
  {
@@ -41952,7 +41979,10 @@
   "domain": "dlApp",
   "service": "宝くじ仮説の検証",
   "difficulty": 3,
-  "tags": "宝くじ仮説,プルーニング",
+  "tags": [
+   "宝くじ仮説",
+   "プルーニング"
+  ],
   "beginnerNote": null
  },
  {
