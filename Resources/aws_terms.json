@@ -360,7 +360,7 @@
   "examPoint": "データウェアハウス（DWH）。大規模分析＝Redshift。Athenaとの使い分けが定番。",
   "relatedServices": [
    "Athena",
-   "QuickSight"
+   "Amazon Quick"
   ],
   "domain": "technology",
   "difficulty": 2
@@ -380,11 +380,11 @@
  },
  {
   "id": "t-sagemaker",
-  "term": "Amazon SageMaker",
+  "term": "Amazon SageMaker AI",
   "shortDescription": "機械学習モデルを作る総合環境。",
   "beginnerExplanation": "AIの「学習・作成・公開」を一通り行える土台。自分でモデルを作りたいときに使います。",
   "useCase": "独自の機械学習モデルを構築・運用したいとき。",
-  "examPoint": "MLの構築〜デプロイを一気通貫。自前でモデル作成＝SageMaker。",
+  "examPoint": "MLの構築〜デプロイを一気通貫。自前でモデル作成＝SageMaker AI（旧 Amazon SageMaker）。",
   "relatedServices": [
    "Bedrock"
   ],
@@ -399,7 +399,7 @@
   "useCase": "チャットや文章生成などの生成AI機能をアプリに組み込みたいとき。",
   "examPoint": "生成AIの入り口＝Bedrock。複数の基盤モデルをAPIで利用。",
   "relatedServices": [
-   "SageMaker"
+   "SageMaker AI"
   ],
   "domain": "technology",
   "difficulty": 2
@@ -594,10 +594,10 @@
  {
   "id": "t-support",
   "term": "AWSサポートプラン",
-  "shortDescription": "4段階のサポート提供レベル。",
-  "beginnerExplanation": "困ったときの支援レベルを選ぶプラン。Basic（無料）/Developer/Business/Enterpriseの4段階です。",
+  "shortDescription": "4つのサポート提供レベル。",
+  "beginnerExplanation": "困ったときの支援レベルを選ぶプラン。Basic Support（無料）／AWS Business Support+／AWS Enterprise Support／AWS Unified Operationsの4つです。",
   "useCase": "運用体制に合わせてサポートの手厚さを選びたいとき。",
-  "examPoint": "Basic/Developer/Business/Enterprise。24時間対応はBusiness以上、専任TAMはEnterprise。",
+  "examPoint": "Basic Support＝無料。Business Support+＝24時間365日の技術サポート、重大な停止に30分以内で対応。Enterprise Support＝専任TAM、15分以内の応答。Unified Operations＝最上位。",
   "relatedServices": [
    "Trusted Advisor"
   ],

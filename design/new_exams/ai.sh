@@ -16,6 +16,7 @@ fi
 cd "$ROOT"
 if [ "$eng" = codex ]; then
   echo "[codex]" >&2
+  rm -f "$out"   # 前回の結果が残っていると、失敗しても成功に見えるため
   if [ "$mode" = write ]; then
     codex exec -c model_reasoning_effort="high" -s workspace-write --skip-git-repo-check -C "$ROOT" -o "$out" "$prompt"
   else
@@ -23,7 +24,7 @@ if [ "$eng" = codex ]; then
   fi
   rc=$?
   # 実行中に枠切れになったら Claude でやり直す
-  if grep -q "usage limit" "$out" 2>/dev/null || [ ! -s "$out" ]; then eng=claude; else exit $rc; fi
+  if [ $rc -ne 0 ] || grep -q "usage limit" "$out" 2>/dev/null || [ ! -s "$out" ]; then eng=claude; else exit $rc; fi
 fi
 echo "[claude]" >&2
 for try in 1 2 3; do

@@ -33,3 +33,4 @@ design/new_exams/itil/out/_*
 design/new_exams/*/src/*.txt
 design/new_exams/*/src/*.pdf
 design/__pycache__/
+design/new_exams/sg/syllabus_*.txt

@@ -1,0 +1,72 @@
+{
+ "key": "sg",
+ "brandPrefix": "SG",
+ "examShortName": "情報セキュリティマネジメント試験",
+ "examFullName": "情報セキュリティマネジメント試験（SG）",
+ "group": "IT・クラウド",
+ "blurb": "部門の情報を守る仕組みと、内部統制・監査の基礎。現場とルールをつなぐ国家試験",
+ "icon": "lock.shield",
+ "officialSite": "IPA公式サイト（ipa.go.jp）",
+ "organizerNotice": "「情報セキュリティマネジメント試験」は独立行政法人情報処理推進機構（IPA）が実施する国家試験です。本アプリは非公式の学習支援アプリで、IPAとは関係ありません。問題は IPA が公開している出題範囲（シラバス）をもとにしたオリジナルで、2026年12月1日現在の法令・規格に基づいています。2027年4月から新しい試験制度になる予定です（IPA は出題範囲そのものは変わらないとしています）。",
+ "mockCount": 60,
+ "mockMinutes": 120,
+ "passScore": 650,
+ "mockNote": "本番は CBT 方式で、科目A（四肢択一）と科目B（多肢選択式）をあわせて120分です。1,000点満点の600点以上で合格です。このアプリの模試は余裕を持って65％を目標にしています。試験制度・日程・受験料は、IPA の公式ページでご確認ください。",
+ "servicesTitle": "用語と組織・制度の一覧",
+ "servicesSubtitle": "脅威・対策・法律・組織をカテゴリ別に確認",
+ "servicesSearchPlaceholder": "用語を検索",
+ "nextCerts": [
+  {
+   "title": "公認内部監査人（CIA）",
+   "subtitle": "内部監査・ガバナンス・内部統制の国際資格",
+   "examKey": null
+  },
+  {
+   "title": "情報処理安全確保支援士",
+   "subtitle": "セキュリティの専門家として登録できる国家資格",
+   "examKey": null
+  },
+  {
+   "title": "基本情報技術者試験",
+   "subtitle": "ITの仕組みを広く深く",
+   "examKey": "fe"
+  }
+ ],
+ "finalChecklist": [
+  "機密性・完全性・可用性と、真正性・責任追跡性・否認防止・信頼性の違いを言える",
+  "リスクの特定・分析・評価の流れと、リスク受容基準の役割を言える",
+  "リスク回避・低減・移転・保有の違いと、残留リスクの扱いを言える",
+  "ISMS の PDCA と、内部監査・マネジメントレビュー・是正処置の役割を言える",
+  "管理策の4区分（組織的・人的・物理的・技術的）に具体例を当てはめられる",
+  "多要素認証と多段階認証、IDS と IPS、共通鍵暗号と公開鍵暗号の違いを言える",
+  "ランサムウェアに備えるバックアップ（3-2-1ルール）の考え方を言える",
+  "インシデントの初動で、最初にすべきこと（報告と被害拡大の防止）を言える",
+  "外部委託の事前確認・委託中の確認・終了時のデータの回収と廃棄を言える",
+  "個人情報・個人データ・要配慮個人情報の違いと、漏えいしたときの対応を言える",
+  "不正アクセス禁止法で禁止される行為と、営業秘密の3要件を言える",
+  "内部統制の基本的要素と、内部統制の限界を言える",
+  "システム監査の流れと、監査を受ける部門がすることを言える",
+  "内部不正を防ぐ「抑止・予防・検知」と不正のトライアングルを言える",
+  "ルールが守られないとき、現場の実態を確かめて規程を見直す流れを言える"
+ ],
+ "keyTermIds": [],
+ "domains": [
+  {"id": "threat", "title": "脅威と攻撃", "shortTitle": "脅威", "weight": 0.12, "color": "rose", "icon": "exclamationmark.triangle.fill"},
+  {"id": "mgmt", "title": "情報セキュリティマネジメント", "shortTitle": "マネジメント", "weight": 0.22, "color": "blue", "icon": "arrow.triangle.2.circlepath"},
+  {"id": "control", "title": "情報セキュリティ対策", "shortTitle": "対策", "weight": 0.24, "color": "green", "icon": "lock.fill"},
+  {"id": "law", "title": "法規と倫理", "shortTitle": "法規", "weight": 0.14, "color": "orange", "icon": "building.columns.fill"},
+  {"id": "gov", "title": "ガバナンス・監査と周辺知識", "shortTitle": "ガバナンス", "weight": 0.18, "color": "purple", "icon": "checkmark.seal.fill"}
+ ],
+ "roadmap": [
+  {"week": 1, "title": "脅威と考え方", "detail": "脅威・脆弱性と不正の仕組み／攻撃の手口／情報セキュリティの考え方", "domains": ["threat", "mgmt"]},
+  {"week": 2, "title": "リスクとルール", "detail": "情報資産とリスクアセスメント／リスク対応／規程づくり／ISMS／関係する組織と制度", "domains": ["mgmt"]},
+  {"week": 3, "title": "守る仕組み", "detail": "組織的・人的・物理的管理策／アクセス管理と認証／マルウェア対策とログ", "domains": ["control"]},
+  {"week": 4, "title": "技術と法律", "detail": "ネットワーク／暗号と署名／安全な開発／個人情報保護法／セキュリティの法律／ビジネスの法律と倫理", "domains": ["control", "law"]},
+  {"week": 5, "title": "ガバナンスと周辺知識", "detail": "内部統制／監査／サービスマネジメントと事業継続／経営と会計／クラウドとネットワーク／データと AI", "domains": ["gov"]},
+  {"week": 6, "title": "ケースで仕上げ", "detail": "部門のリスク評価／計画と調達／外部委託とクラウド／日々の運用／インシデント／ルールを根付かせる・模試", "domains": ["threat", "mgmt", "control", "law", "gov"]}
+ ],
+ "questionCount": 0,
+ "lessonCount": 0,
+ "applyUrl": "https://www.ipa.go.jp/shiken/kubun/sg/about.html",
+ "applyLabel": "IPA の公式ページで試験の概要と申込方法を確認する"
+}

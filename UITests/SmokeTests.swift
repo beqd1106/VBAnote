@@ -157,7 +157,7 @@ final class SmokeTests: XCTestCase {
 
     /// 3. 全資格：カードを押すと開けるか（データ読み込みで落ちる資格が無いか）
     func test3_EveryExamOpens() {
-        for key in ["itp", "fe", "aws", "saa", "az900", "itil", "aip", "g", "mos", "vba", "wia", "pmos", "pma", "dify"] {
+        for key in ["itp", "fe", "aws", "saa", "az900", "itil", "aip", "g", "mos", "vba", "wia", "pmos", "pma", "dify", "sg"] {
             launchFresh()
             expect(app.buttons["exam_itp"], "資格選択画面")
             let card = app.buttons["exam_\(key)"]

@@ -9,7 +9,7 @@ from pathlib import Path
 
 RES = Path(__file__).resolve().parent.parent / "Resources"
 HEADING = "出題ポイント（問題で問われる言葉）"
-EXAMS = ["itp", "fe", "aws", "saa", "az900", "itil", "aip", "g", "mos", "vba", "wia", "pmos", "pma", "dify"]
+EXAMS = ["itp", "fe", "aws", "saa", "az900", "itil", "aip", "g", "mos", "vba", "wia", "pmos", "pma", "dify", "sg"]
 
 
 def key_of(ans: str) -> str:

@@ -466,7 +466,7 @@
   "id": "q-tec-008",
   "question": "画像認識や音声認識、機械学習モデルの構築・運用を支援するAWSのサービスはどれですか。",
   "choices": [
-   "Amazon SageMaker",
+   "Amazon SageMaker AI",
    "AWS Budgets",
    "Amazon VPC",
    "Amazon S3"
@@ -474,20 +474,20 @@
   "correctAnswers": [
    0
   ],
-  "explanation": "Amazon SageMaker は、機械学習モデルの構築・学習・デプロイを一貫して行えるマネージドサービスです。AI/ML分野の代表的サービスとして問われます。",
+  "explanation": "Amazon SageMaker AIは、機械学習モデルの構築・学習・デプロイを一貫して行えるマネージドサービスです。AI/ML分野の代表的サービスとして問われます。",
   "wrongChoiceExplanations": {
    "1": "Budgets はコスト予算管理サービスです。",
    "2": "VPC はネットワークサービスです。",
    "3": "S3 はストレージサービスです。"
   },
   "domain": "technology",
-  "service": "SageMaker",
+  "service": "Amazon SageMaker AI",
   "difficulty": 3,
   "tags": [
-   "SageMaker",
+   "Amazon SageMaker AI",
    "AI/ML"
   ],
-  "beginnerNote": "AI系は『SageMaker＝機械学習基盤』をまず押さえればOKです。"
+  "beginnerNote": "AI系は『SageMaker AI＝機械学習基盤』をまず押さえればOKです。"
  },
  {
   "id": "q-bil-001",
@@ -599,21 +599,21 @@
  },
  {
   "id": "q-bil-005",
-  "question": "24時間365日の電話・チャットサポートと、専任のテクニカルアカウントマネージャー（TAM）が付くAWSサポートプランはどれですか。",
+  "question": "専任のテクニカルアカウントマネージャー（TAM）が付き、月5,000ドルから使えるAWSサポートプランはどれですか。",
   "choices": [
-   "デベロッパー",
-   "エンタープライズ",
-   "ビジネス",
-   "ベーシック"
+   "Basic Support",
+   "AWS Business Support+",
+   "AWS Enterprise Support",
+   "AWS Unified Operations"
   ],
   "correctAnswers": [
-   1
+   2
   ],
-  "explanation": "エンタープライズプランは最上位のサポートで、専任のTAMが付き、最短15分以内の応答（ビジネスクリティカル時）など手厚い支援を受けられます。",
+  "explanation": "AWS Enterprise Support は月5,000ドルからで、専任のTAMが付き、本番の重大な停止には15分以内に応答します。Business Support+ の機能もすべて含みます。",
   "wrongChoiceExplanations": {
-   "0": "デベロッパーは開発・検証向けの低価格プランです。",
-   "2": "ビジネスは24時間サポートがありますが、専任TAMは付きません。",
-   "3": "ベーシックは無料で、技術サポートは限定的です。"
+   "0": "Basic Support は全員に無料で、技術的な問い合わせ（ケース）はできません。",
+   "1": "Business Support+ は24時間365日の技術サポートがありますが、TAMは付きません。",
+   "3": "Unified Operations は月50,000ドルからの最上位プランです。TAMは付きますが、料金が違います。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -622,7 +622,7 @@
    "サポートプラン",
    "TAM"
   ],
-  "beginnerNote": "『専任TAMが付く＝最上位エンタープライズ』が決め手です。"
+  "beginnerNote": "『専任TAM＋月5,000ドルから＝Enterprise Support』と覚えます。"
  },
  {
   "id": "q-tec-009",
@@ -2202,30 +2202,30 @@
  },
  {
   "id": "q-tec-027",
-  "question": "大容量データを物理デバイスに入れて郵送し、AWSへ移送する（ネットワーク転送が難しい場合の）サービスはどれですか。",
+  "question": "データベースを、できるだけ止めずにAWSへ移行するときに使うサービスはどれですか。",
   "choices": [
    "AWS Lambda",
    "Amazon CloudFront",
-   "AWS Snowball",
-   "Amazon SNS"
+   "Amazon SNS",
+   "AWS DMS（Database Migration Service）"
   ],
   "correctAnswers": [
-   2
+   3
   ],
-  "explanation": "AWS Snowball は、頑丈な物理デバイスにデータを入れて輸送し、大容量データをオフラインでAWSへ移すサービスです。回線が細い・データが膨大な場合に有効です。",
+  "explanation": "AWS DMSは、オンプレミスなどのデータベースを、動かしたまま（停止をできるだけ短くして）AWSへ移せるサービスです。異なる種類のデータベース間の移行も支援します（変換にはSCTを組み合わせます）。",
   "wrongChoiceExplanations": {
    "0": "Lambdaはコード実行サービスです。",
    "1": "CloudFrontはコンテンツ配信です。",
-   "3": "SNSは通知サービスです。"
+   "2": "SNSは通知サービスです。"
   },
   "domain": "technology",
-  "service": "AWS Snowball",
+  "service": "AWS DMS",
   "difficulty": 3,
   "tags": [
-   "Snowball",
+   "AWS DMS",
    "データ移行"
   ],
-  "beginnerNote": "『データを箱で郵送して移す＝Snowball』。回線が遅い時の裏技。"
+  "beginnerNote": "『データベースの引っ越し＝DMS』。"
  },
  {
   "id": "q-tec-028",
@@ -2286,28 +2286,28 @@
   "question": "データを分析しやすいダッシュボードやグラフにして可視化する、AWSのBI（ビジネスインテリジェンス）サービスはどれですか。",
   "choices": [
    "AWS Shield",
-   "Amazon QuickSight",
+   "Amazon Quick",
    "Amazon EC2",
    "Amazon SQS"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "Amazon QuickSight は、データをグラフやダッシュボードに可視化するBIサービスです。経営指標や売上の分析などに使われます。",
+  "explanation": "Amazon Quick（旧 Amazon QuickSight）は、データをグラフやダッシュボードに可視化するBIサービスです。経営指標や売上の分析などに使われます。",
   "wrongChoiceExplanations": {
    "0": "ShieldはDDoS防御です。",
    "2": "EC2は仮想サーバーです。",
    "3": "SQSはメッセージキューです。"
   },
   "domain": "technology",
-  "service": "Amazon QuickSight",
+  "service": "Amazon Quick",
   "difficulty": 3,
   "tags": [
-   "QuickSight",
+   "Amazon Quick",
    "分析",
    "BI"
   ],
-  "beginnerNote": "『データをグラフ・ダッシュボードで見える化＝QuickSight』。"
+  "beginnerNote": "『データをグラフ・ダッシュボードで見える化＝Amazon Quick』。"
  },
  {
   "id": "q-tec-031",
@@ -2376,7 +2376,7 @@
   "correctAnswers": [
    3
   ],
-  "explanation": "AWS無料利用枠（Free Tier）は、対象サービスを一定量まで無料で試せる仕組みです。『12か月間無料』『常時無料』『短期トライアル』の3タイプがあります。",
+  "explanation": "AWS無料利用枠（Free Tier）は、AWSを一定の範囲で無料で試せる仕組みです。2025年7月15日以降に作った新しいアカウントでは、最初に100ドル分のクレジット（活動で最大100ドル追加）が付き、無料プランは最長6か月かクレジットを使い切るまで使えます。Lambdaの月100万リクエストなど「常に無料」のサービスもあります。",
   "wrongChoiceExplanations": {
    "0": "Savings Plansは利用コミットによる割引です。",
    "1": "スポットインスタンスは余剰リソースを割引価格で利用する料金モデルです。",
@@ -2557,19 +2557,19 @@
   "id": "q-bil-013",
   "question": "すべてのAWSユーザーが追加料金なしで利用でき、ドキュメントやコミュニティフォーラムが含まれるサポートプランはどれですか。",
   "choices": [
-   "ビジネス（Business）",
-   "デベロッパー（Developer）",
-   "ベーシック（Basic）",
-   "エンタープライズ（Enterprise）"
+   "AWS Business Support+",
+   "AWS Enterprise Support",
+   "Basic Support",
+   "AWS Unified Operations"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "ベーシックプランは無料で全ユーザーが利用でき、ドキュメント・ホワイトペーパー・フォーラム、限定的なサポート（請求や上限引き上げ等）を含みます。技術サポートは限定的です。",
+  "explanation": "Basic Support は全員に無料で付きます。ドキュメント、re:Post（コミュニティ）、AWS Health Dashboard などが使えます。技術的な問い合わせ（ケース）はできません。",
   "wrongChoiceExplanations": {
-   "0": "ビジネスは有料で24時間の技術サポートが付きます。",
-   "1": "デベロッパーは有料の入門プランです。",
-   "3": "エンタープライズは最上位の有料プランです。"
+   "0": "Business Support+ は月29ドルからの有料プランです。",
+   "1": "Enterprise Support は月5,000ドルからの有料プランです。",
+   "3": "Unified Operations は月50,000ドルからの最上位の有料プランです。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -2578,25 +2578,25 @@
    "サポートプラン",
    "Basic"
   ],
-  "beginnerNote": "『無料で全員が使える＝Basic』。技術的な相談は上位プランから。"
+  "beginnerNote": "『無料で全員が使える＝Basic』。技術的な相談は有料プランから。"
  },
  {
   "id": "q-bil-014",
-  "question": "24時間365日の技術サポートに加え、サードパーティ製ソフトとの連携に関する一般的な支援も受けられる、中堅向けの有料サポートプランはどれですか。",
+  "question": "月29ドルから使え、24時間365日の技術サポートと Trusted Advisor の全チェックが付くものの、専任TAMは付かないサポートプランはどれですか。",
   "choices": [
-   "デベロッパー（Developer）",
-   "ベーシック（Basic）",
-   "無料利用枠",
-   "ビジネス（Business）"
+   "Basic Support",
+   "AWS Enterprise Support",
+   "AWS Unified Operations",
+   "AWS Business Support+"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "ビジネスプランは24時間365日の技術サポート（電話・チャット・メール）を提供し、一般的なサードパーティ製ソフトとの相互運用に関する支援も受けられます。専任TAMはエンタープライズのみです。",
+  "explanation": "AWS Business Support+ は月29ドルからで、24時間365日の技術サポートと Trusted Advisor の全チェックが使えます。ビジネスに重大なシステム停止には30分以内に人が対応します。専任TAMは付きません。",
   "wrongChoiceExplanations": {
-   "0": "Developerは営業時間内のメール中心で、24時間ではありません。",
-   "1": "Basicは無料で技術サポートは限定的です。",
-   "2": "無料利用枠はサポートプランではありません。"
+   "0": "Basic Support は無料で、技術的な問い合わせ（ケース）はできません。",
+   "1": "Enterprise Support は専任TAMが付く、月5,000ドルからのプランです。",
+   "2": "Unified Operations は専任TAMと専門エンジニアが付く、月50,000ドルからのプランです。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -2605,7 +2605,7 @@
    "サポートプラン",
    "Business"
   ],
-  "beginnerNote": "『24時間サポートはBusinessから／専任TAMはEnterpriseだけ』。"
+  "beginnerNote": "『24時間サポートはBusiness Support+から／専任TAMはEnterprise以上』。"
  },
  {
   "id": "q-bil-015",
@@ -3158,7 +3158,7 @@
   "question": "EC2やコンテナイメージの脆弱性を自動でスキャン・評価するサービスはどれですか。",
   "choices": [
    "Amazon Inspector",
-   "Amazon QuickSight",
+   "Amazon Quick",
    "AWS Artifact",
    "Amazon Macie"
   ],
@@ -3167,7 +3167,7 @@
   ],
   "explanation": "Amazon Inspector は、EC2インスタンスやコンテナイメージの既知の脆弱性を自動で継続的にスキャンし、リスクを評価します。",
   "wrongChoiceExplanations": {
-   "1": "QuickSightはBIダッシュボードです。",
+   "1": "Amazon QuickはBIダッシュボードです。",
    "2": "Artifactはコンプライアンス文書のポータルです。",
    "3": "MacieはS3内の機密データを検出するサービスです。"
   },
@@ -3795,57 +3795,57 @@
  {
   "id": "q2-tech-16",
   "domain": "technology",
-  "service": "Snowball",
+  "service": "AWS Storage Gateway",
   "difficulty": 3,
-  "question": "ネットワーク転送が現実的でないほど大量のデータを、物理デバイスでAWSへ移行する手段はどれですか。",
+  "question": "オンプレミスのアプリから、S3などのAWSストレージを今までの使い方のままつないで使えるようにするサービスはどれですか。",
   "choices": [
    "Amazon Route 53（DNS・名前解決）",
    "AWS WAF（Webアプリケーションの防御）",
-   "AWS Snow Family（Snowball）",
+   "AWS Storage Gateway",
    "Amazon CloudFront（コンテンツ配信）"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "AWS Snow Family（Snowball等）は、頑丈な物理デバイスにデータを入れて輸送し、ネットワークでは時間がかかりすぎる大規模データ移行を実現します。",
+  "explanation": "AWS Storage Gatewayは、オンプレミスの環境とAWSのストレージ（S3など）をつなぐハイブリッド向けのサービスです。社内のアプリは、ふだんのファイル共有やバックアップの使い方のまま、データをAWSに置けます。",
   "wrongChoiceExplanations": {
    "0": "Route 53はDNSです。",
    "1": "WAFはWebアプリ防御です。",
-   "3": "CloudFrontはCDNで移行手段ではありません。"
+   "3": "CloudFrontはCDNで、社内とAWSのストレージをつなぐものではありません。"
   },
   "tags": [
-   "Snowball",
+   "AWS Storage Gateway",
    "移行",
    "データ転送"
   ],
-  "beginnerNote": "Snowball＝“データを箱で物理輸送”。"
+  "beginnerNote": "Storage Gateway＝“社内とAWSストレージの橋渡し”。"
  },
  {
   "id": "q2-tech-17",
   "domain": "technology",
-  "service": "SageMaker",
+  "service": "Amazon SageMaker AI",
   "difficulty": 2,
   "question": "機械学習モデルの構築・学習・デプロイを一連で行えるAWSのサービスはどれですか。",
   "choices": [
    "Amazon S3",
    "AWS Budgets",
    "Amazon Route 53",
-   "Amazon SageMaker"
+   "Amazon SageMaker AI"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "Amazon SageMaker は、データ準備からモデルの学習・デプロイ・運用までを支援する機械学習の統合プラットフォームです。",
+  "explanation": "Amazon SageMaker AIは、データ準備からモデルの学習・デプロイ・運用までを支援する機械学習の統合プラットフォームです。",
   "wrongChoiceExplanations": {
    "0": "S3はストレージで、ML基盤そのものではありません。",
    "1": "Budgetsは予算アラートです。",
    "2": "Route 53はDNSです。"
   },
   "tags": [
-   "SageMaker",
+   "Amazon SageMaker AI",
    "AI/ML"
   ],
-  "beginnerNote": "SageMaker＝“機械学習の総合キッチン”。"
+  "beginnerNote": "SageMaker AI＝“機械学習の総合キッチン”。"
  },
  {
   "id": "q2-bill-01",
@@ -3962,27 +3962,27 @@
   "domain": "billing",
   "service": "サポートプラン",
   "difficulty": 3,
-  "question": "AWS Trusted Advisor の全項目チェックや24時間365日の技術サポートを受けたい場合、最低限必要なサポートプランはどれですか。",
+  "question": "AWS Trusted Advisor の全チェックや24時間365日の技術サポートを受けたい場合、最低限必要なサポートプランはどれですか。",
   "choices": [
-   "ベーシックサポート",
-   "ビジネスサポート以上",
-   "デベロッパーサポート",
+   "Basic Support",
+   "AWS Business Support+ 以上",
+   "無料利用枠だけ",
    "サポートは不要"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "Trusted Advisorの全項目チェックや24/7の技術サポートは、ビジネスサポート以上（ビジネス/エンタープライズ系）で利用できます。最新の提供範囲は公式で要確認。",
+  "explanation": "Trusted Advisor の全チェックと24時間365日の技術サポートは、AWS Business Support+ 以上で使えます。Basic Support は無料ですが、使えるチェックは一部だけで、技術的な問い合わせ（ケース）はできません。",
   "wrongChoiceExplanations": {
-   "0": "ベーシックは無料ですが技術サポートのケース起票や全項目チェックはありません。",
-   "2": "デベロッパーは営業時間内のメール中心で24/7ではありません。",
-   "3": "本番運用では適切なサポートが必要です。"
+   "0": "Basic Support は無料ですが、技術的な問い合わせ（ケース）や全チェックは使えません。",
+   "2": "無料利用枠は料金の仕組みで、サポートプランではありません。",
+   "3": "本番運用では、必要な技術サポートを受けられるプランが必要です。"
   },
   "tags": [
    "サポートプラン",
    "Trusted Advisor"
   ],
-  "beginnerNote": "本番・全チェックが要るなら“ビジネス以上”。最新は公式で確認。"
+  "beginnerNote": "本番・全チェックが要るなら“Business Support+以上”。"
  },
  {
   "id": "q2-bill-06",
@@ -3991,25 +3991,25 @@
   "difficulty": 2,
   "question": "無料で利用でき、技術的な問い合わせ（ケース起票）による個別サポートは含まれないプランはどれですか。",
   "choices": [
-   "デベロッパーサポート",
-   "ビジネスサポート",
-   "ベーシックサポート",
-   "エンタープライズサポート"
+   "AWS Business Support+",
+   "Basic Support",
+   "AWS Enterprise Support",
+   "AWS Unified Operations"
   ],
   "correctAnswers": [
-   2
+   1
   ],
-  "explanation": "ベーシックサポートは無料で、ドキュメントやフォーラム、特定のチェックは使えますが、技術的な問い合わせの個別サポート（ケース起票）は含まれません。",
+  "explanation": "Basic Support は無料で、ドキュメントやコミュニティ（re:Post）、一部のチェックは使えますが、技術的な問い合わせ（ケース）はできません。",
   "wrongChoiceExplanations": {
-   "0": "デベロッパーは有料で営業時間内サポート付きです。",
-   "1": "ビジネスは有料で24/7の技術サポート付きです。",
-   "3": "エンタープライズは有料で最上位です。"
+   "0": "Business Support+ は有料で、24時間365日の技術サポートが付きます。",
+   "2": "Enterprise Support は有料で、専任TAMが付きます。",
+   "3": "Unified Operations は有料の最上位プランです。"
   },
   "tags": [
    "サポートプラン",
    "ベーシック"
   ],
-  "beginnerNote": "ベーシック＝無料・個別技術サポートなし。"
+  "beginnerNote": "Basic＝無料・ケース（個別の技術問い合わせ）なし。"
  },
  {
   "id": "q2-bill-07",
@@ -4071,27 +4071,27 @@
   "domain": "billing",
   "service": "無料利用枠",
   "difficulty": 1,
-  "question": "AWS無料利用枠（Free Tier）の種類に含まれないものはどれですか。",
+  "question": "AWS無料利用枠（Free Tier）の説明として誤っているものはどれですか。",
   "choices": [
-   "アカウント作成から12か月間だけ無料になる枠のこと",
-   "すべてのサービスが永久に無料になってしまう枠のこと",
-   "一部サービスを短期間だけ試せる短期トライアルの枠のこと",
-   "対象サービスを一定量まで常に無料で使える枠のこと"
+   "2025年7月15日以降に作った新しいアカウントには、最初にクレジットが付く",
+   "新しいアカウントの無料プランは、最長6か月かクレジットを使い切るまで使える",
+   "常に無料（Always Free）のサービスは、無料プランにも有料プランにも残る",
+   "無料プランでは、すべてのサービスが永久に無料で使える"
   ],
   "correctAnswers": [
-   1
+   3
   ],
-  "explanation": "Free Tierは「12か月間無料」「常に無料（一定量）」「短期トライアル」の3種類です。“すべてが永久に無料”という枠はありません。",
+  "explanation": "無料プランで課金されないのは、最長6か月かクレジットを使い切るまでの間で、使えるサービスも一部です。“すべてのサービスが永久に無料”という枠はありません。クレジットが付くこと、期間が6か月までなこと、常に無料のサービスが残ることは正しい説明です。",
   "wrongChoiceExplanations": {
-   "0": "12か月無料はFree Tierの一種です。",
-   "2": "短期トライアルもFree Tierの一種です。",
-   "3": "常に無料（一定量）はFree Tierの一種です。"
+   "0": "最初に100ドル分のクレジットが付くのは正しい説明です。",
+   "1": "最長6か月かクレジットを使い切るまでというのは正しい説明です。",
+   "2": "常に無料のサービスはどちらのプランにも残るので、正しい説明です。"
   },
   "tags": [
    "無料利用枠",
    "Free Tier"
   ],
-  "beginnerNote": "“全部ずっと無料”は誤り。超過分は課金。"
+  "beginnerNote": "“全部ずっと無料”は誤り。無料プランは最長6か月まで。"
  },
  {
   "id": "q2-bill-10",
@@ -4655,7 +4655,7 @@
   "choices": [
    "AWS Artifact",
    "Amazon Detective",
-   "Amazon QuickSight",
+   "Amazon Quick",
    "Amazon Macie"
   ],
   "correctAnswers": [
@@ -4664,7 +4664,7 @@
   "explanation": "Amazon Detective は、検知された脅威の原因や影響範囲を分析・調査するのを支援します。GuardDutyが“検知”、Detectiveが“調査”を担います。",
   "wrongChoiceExplanations": {
    "0": "Artifactはコンプライアンス文書です。",
-   "2": "QuickSightはBIダッシュボードです。",
+   "2": "Amazon QuickはBIダッシュボードです。",
    "3": "MacieはS3の機密データ検出です。"
   },
   "tags": [
@@ -5121,30 +5121,30 @@
  {
   "id": "q3-tech-15",
   "domain": "technology",
-  "service": "Amazon QuickSight",
+  "service": "Amazon Quick",
   "difficulty": 2,
   "question": "データをグラフやダッシュボードで可視化するBIサービスはどれですか。",
   "choices": [
    "Amazon Athena",
    "AWS KMS",
-   "Amazon QuickSight",
+   "Amazon Quick",
    "Amazon SQS"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "Amazon QuickSight は、データを対話的なダッシュボードやグラフで可視化するBI（ビジネスインテリジェンス）サービスです。",
+  "explanation": "Amazon Quick（旧 Amazon QuickSight）は、データを対話的なダッシュボードやグラフで可視化するBI（ビジネスインテリジェンス）サービスです。",
   "wrongChoiceExplanations": {
    "0": "AthenaはS3へのSQLクエリで、可視化が主目的ではありません。",
    "1": "KMSは暗号鍵管理です。",
    "3": "SQSはキューです。"
   },
   "tags": [
-   "QuickSight",
+   "Amazon Quick",
    "BI",
    "分析"
   ],
-  "beginnerNote": "QuickSight＝“データをグラフ化するダッシュボード”。"
+  "beginnerNote": "Amazon Quick＝“データをグラフ化するダッシュボード”。"
  },
  {
   "id": "q3-tech-16",
@@ -5349,28 +5349,28 @@
   "domain": "billing",
   "service": "サポートプラン",
   "difficulty": 3,
-  "question": "システム停止など最も緊急度の高い問題に対し、最短クラスの応答時間と専任TAM・コンシェルジュを提供する最上位プランはどれですか。",
+  "question": "本番の重大なシステム停止に15分以内で応答し、専任のTAMも付く、月5,000ドルから使えるプランはどれですか。",
   "choices": [
-   "ベーシックサポート",
-   "エンタープライズサポート",
-   "ビジネスサポート",
-   "デベロッパーサポート"
+   "Basic Support",
+   "AWS Enterprise Support",
+   "AWS Business Support+",
+   "無料利用枠"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "エンタープライズサポートは最上位で、ビジネスクリティカルな問題への最短クラスの応答、専任TAM、コンシェルジュなどを提供します。応答時間や特典は変更されるため最新の公式情報を確認してください。",
+  "explanation": "AWS Enterprise Support は月5,000ドルからで、専任のTAMが付き、本番の重大な停止には15分以内に応答します。Business Support+ の全機能も含みます。",
   "wrongChoiceExplanations": {
-   "0": "ベーシックは無料で技術サポートのケース起票がありません。",
-   "2": "ビジネスは24/7ですが専任TAMは付きません。",
-   "3": "デベロッパーは営業時間内メール中心です。"
+   "0": "Basic Support は無料で、技術的な問い合わせ（ケース）はできません。",
+   "2": "Business Support+ は30分以内の応答で、専任TAMは付きません。",
+   "3": "無料利用枠はサポートプランではありません。"
   },
   "tags": [
    "サポートプラン",
    "エンタープライズ",
    "TAM"
   ],
-  "beginnerNote": "最上位＝エンタープライズ（TAM・最短応答）。最新は公式確認。"
+  "beginnerNote": "TAM＋15分以内＝Enterprise Support。"
  },
  {
   "id": "q3-bill-04",
@@ -6410,7 +6410,7 @@
   "correctAnswers": [
    2
   ],
-  "explanation": "AWS CodePipeline は、ソース→ビルド（CodeBuild）→デプロイ（CodeDeploy）などの一連の流れを自動化するCI/CDサービスです。",
+  "explanation": "AWS CodePipeline は、ソース→ビルド（CodeBuild）→テスト・デプロイという一連の流れを自動化するCI/CDサービスです。",
   "wrongChoiceExplanations": {
    "0": "Budgetsは予算アラートです。",
    "1": "Macieは機密データ検出です。",
@@ -6568,25 +6568,25 @@
   "difficulty": 3,
   "question": "【総復習】「本番運用・24時間365日サポート・専任TAMは不要」という要件に最も合うプランはどれですか。",
   "choices": [
-   "ビジネスサポート",
-   "デベロッパーサポート",
-   "ベーシックサポート",
-   "エンタープライズサポート"
+   "AWS Business Support+",
+   "Basic Support",
+   "AWS Enterprise Support",
+   "AWS Unified Operations"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "24/7の技術サポートが必要だが専任TAMは不要なら、ビジネスサポートが適切です。TAMはエンタープライズ系の特典です。最新の提供内容は公式で確認してください。",
+  "explanation": "24時間365日の技術サポートが必要で、専任TAMは不要なら、AWS Business Support+ が最低限で足ります。TAMが付くのは Enterprise Support 以上です。",
   "wrongChoiceExplanations": {
-   "1": "デベロッパーは営業時間内中心です。",
-   "2": "ベーシックは無料で個別技術サポートがありません。",
-   "3": "エンタープライズはTAM付きで要件に対し過剰です。"
+   "1": "Basic Support は無料で、技術的な問い合わせ（ケース）はできません。",
+   "2": "Enterprise Support は専任TAMが付く分、要件に対して過剰です。",
+   "3": "Unified Operations は専任TAMと専門エンジニアが付く最上位で、過剰です。"
   },
   "tags": [
    "総復習",
    "サポートプラン"
   ],
-  "beginnerNote": "本番24/7＝Business、TAMまで＝Enterprise。"
+  "beginnerNote": "本番24時間＝Business Support+、TAMまで＝Enterprise以上。"
  },
  {
   "id": "q4-bill-02",
@@ -7146,30 +7146,30 @@
  {
   "id": "q5-sec-06",
   "domain": "security",
-  "service": "コンプライアンス",
+  "service": "AWS Artifact",
   "difficulty": 3,
-  "question": "コンプライアンス対応に必要な証拠の収集を自動化し、監査準備を支援するサービスはどれですか。",
+  "question": "AWSのコンプライアンスレポート（第三者の監査報告書など）や契約書類を、必要なときに自分でダウンロードできるサービスはどれですか。",
   "choices": [
    "Amazon SNS",
-   "AWS Audit Manager",
+   "AWS Artifact",
    "AWS Lambda",
    "Amazon Rekognition"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "AWS Audit Manager は、各種フレームワークに沿った証拠収集を自動化し、監査やコンプライアンス報告の準備を効率化します。",
+  "explanation": "AWS Artifactは、AWSのコンプライアンスレポートや、契約・合意書類をオンデマンドで入手できるサービスです。監査や社内の確認でAWSの認証・準拠状況を示したいときに使います。",
   "wrongChoiceExplanations": {
    "0": "SNSは通知サービスです。",
    "2": "Lambdaはサーバーレス実行です。",
    "3": "Rekognitionは画像認識です。"
   },
   "tags": [
-   "Audit Manager",
+   "AWS Artifact",
    "コンプライアンス",
    "監査"
   ],
-  "beginnerNote": "Audit Manager＝“監査の証拠集めを自動化”。"
+  "beginnerNote": "Artifact＝“AWSの監査レポートの入手先”。"
  },
  {
   "id": "q5-sec-07",
@@ -7283,57 +7283,57 @@
  {
   "id": "q5-tech-01",
   "domain": "technology",
-  "service": "AWS DataSync",
+  "service": "AWS Application Migration Service",
   "difficulty": 3,
-  "question": "オンプレミスのファイルを、AWSのストレージ（S3/EFS等）へ高速かつ自動で転送するサービスはどれですか。",
+  "question": "オンプレミスのサーバーを、ほぼそのままの形でAWSへ移行（リフト＆シフト）するサービスはどれですか。",
   "choices": [
    "Amazon Cognito",
    "AWS Budgets",
-   "AWS DataSync",
+   "AWS Application Migration Service",
    "Amazon CloudFront"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "正解は、AWS DataSyncです。オンプレミス環境とAmazon S3やEFSなどのAWSストレージとの間で、データを高速かつ自動的に転送・同期できるサービスで、大量データの移行や定期的な同期に使われます。Cognitoはアプリケーションの認証、Budgetsは予算超過の通知、CloudFrontはコンテンツ配信(CDN)が目的であり、データ転送を専門に行うサービスとは役割が異なります。",
+  "explanation": "AWS Application Migration Serviceは、オンプレミスなどのサーバーを、大きく作り変えずにAWSのEC2へ移行するためのサービスです。Cognitoはアプリの認証、Budgetsは予算の通知、CloudFrontはコンテンツ配信が目的で、移行のサービスではありません。",
   "wrongChoiceExplanations": {
    "0": "Cognitoはアプリ認証です。",
    "1": "Budgetsは予算アラートです。",
    "3": "CloudFrontはCDNです。"
   },
   "tags": [
-   "DataSync",
+   "AWS Application Migration Service",
    "移行",
    "ストレージ"
   ],
-  "beginnerNote": "DataSync＝“オンプレ⇄AWSの高速データ転送”。"
+  "beginnerNote": "サーバーをそのまま引っ越し＝Application Migration Service。"
  },
  {
   "id": "q5-tech-02",
   "domain": "technology",
-  "service": "AWS Transfer Family",
+  "service": "AWS Elastic Disaster Recovery",
   "difficulty": 3,
-  "question": "SFTP/FTPSなどのプロトコルで、S3やEFSへファイル転送できるようにするマネージドサービスはどれですか。",
+  "question": "災害や障害に備えて、サーバーのデータを継続的にAWSへコピーしておき、いざというときにすばやくAWS上で復旧できるようにするサービスはどれですか。",
   "choices": [
    "AWS KMS",
    "Amazon SNS",
    "Amazon Redshift",
-   "AWS Transfer Family"
+   "AWS Elastic Disaster Recovery"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "AWS Transfer Family は、SFTP/FTPS/FTPでS3やEFSへのファイル転送を提供するマネージドサービスで、既存のファイル転送ワークフローを移行できます。",
+  "explanation": "AWS Elastic Disaster Recoveryは、サーバーを継続的にAWSへレプリケート（複製）しておき、災害時にはAWS上で短時間に復旧できるようにするサービスです。",
   "wrongChoiceExplanations": {
    "0": "KMSは暗号鍵管理です。",
    "1": "SNSは通知サービスです。",
    "2": "Redshiftはデータウェアハウスです。"
   },
   "tags": [
-   "Transfer Family",
+   "AWS Elastic Disaster Recovery",
    "ファイル転送"
   ],
-  "beginnerNote": "“SFTPでS3へ”＝Transfer Family。"
+  "beginnerNote": "“災害に備えて複製し、すぐ復旧”＝Elastic Disaster Recovery。"
  },
  {
   "id": "q5-tech-03",
@@ -7586,30 +7586,30 @@
  {
   "id": "q5-tech-12",
   "domain": "technology",
-  "service": "AWS CDK",
+  "service": "AWS CloudFormation",
   "difficulty": 3,
-  "question": "使い慣れたプログラミング言語でインフラ（CloudFormation）を定義できる開発者向けフレームワークはどれですか。",
+  "question": "インフラの構成をテンプレート（コード）で書き、同じ環境を自動で作成・管理できるサービスはどれですか。",
   "choices": [
    "AWS Budgets（予算の設定と超過の通知）",
-   "AWS CDK（Cloud Development Kit）",
+   "AWS CloudFormation",
    "Amazon Cognito（アプリ利用者の認証）",
    "Amazon S3 Glacier（長期のデータをアーカイブ保管する）"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "AWS CDK は、TypeScriptやPythonなどのコードでインフラを定義し、CloudFormationテンプレートに変換して展開できるIaCフレームワークです。",
+  "explanation": "AWS CloudFormationは、テンプレートにインフラの構成を書いておけば、そのとおりのリソースを自動で作成・更新・削除できるIaC（コードでインフラを管理する考え方）のサービスです。同じ環境を何度でも再現できます。",
   "wrongChoiceExplanations": {
    "0": "Budgetsは予算アラートです。",
    "2": "Cognitoはアプリ認証です。",
    "3": "S3 Glacierはアーカイブストレージです。"
   },
   "tags": [
-   "CDK",
+   "AWS CloudFormation",
    "IaC",
    "開発者ツール"
   ],
-  "beginnerNote": "“コードでインフラ”をプログラミング言語で＝CDK。"
+  "beginnerNote": "“コードでインフラ”＝CloudFormation。"
  },
  {
   "id": "q5-tech-13",
@@ -7866,28 +7866,28 @@
   "domain": "billing",
   "service": "サポートプラン",
   "difficulty": 3,
-  "question": "AWS Support の「コンシェルジュサポートチーム」による請求・アカウント支援が受けられるのは、主にどのプランですか。",
+  "question": "AWS Business Support+ にはなく、AWS Enterprise Support から付くようになる支援はどれですか。",
   "choices": [
-   "デベロッパーサポート（開発・検証向け）",
-   "ベーシックサポート（無料の基本プラン）",
-   "サポートには一切加入していない状態",
-   "エンタープライズサポート（およびOn-Ramp）"
+   "専任のTAM（テクニカルアカウントマネージャー）",
+   "Trusted Advisor の全チェック",
+   "24時間365日の技術サポート",
+   "AWS Health Dashboard の利用"
   ],
   "correctAnswers": [
-   3
+   0
   ],
-  "explanation": "請求やアカウントに関する専門支援（コンシェルジュ）は、主にエンタープライズ系プランの特典です。最新の対象範囲は公式で確認してください。",
+  "explanation": "専任のTAMは Enterprise Support 以上で付きます。Trusted Advisor の全チェックと24時間365日の技術サポートは Business Support+ から使えます。",
   "wrongChoiceExplanations": {
-   "0": "デベロッパーは営業時間内中心です。",
-   "1": "ベーシックは無料で個別技術サポートもありません。",
-   "2": "サポートなしでは支援は受けられません。"
+   "1": "Trusted Advisor の全チェックは Business Support+ から使えます。",
+   "2": "24時間365日の技術サポートは Business Support+ から受けられます。",
+   "3": "AWS Health Dashboard は Basic Support でも使えます。"
   },
   "tags": [
    "サポートプラン",
-   "コンシェルジュ",
+   "TAM",
    "エンタープライズ"
   ],
-  "beginnerNote": "コンシェルジュ＝エンタープライズ系の特典。最新は公式確認。"
+  "beginnerNote": "専任TAMが付くのはEnterprise Supportから。"
  },
  {
   "id": "q5-bill-05",
@@ -8336,16 +8336,16 @@
   "question": "【総復習】「脅威の自動検知」を担うのはどれですか。",
   "choices": [
    "Amazon GuardDuty",
-   "Amazon QuickSight",
+   "Amazon Quick",
    "AWS Artifact",
    "AWS Pricing Calculator"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "GuardDuty はログを分析して脅威を自動検知します。Artifactは監査資料、Pricing Calculatorは見積り、QuickSightはBIで役割が異なります。",
+  "explanation": "GuardDuty はログを分析して脅威を自動検知します。Artifactは監査資料、Pricing Calculatorは見積り、Amazon QuickはBIで役割が異なります。",
   "wrongChoiceExplanations": {
-   "1": "QuickSightはBIダッシュボードです。",
+   "1": "Amazon QuickはBIダッシュボードです。",
    "2": "Artifactは監査資料の入手です。",
    "3": "Pricing Calculatorは見積りです。"
   },
@@ -8526,39 +8526,39 @@
  {
   "id": "q6-tech-04",
   "domain": "technology",
-  "service": "AWS Lake Formation",
+  "service": "Amazon Athena",
   "difficulty": 3,
-  "question": "S3を中心としたデータレイクの構築・アクセス管理を簡単にするサービスはどれですか。",
+  "question": "S3に置いたデータを、サーバーを用意せずにSQLでそのまま分析できるサービスはどれですか。",
   "choices": [
    "AWS WAF",
    "Amazon CloudFront",
    "Amazon EBS",
-   "AWS Lake Formation"
+   "Amazon Athena"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "正解はAWS Lake Formationです。S3を中心としたデータレイクの構築やデータ取り込み、きめ細かなアクセス権限の設定をまとめて簡単にするサービスです。Webアプリを守るWAFや配信を担うCloudFront、ブロックストレージのEBSとは役割が異なり、データレイク管理に特化している点が区別のポイントです。",
+  "explanation": "正解はAmazon Athenaです。S3にあるデータに対して標準的なSQLでクエリを実行でき、サーバーの管理は不要で、実行したクエリに応じて料金がかかります。Webアプリを守るWAFや配信を担うCloudFront、ブロックストレージのEBSとは役割が異なります。",
   "wrongChoiceExplanations": {
    "0": "WAFはWebアプリ防御です。",
    "1": "CloudFrontはCDNです。",
    "2": "EBSはブロックストレージです。"
   },
   "tags": [
-   "Lake Formation",
+   "Amazon Athena",
    "データレイク",
    "分析"
   ],
-  "beginnerNote": "データレイク構築の簡素化＝Lake Formation。"
+  "beginnerNote": "S3をSQLで直接分析＝Athena。"
  },
  {
   "id": "q6-tech-05",
   "domain": "technology",
-  "service": "AWS App Runner",
+  "service": "AWS Fargate",
   "difficulty": 3,
-  "question": "コンテナ化したWebアプリやAPIを、インフラ管理なしで素早く本番デプロイ・自動スケールできるサービスはどれですか。",
+  "question": "コンテナを、サーバー（EC2）やクラスターの管理なしで実行できる、サーバーレスのサービスはどれですか。",
   "choices": [
-   "AWS App Runner",
+   "AWS Fargate",
    "Amazon Macie",
    "Amazon S3 Glacier",
    "AWS Budgets"
@@ -8566,18 +8566,18 @@
   "correctAnswers": [
    0
   ],
-  "explanation": "AWS App Runner は、ソースやコンテナイメージから、インフラ管理なしでWebアプリ/APIを素早くデプロイし、自動スケールします。",
+  "explanation": "AWS Fargateは、ECSやEKSでコンテナを動かすときに、サーバーの用意や管理をしなくてよいサーバーレスの実行方式です。必要な分のCPUとメモリを指定するだけで動きます。",
   "wrongChoiceExplanations": {
    "1": "Macieは機密データ検出です。",
    "2": "S3 Glacierはアーカイブストレージです。",
    "3": "Budgetsは予算アラートです。"
   },
   "tags": [
-   "App Runner",
+   "AWS Fargate",
    "コンテナ",
    "サーバーレス"
   ],
-  "beginnerNote": "“コンテナアプリを最短で公開”＝App Runner。"
+  "beginnerNote": "“コンテナのサーバー管理が不要”＝Fargate。"
  },
  {
   "id": "q6-tech-06",
@@ -8609,30 +8609,30 @@
  {
   "id": "q6-tech-07",
   "domain": "technology",
-  "service": "生成AI",
+  "service": "Amazon Q",
   "difficulty": 3,
-  "question": "基盤モデル（FM）を使って生成AIアプリを構築できる、AWSのマネージドサービスはどれですか。",
+  "question": "質問に答えたり、業務や開発を手伝ったりしてくれる、生成AIを使ったAWSのアシスタントはどれですか。",
   "choices": [
    "AWS Budgets",
    "Amazon Redshift",
-   "Amazon Bedrock",
+   "Amazon Q",
    "Amazon EBS"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "Amazon Bedrock は、各種の基盤モデル（FM）をAPI経由で利用し、生成AIアプリを構築できるマネージドサービスです。具体的な対応モデルや機能は変わるため最新の公式情報を確認してください。",
+  "explanation": "Amazon Qは、生成AIを使って質問に答えたり、業務や開発を手伝ったりするアシスタントです。具体的な機能は変わるため最新の公式情報を確認してください。",
   "wrongChoiceExplanations": {
    "0": "Budgetsは予算アラートです。",
    "1": "Redshiftはデータウェアハウスです。",
    "3": "EBSはブロックストレージです。"
   },
   "tags": [
-   "Bedrock",
+   "Amazon Q",
    "生成AI",
    "AI/ML"
   ],
-  "beginnerNote": "生成AIの基盤モデル活用＝Bedrock。最新は公式確認。"
+  "beginnerNote": "生成AIのアシスタント＝Amazon Q。"
  },
  {
   "id": "q6-tech-08",
@@ -8665,11 +8665,11 @@
  {
   "id": "q6-tech-09",
   "domain": "technology",
-  "service": "Amazon Kendra",
+  "service": "Amazon Q",
   "difficulty": 3,
-  "question": "社内ドキュメントなどに対し、自然言語で質問できる高精度なエンタープライズ検索サービスはどれですか。",
+  "question": "社内の文書やデータをもとに、自然言語で質問すると答えてくれる生成AIアシスタントはどれですか。",
   "choices": [
-   "Amazon Kendra",
+   "Amazon Q",
    "Amazon SQS",
    "AWS Budgets",
    "Amazon EBS"
@@ -8677,102 +8677,102 @@
   "correctAnswers": [
    0
   ],
-  "explanation": "Amazon Kendra は、機械学習を活用したエンタープライズ検索で、自然言語の質問から社内文書の的確な回答を見つけます。",
+  "explanation": "Amazon Q は生成AIを使ったアシスタントです。社内の文書やデータにつなげると、自然言語の質問に答えてくれます。",
   "wrongChoiceExplanations": {
    "1": "SQSはキューです。",
    "2": "Budgetsは予算アラートです。",
    "3": "EBSはブロックストレージです。"
   },
   "tags": [
-   "Kendra",
+   "Amazon Q",
    "検索",
    "AI/ML"
   ],
-  "beginnerNote": "“自然言語で社内検索”＝Kendra。"
+  "beginnerNote": "“自然言語で聞く生成AIアシスタント”＝Amazon Q。"
  },
  {
   "id": "q6-tech-10",
   "domain": "technology",
-  "service": "Amazon Personalize",
+  "service": "Amazon Lex",
   "difficulty": 3,
-  "question": "ECサイトの「あなたへのおすすめ」のようなレコメンデーションを構築するAWSサービスはどれですか。",
+  "question": "Webサイトやアプリに、文字や音声で会話できるチャットボットを作れるAWSサービスはどれですか。",
   "choices": [
    "AWS WAF",
-   "Amazon Personalize",
+   "Amazon Lex",
    "Amazon Translate",
    "Amazon Route 53"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "Amazon Personalize は、ユーザー行動データから個別最適なレコメンデーション（おすすめ）を生成するMLサービスです。",
+  "explanation": "Amazon Lexは、文字や音声で会話できるチャットボットや音声アシスタントを作るためのサービスです。Alexaと同じ仕組みが使われています。",
   "wrongChoiceExplanations": {
    "0": "WAFはWebアプリ防御です。",
    "2": "Translateは言語翻訳です。",
    "3": "Route 53はDNSです。"
   },
   "tags": [
-   "Personalize",
+   "Amazon Lex",
    "レコメンド",
    "AI/ML"
   ],
-  "beginnerNote": "“おすすめ生成”＝Personalize。"
+  "beginnerNote": "“会話するボットを作る”＝Lex。"
  },
  {
   "id": "q6-tech-11",
   "domain": "technology",
-  "service": "Amazon Forecast",
+  "service": "Amazon Comprehend",
   "difficulty": 3,
-  "question": "過去データから将来の需要や売上などを予測するAWSの機械学習サービスはどれですか。",
+  "question": "大量の文章から、感情（ポジティブ・ネガティブ）やキーワードを自動で読み取る、自然言語処理のAWSサービスはどれですか。",
   "choices": [
    "Amazon SQS",
    "AWS KMS",
-   "Amazon Forecast",
+   "Amazon Comprehend",
    "Amazon Polly"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "正解はAmazon Forecastです。過去の売上や需要などの時系列データをもとに、将来の需要や在庫、売上を予測する機械学習サービスです。メッセージを扱うSQSや、暗号鍵を管理するKMS、音声を合成するPollyとは目的がまったく異なり、Forecastは「将来を見通す」ための予測に特化しています。",
+  "explanation": "正解はAmazon Comprehendです。文章を分析して、感情・キーワード・固有名詞などを取り出せる自然言語処理の機械学習サービスです。メッセージを扱うSQSや、暗号鍵を管理するKMS、音声を合成するPollyとは目的が異なります。",
   "wrongChoiceExplanations": {
    "0": "SQSはキューです。",
    "1": "KMSは暗号鍵管理です。",
    "3": "Pollyは音声合成です。"
   },
   "tags": [
-   "Forecast",
+   "Amazon Comprehend",
    "予測",
    "AI/ML"
   ],
-  "beginnerNote": "“未来予測”＝Forecast。"
+  "beginnerNote": "“文章の気持ちや要点を読む”＝Comprehend。"
  },
  {
   "id": "q6-tech-12",
   "domain": "technology",
-  "service": "Amazon MQ",
+  "service": "Amazon SQS",
   "difficulty": 3,
-  "question": "既存のApache ActiveMQ/RabbitMQベースのアプリを、互換性を保ってクラウドへ移すのに適したマネージドメッセージブローカーはどれですか。",
+  "question": "アプリ同士のやり取りで、メッセージをいったんためておき、受け取る側が自分のペースで処理できるようにするサービスはどれですか。",
   "choices": [
    "AWS Budgets",
    "Amazon SNS",
    "Amazon S3",
-   "Amazon MQ"
+   "Amazon SQS"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "Amazon MQ は、ActiveMQ/RabbitMQ互換のマネージドメッセージブローカーで、標準プロトコルを使う既存アプリの移行に向きます（新規はSQS/SNSが選択肢）。",
+  "explanation": "Amazon SQSは、メッセージを一時的にためておく「キュー」のサービスです。送る側と受ける側を切り離せるので、処理が追いつかないときも、メッセージを失わずに順番に処理できます。",
   "wrongChoiceExplanations": {
    "0": "Budgetsは予算アラートです。",
-   "1": "SNSはAWS独自のpub/sub通知です。",
+   "1": "SNSは通知を一斉に送るpub/sub型で、メッセージをためて取り出す仕組みではありません。",
    "2": "S3はストレージです。"
   },
   "tags": [
-   "Amazon MQ",
+   "Amazon SQS",
    "メッセージング",
    "移行"
   ],
-  "beginnerNote": "既存ブローカー互換の移行＝Amazon MQ。"
+  "beginnerNote": "“ためて、あとで取り出す”＝SQS。"
  },
  {
   "id": "q6-tech-13",
@@ -8866,7 +8866,7 @@
   "choices": [
    "AWS WAF",
    "AWS Pricing Calculator",
-   "Amazon QuickSight",
+   "Amazon Quick",
    "AWS Health Dashboard"
   ],
   "correctAnswers": [
@@ -8876,7 +8876,7 @@
   "wrongChoiceExplanations": {
    "0": "WAFはWebアプリ防御です。",
    "1": "Pricing Calculatorは見積りです。",
-   "2": "QuickSightはBIです。"
+   "2": "Amazon QuickはBIです。"
   },
   "tags": [
    "Health Dashboard",
@@ -9030,27 +9030,27 @@
   "domain": "billing",
   "service": "サポートプラン",
   "difficulty": 2,
-  "question": "開発中で、営業時間内のメールベースの技術サポートがあれば十分な場合に適したプランはどれですか。",
+  "question": "開発・学習の段階で、ドキュメントやコミュニティ（re:Post）の情報だけで足りる場合、費用がかからないプランはどれですか。",
   "choices": [
-   "エンタープライズサポート",
-   "デベロッパーサポート",
-   "ビジネスサポート",
-   "ベーシックサポート"
+   "AWS Enterprise Support",
+   "Basic Support",
+   "AWS Business Support+",
+   "AWS Unified Operations"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "デベロッパーサポートは、開発/テスト段階向けで、営業時間内のメールベースの技術サポートを提供します。本番の24/7が必要ならビジネス以上を選びます。",
+  "explanation": "Basic Support は無料で、ドキュメントやコミュニティ（re:Post）が使えます。技術的な問い合わせ（ケース）が要らない段階には十分です。",
   "wrongChoiceExplanations": {
-   "0": "エンタープライズは最上位で過剰です。",
-   "2": "ビジネスは24/7で開発段階には過剰な場合があります。",
-   "3": "ベーシックは個別技術サポートがありません。"
+   "0": "Enterprise Support は月5,000ドルからで、開発段階には過剰です。",
+   "2": "Business Support+ は月29ドルからの有料プランで、本番運用向けです。",
+   "3": "Unified Operations は月50,000ドルからで、開発段階には過剰です。"
   },
   "tags": [
    "サポートプラン",
-   "デベロッパー"
+   "Basic"
   ],
-  "beginnerNote": "開発・営業時間内メール＝デベロッパー。"
+  "beginnerNote": "開発・学習で情報収集だけ＝無料のBasic。"
  },
  {
   "id": "q6-bill-03",
@@ -10278,19 +10278,19 @@
   "difficulty": 1,
   "question": "AWSのサポートプランで「無料」のものはどれですか。",
   "choices": [
-   "ビジネスサポート",
-   "デベロッパーサポート",
-   "エンタープライズサポート",
-   "ベーシックサポート"
+   "AWS Business Support+",
+   "AWS Enterprise Support",
+   "AWS Unified Operations",
+   "Basic Support"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "正解はベーシックサポートです。契約すると自動的に付帯する無料プランで、ドキュメントやフォーラム、一部のチェック機能などは使えますが、AWSサポートへの個別の技術的な問い合わせはできません。有料のデベロッパー・ビジネス・エンタープライズは、いずれも技術サポートへの問い合わせ手段が付く点が異なり、この有無が区別のポイントです。",
+  "explanation": "正解は Basic Support です。契約すると自動で付く無料プランで、ドキュメントやコミュニティ、一部のチェックは使えますが、AWSサポートへの技術的な問い合わせ（ケース）はできません。有料の Business Support+・Enterprise Support・Unified Operations は、技術サポートへの問い合わせ手段が付く点が違います。",
   "wrongChoiceExplanations": {
-   "0": "ビジネスは有料です。",
-   "1": "デベロッパーは有料です。",
-   "2": "エンタープライズは有料です。"
+   "0": "Business Support+ は有料です。",
+   "1": "Enterprise Support は有料です。",
+   "2": "Unified Operations は有料です。"
   },
   "tags": [
    "サポートプラン",
@@ -10333,25 +10333,25 @@
   "difficulty": 2,
   "question": "本番システムを運用し、24時間365日の技術サポートが欲しい。最低限必要なプランはどれですか。",
   "choices": [
-   "ベーシックサポート",
-   "ビジネスサポート",
+   "Basic Support",
+   "AWS Business Support+",
    "サポートなし",
-   "デベロッパーサポート"
+   "AWS Enterprise Support"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "正解は、本番システムの24時間365日の技術サポートには、ビジネスサポート以上のプランが必要だから。デベロッパーサポートは主に営業時間内の問い合わせが中心で、ベーシックサポートには個別の技術サポートそのものが含まれない点が区別のポイント。具体的な提供内容は公式情報で確認する必要がある。",
+  "explanation": "正解は、本番システムの24時間365日の技術サポートには、AWS Business Support+ 以上のプランが必要だからです。Basic Support には技術的な問い合わせ（ケース）が含まれません。Enterprise Support でも受けられますが、最低限なら Business Support+ です。",
   "wrongChoiceExplanations": {
-   "0": "ベーシックは個別技術サポートがありません。",
+   "0": "Basic Support は技術的な問い合わせ（ケース）ができません。",
    "2": "本番運用にはサポートが推奨されます。",
-   "3": "デベロッパーは営業時間内中心です。"
+   "3": "Enterprise Support も使えますが、最低限ではなく、より高額です。"
   },
   "tags": [
    "サポートプラン",
    "ビジネス"
   ],
-  "beginnerNote": "本番24/7＝ビジネス以上。"
+  "beginnerNote": "本番24時間＝Business Support+以上。"
  },
  {
   "id": "q8-cc-01",
@@ -11156,7 +11156,7 @@
   "question": "「会議の録音を文字起こし」したい。最適なAWSサービスはどれですか。",
   "choices": [
    "Amazon Rekognition",
-   "Amazon Forecast",
+   "Amazon Comprehend",
    "Amazon Transcribe",
    "Amazon Polly"
   ],
@@ -11166,7 +11166,7 @@
   "explanation": "Amazon Transcribeは音声をテキストに変換（文字起こし）します。逆にテキストを音声にするのはPollyです。",
   "wrongChoiceExplanations": {
    "0": "Rekognitionは画像認識です。",
-   "1": "Forecastは予測です。",
+   "1": "Comprehendは文章の分析です。",
    "3": "Pollyは音声合成（文字→声）です。"
   },
   "tags": [
@@ -11185,17 +11185,17 @@
   "choices": [
    "Amazon Lex",
    "Amazon Comprehend",
-   "Amazon Kendra",
+   "Amazon Polly",
    "Amazon Translate"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "Amazon Translateは、ニューラル機械翻訳を用いて英語から日本語のように言語間の文章を自動翻訳するサービスです。テキストの感情や重要語句を分析するAmazon Comprehend、対話型チャットボットを作るAmazon Lex、社内文書を検索するAmazon Kendraとは役割が異なり、翻訳という目的に特化しているのがTranslateです。",
+  "explanation": "Amazon Translateは、ニューラル機械翻訳を用いて英語から日本語のように言語間の文章を自動翻訳するサービスです。テキストの感情や重要語句を分析するAmazon Comprehend、対話型チャットボットを作るAmazon Lex、文章を音声に変えるAmazon Pollyとは役割が異なり、翻訳という目的に特化しているのがTranslateです。",
   "wrongChoiceExplanations": {
    "0": "Lexはチャットボットです。",
    "1": "Comprehendは感情/キーフレーズ抽出などのNLPです。",
-   "2": "Kendraはエンタープライズ検索です。"
+   "2": "Pollyは文章を音声に変える（音声合成）サービスです。"
   },
   "tags": [
    "Translate",
@@ -11348,28 +11348,28 @@
   "domain": "billing",
   "service": "サポートプラン",
   "difficulty": 3,
-  "question": "【総復習】「専任のテクニカルアカウントマネージャー（TAM）」が付くのはどのプランですか。",
+  "question": "【総復習】次のうち、専任のテクニカルアカウントマネージャー（TAM）が付くのはどのプランですか。",
   "choices": [
-   "ベーシックサポート",
-   "エンタープライズサポート",
-   "デベロッパーサポート",
-   "ビジネスサポート"
+   "Basic Support",
+   "AWS Enterprise Support",
+   "AWS Business Support+",
+   "無料利用枠"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "専任TAMはエンタープライズサポートの特徴です（On-Rampは指定TAMプール）。最新の提供範囲は公式でご確認ください。",
+  "explanation": "専任TAMは AWS Enterprise Support から付きます（上位の Unified Operations にも付きます）。",
   "wrongChoiceExplanations": {
-   "0": "ベーシックは無料で個別技術サポートもありません。",
-   "2": "デベロッパーは営業時間内中心です。",
-   "3": "ビジネスは24/7ですが専任TAMは付きません。"
+   "0": "Basic Support は無料で、技術的な問い合わせ（ケース）もできません。",
+   "2": "Business Support+ は24時間365日ですが、専任TAMは付きません。",
+   "3": "無料利用枠はサポートプランではありません。"
   },
   "tags": [
    "総復習",
    "サポートプラン",
    "TAM"
   ],
-  "beginnerNote": "TAM＝エンタープライズ。"
+  "beginnerNote": "TAM＝Enterprise Supportから。"
  },
  {
   "id": "q8-bill-02",
@@ -12031,30 +12031,30 @@
  {
   "id": "q9-tech-02",
   "domain": "technology",
-  "service": "開発者ツール",
+  "service": "AWS X-Ray",
   "difficulty": 3,
-  "question": "ソースコードを保管するGitリポジトリを提供するAWSのサービスはどれですか。",
+  "question": "分散したアプリの中をリクエストがどう流れたかを追いかけ、遅い箇所やエラーの原因を見つけやすくするサービスはどれですか。",
   "choices": [
-   "AWS CodeCommit",
+   "AWS X-Ray",
    "Amazon S3 Glacier",
-   "AWS CodeDeploy",
+   "AWS Budgets",
    "Amazon Athena"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "AWS CodeCommitは、マネージドなGitリポジトリを提供します。ビルドはCodeBuild、デプロイはCodeDeployが担います。",
+  "explanation": "AWS X-Rayは、アプリのリクエストがサービス間をどう流れたかを可視化し、遅い箇所やエラーの原因を調べるサービスです。",
   "wrongChoiceExplanations": {
    "1": "S3 Glacierはアーカイブストレージです。",
-   "2": "CodeDeployはデプロイ自動化です。",
+   "2": "Budgetsは予算アラートです。",
    "3": "Athenaは分析クエリです。"
   },
   "tags": [
-   "CodeCommit",
+   "AWS X-Ray",
    "開発者ツール",
    "CI/CD"
   ],
-  "beginnerNote": "AWSのGitリポジトリ＝CodeCommit。"
+  "beginnerNote": "“リクエストの道のりを追跡”＝X-Ray。"
  },
  {
   "id": "q9-tech-03",
@@ -12066,16 +12066,16 @@
    "Amazon CloudFront",
    "AWS CodeBuild",
    "AWS WAF",
-   "AWS CodeCommit"
+   "AWS CloudFormation"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "正解はAWS CodeBuildです。ソースコードのコンパイル・テスト・成果物の作成といったビルド作業をマネージドな環境で自動的に実行するサービスです。ソースコードを保存するAWS CodeCommitや、作成物を配信するAmazon CloudFrontとは工程が異なるため、ビルドを担うのはCodeBuildだと区別して覚える必要があります。",
+  "explanation": "正解はAWS CodeBuildです。ソースコードのコンパイル・テスト・成果物の作成といったビルド作業をマネージドな環境で自動的に実行するサービスです。作成物を配信するAmazon CloudFrontや、インフラの構成を管理するAWS CloudFormationとは役割が異なるため、ビルドを担うのはCodeBuildだと区別して覚える必要があります。",
   "wrongChoiceExplanations": {
    "0": "CloudFrontはCDNです。",
    "2": "WAFはWebアプリ防御です。",
-   "3": "CodeCommitはGitリポジトリです。"
+   "3": "CloudFormationはインフラの構成を管理するサービスです。"
   },
   "tags": [
    "CodeBuild",
@@ -12087,30 +12087,30 @@
  {
   "id": "q9-tech-04",
   "domain": "technology",
-  "service": "開発者ツール",
+  "service": "AWS CLI",
   "difficulty": 3,
-  "question": "ビルド済みのアプリを、EC2やLambdaなどへ自動的にデプロイするサービスはどれですか。",
+  "question": "コマンド（文字入力）で、AWSのサービスを操作したり、作業を自動化したりできるツールはどれですか。",
   "choices": [
    "AWS CodeBuild",
    "Amazon S3",
-   "AWS CodeDeploy",
+   "AWS CLI（コマンドラインインターフェース）",
    "Amazon Route 53"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "正解はAWS CodeDeployです。ビルド済みのアプリケーションをEC2やLambda、ECSなどへ自動的にデプロイするサービスだからです。ソースコードのビルドを担当するAWS CodeBuildとは工程が異なり、CodeDeployは「ビルド後の配布・展開」を担う点が区別のポイントです。",
+  "explanation": "AWS CLIは、ターミナルのコマンドでAWSのサービスを操作できるツールです。スクリプトにまとめれば、作業の自動化にも使えます。",
   "wrongChoiceExplanations": {
-   "0": "CodeBuildはビルドです。",
+   "0": "CodeBuildはビルドを自動化するサービスです。",
    "1": "S3はストレージです。",
    "3": "Route 53はDNSです。"
   },
   "tags": [
-   "CodeDeploy",
+   "AWS CLI",
    "開発者ツール",
    "CI/CD"
   ],
-  "beginnerNote": "デプロイ自動化＝CodeDeploy。"
+  "beginnerNote": "コマンドでAWSを操作＝AWS CLI。"
  },
  {
   "id": "q9-tech-05",
@@ -12170,30 +12170,30 @@
  {
   "id": "q9-tech-07",
   "domain": "technology",
-  "service": "データベース",
+  "service": "Amazon DynamoDB",
   "difficulty": 3,
-  "question": "時系列データ（IoTセンサーの計測値など）の保存・分析に特化したAWSのデータベースはどれですか。",
+  "question": "センサーの計測値のように、大量に届くデータを高速に書き込み・読み出しできる、サーバー管理不要のNoSQLデータベースはどれですか。",
   "choices": [
    "Amazon S3",
-   "Amazon Timestream",
+   "Amazon DynamoDB",
    "Amazon Cognito",
    "Amazon Redshift"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "Amazon Timestreamは、時系列データに特化したマネージドデータベースで、IoTや運用メトリクスの保存・分析に適します。",
+  "explanation": "Amazon DynamoDBは、サーバー管理が不要なNoSQLデータベースで、IoTのセンサー値のように大量に届くデータも高速に書き込み・読み出しできます。",
   "wrongChoiceExplanations": {
-   "0": "S3はオブジェクトストレージです。",
+   "0": "S3はオブジェクトストレージで、データベースではありません。",
    "2": "Cognitoはアプリ認証です。",
-   "3": "Redshiftは汎用のデータウェアハウスです。"
+   "3": "Redshiftは分析用のデータウェアハウスです。"
   },
   "tags": [
-   "Timestream",
-   "時系列DB",
+   "DynamoDB",
+   "NoSQL",
    "データベース"
   ],
-  "beginnerNote": "時系列専用DB＝Timestream。"
+  "beginnerNote": "大量データを高速に＝DynamoDB。"
  },
  {
   "id": "q9-tech-08",
@@ -12477,25 +12477,25 @@
   "difficulty": 2,
   "question": "「これから個人で学習する初心者」が、まず選ぶべきサポートプランはどれですか。",
   "choices": [
-   "ベーシックサポート（無料）",
-   "エンタープライズサポート",
-   "デベロッパーサポート（有料）",
-   "ビジネスサポート（有料）"
+   "Basic Support（無料）",
+   "AWS Enterprise Support",
+   "AWS Unified Operations",
+   "AWS Business Support+（有料）"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "個人の学習段階では、無料のベーシックサポートで十分です（ドキュメント・フォーラム・特定チェックが利用可能）。必要に応じて上位へ。",
+  "explanation": "個人の学習段階では、無料の Basic Support で十分です（ドキュメント・re:Post・AWS Health Dashboard などが使えます）。必要になったら上位へ上げます。",
   "wrongChoiceExplanations": {
-   "1": "エンタープライズは最上位・高額です。",
-   "2": "デベロッパーは有料で開発段階向けです。",
-   "3": "ビジネスは有料で本番運用向けです。"
+   "1": "Enterprise Support は月5,000ドルからで、個人学習には高額です。",
+   "2": "Unified Operations は月50,000ドルからの最上位で、過剰です。",
+   "3": "Business Support+ は有料で、本番運用向けです。"
   },
   "tags": [
    "サポートプラン",
    "ベーシック"
   ],
-  "beginnerNote": "学習段階＝無料のベーシックでOK。"
+  "beginnerNote": "学習段階＝無料のBasicでOK。"
  },
  {
   "id": "q9-bill-05",
@@ -12915,7 +12915,7 @@
   "choices": [
    "Amazon Inspector",
    "Amazon Macie",
-   "Amazon QuickSight",
+   "Amazon Quick",
    "AWS Artifact"
   ],
   "correctAnswers": [
@@ -12924,7 +12924,7 @@
   "explanation": "脆弱性スキャンはInspectorが担います。GuardDutyは脅威検知、MacieはS3機密データ検出、と役割が分かれます。",
   "wrongChoiceExplanations": {
    "1": "Macieは機密データ検出です。",
-   "2": "QuickSightはBIです。",
+   "2": "Amazon QuickはBIです。",
    "3": "Artifactは監査資料です。"
   },
   "tags": [
@@ -13099,30 +13099,29 @@
  {
   "id": "q10-tech-06",
   "domain": "technology",
-  "service": "ストレージ",
+  "service": "AWS Outposts",
   "difficulty": 3,
-  "question": "「ごく少量のデータを、頑丈な小型デバイスでオフラインのエッジ環境から取り込みたい」。最適なのはどれですか。",
+  "question": "「AWSと同じサーバー設備を自社のデータセンターに置き、AWSと同じ操作で使いたい」。最適なのはどれですか。",
   "choices": [
    "Amazon CloudFront",
-   "AWS Snowmobile（巨大トラック）",
+   "AWS KMS",
    "Amazon Athena",
-   "AWS Snowcone"
+   "AWS Outposts"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "AWS Snowconeは、Snow Familyの中で最も小型・堅牢なデバイスで、少量データの収集やエッジでの利用に向きます。Snowmobileは超大規模（数十PB級）向けです。",
+  "explanation": "AWS Outpostsは、AWSが管理するサーバー設備を自社のデータセンターなどに設置して、AWSと同じサービス・同じ操作で使えるようにするサービスです。社内に置く必要があるシステムを、AWSの仕組みで動かしたいときに向きます。",
   "wrongChoiceExplanations": {
    "0": "CloudFrontはCDNです。",
-   "1": "Snowmobileは超大規模データ移行向けです。",
+   "1": "KMSは暗号鍵管理です。",
    "2": "Athenaは分析クエリです。"
   },
   "tags": [
-   "Snowcone",
-   "Snow Family",
+   "AWS Outposts",
    "移行"
   ],
-  "beginnerNote": "少量・小型＝Snowcone、超大量＝Snowmobile。"
+  "beginnerNote": "自社に置くAWS＝Outposts。"
  },
  {
   "id": "q10-tech-07",
@@ -13181,29 +13180,29 @@
  {
   "id": "q10-tech-09",
   "domain": "technology",
-  "service": "コンピューティング",
+  "service": "AWS Elastic Beanstalk",
   "difficulty": 3,
-  "question": "「コンテナ化したアプリを、最小の設定で本番公開し自動スケール」したい。最適なのはどれですか。",
+  "question": "「アプリのコードをアップロードするだけで、サーバーの用意やスケールの設定をAWSに任せて公開」したい。最適なのはどれですか。",
   "choices": [
    "Amazon EC2を手動構築",
    "AWS Budgets",
-   "AWS App Runner",
+   "AWS Elastic Beanstalk",
    "Amazon S3 Glacier"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "AWS App Runnerは、コンテナ/ソースからインフラ管理なしでWebアプリ/APIを素早く公開し、自動スケールします。",
+  "explanation": "AWS Elastic Beanstalkは、アプリのコードをアップロードするだけで、サーバーの準備・負荷分散・自動スケールなどをAWSが整えて公開してくれるサービスです。",
   "wrongChoiceExplanations": {
    "0": "EC2手動構築は設定の手間が大きいです。",
    "1": "Budgetsは予算アラートです。",
    "3": "S3 Glacierはアーカイブストレージです。"
   },
   "tags": [
-   "App Runner",
+   "AWS Elastic Beanstalk",
    "コンテナ"
   ],
-  "beginnerNote": "コンテナアプリを最短公開＝App Runner。"
+  "beginnerNote": "コードを置くだけで公開＝Elastic Beanstalk。"
  },
  {
   "id": "q10-tech-10",
@@ -13242,7 +13241,7 @@
   "choices": [
    "Amazon Textract",
    "Amazon Polly",
-   "Amazon Forecast",
+   "Amazon Comprehend",
    "Amazon Translate"
   ],
   "correctAnswers": [
@@ -13251,7 +13250,7 @@
   "explanation": "書類の画像から文字や表、フォーム項目を自動で読み取りたい場合はAmazon Textractが適します。単なる文字認識（OCR）にとどまらず、表構造なども抽出できます。音声を合成するAmazon Pollyや、文章を翻訳するAmazon Translateとは扱うデータの種類が異なります。",
   "wrongChoiceExplanations": {
    "1": "Pollyは音声合成です。",
-   "2": "Forecastは予測です。",
+   "2": "Comprehendは文章の分析で、画像から文字を読むものではありません。",
    "3": "Translateは翻訳です。"
   },
   "tags": [
@@ -13264,57 +13263,57 @@
  {
   "id": "q10-tech-12",
   "domain": "technology",
-  "service": "AI/ML",
+  "service": "Amazon Q",
   "difficulty": 3,
-  "question": "「基盤モデルを使って、社内データに基づく生成AIアプリを構築」したい。最適なAWSサービスはどれですか。",
+  "question": "「質問に答えたり、業務を手伝ったりしてくれる生成AIアシスタントを使いたい」。最適なAWSサービスはどれですか。",
   "choices": [
    "Amazon Route 53",
-   "Amazon Bedrock",
+   "Amazon Q",
    "AWS WAF",
    "Amazon Redshift"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "Amazon Bedrockは、各種基盤モデル（FM）をAPIで利用して生成AIアプリを構築できるマネージドサービスです。最新の対応モデル・機能は公式で確認してください。",
+  "explanation": "Amazon Qは、生成AIを使って質問に答えたり、業務や開発を手伝ったりするアシスタントです。最新の機能は公式で確認してください。",
   "wrongChoiceExplanations": {
    "0": "Route 53はDNSです。",
    "2": "WAFはWebアプリ防御です。",
    "3": "Redshiftはデータウェアハウスです。"
   },
   "tags": [
-   "Bedrock",
+   "Amazon Q",
    "生成AI",
    "AI/ML"
   ],
-  "beginnerNote": "生成AIの基盤モデル活用＝Bedrock。"
+  "beginnerNote": "生成AIのアシスタント＝Amazon Q。"
  },
  {
   "id": "q10-tech-13",
   "domain": "technology",
-  "service": "Amazon Pinpoint",
+  "service": "Amazon SES",
   "difficulty": 3,
-  "question": "「メール・SMS・プッシュ通知でユーザーにマーケティング配信」したい。最適なAWSサービスはどれですか。",
+  "question": "「アプリからお客様へ、メールを大量に送信」したい。最適なAWSサービスはどれですか。",
   "choices": [
    "Amazon Athena",
    "Amazon Inspector",
-   "Amazon Pinpoint",
+   "Amazon SES",
    "AWS KMS"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "Amazon Pinpointは、メール・SMS・プッシュ通知などでターゲットを絞ったユーザーエンゲージメント（マーケティング配信）を行えます。",
+  "explanation": "Amazon SES（Simple Email Service）は、アプリから大量のメールを送れるメール送信のサービスです。確認メールや、お知らせメールの配信などに使われます。",
   "wrongChoiceExplanations": {
    "0": "Athenaは分析クエリです。",
    "1": "Inspectorは脆弱性スキャンです。",
    "3": "KMSは暗号鍵管理です。"
   },
   "tags": [
-   "Pinpoint",
+   "Amazon SES",
    "マーケティング"
   ],
-  "beginnerNote": "多チャネル配信＝Pinpoint。"
+  "beginnerNote": "メール送信＝SES。"
  },
  {
   "id": "q10-tech-14",
@@ -13346,29 +13345,29 @@
  {
   "id": "q10-tech-15",
   "domain": "technology",
-  "service": "開発者ツール",
+  "service": "AWS マネジメントコンソール",
   "difficulty": 3,
-  "question": "「ブラウザ上で使えるクラウドベースの統合開発環境（IDE）」はどれですか。",
+  "question": "「ブラウザからAWSのサービスを操作できる、Web上の管理画面」はどれですか。",
   "choices": [
-   "AWS Cloud9",
+   "AWS マネジメントコンソール",
    "Amazon Athena",
-   "AWS CodeCommit",
+   "AWS CLI",
    "Amazon Route 53"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "正解はAWS Cloud9です。Cloud9は、ブラウザ上で使えるクラウドベースの統合開発環境（IDE）で、コードの記述・実行・デバッグをまとめて行えます。クエリ分析のAthena、Gitリポジトリを扱うCodeCommit、DNSのRoute 53とは提供する機能がまったく異なります。",
+  "explanation": "AWSマネジメントコンソールは、ブラウザからAWSのサービスを画面で操作できる管理画面です。コマンドで操作するAWS CLIとは、操作方法が異なります。",
   "wrongChoiceExplanations": {
    "1": "Athenaは分析クエリです。",
-   "2": "CodeCommitはGitリポジトリです。",
+   "2": "AWS CLIはコマンドで操作するツールで、ブラウザの画面ではありません。",
    "3": "Route 53はDNSです。"
   },
   "tags": [
-   "Cloud9",
+   "AWS マネジメントコンソール",
    "開発者ツール"
   ],
-  "beginnerNote": "ブラウザIDE＝Cloud9。"
+  "beginnerNote": "ブラウザの管理画面＝マネジメントコンソール。"
  },
  {
   "id": "q10-tech-16",
@@ -13570,26 +13569,26 @@
   "difficulty": 3,
   "question": "【総復習】サポートプランの説明として正しいものはどれですか。",
   "choices": [
-   "ベーシックは無料で、上位ほど応答が速く手厚い",
+   "Basic Support は無料で、上位ほど応答が速く手厚い",
    "すべてのサポートプランが有料で無料のものはない",
    "上位のプランほど応答時間が遅くなり支援も薄くなる",
-   "TAM（技術アカウント担当）はベーシックの特典"
+   "TAM（技術アカウント担当）は Basic Support の特典"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "ベーシックは無料で、上位プラン（デベロッパー→ビジネス→エンタープライズ）ほど応答が速く支援が手厚くなります。TAMはエンタープライズ系の特典です。最新は公式で確認してください。",
+  "explanation": "Basic Support は無料で、上位のプラン（Business Support+ → Enterprise Support → Unified Operations）ほど応答が速く支援が手厚くなります。TAMは Enterprise Support 以上の特典です。",
   "wrongChoiceExplanations": {
-   "1": "無料のサポートプランもあります。",
+   "1": "無料のサポートプラン（Basic Support）もあります。",
    "2": "上位プランは、より手厚い支援を受けられます。",
-   "3": "TAMはエンタープライズ系の特典です。"
+   "3": "TAMは Enterprise Support 以上の特典です。"
   },
   "tags": [
    "総復習",
    "サポートプラン",
    "TAM"
   ],
-  "beginnerNote": "上位ほど速い・手厚い。TAM＝エンタープライズ。"
+  "beginnerNote": "上位ほど速い・手厚い。TAM＝Enterprise以上。"
  },
  {
   "id": "q10-bill-06",
@@ -13878,23 +13877,23 @@
   "choices": [
    "Amazon Polly",
    "Amazon Rekognition",
-   "Amazon SageMaker",
+   "Amazon SageMaker AI",
    "Amazon Translate"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "Amazon SageMakerは、データ準備からモデルの学習・デプロイ・運用までを支援する機械学習の統合プラットフォームです。Rekognition等は完成済みのAI機能を使うサービスです。",
+  "explanation": "Amazon SageMaker AIは、データ準備からモデルの学習・デプロイ・運用までを支援する機械学習の統合プラットフォームです。Rekognition等は完成済みのAI機能を使うサービスです。",
   "wrongChoiceExplanations": {
    "0": "Pollyは音声合成の完成APIです。",
    "1": "Rekognitionは画像認識の完成APIです。",
    "3": "Translateは翻訳の完成APIです。"
   },
   "tags": [
-   "SageMaker",
+   "Amazon SageMaker AI",
    "AI/ML"
   ],
-  "beginnerNote": "モデルを自分で作る＝SageMaker。"
+  "beginnerNote": "モデルを自分で作る＝SageMaker AI。"
  },
  {
   "id": "q11-tech-07",
@@ -13983,19 +13982,19 @@
   "domain": "billing",
   "service": "無料利用枠",
   "difficulty": 1,
-  "question": "【総復習】AWS無料利用枠を超えたらどうなりますか。",
+  "question": "【総復習】有料プランで、無料利用枠のクレジットを使い切ったらどうなりますか。",
   "choices": [
-   "利用できずアカウントが消える",
+   "利用できずアカウントがすぐに消える",
    "超過後も一切課金されない",
-   "超過分は通常どおり課金される",
+   "超過分は通常どおり従量課金される",
    "以後は全サービスが無料になる"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "正解は「超過分は通常どおり課金される」です。AWS無料利用枠は一定の利用量までを対象とした期間限定・数量限定の優遇措置で、それを超えた分は通常の従量課金が適用されます。アカウント停止や全サービス無料化にはならず、Budgetsで使用量を監視しておくと超過を早期に把握できます。",
+  "explanation": "正解は「超過分は通常どおり従量課金される」です。有料プランでは全サービスが使え、クレジットを超えた分は通常の従量課金になります。全サービスが無料になることも、課金されないこともありません。Budgetsで使用量を監視しておくと、超過を早めに把握できます。",
   "wrongChoiceExplanations": {
-   "0": "アカウントは消えません。",
+   "0": "有料プランでは、クレジットがなくなっても使い続けられます（超えた分は課金されます）。",
    "1": "超過分は課金されます。",
    "3": "全サービス無料にはなりません。"
   },
@@ -14004,7 +14003,7 @@
    "無料利用枠",
    "Free Tier"
   ],
-  "beginnerNote": "超えたら課金。Budgetsで監視。"
+  "beginnerNote": "クレジットを超えたら従量課金。Budgetsで監視。"
  },
  {
   "id": "q12-sec-01",
@@ -14817,30 +14816,30 @@
  {
   "id": "q12-tech-04",
   "domain": "technology",
-  "service": "移行",
+  "service": "AWS IoT Core",
   "difficulty": 3,
-  "question": "ネットワークが弱い拠点で、データ収集とローカルの計算処理も行いつつ、後でAWSへデータを運びたい。最適なのはどれですか。",
+  "question": "センサーなどのIoT機器をAWSに安全につなぎ、データを送受信したい。最適なのはどれですか。",
   "choices": [
    "AWS KMS",
    "Amazon CloudFront",
    "Amazon SNS",
-   "AWS Snowball Edge"
+   "AWS IoT Core"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "AWS Snowball Edgeは、堅牢な物理デバイスで大容量データを輸送できるほか、エッジでのコンピューティング処理も行えます。",
+  "explanation": "AWS IoT Coreは、センサーなどのIoT機器をAWSに安全に接続して、データのやり取りを管理するサービスです。",
   "wrongChoiceExplanations": {
    "0": "KMSは暗号鍵管理です。",
    "1": "CloudFrontはCDNです。",
-   "2": "SNSは通知サービスです。"
+   "2": "SNSは通知サービスで、機器の接続管理はしません。"
   },
   "tags": [
-   "Snowball Edge",
+   "AWS IoT Core",
    "移行",
    "エッジ"
   ],
-  "beginnerNote": "輸送＋エッジ計算＝Snowball Edge。"
+  "beginnerNote": "IoT機器とAWSをつなぐ＝IoT Core。"
  },
  {
   "id": "q12-tech-05",
@@ -14873,30 +14872,30 @@
  {
   "id": "q12-tech-06",
   "domain": "technology",
-  "service": "データベース",
+  "service": "Amazon DynamoDB",
   "difficulty": 3,
-  "question": "「変更履歴を改ざんできない形で完全に記録する台帳型データベース」はどれですか。",
+  "question": "「サーバー管理が不要で、どんなに大量のアクセスでも高速に応答する、NoSQLのデータベース」はどれですか。",
   "choices": [
    "Amazon ElastiCache",
-   "Amazon QLDB",
+   "Amazon DynamoDB",
    "Amazon RDS",
    "Amazon S3"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "Amazon QLDBは、すべての変更を改ざん不能・検証可能な形で記録する台帳データベースで、監査証跡が重要な用途に適します。",
+  "explanation": "Amazon DynamoDBは、フルマネージドのNoSQLデータベースです。サーバーの管理が不要で、大量のアクセスにも安定して高速に応答できます。",
   "wrongChoiceExplanations": {
    "0": "ElastiCacheはインメモリキャッシュです。",
-   "2": "RDSは汎用のリレーショナルDBです。",
+   "2": "RDSはリレーショナルDBのサービスで、NoSQLではありません。",
    "3": "S3はオブジェクトストレージです。"
   },
   "tags": [
-   "QLDB",
+   "Amazon DynamoDB",
    "台帳DB",
    "データベース"
   ],
-  "beginnerNote": "改ざん不能の履歴記録＝QLDB（台帳）。"
+  "beginnerNote": "サーバーレスで速いNoSQL＝DynamoDB。"
  },
  {
   "id": "qm-cc-01",
@@ -15715,14 +15714,14 @@
   "question": "AWSの無料利用枠（Free Tier）の説明として正しいものはどれですか。",
   "choices": [
    "利用のたびに申請が必要で、実質的に有料のサービスである",
-   "12か月間無料・常に無料・トライアルの3種類がある",
+   "2025年7月15日以降の新規アカウントは、最初に100ドル分のクレジットが付き、無料プランか有料プランを選べる",
    "すべてのサービスが永久に無料のまま使い続けられる",
    "法人名義のアカウントでは利用が認められていない"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "無料利用枠には「12か月無料」「常に無料（Always Free）」「短期トライアル」の3種類があります。対象や上限を超えると課金されます。",
+  "explanation": "2025年7月15日以降に作った新しいアカウントには、最初に100ドル分のクレジットが付き（活動で最大100ドル追加）、無料プランか有料プランを選べます。無料プランは最長6か月かクレジットを使い切るまでです。Lambdaの月100万リクエストなど、常に無料のサービスもあります。",
   "wrongChoiceExplanations": {
    "0": "毎回の申請は不要で、対象範囲内なら無料です。",
    "2": "すべてが永久無料ではなく、対象・期間・上限があります。",
@@ -15735,7 +15734,7 @@
    "無料利用枠",
    "中級"
   ],
-  "beginnerNote": "無料枠は3種類（12か月/常時/トライアル）。※2025年7月以降の新規アカウントは最大200ドルのクレジット方式に変更されましたが、試験では従来の3種類も問われます。"
+  "beginnerNote": "新しいアカウントはクレジット方式（無料プラン最長6か月／有料プラン）＋常に無料のサービス。"
  },
  {
   "id": "qm-bil-03",
@@ -15826,18 +15825,18 @@
   "question": "本番環境の運用で、24時間365日の技術サポート（ケース対応）が必要です。最低限どのサポートプラン以上が必要ですか。",
   "choices": [
    "無料利用枠のみで対応可能",
-   "Business 以上",
-   "Basic",
-   "Developer"
+   "AWS Business Support+ 以上",
+   "Basic Support",
+   "AWS Unified Operations のみ"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "24時間365日の技術サポートやケース対応はBusiness以上で利用できます。Enterpriseはさらに最速対応や専任TAMが付きます。",
+  "explanation": "24時間365日の技術サポート（ケース対応）は Business Support+ 以上で使えます。Enterprise Support ではさらに専任TAMが付きます。",
   "wrongChoiceExplanations": {
    "0": "無料利用枠はサポートプランとは別で、本番の技術サポートは提供しません。",
-   "2": "Basicは無料で、技術的なケース対応の24時間サポートは含みません。",
-   "3": "Developerは営業時間帯中心で、本番の24時間対応には不十分です。"
+   "2": "Basic Support は無料で、技術的なケース対応は含みません。",
+   "3": "Unified Operations は最上位ですが、24時間365日の技術サポートは Business Support+ でも受けられます。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -15846,25 +15845,25 @@
    "サポートプラン",
    "中級"
   ],
-  "beginnerNote": "本番24時間＝Business以上、専任TAM＝Enterprise。"
+  "beginnerNote": "本番24時間＝Business Support+以上、専任TAM＝Enterprise以上。"
  },
  {
   "id": "qm-bil-07",
   "question": "顧客に専任のテクニカルアカウントマネージャー（TAM）が付き、伴走支援を受けられるのはどのサポートプランですか。",
   "choices": [
-   "Developer（開発者向け）",
-   "Basic（無料）",
-   "Enterprise（最上位）",
-   "Business（手厚い）"
+   "Basic Support（無料）",
+   "AWS Business Support+",
+   "AWS Enterprise Support",
+   "無料利用枠"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "専任のテクニカルアカウントマネージャー（TAM）が付くのは最上位のEnterpriseサポートだけです。日々の技術相談を継続的に伴走してもらえる点が特徴です。Businessは手厚い支援がありますが専任TAMは付かず、Developerは開発時向け、Basicは無料の基本プランで、いずれもTAMのような専任担当はつきません。",
+  "explanation": "専任のテクニカルアカウントマネージャー（TAM）が付くのは Enterprise Support 以上です。日々の技術相談を継続的に伴走してもらえる点が特徴です。Business Support+ は24時間365日の技術サポートがありますが、専任TAMは付きません。",
   "wrongChoiceExplanations": {
-   "0": "Developerは開発時向けで、TAMは付きません。",
-   "1": "Basicは無料で、TAMや電話ケース対応はありません。",
-   "3": "Businessは手厚いですが、専任TAMは付きません。"
+   "0": "Basic Support は無料で、TAMや技術的なケース対応はありません。",
+   "1": "Business Support+ は24時間365日ですが、専任TAMは付きません。",
+   "3": "無料利用枠はサポートプランではありません。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -15874,7 +15873,7 @@
    "TAM",
    "中級"
   ],
-  "beginnerNote": "専任TAM＝Enterpriseだけ。"
+  "beginnerNote": "専任TAM＝Enterprise Support以上。"
  },
  {
   "id": "qd-cc02-1",
@@ -17377,18 +17376,18 @@
   "question": "「本番運用で24時間365日の技術サポートが必要」なとき、最低限どのプラン以上が必要ですか。",
   "choices": [
    "無料利用枠のみ",
-   "Business 以上",
-   "Basic",
-   "Developer"
+   "AWS Business Support+ 以上",
+   "Basic Support",
+   "AWS Unified Operations のみ"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "正解はBusiness以上です。24時間365日の技術サポートは、Business以上のサポートプランで受けられます。無料利用枠は料金の話でサポートとは別枠であり、BasicやDeveloperは営業時間内の対応が中心で、本番運用に必要な常時対応には不十分です。",
+  "explanation": "正解は Business Support+ 以上です。24時間365日の技術サポートは、Business Support+ 以上のプランで受けられます。無料利用枠は料金の話でサポートとは別枠で、Basic Support には技術的な問い合わせ（ケース）がありません。",
   "wrongChoiceExplanations": {
    "0": "無料枠はサポートプランとは別です。",
-   "2": "Basicは技術ケースの24時間対応を含みません。",
-   "3": "Developerは24時間対応には不十分です。"
+   "2": "Basic Support は技術的なケース対応がありません。",
+   "3": "Unified Operations は最上位ですが、24時間365日の技術サポートは Business Support+ でも受けられます。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -17397,25 +17396,25 @@
    "サポートプラン",
    "ドリル"
   ],
-  "beginnerNote": "本番24時間＝Business以上。"
+  "beginnerNote": "本番24時間＝Business Support+以上。"
  },
  {
   "id": "qd-bil06-2",
   "question": "「専任のTAM（テクニカルアカウントマネージャー）が付く」のはどのプランですか。",
   "choices": [
-   "Developer",
-   "Basic",
-   "Enterprise",
-   "Business"
+   "Basic Support",
+   "AWS Business Support+",
+   "AWS Enterprise Support",
+   "無料利用枠"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "専任のTAM（テクニカルアカウントマネージャー）が付くのは最上位のEnterpriseプランです。技術面での深い相談や運用支援を継続的に受けられます。無料のBasicや開発検証向けのDeveloper、本番運用向けのBusinessとはサポート体制の手厚さが異なります。",
+  "explanation": "専任のTAM（テクニカルアカウントマネージャー）が付くのは Enterprise Support 以上です。技術面での深い相談や運用支援を継続的に受けられます。Business Support+ は24時間365日の技術サポートがありますが、TAMは付きません。",
   "wrongChoiceExplanations": {
-   "0": "Developerは開発時向けです。",
-   "1": "Basicは無料で最小限です。",
-   "3": "Businessは手厚いですが専任TAMは付きません。"
+   "0": "Basic Support は無料で最小限です。",
+   "1": "Business Support+ は手厚いですが専任TAMは付きません。",
+   "3": "無料利用枠はサポートプランではありません。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -17425,25 +17424,25 @@
    "TAM",
    "ドリル"
   ],
-  "beginnerNote": "専任TAM＝Enterprise。"
+  "beginnerNote": "専任TAM＝Enterprise Support以上。"
  },
  {
   "id": "qd-bil06-3",
   "question": "「無料で全アカウントが使える」最下位のサポートプランはどれですか。",
   "choices": [
-   "Developer",
-   "Business",
-   "Enterprise",
-   "Basic"
+   "AWS Business Support+",
+   "AWS Enterprise Support",
+   "AWS Unified Operations",
+   "Basic Support"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "正解はBasicです。AWSサポートプランのうちBasicは、追加費用なしですべてのアカウントに自動的に付帯する最下位プランだからです。Developer以上は有料プランで、技術サポートへの問い合わせ可否や対応時間などのサービスレベルが段階的に手厚くなっていく点が区別のポイントです。",
+  "explanation": "正解は Basic Support です。追加費用なしですべてのアカウントに自動で付く最下位プランです。Business Support+・Enterprise Support・Unified Operations は有料で、技術サポートへの問い合わせ可否や対応の手厚さが段階的に上がります。",
   "wrongChoiceExplanations": {
-   "0": "Developerは有料の開発向けです。",
-   "1": "Businessは有料の本番向けです。",
-   "2": "Enterpriseは最上位の有料です。"
+   "0": "Business Support+ は月29ドルからの有料プランです。",
+   "1": "Enterprise Support は月5,000ドルからの有料プランです。",
+   "2": "Unified Operations は月50,000ドルからの最上位の有料プランです。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -17456,21 +17455,21 @@
  },
  {
   "id": "qd-bil06-4",
-  "question": "「開発中にメールで技術的な質問をしたい」個人開発者に、最も費用対効果が高いのはどれですか。",
+  "question": "AWSの公式ドキュメントや re:Post（コミュニティ）で情報を探せるのは、どのプランからですか。",
   "choices": [
-   "Developer",
-   "Enterprise",
-   "Business",
-   "無料利用枠"
+   "Basic Support（無料）から",
+   "AWS Business Support+ から",
+   "AWS Enterprise Support から",
+   "AWS Unified Operations から"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "正解はDeveloperです。開発中に技術的な質問をメールで手頃な価格で受けたい個人開発者や小規模チームに向いたサポートプランです。最上位で費用も高いEnterpriseや、本番運用向けで割高になりがちなBusinessは個人開発には過剰であり、無料利用枠はサポートプランとは別枠である点が区別のポイントです。",
+  "explanation": "正解は Basic Support（無料）からです。ドキュメントやコミュニティ（re:Post）は、全員に付く Basic Support で使えます。有料プランに入らなくても、情報収集はできます。",
   "wrongChoiceExplanations": {
-   "1": "Enterpriseは最上位で個人には過剰です。",
-   "2": "Businessは本番運用向けで割高になりがちです。",
-   "3": "無料枠はサポートプランとは別です。"
+   "1": "Business Support+ は有料で、24時間365日の技術サポートが追加されるプランです。",
+   "2": "Enterprise Support は有料で、専任TAMが追加されるプランです。",
+   "3": "Unified Operations は有料の最上位で、ドキュメントやコミュニティは Basic から使えます。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -17479,25 +17478,25 @@
    "サポートプラン",
    "ドリル"
   ],
-  "beginnerNote": "開発時の技術質問＝Developer。"
+  "beginnerNote": "ドキュメント・re:Post＝全員（Basic）から。"
  },
  {
   "id": "qd-bil06-5",
-  "question": "Basicサポートの説明として正しいものはどれですか。",
+  "question": "Basic Support の説明として正しいものはどれですか。",
   "choices": [
    "本番運用の緊急対応を保証してくれるということである",
-   "無料で、アカウントや請求の質問、上限引き上げに対応",
+   "無料で、カスタマーサービスやドキュメント、re:Post が使える",
    "24時間の電話サポートが付いてくるということ",
    "専任のTAMが付いてくれるということである"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "正解は「無料で、アカウント・請求の質問やサービス上限の引き上げに対応」です。AWSサポートの最も基本的なプランで、追加費用なしにドキュメント・フォーラムや基本的な問い合わせに対応します。24時間技術サポートや本番の緊急対応、専任TAMが付くのは上位プランの特徴で、Basicとは範囲が異なります。",
+  "explanation": "正解は「無料で、カスタマーサービスやドキュメント、re:Post が使える」です。Basic Support は全員に無料で付く最も基本のプランで、技術的な問い合わせ（ケース）はできません。24時間の技術サポートや本番の緊急対応は Business Support+ 以上、専任TAMは Enterprise Support 以上の特徴です。",
   "wrongChoiceExplanations": {
-   "0": "本番の緊急対応はBusiness以上です。",
-   "2": "24時間の技術ケース対応はBusiness以上です。",
-   "3": "専任TAMはEnterpriseです。"
+   "0": "本番の緊急対応は Business Support+ 以上です。",
+   "2": "24時間の技術ケース対応は Business Support+ 以上です。",
+   "3": "専任TAMは Enterprise Support 以上です。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -21743,19 +21742,19 @@
   "id": "qd-bil06-8",
   "question": "個人が学習中で、請求とアカウントの質問だけできれば十分です。適したプランはどれですか。",
   "choices": [
-   "Basic",
-   "Enterprise",
-   "Business",
-   "Developer"
+   "Basic Support",
+   "AWS Enterprise Support",
+   "AWS Business Support+",
+   "AWS Unified Operations"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "正解はBasic（無料）です。追加料金なしで全利用者に提供され、請求やアカウントに関する質問に対応できるサポートプランだからです。技術的な個別サポートまで含むDeveloperやBusinessとは異なり、Basicは請求・アカウント関連の問い合わせに範囲がとどまる点が区別のポイントです。",
+  "explanation": "正解は Basic Support（無料）です。追加料金なしで全利用者に付き、請求やアカウントに関する質問（カスタマーサービス）に対応できます。技術的な問い合わせ（ケース）までできるのは有料プランからで、学習目的なら無料で足ります。",
   "wrongChoiceExplanations": {
-   "1": "Enterpriseは過剰です。",
-   "2": "Businessは本番向けで割高です。",
-   "3": "Developerは開発時向けで有料です。"
+   "1": "Enterprise Support は過剰です。",
+   "2": "Business Support+ は本番向けの有料プランです。",
+   "3": "Unified Operations は月50,000ドルからの最上位で、過剰です。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -21771,18 +21770,18 @@
   "question": "本番システムを24時間監視し、緊急時にすぐ技術サポートを受けたいです。最低限どのプランが必要ですか。",
   "choices": [
    "無料利用枠",
-   "Business以上",
-   "Basic",
-   "Developer"
+   "AWS Business Support+ 以上",
+   "Basic Support",
+   "Trusted Advisor のコアチェックだけ"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "正解はBusiness以上です。本番システムを24時間監視し、緊急時に技術サポートをすぐ受けるには、Business以上のサポートプランが必要です。無料利用枠はサポートとは別枠であり、BasicやDeveloperは営業時間内の対応が中心で、常時の緊急対応には不十分です。",
+  "explanation": "正解は Business Support+ 以上です。24時間365日の技術サポートを受けるには、Business Support+ 以上が必要です。無料利用枠はサポートとは別枠で、Basic Support には技術的な問い合わせ（ケース）がありません。",
   "wrongChoiceExplanations": {
    "0": "無料枠はサポートではありません。",
-   "2": "Basicは技術ケースの24時間対応がありません。",
-   "3": "Developerは24時間対応に不十分です。"
+   "2": "Basic Support は技術ケースの対応がありません。",
+   "3": "Trusted Advisor のコアチェックは自動の点検で、人による技術サポートではありません。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -21795,21 +21794,21 @@
  },
  {
   "id": "qd-bil06-10",
-  "question": "大企業が専任担当と伴走支援、最速の応答を求めています。最適なプランはどれですか。",
+  "question": "大企業が専任担当による伴走支援と、本番の重大な停止への最速級の応答を求めています。最適なプランはどれですか。",
   "choices": [
-   "Developer",
-   "Basic",
-   "Enterprise",
-   "Business"
+   "AWS Business Support+",
+   "Basic Support",
+   "AWS Enterprise Support",
+   "無料利用枠"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "大企業が専任の技術担当者による伴走支援と最速の応答を求める場合はEnterpriseプランが最適です。AWSサポートは対応の速さや専任担当の有無で複数の階層に分かれており、専任TAMが付かないBusiness、開発時の相談向けのDeveloper、無料で最小限の内容のBasicとは支援の手厚さが異なります。",
+  "explanation": "専任のTAMによる伴走支援と、本番の重大な停止への15分以内の応答を求める大企業には、AWS Enterprise Support が最適です。専任TAMが付かない Business Support+（30分以内）や、無料で最小限の Basic Support とは、支援の手厚さが異なります。",
   "wrongChoiceExplanations": {
-   "0": "Developerは開発時向けです。",
-   "1": "Basicは無料で最小限です。",
-   "3": "Businessには専任TAMが付きません。"
+   "0": "Business Support+ には専任TAMが付きません。",
+   "1": "Basic Support は無料で最小限です。",
+   "3": "無料利用枠はサポートプランではありません。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -21819,25 +21818,25 @@
    "TAM",
    "ドリル"
   ],
-  "beginnerNote": "専任・最速＝Enterprise。"
+  "beginnerNote": "専任・15分以内＝Enterprise Support。"
  },
  {
   "id": "qd-bil06-12",
-  "question": "専任TAMが付く最上位のサポートプランは「＿＿＿＿＿＿＿＿＿＿」です。＿＿に入るのはどれですか。",
+  "question": "専任TAMが付き、月5,000ドルから使えるサポートプランは「＿＿＿＿＿＿＿＿＿＿」です。＿＿に入るのはどれですか。",
   "choices": [
-   "Enterprise",
-   "Business",
-   "Developer",
-   "Basic"
+   "AWS Enterprise Support",
+   "AWS Business Support+",
+   "Basic Support",
+   "無料利用枠"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "正解はEnterpriseです。AWSサポートプランの中で、専任のTAM（Technical Account Manager）が付いて手厚い支援を受けられるのは最上位のEnterpriseプランだけです。Businessには専任TAMは付かず、Developerは開発時の相談向け、Basicは無料の基本プランという位置づけで、支援の手厚さの段階が異なります。",
+  "explanation": "正解は Enterprise Support です。専任のTAM（Technical Account Manager）が付き、本番の重大な停止には15分以内に応答します。Business Support+ にはTAMは付きません。",
   "wrongChoiceExplanations": {
-   "1": "Businessに専任TAMは付きません。",
-   "2": "Developerは開発時向けです。",
-   "3": "Basicは無料です。"
+   "1": "Business Support+ に専任TAMは付きません。",
+   "2": "Basic Support は無料です。",
+   "3": "無料利用枠はサポートプランではありません。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -21847,24 +21846,24 @@
    "TAM",
    "ドリル"
   ],
-  "beginnerNote": "最上位＝Enterprise。"
+  "beginnerNote": "専任TAM＋月5,000ドルから＝Enterprise Support。"
  },
  {
   "id": "qd-bil06-13",
   "question": "本番運用で24時間365日の技術サポートを受けるには、最低「＿＿＿＿＿＿＿＿」以上が必要です。＿＿に入るのはどれですか。",
   "choices": [
-   "Developer",
-   "Business",
-   "Basic",
+   "AWS Enterprise Support",
+   "AWS Business Support+",
+   "Basic Support",
    "無料枠"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "24時間365日体制の技術サポートを受けるには、最低でもBusinessプラン以上への加入が必要です。Developerプランは営業時間中心のメール対応にとどまり、Basicプランは無料の基本サポートで技術的な問い合わせには対応しません。プラン間のサポート範囲の違いが区別のポイントです。",
+  "explanation": "24時間365日体制の技術サポートを受けるには、最低でも Business Support+ 以上への加入が必要です。Basic Support は無料の基本サポートで、技術的な問い合わせには対応しません。Enterprise Support でも受けられますが、最低限は Business Support+ です。",
   "wrongChoiceExplanations": {
-   "0": "Developerは24時間対応に不十分です。",
-   "2": "Basicは含みません。",
+   "0": "Enterprise Support でも受けられますが、最低限のプランではありません。",
+   "2": "Basic は技術的な問い合わせ（ケース）が含まれません。",
    "3": "無料枠はサポートではありません。"
   },
   "domain": "billing",
@@ -21880,19 +21879,19 @@
   "id": "qd-bil06-14",
   "question": "サポートプランの説明として誤っているものはどれですか。",
   "choices": [
-   "Enterpriseは最速級の対応が受けられる",
-   "Businessは本番運用向けである",
-   "Basicで専任TAMのサポートが受けられる",
-   "上位プランほど応答が速い"
+   "Enterprise Support では専任TAMが付く",
+   "Business Support+ は24時間365日の技術サポートを受けられる",
+   "Basic Support で専任TAMのサポートが受けられる",
+   "上位プランほど手厚い支援が受けられる"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "正解はBasicで専任TAMのサポートが受けられるです（誤り）。Basicは無料プランで、専任の技術アカウントマネージャー（TAM）や技術的な問い合わせへの対応は含まれません。TAMが付くのはさらに上位のプランで、Enterpriseが最速級の対応、Businessが本番運用向けという位置づけとは区別されます。",
+  "explanation": "正解は「Basic Support で専任TAMのサポートが受けられる」です（誤り）。Basic Support は無料プランで、専任のTAMや技術的な問い合わせ（ケース）は含まれません。TAMが付くのは Enterprise Support 以上です。",
   "wrongChoiceExplanations": {
-   "0": "Enterpriseの最速対応は正しい説明です。",
-   "1": "Businessが本番向けなのは正しい説明です。",
-   "3": "上位ほど速いのは正しい説明です。"
+   "0": "Enterprise Support に専任TAMが付くのは正しい説明です。",
+   "1": "Business Support+ が24時間365日の技術サポートを受けられるのは正しい説明です。",
+   "3": "上位ほど手厚いのは正しい説明です。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -21901,25 +21900,25 @@
    "サポートプラン",
    "ドリル"
   ],
-  "beginnerNote": "BasicにTAM・24時間はない。"
+  "beginnerNote": "Basic Supportにはケース対応もTAMもない。"
  },
  {
   "id": "qd-bil06-15",
   "question": "サポートプランの説明として誤っているものはどれですか。",
   "choices": [
-   "Enterpriseプランでは最速級の対応を受けられる",
-   "24時間対応のサポートはBusiness以上のプランで受けられる",
-   "Basicプランのサポート料金は無料である",
-   "専任のTAMはBasicプランに付属する"
+   "Enterprise Support では専任のTAMが付く",
+   "24時間対応のサポートは Business Support+ 以上のプランで受けられる",
+   "Basic Support のサポート料金は無料である",
+   "専任のTAMは Basic Support に付属する"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "誤りは「専任のTAMはBasicプランに付属する」です。専任のTAMが付くのはEnterpriseプランで、Basicプランには付属しません。24時間対応がBusiness以上で受けられる点、Basicが無料で使える点は正しい説明です。",
+  "explanation": "誤りは「専任のTAMは Basic Support に付属する」です。専任のTAMが付くのは Enterprise Support 以上で、Basic Support には付属しません。24時間対応が Business Support+ 以上で受けられる点、Basic が無料な点は正しい説明です。",
   "wrongChoiceExplanations": {
-   "0": "Enterpriseプランでは最速級の対応を受けられるため、誤りではありません。",
-   "1": "24時間＝Business以上は正しい説明です。",
-   "2": "Basicが無料なのは正しい説明です。"
+   "0": "Enterprise Support に専任TAMが付くのは正しい説明なので、誤りではありません。",
+   "1": "24時間対応＝Business Support+ 以上は正しい説明です。",
+   "2": "Basic が無料なのは正しい説明です。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -21929,7 +21928,7 @@
    "TAM",
    "ドリル"
   ],
-  "beginnerNote": "TAMはEnterprise。"
+  "beginnerNote": "TAMはEnterprise Support以上。"
  },
  {
   "id": "qd-cc03-1",
@@ -24048,9 +24047,9 @@
  },
  {
   "id": "qd-tec04-5",
-  "question": "「大量データを高速にAWSへ転送・同期」したいときに使うのはどれですか。",
+  "question": "「オンプレミスとAWSを、インターネットを通さず専用の回線で結びたい」ときに使うのはどれですか。",
   "choices": [
-   "AWS DataSync",
+   "AWS Direct Connect",
    "Amazon Athena",
    "Amazon Kinesis",
    "AWS Config"
@@ -24058,21 +24057,21 @@
   "correctAnswers": [
    0
   ],
-  "explanation": "正解はAWS DataSyncです。オンプレミスとAWSの間で大量データを高速に転送・同期するサービスで、既存データの移行や定期的な同期に使われます。分析クエリを実行するAthena、リアルタイムのストリームデータを処理するKinesis、リソース設定の評価を行うConfigとは目的が異なり、データ転送そのものに特化している点が区別のポイントです。",
+  "explanation": "正解はAWS Direct Connectです。オンプレミスとAWSを専用線で直接つなぐサービスで、インターネットを通さないため、通信が安定しやすく、大量のデータ転送にも向きます。分析クエリを実行するAthena、ストリームデータを処理するKinesis、リソース設定の評価を行うConfigとは目的が異なります。",
   "wrongChoiceExplanations": {
    "1": "Athenaは分析クエリです。",
    "2": "Kinesisはリアルタイム処理です。",
    "3": "Configは設定評価です。"
   },
   "domain": "technology",
-  "service": "DataSync",
+  "service": "AWS Direct Connect",
   "difficulty": 2,
   "tags": [
    "ストレージ",
-   "DataSync",
+   "AWS Direct Connect",
    "ドリル"
   ],
-  "beginnerNote": "高速転送＝DataSync。"
+  "beginnerNote": "専用線でつなぐ＝Direct Connect。"
  },
  {
   "id": "qd-tec04-6",
@@ -24358,18 +24357,18 @@
   "question": "AWSの無料利用枠のうち「期限なく無料で使える」種類はどれですか。",
   "choices": [
    "有料プランでのみ使える特典枠のこと",
-   "常に無料",
-   "12か月間だけ無料で使える期間限定枠",
-   "トライアルで短期間試せる試用枠"
+   "常に無料（Always Free）",
+   "新しい無料プランで使える、最長6か月の期間限定の枠",
+   "新規アカウントに最初に付く100ドル分のクレジット"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "常に無料（Always Free）は、期限を設けずに月間の上限内で無料利用できる枠です。これに対し、12か月間無料の枠はアカウント作成から一定期間だけの特典で、トライアル枠はより短い試用期間に限られます。同じ「無料」でも期限の有無とその長さで区別される点が試験のポイントです。",
+  "explanation": "常に無料（Always Free）は、期限を設けずに月間の上限内で無料利用できる枠です（Lambdaの月100万リクエストなど）。これに対し、新しい無料プランは最長6か月まで、クレジットは使い切ったら終わりで、どちらにも期限や上限があります。同じ「無料」でも期限の有無で区別される点が試験のポイントです。",
   "wrongChoiceExplanations": {
-   "0": "有料プランは無料枠ではありません。",
-   "2": "12か月無料は期限があります。",
-   "3": "トライアルは短期です。"
+   "0": "有料プランそのものは無料枠ではありません。",
+   "2": "無料プランは最長6か月で、期限があります。",
+   "3": "クレジットは使い切ると終わりで、期限なしではありません。"
   },
   "domain": "billing",
   "service": "無料利用枠",
@@ -24387,12 +24386,12 @@
    "すべてのサービスが永久に無料になるということ",
    "法人は無料利用枠をまったく使えないということ",
    "毎回申請が必要で実質的に有料だということ",
-   "12か月無料・常に無料・トライアルの3種類"
+   "最初に100ドル分のクレジットが付き、無料プランか有料プランを選べる（2025年7月15日以降の新規アカウント）"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "無料利用枠には従来3種類があります（2025年7月以降の新規は最大200ドルクレジット＋Free/Paidプランに変更。試験では従来の3種類も問われます）。",
+  "explanation": "2025年7月15日以降に作った新規アカウントには、最初に100ドル分のクレジット（活動で最大100ドル追加）が付き、無料プラン（最長6か月かクレジットを使い切るまで）か有料プランを選べます。常に無料のサービスも残ります。2025年7月より前のアカウントは旧制度です。",
   "wrongChoiceExplanations": {
    "0": "すべて永久無料ではありません。",
    "1": "法人でも使えます。",
@@ -24405,7 +24404,7 @@
    "無料利用枠",
    "ドリル"
   ],
-  "beginnerNote": "従来は3種類。2025年に新方式も。"
+  "beginnerNote": "新規アカウントはクレジット＋無料／有料プラン。"
  },
  {
   "id": "qd-bil01-6",
@@ -24494,17 +24493,17 @@
   "question": "無料利用枠のうち期限なく使えるのは「＿＿無料（Always Free）」です。＿＿に入るのはどれですか。",
   "choices": [
    "常に",
-   "12か月",
+   "6か月",
    "30日",
    "1回だけ"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "正解は「常に」です。AWSの無料利用枠には、12か月間限定の無料枠や短期間のトライアル的な枠もありますが、期限を設けずに使い続けられる枠は「常に無料（Always Free）」と呼ばれるからです。期間限定の12か月無料枠とは異なり、Always Freeは利用開始からの期限がない点が区別のポイントです。",
+  "explanation": "正解は「常に」です。AWSの無料利用枠には、期間や金額に限りのある枠もありますが、期限を設けずに使い続けられる枠は「常に無料（Always Free）」と呼ばれます。",
   "wrongChoiceExplanations": {
-   "1": "12か月無料は期限があります。",
-   "2": "30日はトライアル的です。",
+   "1": "6か月は新しい無料プランの最長期間で、期限があります。",
+   "2": "30日は期限のある短期の枠です。",
    "3": "1回だけではありません。"
   },
   "domain": "billing",
@@ -25658,16 +25657,16 @@
    "Amazon Kinesis",
    "Amazon Redshift",
    "Amazon Athena",
-   "Amazon QuickSight"
+   "Amazon Quick"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "正解はAmazon Redshiftです。大規模なデータを蓄積し、継続的に分析することに特化したデータウェアハウスです。リアルタイム処理のKinesis、S3上のデータへ手軽にクエリするAthena、結果を可視化するQuickSightとは、それぞれ担う役割が異なる点が区別のポイントです。",
+  "explanation": "正解はAmazon Redshiftです。大規模なデータを蓄積し、継続的に分析することに特化したデータウェアハウスです。リアルタイム処理のKinesis、S3上のデータへ手軽にクエリするAthena、結果を可視化するAmazon Quickとは、それぞれ担う役割が異なる点が区別のポイントです。",
   "wrongChoiceExplanations": {
    "0": "Kinesisはリアルタイム処理です。",
    "2": "Athenaは手軽なアドホック分析向けです。",
-   "3": "QuickSightは可視化ツールです。"
+   "3": "Amazon Quickは可視化ツールです。"
   },
   "domain": "technology",
   "service": "Redshift",
@@ -25714,42 +25713,42 @@
    "Amazon Athena",
    "AWS Glue",
    "Amazon Kinesis",
-   "Amazon QuickSight"
+   "Amazon Quick"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "正解はAmazon QuickSightです。データをグラフやダッシュボードとして可視化し、BI（ビジネスインテリジェンス）分析を行うためのサービスだからです。SQLでクエリを実行するAthenaや、データ変換を行うETLのGlue、リアルタイムデータを取り込むKinesisとは役割が異なり、QuickSightは可視化・レポーティングに特化している点が区別のポイントです。",
+  "explanation": "正解はAmazon Quick（旧 Amazon QuickSight）です。データをグラフやダッシュボードとして可視化し、BI（ビジネスインテリジェンス）分析を行うためのサービスだからです。SQLでクエリを実行するAthenaや、データ変換を行うETLのGlue、リアルタイムデータを取り込むKinesisとは役割が異なり、Amazon Quickは可視化・レポーティングに特化している点が区別のポイントです。",
   "wrongChoiceExplanations": {
    "0": "Athenaは分析クエリです。",
    "1": "GlueはETLです。",
    "2": "Kinesisはリアルタイム処理です。"
   },
   "domain": "technology",
-  "service": "QuickSight",
+  "service": "Amazon Quick",
   "difficulty": 1,
   "tags": [
-   "QuickSight",
+   "Amazon Quick",
    "分析",
    "ドリル"
   ],
-  "beginnerNote": "可視化＝QuickSight。"
+  "beginnerNote": "可視化＝Amazon Quick。"
  },
  {
   "id": "qd-tec12-5",
   "question": "「データの抽出・変換・統合（ETL）で分析の下ごしらえ」をするのはどれですか。",
   "choices": [
    "AWS Glue",
-   "Amazon QuickSight",
+   "Amazon Quick",
    "Amazon Athena",
    "Amazon Redshift"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "正解はAWS Glueです。データの抽出・変換・ロード（ETL）を担うサービスで、様々な形式のデータを整形・統合し、分析しやすい形に下ごしらえします。可視化のQuickSight、分析クエリのAthena、データウェアハウスのRedshiftとは工程上の役割が異なり、分析前の前処理を担う点が区別のポイントです。",
+  "explanation": "正解はAWS Glueです。データの抽出・変換・ロード（ETL）を担うサービスで、様々な形式のデータを整形・統合し、分析しやすい形に下ごしらえします。可視化のAmazon Quick、分析クエリのAthena、データウェアハウスのRedshiftとは工程上の役割が異なり、分析前の前処理を担う点が区別のポイントです。",
   "wrongChoiceExplanations": {
-   "1": "QuickSightは可視化です。",
+   "1": "Amazon Quickは可視化です。",
    "2": "Athenaは分析クエリです。",
    "3": "RedshiftはDWHです。"
   },
@@ -25775,11 +25774,11 @@
   "correctAnswers": [
    1
   ],
-  "explanation": "正解は「S3のデータをサーバーレスでSQL分析できる」です。Amazon Athenaは、S3に保存されたデータに対してサーバーを構築せずSQLクエリを実行できる分析サービスです。リアルタイム処理を行うKinesis、大規模DWHとして継続的に分析するRedshift、結果を可視化するQuickSightとは役割が異なります。",
+  "explanation": "正解は「S3のデータをサーバーレスでSQL分析できる」です。Amazon Athenaは、S3に保存されたデータに対してサーバーを構築せずSQLクエリを実行できる分析サービスです。リアルタイム処理を行うKinesis、大規模DWHとして継続的に分析するRedshift、結果を可視化するAmazon Quickとは役割が異なります。",
   "wrongChoiceExplanations": {
    "0": "リアルタイムはKinesisです。",
    "2": "継続的な大規模分析はRedshiftです。",
-   "3": "可視化はQuickSightです。"
+   "3": "可視化はAmazon Quickです。"
   },
   "domain": "technology",
   "service": "Athena",
@@ -25803,10 +25802,10 @@
   "correctAnswers": [
    2
   ],
-  "explanation": "正解は「手軽・アドホックはAthena、本格・継続的大規模分析はRedshift」です。AthenaはS3上のデータをサーバー管理不要でその場でSQL分析するのに向き、Redshiftはデータを取り込んで継続的に大規模なデータウェアハウス分析を行うのに向きます。可視化を担うのはQuickSightであり、両者は用途も仕組みも異なる別サービスです。",
+  "explanation": "正解は「手軽・アドホックはAthena、本格・継続的大規模分析はRedshift」です。AthenaはS3上のデータをサーバー管理不要でその場でSQL分析するのに向き、Redshiftはデータを取り込んで継続的に大規模なデータウェアハウス分析を行うのに向きます。可視化を担うのはAmazon Quickであり、両者は用途も仕組みも異なる別サービスです。",
   "wrongChoiceExplanations": {
    "0": "Athenaは大規模データウェアハウスではありません。",
-   "1": "可視化はQuickSightです。",
+   "1": "可視化はAmazon Quickです。",
    "3": "同じではありません。"
   },
   "domain": "technology",
@@ -25826,17 +25825,17 @@
   "choices": [
    "Amazon Redshiftに移してから分析",
    "Amazon Kinesis",
-   "Amazon QuickSightだけ",
+   "Amazon Quickだけ",
    "Amazon Athena"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "正解はAmazon Athenaです。S3に保存されたデータに対して、別のデータベースへ移すことなく直接SQLクエリを実行できるサーバーレスの分析サービスで、手早い集計に向きます。リアルタイム処理のKinesisや可視化のQuickSightとは役割が異なり、Redshiftのように事前にデータを移す必要がない点が特徴です。",
+  "explanation": "正解はAmazon Athenaです。S3に保存されたデータに対して、別のデータベースへ移すことなく直接SQLクエリを実行できるサーバーレスの分析サービスで、手早い集計に向きます。リアルタイム処理のKinesisや可視化のAmazon Quickとは役割が異なり、Redshiftのように事前にデータを移す必要がない点が特徴です。",
   "wrongChoiceExplanations": {
    "0": "わざわざ移す必要はありません。",
    "1": "Kinesisはリアルタイム処理用です。",
-   "2": "QuickSightは可視化で分析クエリ自体は行いません。"
+   "2": "Amazon Quickは可視化で分析クエリ自体は行いません。"
   },
   "domain": "technology",
   "service": "Athena",
@@ -25881,34 +25880,34 @@
   "question": "分析結果を経営層向けにグラフのダッシュボードで共有したいです。最適なのはどれですか。",
   "choices": [
    "Amazon Kinesis",
-   "Amazon QuickSight",
+   "Amazon Quick",
    "Amazon Athena",
    "AWS Glue"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "正解はAmazon QuickSightです。QuickSightは分析結果をグラフやチャートにまとめ、ダッシュボードとして経営層やチームに共有できるBI（ビジネスインテリジェンス）向けのサービスです。リアルタイム処理のKinesis、分析クエリを実行するAthena、データ変換を行うGlueとは役割が異なり、QuickSightは可視化・共有に特化している点が区別のポイントです。",
+  "explanation": "正解はAmazon Quick（旧 Amazon QuickSight）です。Amazon Quickは分析結果をグラフやチャートにまとめ、ダッシュボードとして経営層やチームに共有できるBI（ビジネスインテリジェンス）向けのサービスです。リアルタイム処理のKinesis、分析クエリを実行するAthena、データ変換を行うGlueとは役割が異なり、Amazon Quickは可視化・共有に特化している点が区別のポイントです。",
   "wrongChoiceExplanations": {
    "0": "Kinesisはリアルタイム処理です。",
    "2": "Athenaは分析クエリです。",
    "3": "GlueはETLです。"
   },
   "domain": "technology",
-  "service": "QuickSight",
+  "service": "Amazon Quick",
   "difficulty": 2,
   "tags": [
-   "QuickSight",
+   "Amazon Quick",
    "分析",
    "ドリル"
   ],
-  "beginnerNote": "可視化＝QuickSight。"
+  "beginnerNote": "可視化＝Amazon Quick。"
  },
  {
   "id": "qd-tec12-13",
   "question": "分析サービスの組合せとして誤っているものはどれですか。",
   "choices": [
-   "Amazon QuickSight＝抽出・変換・統合（ETL）",
+   "Amazon Quick＝抽出・変換・統合（ETL）",
    "Amazon Athena＝S3をそのままSQLで分析すること",
    "Amazon Redshift＝大規模なデータウェアハウス",
    "Amazon Kinesis＝リアルタイムに処理すること"
@@ -25916,7 +25915,7 @@
   "correctAnswers": [
    0
   ],
-  "explanation": "誤っているのはQuickSight＝ETL（抽出・変換・統合）という組合せです。QuickSightはデータを可視化するBIツールで、ETLを担うのはAWS Glueです。一方、Athena＝S3をそのままSQLで分析、Redshift＝大規模データウェアハウス、Kinesis＝リアルタイム処理は、いずれも正しい組合せです。",
+  "explanation": "誤っているのはAmazon Quick＝ETL（抽出・変換・統合）という組合せです。Amazon Quickはデータを可視化するBIツールで、ETLを担うのはAWS Glueです。一方、Athena＝S3をそのままSQLで分析、Redshift＝大規模データウェアハウス、Kinesis＝リアルタイム処理は、いずれも正しい組合せです。",
   "wrongChoiceExplanations": {
    "1": "Athena＝S3分析は正しい組合せです。",
    "2": "Redshift＝DWHは正しい組合せです。",
@@ -25927,10 +25926,10 @@
   "difficulty": 2,
   "tags": [
    "分析",
-   "QuickSight",
+   "Amazon Quick",
    "ドリル"
   ],
-  "beginnerNote": "ETL＝Glue、QuickSightは可視化。"
+  "beginnerNote": "ETL＝Glue、Amazon Quickは可視化。"
  },
  {
   "id": "qd-tec12-14",
@@ -25965,80 +25964,80 @@
   "question": "「機械学習モデルの構築・学習・デプロイを一気通貫で行う土台」はどれですか。",
   "choices": [
    "Amazon Polly",
-   "Amazon Bedrock",
-   "Amazon SageMaker",
+   "Amazon Q",
+   "Amazon SageMaker AI",
    "Amazon Rekognition"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "正解はAmazon SageMakerです。機械学習モデルの構築・学習・デプロイを一気通貫で行う統合的な土台です。区別のポイントは、音声合成のAmazon Polly、生成AIを手軽に利用するAmazon Bedrock、画像・動画認識のAmazon Rekognitionがいずれも特定タスクに特化するのに対し、SageMakerは機械学習の開発プロセス全体を支える基盤である点です。",
+  "explanation": "正解はAmazon SageMaker AIです。機械学習モデルの構築・学習・デプロイを一気通貫で行う統合的な土台です。区別のポイントは、音声合成のAmazon Polly、生成AIで質問に答えたり業務を手伝ったりするAmazon Q、画像・動画認識のAmazon Rekognitionがいずれも特定の用途に特化するのに対し、Amazon SageMaker AIは機械学習の開発プロセス全体を支える基盤である点です。",
   "wrongChoiceExplanations": {
    "0": "Pollyは文字→音声です。",
-   "1": "Bedrockは生成AIの利用です。",
+   "1": "Amazon Qは生成AIのアシスタントです。",
    "3": "Rekognitionは画像認識です。"
   },
   "domain": "technology",
-  "service": "SageMaker",
+  "service": "Amazon SageMaker AI",
   "difficulty": 1,
   "tags": [
-   "SageMaker",
+   "Amazon SageMaker AI",
    "AI/ML",
    "ドリル"
   ],
-  "beginnerNote": "モデル自作＝SageMaker。"
+  "beginnerNote": "モデル自作＝SageMaker AI。"
  },
  {
   "id": "qd-tec13-3",
-  "question": "「さまざまな基盤モデル（生成AI）をAPIで手軽に利用」できるのはどれですか。",
+  "question": "「文章から、感情やキーワードを自動で読み取る」ことができるのはどれですか。",
   "choices": [
-   "Amazon Bedrock",
-   "Amazon SageMaker",
    "Amazon Comprehend",
+   "Amazon SageMaker AI",
+   "Amazon Polly",
    "Amazon Textract"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "正解はAmazon Bedrockです。複数の企業が提供する基盤モデル（生成AI）をAPI経由で選んで利用できるフルマネージドサービスです。自らモデルを一から構築・学習させるためのプラットフォームであるSageMakerとは異なり、Bedrockは既存の基盤モデルをすぐに呼び出して使える点が区別のポイントです。",
+  "explanation": "正解はAmazon Comprehendです。文章を分析して、感情・キーワード・固有名詞などを取り出せる自然言語処理のサービスです。モデルを自作する土台のSageMaker AIや、文字を音声にするPolly、書類から文字を読み取るTextractとは役割が異なります。",
   "wrongChoiceExplanations": {
-   "1": "SageMakerは自作ML基盤です。",
-   "2": "Comprehendは文章解析です。",
-   "3": "Textractは文書抽出です。"
+   "1": "SageMaker AIは自作ML基盤です。",
+   "2": "Pollyは文字→音声です。",
+   "3": "Textractは書類から文字や表を読み取るサービスです。"
   },
   "domain": "technology",
-  "service": "Bedrock",
+  "service": "Amazon Comprehend",
   "difficulty": 1,
   "tags": [
-   "Bedrock",
+   "Amazon Comprehend",
    "生成AI",
    "ドリル"
   ],
-  "beginnerNote": "生成AI＝Bedrock。"
+  "beginnerNote": "文章の気持ちや要点を読む＝Comprehend。"
  },
  {
   "id": "qd-tec13-6",
-  "question": "Amazon SageMakerの説明として正しいものはどれですか。",
+  "question": "Amazon SageMaker AIの説明として正しいものはどれですか。",
   "choices": [
    "画像認識をすぐ使えるAPIとして提供するサービスということ",
-   "チャット形式で生成AIを使えるサービスであるということ",
+   "文章の感情やキーワードを自動で読み取るサービスであるということ",
    "翻訳処理に特化した専用のサービスであるということ",
    "独自の機械学習モデルを構築・学習・デプロイできる基盤"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "正解はAmazon SageMakerです。独自の機械学習モデルをゼロから構築し、学習させ、本番環境へデプロイするまでを一貫して行える総合的な開発基盤です。あらかじめ用意されたAPIで画像認識を使えるサービスや、生成AIをチャット形式で使えるサービスとは異なり、SageMakerは『自分でモデルを作る』ための土台である点が区別のポイントです。",
+  "explanation": "正解はAmazon SageMaker AIです。独自の機械学習モデルをゼロから構築し、学習させ、本番環境へデプロイするまでを一貫して行える総合的な開発基盤です。あらかじめ用意されたAPIで画像認識を使えるサービスや、文章を解析するサービスとは異なり、Amazon SageMaker AIは『自分でモデルを作る』ための土台です。",
   "wrongChoiceExplanations": {
    "0": "すぐ使える画像認識はRekognitionです。",
-   "1": "生成AIの利用はBedrockです。",
+   "1": "文章の解析はComprehendです。",
    "2": "翻訳はTranslateです。"
   },
   "domain": "technology",
-  "service": "SageMaker",
+  "service": "Amazon SageMaker AI",
   "difficulty": 2,
   "tags": [
-   "SageMaker",
+   "Amazon SageMaker AI",
    "AI/ML",
    "ドリル"
   ],
@@ -26046,9 +26045,9 @@
  },
  {
   "id": "qd-tec13-7",
-  "question": "Amazon Bedrockの説明として正しいものはどれですか。",
+  "question": "Amazon Q Developerの説明として正しいものはどれですか。",
   "choices": [
-   "複数の基盤モデル（生成AI）をAPI経由で呼び出して利用できる",
+   "コードの提案や解説など、開発者の作業を手伝う生成AIアシスタント",
    "機械学習モデルを一から自分で学習させるための土台となるもの",
    "画像に写っている内容を認識し分析する処理に特化している",
    "話し言葉の音声データを文字のテキストへと変換する処理を行うもの"
@@ -26056,21 +26055,21 @@
   "correctAnswers": [
    0
   ],
-  "explanation": "正解は複数の基盤モデルをAPIで利用できることです。Bedrockは他社を含む複数の生成AIモデルをアプリへ手軽に組み込める入り口となるサービスです。モデルを一から学習する土台であるSageMaker、画像認識のRekognition、音声を文字にするTranscribeとは役割が異なります。",
+  "explanation": "正解はコードの提案や解説など、開発者の作業を手伝う生成AIアシスタントであることです。Amazon Q Developer（旧 Amazon CodeWhisperer）は、コードの提案・説明・修正を手伝います。モデルを一から学習する土台であるSageMaker AI、画像認識のRekognition、音声を文字にするTranscribeとは役割が異なります。",
   "wrongChoiceExplanations": {
-   "1": "自作ML基盤はSageMakerです。",
+   "1": "自作ML基盤はSageMaker AIです。",
    "2": "画像認識はRekognitionです。",
    "3": "音声→文字はTranscribeです。"
   },
   "domain": "technology",
-  "service": "Bedrock",
+  "service": "Amazon Q Developer",
   "difficulty": 2,
   "tags": [
-   "Bedrock",
+   "Amazon Q Developer",
    "生成AI",
    "ドリル"
   ],
-  "beginnerNote": "生成AIの入り口。"
+  "beginnerNote": "開発者を手伝う生成AI＝Q Developer。"
  },
  {
   "id": "qd-tec13-8",
@@ -26102,48 +26101,48 @@
  },
  {
   "id": "qd-tec13-10",
-  "question": "自社アプリにチャットや文章生成の生成AI機能を、モデルの自作なしで組み込みたいです。最適なのはどれですか。",
+  "question": "自社アプリに、モデルの自作なしで、文字や音声で会話できるチャットボットを組み込みたいです。最適なのはどれですか。",
   "choices": [
-   "Amazon SageMakerで一から学習",
+   "Amazon SageMaker AIで一から学習",
    "Amazon Rekognition",
    "Amazon Athena",
-   "Amazon Bedrock"
+   "Amazon Lex"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "Amazon Bedrockは、複数の基盤モデル（生成AIモデル）をAPI経由で呼び出せるサービスで、モデルを一から学習させることなく、チャットや文章生成の機能をアプリに組み込めます。モデルを自分でゼロから学習・構築するAmazon SageMakerとは異なり、手軽さが特徴です。Rekognitionは画像認識、Athenaはデータ分析のサービスです。",
+  "explanation": "Amazon Lexは、文字や音声で会話できるチャットボットや音声アシスタントを、モデルを一から作らなくても組み込めるサービスです。モデルを自分でゼロから学習・構築するAmazon SageMaker AIとは異なり、手軽さが特徴です。Rekognitionは画像認識、Athenaはデータ分析のサービスです。",
   "wrongChoiceExplanations": {
-   "0": "一から学習はSageMakerで手間がかかります。",
+   "0": "一から学習は手間がかかります。",
    "1": "Rekognitionは画像認識です。",
    "2": "Athenaは分析です。"
   },
   "domain": "technology",
-  "service": "Bedrock",
+  "service": "Amazon Lex",
   "difficulty": 2,
   "tags": [
-   "Bedrock",
+   "Amazon Lex",
    "生成AI",
    "ドリル"
   ],
-  "beginnerNote": "生成AI組込＝Bedrock。"
+  "beginnerNote": "会話ボット組込＝Lex。"
  },
  {
   "id": "qd-tec13-14",
   "question": "AIサービスの説明として誤っているものはどれですか。",
   "choices": [
-   "SageMakerはモデルを自作するための土台のこと",
-   "Bedrockは生成AIを利用するためのサービスのこと",
+   "SageMaker AIはモデルを自作するための土台のこと",
+   "Amazon Qは生成AIで質問への回答や作業を手伝うサービスのこと",
    "Rekognitionは画像を認識するためのサービスのこと",
-   "SageMakerはすぐ使える画像認識の完成APIである"
+   "SageMaker AIはすぐ使える画像認識の完成APIである"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "正解は「SageMakerはすぐ使える画像認識の完成APIである」という記述で、これは誤りです。すぐ使える画像認識APIはAmazon Rekognitionであり、SageMakerはモデルを自分で作成・学習させる機械学習の土台です。SageMakerは「自作の土台」、Rekognitionは「完成品のAPI」という違いが区別のポイントです。",
+  "explanation": "正解は「SageMaker AIはすぐ使える画像認識の完成APIである」という記述で、これは誤りです。すぐ使える画像認識APIはAmazon Rekognitionであり、SageMaker AIはモデルを自分で作成・学習させる機械学習の土台です。SageMaker AIは「自作の土台」、Rekognitionは「完成品のAPI」という違いが区別のポイントです。",
   "wrongChoiceExplanations": {
-   "0": "SageMaker＝自作土台は正しい説明です。",
-   "1": "Bedrock＝生成AIは正しい説明です。",
+   "0": "SageMaker AI＝自作土台は正しい説明です。",
+   "1": "Amazon Q＝生成AIアシスタントは正しい説明です。",
    "2": "Rekognition＝画像認識は正しい説明です。"
   },
   "domain": "technology",
@@ -26151,7 +26150,7 @@
   "difficulty": 2,
   "tags": [
    "AI/ML",
-   "SageMaker",
+   "Amazon SageMaker AI",
    "ドリル"
   ],
   "beginnerNote": "すぐ使う画像＝Rekognition。"
@@ -26268,7 +26267,7 @@
   "id": "qd-tec14-9",
   "question": "テストからデプロイまでの流れを自動化したいです。使うサービス群はどれですか。",
   "choices": [
-   "CodePipeline/CodeBuild/CodeDeploy",
+   "CodePipeline/CodeBuild",
    "Amazon S3/Amazon Glacier/Amazon EBS",
    "Amazon Route 53/Amazon CloudFront",
    "Amazon EBS/Amazon EFS/Amazon S3"
@@ -26276,7 +26275,7 @@
   "correctAnswers": [
    0
   ],
-  "explanation": "正解はCodePipeline/CodeBuild/CodeDeployです。これらはビルド・テスト・デプロイの一連の流れを自動化するCI/CDのための開発者ツール群です。ストレージ用のS3・Glacier・EBS・EFSや、名前解決・配信を担うRoute 53・CloudFrontとは領域が異なり、コードの継続的な統合・展開を担う点が区別のポイントです。",
+  "explanation": "正解はCodePipeline/CodeBuildです。CodePipelineが流れ全体を自動でつなぎ、CodeBuildがビルドとテストを行うCI/CDの開発者ツールです。ストレージ用のS3・Glacier・EBS・EFSや、名前解決・配信を担うRoute 53・CloudFrontとは領域が異なります。",
   "wrongChoiceExplanations": {
    "1": "S3/Glacierはストレージです。",
    "2": "Route 53/CloudFrontはDNS/CDNです。",
@@ -30717,17 +30716,17 @@
   "choices": [
    "Amazon Redshiftへ移してから分析",
    "Amazon Kinesis",
-   "Amazon QuickSightだけ",
+   "Amazon Quickだけ",
    "Amazon Athena"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "正解はAmazon Athenaです。S3に保存されたデータに対して、別のデータベースへ移すことなく標準的なSQLで直接クエリを実行し、素早く集計・分析できるサーバーレスサービスです。データを移し替えて使うRedshift、リアルタイム処理向けのKinesis、可視化に特化したQuickSightとは異なり、Athenaは『S3を対象にした即時のSQL分析』が特徴です。",
+  "explanation": "正解はAmazon Athenaです。S3に保存されたデータに対して、別のデータベースへ移すことなく標準的なSQLで直接クエリを実行し、素早く集計・分析できるサーバーレスサービスです。データを移し替えて使うRedshift、リアルタイム処理向けのKinesis、可視化に特化したAmazon Quickとは異なり、Athenaは『S3を対象にした即時のSQL分析』が特徴です。",
   "wrongChoiceExplanations": {
    "0": "わざわざ移す必要はありません。",
    "1": "Kinesisはリアルタイム処理向けです。",
-   "2": "QuickSightは可視化で分析クエリ自体は行いません。"
+   "2": "Amazon Quickは可視化で分析クエリ自体は行いません。"
   },
   "domain": "technology",
   "service": "Athena",
@@ -30853,31 +30852,31 @@
  },
  {
   "id": "qm-tec13b-3",
-  "question": "自社アプリに、モデルの自作なしでチャットや文章生成といった生成AI機能を組み込みたいです。最適なのはどれですか。",
+  "question": "自社アプリに、モデルの自作なしで、文章を自然な音声で読み上げる機能を組み込みたいです。最適なのはどれですか。",
   "choices": [
-   "Amazon Bedrock",
-   "Amazon SageMakerで一から学習する",
+   "Amazon Polly",
+   "Amazon SageMaker AIで一から学習する",
    "Amazon Rekognition",
    "Amazon Athena"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "正解はAmazon Bedrockです。複数の基盤モデル（FM）をAPI経由で呼び出せるサービスで、モデルを自社で開発・学習させることなく、チャットや文章生成などの生成AI機能を自社アプリに組み込めます。一からモデルを学習させるSageMaker、画像認識のRekognition、分析のAthenaとは目的が異なる点が区別のポイントです。",
+  "explanation": "正解はAmazon Pollyです。テキストを自然な音声に変換する音声合成のサービスで、モデルを自社で開発・学習させることなくアプリに組み込めます。一からモデルを学習させるAmazon SageMaker AI、画像認識のRekognition、分析のAthenaとは目的が異なる点が区別のポイントです。",
   "wrongChoiceExplanations": {
-   "1": "一から学習はSageMakerで手間がかかります。",
+   "1": "一から学習は手間がかかります。",
    "2": "Rekognitionは画像認識です。",
    "3": "Athenaは分析です。"
   },
   "domain": "technology",
-  "service": "Bedrock",
+  "service": "Amazon Polly",
   "difficulty": 3,
   "tags": [
-   "Bedrock",
+   "Amazon Polly",
    "生成AI",
    "中級"
   ],
-  "beginnerNote": "生成AI組込＝Bedrock。"
+  "beginnerNote": "文字→音声＝Polly。"
  },
  {
   "id": "qm-tec14b-1",
@@ -30935,31 +30934,31 @@
  },
  {
   "id": "qm-tec14b-3",
-  "question": "テストからデプロイまでの流れ（CI/CD）を自動化したいです。使うサービス群として最適なのはどれですか。",
+  "question": "「Webアプリやモバイルアプリの開発と公開（ホスティング）を、まとめて手早く進めたい」。最適なのはどれですか。",
   "choices": [
    "Amazon S3 / S3 Glacier / Storage Gateway",
    "Amazon Route 53 / CloudFront / Global Accelerator",
    "Amazon EBS / Amazon EFS / Amazon FSx",
-   "CodePipeline / CodeBuild / CodeDeploy"
+   "AWS Amplify"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "正解はCodePipeline・CodeBuild・CodeDeployの組み合わせです。ビルドからテスト、デプロイまでの流れをこれらの開発者ツールで自動化し、CI/CDを実現します。ストレージ系のS3/Glacier、DNS/CDN系のRoute 53/CloudFront、ファイルストレージ系のEBS/EFS/FSxとは、扱う対象が異なる点が区別のポイントです。",
+  "explanation": "AWS Amplifyは、WebアプリやモバイルアプリのフロントエンドとバックエンドをAWSで作り、公開（ホスティング）まで手早く進められるサービスです。ストレージ系のS3/Glacier、DNS/CDN系のRoute 53/CloudFront、ファイルストレージ系のEBS/EFS/FSxとは、扱う対象が異なります。",
   "wrongChoiceExplanations": {
    "0": "S3/Glacierはストレージです。",
    "1": "Route 53/CloudFrontはDNS/CDNです。",
    "2": "EBS/EFSはストレージです。"
   },
   "domain": "technology",
-  "service": "CI/CD",
+  "service": "AWS Amplify",
   "difficulty": 3,
   "tags": [
    "CI/CD",
    "開発者ツール",
    "中級"
   ],
-  "beginnerNote": "CI/CD＝Codeシリーズ。"
+  "beginnerNote": "Web・モバイルアプリの開発〜公開＝Amplify。"
  },
  {
   "id": "qm-bil03b-1",
@@ -39384,31 +39383,31 @@
  },
  {
   "id": "qd-tec04-e5",
-  "question": "大量データを物理デバイスで安全にAWSへ運び込みたいときに使うのはどれですか。",
+  "question": "複数のAWSサービスのバックアップを、1か所でまとめて設定・管理したいときに使うのはどれですか。",
   "choices": [
    "Amazon EC2",
    "AWS Lambda",
-   "AWS Snowファミリー",
+   "AWS Backup",
    "Amazon CloudFront"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "正解はAWS Snowファミリーです。専用の物理デバイスを現地へ配送し、大量データをオフラインでデバイスへ格納したうえでAWSへ返送して取り込む移行サービスです。ネットワーク経由の転送ではなく物理輸送を使う点が特徴で、仮想サーバーのEC2やサーバーレス実行のLambda、配信用のCloudFrontとは目的が異なります。",
+  "explanation": "正解はAWS Backupです。EBS・RDS・EFSなど複数のサービスのバックアップを、1か所でルールを決めて自動で取得・管理できます。仮想サーバーのEC2やサーバーレス実行のLambda、配信用のCloudFrontとは目的が異なります。",
   "wrongChoiceExplanations": {
    "0": "EC2は仮想サーバーのサービスです。",
    "1": "Lambdaはサーバーレス実行のサービスです。",
-   "3": "CloudFrontは配信のサービスで移送用途ではありません。"
+   "3": "CloudFrontは配信のサービスで、バックアップ用途ではありません。"
   },
   "domain": "technology",
-  "service": "ストレージ",
+  "service": "AWS Backup",
   "difficulty": 2,
   "tags": [
    "ストレージ",
-   "Snow",
+   "AWS Backup",
    "ドリル"
   ],
-  "beginnerNote": "物理移送＝Snowファミリー。"
+  "beginnerNote": "バックアップの一元管理＝AWS Backup。"
  },
  {
   "id": "qd-tec04-e6",
@@ -42769,7 +42768,7 @@
   "id": "qd-tec12-e1",
   "question": "S3のデータを、サーバー不要でそのままSQLで分析できるサービスはどれですか。",
   "choices": [
-   "Amazon QuickSight",
+   "Amazon Quick",
    "Amazon Athena",
    "Amazon Redshift",
    "Amazon Kinesis"
@@ -42777,9 +42776,9 @@
   "correctAnswers": [
    1
   ],
-  "explanation": "正解はAmazon Athenaです。Athenaは、S3に保存されたデータに対し、サーバーを用意することなくそのままSQLクエリで分析できるサーバーレスの分析サービスです。可視化を行うQuickSight、大規模分析用のデータウェアハウスであるRedshift、リアルタイム取込を行うKinesisとは役割が異なります。",
+  "explanation": "正解はAmazon Athenaです。Athenaは、S3に保存されたデータに対し、サーバーを用意することなくそのままSQLクエリで分析できるサーバーレスの分析サービスです。可視化を行うAmazon Quick、大規模分析用のデータウェアハウスであるRedshift、リアルタイム取込を行うKinesisとは役割が異なります。",
   "wrongChoiceExplanations": {
-   "0": "QuickSightは可視化のBIツールです。",
+   "0": "Amazon Quickは可視化のBIツールです。",
    "2": "Redshiftは大規模分析のデータウェアハウスです。",
    "3": "Kinesisはリアルタイム取込のサービスです。"
   },
@@ -42798,17 +42797,17 @@
   "question": "大規模データを継続的に集計・分析するデータウェアハウスはどれですか。",
   "choices": [
    "Amazon Kinesis",
-   "Amazon QuickSight",
+   "Amazon Quick",
    "Amazon Redshift",
    "Amazon Athena"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "正解はAmazon Redshiftです。大量の構造化データを取り込み、継続的に集計・分析するためのデータウェアハウス（DWH）サービスで、大規模な集計クエリの高速処理に向きます。リアルタイム取込のKinesis、可視化のQuickSight、S3を直接SQL分析するAthenaとは役割が異なる点が区別のポイントです。",
+  "explanation": "正解はAmazon Redshiftです。大量の構造化データを取り込み、継続的に集計・分析するためのデータウェアハウス（DWH）サービスで、大規模な集計クエリの高速処理に向きます。リアルタイム取込のKinesis、可視化のAmazon Quick、S3を直接SQL分析するAthenaとは役割が異なる点が区別のポイントです。",
   "wrongChoiceExplanations": {
    "0": "Kinesisはリアルタイム取込のサービスです。",
-   "1": "QuickSightは可視化のBIツールです。",
+   "1": "Amazon Quickは可視化のBIツールです。",
    "3": "AthenaはS3を直接SQLで分析するサービスです。"
   },
   "domain": "technology",
@@ -42826,17 +42825,17 @@
   "question": "絶え間なく流れるデータをリアルタイムに取り込み・処理するサービスはどれですか。",
   "choices": [
    "Amazon Athena",
-   "Amazon QuickSight",
+   "Amazon Quick",
    "Amazon S3",
    "Amazon Kinesis"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "正解はAmazon Kinesisです。センサーやログなど絶え間なく発生するストリーミングデータを、リアルタイムに取り込み・処理・分析できます。すでに蓄積されたデータをSQLで分析するAthenaや、可視化を担うQuickSightとは役割が異なり、Kinesisは「流れているデータ」をその場で扱う点が特徴です。",
+  "explanation": "正解はAmazon Kinesisです。センサーやログなど絶え間なく発生するストリーミングデータを、リアルタイムに取り込み・処理・分析できます。すでに蓄積されたデータをSQLで分析するAthenaや、可視化を担うAmazon Quickとは役割が異なり、Kinesisは「流れているデータ」をその場で扱う点が特徴です。",
   "wrongChoiceExplanations": {
    "0": "AthenaはS3を直接SQLで分析するサービスです。",
-   "1": "QuickSightは可視化のBIツールです。",
+   "1": "Amazon Quickは可視化のBIツールです。",
    "2": "S3はオブジェクトストレージです。"
   },
   "domain": "technology",
@@ -42853,7 +42852,7 @@
   "id": "qd-tec12-e4",
   "question": "グラフやダッシュボードでデータを見える化するBIサービスはどれですか。",
   "choices": [
-   "Amazon QuickSight",
+   "Amazon Quick",
    "Amazon Kinesis",
    "Amazon Athena",
    "Amazon EBS"
@@ -42861,7 +42860,7 @@
   "correctAnswers": [
    0
   ],
-  "explanation": "正解はAmazon QuickSightです。収集したデータをグラフやダッシュボードとして見える化するBI（ビジネスインテリジェンス）サービスです。データをリアルタイムに取り込むKinesisや、S3のデータを直接SQLで分析するAthenaとは役割が異なり、QuickSightはそれらで整えたデータを可視化する最終段階を担う点が区別のポイントです。",
+  "explanation": "正解はAmazon Quick（旧 Amazon QuickSight）です。収集したデータをグラフやダッシュボードとして見える化するBI（ビジネスインテリジェンス）サービスです。データをリアルタイムに取り込むKinesisや、S3のデータを直接SQLで分析するAthenaとは役割が異なり、Amazon Quickはそれらで整えたデータを可視化する最終段階を担う点が区別のポイントです。",
   "wrongChoiceExplanations": {
    "1": "Kinesisはリアルタイム取込のサービスです。",
    "2": "AthenaはS3を直接SQLで分析するサービスです。",
@@ -42872,10 +42871,10 @@
   "difficulty": 2,
   "tags": [
    "分析",
-   "QuickSight",
+   "Amazon Quick",
    "ドリル"
   ],
-  "beginnerNote": "可視化のBI＝QuickSight。"
+  "beginnerNote": "可視化のBI＝Amazon Quick。"
  },
  {
   "id": "qd-tec12-e5",
@@ -42883,16 +42882,16 @@
   "choices": [
    "AWS IAM",
    "AWS Glue",
-   "Amazon QuickSight",
+   "Amazon Quick",
    "Amazon CloudFront"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "正解はAWS Glueです。データを複数の場所から抽出し、分析しやすい形に変換・統合するETL（抽出・変換・統合）処理を行うサービスだからです。集めたデータをグラフなどで可視化するQuickSightとは役割が異なり、Glueは可視化の前段階である「データの下ごしらえ」を担う点が区別のポイントです。",
+  "explanation": "正解はAWS Glueです。データを複数の場所から抽出し、分析しやすい形に変換・統合するETL（抽出・変換・統合）処理を行うサービスだからです。集めたデータをグラフなどで可視化するAmazon Quickとは役割が異なり、Glueは可視化の前段階である「データの下ごしらえ」を担う点が区別のポイントです。",
   "wrongChoiceExplanations": {
    "0": "IAMは権限管理のサービスです。",
-   "2": "QuickSightは可視化のBIツールです。",
+   "2": "Amazon Quickは可視化のBIツールです。",
    "3": "CloudFrontはコンテンツ配信のサービスです。"
   },
   "domain": "technology",
@@ -42917,9 +42916,9 @@
   "correctAnswers": [
    2
   ],
-  "explanation": "正解は「S3のデータをサーバー不要でSQL分析する」です。Amazon Athenaは、S3に置いたデータに対しサーバーを構築せず直接SQLクエリを実行できるサービスです。グラフ化を担うQuickSight、仮想サーバーを提供するEC2、リアルタイム取込を行うKinesisとは役割が異なります。",
+  "explanation": "正解は「S3のデータをサーバー不要でSQL分析する」です。Amazon Athenaは、S3に置いたデータに対しサーバーを構築せず直接SQLクエリを実行できるサービスです。グラフ化を担うAmazon Quick、仮想サーバーを提供するEC2、リアルタイム取込を行うKinesisとは役割が異なります。",
   "wrongChoiceExplanations": {
-   "0": "可視化のBIはQuickSightの役割です。",
+   "0": "可視化のBIはAmazon Quickの役割です。",
    "1": "仮想サーバーはEC2の役割です。",
    "3": "リアルタイム取込はKinesisの役割です。"
   },
@@ -42965,16 +42964,16 @@
   "question": "S3にたまったアクセスログを、DBへ移さず手早くSQLで集計したいときに最適なのはどれですか。",
   "choices": [
    "Amazon Athena",
-   "Amazon QuickSight",
+   "Amazon Quick",
    "Amazon EBS",
    "AWS KMS"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "正解はAmazon Athenaです。S3に置いたデータをそのまま対象に、サーバーを構築せずSQLで直接分析できるサーバーレスサービスです。可視化が主目的のQuickSight、EC2用ディスクのEBS、暗号鍵管理のKMSとは役割が異なり、S3への直接SQL分析に特化する点が区別のポイントです。",
+  "explanation": "正解はAmazon Athenaです。S3に置いたデータをそのまま対象に、サーバーを構築せずSQLで直接分析できるサーバーレスサービスです。可視化が主目的のAmazon Quick、EC2用ディスクのEBS、暗号鍵管理のKMSとは役割が異なり、S3への直接SQL分析に特化する点が区別のポイントです。",
   "wrongChoiceExplanations": {
-   "1": "QuickSightは可視化のBIで、SQL集計の主体ではありません。",
+   "1": "Amazon Quickは可視化のBIで、SQL集計の主体ではありません。",
    "2": "EBSはEC2用の仮想ディスクです。",
    "3": "KMSは暗号鍵の管理サービスです。"
   },
@@ -43022,13 +43021,13 @@
   "choices": [
    "Amazon EBS",
    "AWS IAM",
-   "Amazon QuickSight",
+   "Amazon Quick",
    "Amazon Kinesis"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "正解はAmazon QuickSightです。分析結果をグラフやダッシュボードにまとめ、経営層などに分かりやすく共有できるBI（ビジネスインテリジェンス）サービスです。EC2用の仮想ディスクであるEBS、権限管理のIAM、リアルタイムデータ取込のKinesisとは役割が異なり、QuickSightは可視化と共有に特化している点が区別のポイントです。",
+  "explanation": "正解はAmazon Quick（旧 Amazon QuickSight）です。分析結果をグラフやダッシュボードにまとめ、経営層などに分かりやすく共有できるBI（ビジネスインテリジェンス）サービスです。EC2用の仮想ディスクであるEBS、権限管理のIAM、リアルタイムデータ取込のKinesisとは役割が異なり、Amazon Quickは可視化と共有に特化している点が区別のポイントです。",
   "wrongChoiceExplanations": {
    "0": "EBSはEC2用の仮想ディスクです。",
    "1": "IAMは権限管理のサービスです。",
@@ -43039,27 +43038,27 @@
   "difficulty": 2,
   "tags": [
    "分析",
-   "QuickSight",
+   "Amazon Quick",
    "ドリル"
   ],
-  "beginnerNote": "ダッシュボード共有＝QuickSight。"
+  "beginnerNote": "ダッシュボード共有＝Amazon Quick。"
  },
  {
   "id": "qd-tec12-e11",
   "question": "S3を直接SQLで分析するサーバーレスサービスは Amazon ＿＿＿＿＿ です。＿＿に入るのはどれですか。",
   "choices": [
    "Kinesis",
-   "QuickSight",
+   "Amazon Quick",
    "DynamoDB",
    "Athena"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "正解はAmazon Athenaです。AthenaはS3に保存されたデータに対して、サーバーを構築せずに標準SQLで直接クエリを実行できるサーバーレスの分析サービスです。リアルタイム取込のKinesis、可視化用BIツールのQuickSight、高速なNoSQLのDynamoDBとは、扱うデータの形と分析方法の点で役割が異なります。",
+  "explanation": "正解はAmazon Athenaです。AthenaはS3に保存されたデータに対して、サーバーを構築せずに標準SQLで直接クエリを実行できるサーバーレスの分析サービスです。リアルタイム取込のKinesis、可視化用BIツールのAmazon Quick、高速なNoSQLのDynamoDBとは、扱うデータの形と分析方法の点で役割が異なります。",
   "wrongChoiceExplanations": {
    "0": "Kinesisはリアルタイム取込のサービスです。",
-   "1": "QuickSightは可視化のBIツールです。",
+   "1": "Amazon Quickは可視化のBIツールです。",
    "2": "DynamoDBは高速なNoSQLのサービスです。"
   },
   "domain": "technology",
@@ -43078,16 +43077,16 @@
   "choices": [
    "Redshift",
    "Athena",
-   "QuickSight",
+   "Amazon Quick",
    "CloudFront"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "正解はAmazon Redshiftです。大規模なデータを高速に集計・分析できるデータウェアハウス（DWH）サービスです。S3上のデータを直接SQLで分析するAthena、分析結果を可視化するBIツールのQuickSight、コンテンツ配信のCloudFrontとは役割が異なり、Redshiftは大規模データの一元集約・分析基盤として使われます。",
+  "explanation": "正解はAmazon Redshiftです。大規模なデータを高速に集計・分析できるデータウェアハウス（DWH）サービスです。S3上のデータを直接SQLで分析するAthena、分析結果を可視化するBIツールのAmazon Quick、コンテンツ配信のCloudFrontとは役割が異なり、Redshiftは大規模データの一元集約・分析基盤として使われます。",
   "wrongChoiceExplanations": {
    "1": "AthenaはS3を直接SQL分析するサービスです。",
-   "2": "QuickSightは可視化のBIツールです。",
+   "2": "Amazon Quickは可視化のBIツールです。",
    "3": "CloudFrontはコンテンツ配信のサービスです。"
   },
   "domain": "technology",
@@ -43106,16 +43105,16 @@
   "choices": [
    "AWS Artifact",
    "Amazon EMR",
-   "Amazon QuickSight",
+   "Amazon Quick",
    "Amazon Route 53"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "正解はAmazon EMRです。HadoopやSparkといった分散処理フレームワークをマネージドに構築・運用でき、大量データの処理基盤として使えます。監査資料を扱うArtifact、可視化を担うQuickSight、DNSを扱うRoute 53とは、分散データ処理という役割の点で異なります。",
+  "explanation": "正解はAmazon EMRです。HadoopやSparkといった分散処理フレームワークをマネージドに構築・運用でき、大量データの処理基盤として使えます。監査資料を扱うArtifact、可視化を担うAmazon Quick、DNSを扱うRoute 53とは、分散データ処理という役割の点で異なります。",
   "wrongChoiceExplanations": {
    "0": "Artifactは監査資料の入手サービスです。",
-   "2": "QuickSightは可視化のBIツールです。",
+   "2": "Amazon Quickは可視化のBIツールです。",
    "3": "Route 53はDNSのサービスです。"
   },
   "domain": "technology",
@@ -43134,13 +43133,13 @@
   "choices": [
    "Amazon Redshift＝分析用のデータウェアハウス",
    "Amazon Kinesis＝リアルタイムに取り込む",
-   "Amazon QuickSight＝S3をSQLで分析する",
+   "Amazon Quick＝S3をSQLで分析する",
    "Amazon Athena＝S3を直接SQLで分析する"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "誤りは「QuickSight＝S3のSQL分析」です。SQL分析はAthenaで、QuickSightは可視化のBIです。",
+  "explanation": "誤りは「Amazon Quick＝S3のSQL分析」です。SQL分析はAthenaで、Amazon Quickは可視化のBIです。",
   "wrongChoiceExplanations": {
    "0": "RedshiftがDWHというのは正しい組合せです。",
    "1": "Kinesisがリアルタイム取込というのは正しい組合せです。",
@@ -43153,14 +43152,14 @@
    "分析",
    "ドリル"
   ],
-  "beginnerNote": "S3のSQL＝Athena（QuickSightは可視化）。"
+  "beginnerNote": "S3のSQL＝Athena（Amazon Quickは可視化）。"
  },
  {
   "id": "qd-tec12-e15",
   "question": "分析サービスの説明として誤っているものはどれですか。",
   "choices": [
    "Amazon Athenaはサーバー不要でSQL分析する",
-   "Amazon QuickSightは可視化のBIである",
+   "Amazon Quickは可視化のBIである",
    "AWS GlueはETLの下ごしらえをする",
    "Amazon KinesisはS3を直接SQLで分析する"
   ],
@@ -43170,7 +43169,7 @@
   "explanation": "誤りは「KinesisがS3のSQL分析」です。S3のSQL分析はAthenaで、Kinesisはリアルタイム取込です。",
   "wrongChoiceExplanations": {
    "0": "Athenaがサーバーレス分析というのは正しい説明です。",
-   "1": "QuickSightが可視化のBIというのは正しい説明です。",
+   "1": "Amazon Quickが可視化のBIというのは正しい説明です。",
    "2": "GlueがETLというのは正しい説明です。"
   },
   "domain": "technology",
@@ -43215,45 +43214,45 @@
   "question": "機械学習モデルの構築・学習・デプロイを一気通貫で行う土台となるサービスはどれですか。",
   "choices": [
    "Amazon Polly",
-   "Amazon SageMaker",
+   "Amazon SageMaker AI",
    "Amazon Rekognition",
-   "Amazon Bedrock"
+   "Amazon Q"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "Amazon SageMakerは、機械学習モデルの構築・学習（トレーニング）・デプロイまでを一つの環境で一気通貫に行える土台となるサービス。音声合成のPolly、画像認識のRekognition、生成AIをAPIで手軽に使えるBedrockとは異なり、モデル開発そのものを支える基盤である点がSageMakerの役割。",
+  "explanation": "Amazon SageMaker AIは、機械学習モデルの構築・学習（トレーニング）・デプロイまでを一つの環境で一気通貫に行える土台となるサービス。音声合成のPolly、画像認識のRekognition、生成AIのアシスタントであるAmazon Qとは異なり、モデル開発そのものを支える基盤である点がAmazon SageMaker AIの役割。",
   "wrongChoiceExplanations": {
    "0": "Pollyは文字を音声にする合成サービスです。",
    "2": "Rekognitionは画像・動画の認識サービスです。",
-   "3": "Bedrockは生成AIをAPIで使うサービスです。"
+   "3": "Amazon Qは質問に答える生成AIアシスタントです。"
   },
   "domain": "technology",
   "service": "AI/ML",
   "difficulty": 2,
   "tags": [
    "AI/ML",
-   "SageMaker",
+   "Amazon SageMaker AI",
    "ドリル"
   ],
-  "beginnerNote": "ML一気通貫＝SageMaker。"
+  "beginnerNote": "ML一気通貫＝SageMaker AI。"
  },
  {
   "id": "qd-tec13-e2",
   "question": "画像・動画から物体や顔を認識するAIサービスはどれですか。",
   "choices": [
    "Amazon Polly",
-   "Amazon SageMaker",
+   "Amazon SageMaker AI",
    "Amazon Rekognition",
    "Amazon Transcribe"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "正解はAmazon Rekognitionです。画像や動画に写る物体、人物の顔などを認識するAIサービスで、認識結果をもとにラベル付けや検索に活用できます。文字を音声に変えるPolly、モデル構築の土台となるSageMaker、音声を文字に変換するTranscribeとは目的が異なり、Rekognitionは「画像・映像の中身を読み取る」点に特化しています。",
+  "explanation": "正解はAmazon Rekognitionです。画像や動画に写る物体、人物の顔などを認識するAIサービスで、認識結果をもとにラベル付けや検索に活用できます。文字を音声に変えるPolly、モデル構築の土台となるSageMaker AI、音声を文字に変換するTranscribeとは目的が異なり、Rekognitionは「画像・映像の中身を読み取る」点に特化しています。",
   "wrongChoiceExplanations": {
    "0": "Pollyは文字を音声にする合成サービスです。",
-   "1": "SageMakerは機械学習の土台です。",
+   "1": "SageMaker AIは機械学習の土台です。",
    "3": "Transcribeは音声を文字に変換するサービスです。"
   },
   "domain": "technology",
@@ -43268,17 +43267,17 @@
  },
  {
   "id": "qd-tec13-e3",
-  "question": "さまざまな基盤モデル（生成AI）をAPIで手軽に利用できるサービスはどれですか。",
+  "question": "質問に答えたり、文章の作成や業務を手伝ったりしてくれる、生成AIを使ったアシスタントはどれですか。",
   "choices": [
    "Amazon Rekognition",
    "Amazon Transcribe",
    "Amazon Redshift",
-   "Amazon Bedrock"
+   "Amazon Q"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "さまざまな基盤モデル（生成AI）をAPIで手軽に利用できるのはAmazon Bedrockです。複数の企業が提供するモデルを選んで呼び出せる、生成AI活用のためのマネージドサービスです。画像認識のRekognition、音声の文字起こしを行うTranscribe、分析用DWHのRedshiftとは、生成AIを扱うかどうかで明確に役割が異なります。",
+  "explanation": "生成AIを使って質問に答えたり、業務を手伝ったりするのはAmazon Qです。画像認識のRekognition、音声の文字起こしを行うTranscribe、分析用DWHのRedshiftとは、生成AIのアシスタントかどうかで明確に役割が異なります。",
   "wrongChoiceExplanations": {
    "0": "Rekognitionは画像認識のサービスです。",
    "1": "Transcribeは音声の文字起こしサービスです。",
@@ -43289,10 +43288,10 @@
   "difficulty": 2,
   "tags": [
    "AI/ML",
-   "Bedrock",
+   "Amazon Q",
    "ドリル"
   ],
-  "beginnerNote": "生成AIをAPIで＝Bedrock。"
+  "beginnerNote": "生成AIのアシスタント＝Amazon Q。"
  },
  {
   "id": "qd-tec13-e4",
@@ -43301,16 +43300,16 @@
    "Amazon Transcribe",
    "Amazon Polly",
    "Amazon Rekognition",
-   "Amazon Bedrock"
+   "Amazon Translate"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "正解はAmazon Transcribeです。音声データを自動でテキスト（文字）に変換するAIサービスです。文字を音声に変換する逆方向のPolly、画像を認識するRekognition、生成AIを利用するBedrockとは扱うデータの種類や処理内容が異なり、Transcribeは「音声認識」に特化したサービスです。",
+  "explanation": "正解はAmazon Transcribeです。音声データを自動でテキスト（文字）に変換するAIサービスです。文字を音声に変換する逆方向のPolly、画像を認識するRekognition、文章を翻訳するTranslateとは扱うデータの種類や処理内容が異なり、Transcribeは「音声認識」に特化したサービスです。",
   "wrongChoiceExplanations": {
    "1": "Pollyは文字を音声にする逆方向のサービスです。",
    "2": "Rekognitionは画像認識のサービスです。",
-   "3": "Bedrockは生成AIの利用サービスです。"
+   "3": "Translateは文章を別の言語に翻訳するサービスです。"
   },
   "domain": "technology",
   "service": "AI/ML",
@@ -43326,7 +43325,7 @@
   "id": "qd-tec13-e5",
   "question": "文字（テキスト）を音声に変換するAIサービスはどれですか。",
   "choices": [
-   "Amazon SageMaker",
+   "Amazon SageMaker AI",
    "Amazon Polly",
    "Amazon Transcribe",
    "Amazon Rekognition"
@@ -43334,9 +43333,9 @@
   "correctAnswers": [
    1
   ],
-  "explanation": "正解はAmazon Pollyです。テキストを自然な音声に変換する音声合成（Text-to-Speech）のAIサービスです。逆に音声を文字に変換するTranscribe、機械学習モデルの構築基盤であるSageMaker、画像を認識するRekognitionとは、変換の方向や扱うデータの種類が異なる点が区別のポイントです。",
+  "explanation": "正解はAmazon Pollyです。テキストを自然な音声に変換する音声合成（Text-to-Speech）のAIサービスです。逆に音声を文字に変換するTranscribe、機械学習モデルの構築基盤であるSageMaker AI、画像を認識するRekognitionとは、変換の方向や扱うデータの種類が異なる点が区別のポイントです。",
   "wrongChoiceExplanations": {
-   "0": "SageMakerは機械学習の土台です。",
+   "0": "SageMaker AIは機械学習の土台です。",
    "2": "Transcribeは音声を文字にする逆方向のサービスです。",
    "3": "Rekognitionは画像認識のサービスです。"
   },
@@ -43380,7 +43379,7 @@
  },
  {
   "id": "qd-tec13-e7",
-  "question": "Amazon SageMakerの説明として最も適切なものはどれですか。",
+  "question": "Amazon SageMaker AIの説明として最も適切なものはどれですか。",
   "choices": [
    "画像から物体を認識するサービス",
    "文字を音声に変換するサービス",
@@ -43390,7 +43389,7 @@
   "correctAnswers": [
    3
   ],
-  "explanation": "結論として、Amazon SageMakerは機械学習モデルの構築・学習・デプロイまでを一貫して支える土台となるサービスです。画像認識を行うAmazon Rekognition、音声変換を行うAmazon Polly、S3をSQLで分析するAmazon Athenaとは、扱う対象や機能が異なる点が区別のポイントです。",
+  "explanation": "結論として、Amazon SageMaker AIは機械学習モデルの構築・学習・デプロイまでを一貫して支える土台となるサービスです。画像認識を行うAmazon Rekognition、音声変換を行うAmazon Polly、S3をSQLで分析するAmazon Athenaとは、扱う対象や機能が異なる点が区別のポイントです。",
   "wrongChoiceExplanations": {
    "0": "画像認識はRekognitionの役割です。",
    "1": "文字を音声にするのはPollyの役割です。",
@@ -43401,16 +43400,16 @@
   "difficulty": 2,
   "tags": [
    "AI/ML",
-   "SageMaker",
+   "Amazon SageMaker AI",
    "ドリル"
   ],
-  "beginnerNote": "MLの土台＝SageMaker。"
+  "beginnerNote": "MLの土台＝SageMaker AI。"
  },
  {
   "id": "qd-tec13-e8",
-  "question": "Amazon Bedrockの説明として最も適切なものはどれですか。",
+  "question": "Amazon Qの説明として最も適切なものはどれですか。",
   "choices": [
-   "基盤モデルをAPIで使い生成AIを組み込める",
+   "質問に答えたり、業務や開発を手伝ったりする生成AIアシスタント",
    "画像から人の顔を認識する機能",
    "音声を文字に変換する機能",
    "仮想サーバーを提供して起動する機能"
@@ -43418,21 +43417,21 @@
   "correctAnswers": [
    0
   ],
-  "explanation": "正解は「基盤モデルをAPIで使い生成AIを組み込める」です。Amazon Bedrockは、複数の基盤モデル（Foundation Model）をAPI経由で呼び出し、自社アプリに生成AIの機能を組み込めるマネージドサービスです。顔認識を行うRekognition、音声を文字に変換するTranscribe、仮想サーバーのEC2とは提供する機能が異なります。",
+  "explanation": "正解は「質問に答えたり、業務や開発を手伝ったりする生成AIアシスタント」です。Amazon Qは生成AIを使い、質問への回答や作業の支援を行います。顔認識を行うRekognition、音声を文字に変換するTranscribe、仮想サーバーのEC2とは提供する機能が異なります。",
   "wrongChoiceExplanations": {
    "1": "顔認識はRekognitionの役割です。",
    "2": "音声の文字起こしはTranscribeの役割です。",
    "3": "仮想サーバーはEC2の役割です。"
   },
   "domain": "technology",
-  "service": "AI/ML",
+  "service": "Amazon Q",
   "difficulty": 2,
   "tags": [
    "AI/ML",
-   "Bedrock",
+   "Amazon Q",
    "ドリル"
   ],
-  "beginnerNote": "基盤モデルをAPIで＝Bedrock。"
+  "beginnerNote": "生成AIのアシスタント＝Amazon Q。"
  },
  {
   "id": "qd-tec13-e9",
@@ -43467,17 +43466,17 @@
   "question": "会議の録音データを自動で文字起こししたいときに最適なのはどれですか。",
   "choices": [
    "Amazon Rekognition",
-   "Amazon QuickSight",
+   "Amazon Quick",
    "Amazon Transcribe",
    "Amazon Polly"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "正解はAmazon Transcribeです。Transcribeは、音声データを自動でテキストに変換するサービスで、会議の録音を文字起こしする用途に向きます。画像認識を行うRekognition、可視化のBIツールQuickSight、文字を音声に変換する逆方向のPollyとは扱う方向や対象が異なります。",
+  "explanation": "正解はAmazon Transcribeです。Transcribeは、音声データを自動でテキストに変換するサービスで、会議の録音を文字起こしする用途に向きます。画像認識を行うRekognition、可視化のBIツールAmazon Quick、文字を音声に変換する逆方向のPollyとは扱う方向や対象が異なります。",
   "wrongChoiceExplanations": {
    "0": "Rekognitionは画像認識のサービスです。",
-   "1": "QuickSightは可視化のBIツールです。",
+   "1": "Amazon Quickは可視化のBIツールです。",
    "3": "Pollyは文字を音声にする逆方向のサービスです。"
   },
   "domain": "technology",
@@ -43492,37 +43491,37 @@
  },
  {
   "id": "qd-tec13-e11",
-  "question": "自社アプリにチャットや文章生成の生成AI機能を、モデルの自作なしで組み込みたいときに最適なのはどれですか。",
+  "question": "自社アプリに、モデルの自作なしで、文章を自動で別の言語に翻訳する機能を組み込みたいときに最適なのはどれですか。",
   "choices": [
-   "Amazon SageMaker",
+   "Amazon SageMaker AI",
    "Amazon Rekognition",
    "Amazon EBS",
-   "Amazon Bedrock"
+   "Amazon Translate"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "正解はAmazon Bedrockです。複数の基盤モデルをAPI経由で呼び出せるサービスで、モデルを自作せずにチャットや文章生成などの生成AI機能をアプリへ組み込めます。モデルを自分で構築・学習させるSageMaker、画像認識のRekognition、EC2用の仮想ディスクであるEBSとは役割が異なり、『モデルの自作なしで使う』点がBedrockの区別のポイントです。",
+  "explanation": "正解はAmazon Translateです。文章を別の言語へ自動で翻訳するサービスで、モデルを自作せずにアプリへ組み込めます。モデルを自分で構築・学習させるAmazon SageMaker AI、画像認識のRekognition、EC2用ディスクのEBSとは目的が異なります。",
   "wrongChoiceExplanations": {
-   "0": "SageMakerはモデルを自分で作る土台で、手軽な組み込み向けではありません。",
+   "0": "Amazon SageMaker AIはモデルを自分で作る土台で、手軽な組み込み向けではありません。",
    "1": "Rekognitionは画像認識のサービスです。",
    "2": "EBSはEC2用の仮想ディスクです。"
   },
   "domain": "technology",
-  "service": "AI/ML",
+  "service": "Amazon Translate",
   "difficulty": 2,
   "tags": [
    "AI/ML",
-   "Bedrock",
+   "Amazon Translate",
    "ドリル"
   ],
-  "beginnerNote": "自作なしで生成AI＝Bedrock。"
+  "beginnerNote": "自作なしで翻訳＝Translate。"
  },
  {
   "id": "qd-tec13-e12",
   "question": "機械学習モデルを自分で構築・学習する土台は Amazon ＿＿＿＿＿＿＿＿＿ です。＿＿に入るのはどれですか。",
   "choices": [
-   "SageMaker",
+   "SageMaker AI",
    "Rekognition",
    "Transcribe",
    "CloudFront"
@@ -43530,7 +43529,7 @@
   "correctAnswers": [
    0
   ],
-  "explanation": "Amazon SageMakerは、データの前処理からモデルの構築・学習・デプロイまでを一貫して行える、機械学習の土台となるプラットフォームです。画像認識に特化したRekognitionや音声の文字起こしを行うTranscribeのように、あらかじめ学習済みの機能を呼び出すサービスとは異なり、SageMakerは自分でモデルをゼロから作り上げたいときに使います。",
+  "explanation": "Amazon SageMaker AIは、データの前処理からモデルの構築・学習・デプロイまでを一貫して行える、機械学習の土台となるプラットフォームです。画像認識に特化したRekognitionや音声の文字起こしを行うTranscribeのように、あらかじめ学習済みの機能を呼び出すサービスとは異なり、SageMaker AIは自分でモデルをゼロから作り上げたいときに使います。",
   "wrongChoiceExplanations": {
    "1": "Rekognitionは画像認識のサービスです。",
    "2": "Transcribeは音声の文字起こしサービスです。",
@@ -43541,24 +43540,24 @@
   "difficulty": 1,
   "tags": [
    "AI/ML",
-   "SageMaker",
+   "Amazon SageMaker AI",
    "ドリル"
   ],
-  "beginnerNote": "MLの土台＝SageMaker。"
+  "beginnerNote": "MLの土台＝SageMaker AI。"
  },
  {
   "id": "qd-tec13-e13",
-  "question": "生成AIをAPIで手軽に使えるサービスは Amazon ＿＿＿＿＿＿＿ です。＿＿に入るのはどれですか。",
+  "question": "会話できるチャットボットを作れるサービスは Amazon ＿＿＿＿＿＿＿ です。＿＿に入るのはどれですか。",
   "choices": [
    "Athena",
-   "Bedrock",
+   "Lex",
    "Rekognition",
    "Polly"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "正解は、Amazon Bedrockが、基盤モデルをAPI経由で手軽に呼び出して使える生成AIサービスだからです。自前でモデルを学習させなくても、テキスト生成や要約などをアプリに組み込めます。似たAmazon Rekognitionは画像認識、Amazon Pollyは音声合成、Amazon Athenaは分析用のSQLサービスで、生成AIの利用とは役割が異なります。",
+  "explanation": "正解は、Amazon Lexが、文字や音声で会話できるチャットボットや音声アシスタントを作れるサービスだからです。Amazon Athenaは分析用のSQLサービス、Amazon Rekognitionは画像認識、Amazon Pollyは音声合成で、会話ボットを作る役割ではありません。",
   "wrongChoiceExplanations": {
    "0": "AthenaはS3のSQL分析サービスです。",
    "2": "Rekognitionは画像認識のサービスです。",
@@ -43569,10 +43568,10 @@
   "difficulty": 1,
   "tags": [
    "AI/ML",
-   "Bedrock",
+   "Lex",
    "ドリル"
   ],
-  "beginnerNote": "生成AI＝Bedrock。"
+  "beginnerNote": "会話ボット＝Lex。"
  },
  {
   "id": "qd-tec13-e14",
@@ -43608,17 +43607,17 @@
   "choices": [
    "Amazon Transcribe＝音声を文字に変換する",
    "Amazon Rekognition＝画像を認識する",
-   "Amazon Bedrock＝生成AIをAPIで使う",
+   "Amazon Translate＝文章を別の言語に翻訳する",
    "Amazon Polly＝音声を文字に変換する"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "正解は、Amazon Pollyが音声を文字に変換するという記述です。実際には文字を音声に変換するのがPollyの役割で、音声を文字にするのはAmazon Transcribeです。画像認識のRekognitionや生成AIのBedrockとの組合せは正しく、Pollyだけが入出力の向きを取り違えている点が区別のポイントです。",
+  "explanation": "正解は、Amazon Pollyが音声を文字に変換するという記述です。実際には文字を音声に変換するのがPollyの役割で、音声を文字にするのはAmazon Transcribeです。画像認識のRekognitionや翻訳のTranslateとの組合せは正しく、Pollyだけが入出力の向きを取り違えている点が区別のポイントです。",
   "wrongChoiceExplanations": {
    "0": "Transcribeが音声を文字にするのは正しい組合せです。",
    "1": "Rekognitionが画像認識というのは正しい組合せです。",
-   "2": "Bedrockが生成AIというのは正しい組合せです。"
+   "2": "Translateが翻訳というのは正しい組合せです。"
   },
   "domain": "technology",
   "service": "AI/ML",
@@ -43635,8 +43634,8 @@
   "choices": [
    "Amazon Rekognitionは音声を文字に変換するサービスである",
    "Amazon Rekognitionは画像や動画を認識するサービスである",
-   "Amazon Bedrockは生成AIをAPIで利用できる",
-   "Amazon SageMakerは機械学習の統合的な土台である"
+   "Amazon Qは生成AIを使って質問への回答や作業を手伝う",
+   "Amazon SageMaker AIは機械学習の統合的な土台である"
   ],
   "correctAnswers": [
    0
@@ -43644,8 +43643,8 @@
   "explanation": "誤りは「Rekognitionが音声を文字に変換」です。それはTranscribeで、Rekognitionは画像認識です。",
   "wrongChoiceExplanations": {
    "1": "Rekognitionが画像認識というのは正しい説明です。",
-   "2": "Bedrockが生成AIというのは正しい説明です。",
-   "3": "SageMakerが機械学習の土台というのは正しい説明です。"
+   "2": "Amazon Qが生成AIのアシスタントというのは正しい説明です。",
+   "3": "SageMaker AIが機械学習の土台というのは正しい説明です。"
   },
   "domain": "technology",
   "service": "AI/ML",
@@ -43884,14 +43883,14 @@
   "question": "テストからデプロイまでの流れ（CI/CD）を自動化するAWSのサービス群はどれですか。",
   "choices": [
    "AWS IAM・AWS KMS・Amazon GuardDuty・Amazon Macie",
-   "CodeCommit・CodeBuild・CodeDeploy・CodePipeline",
+   "AWS CodeBuild・AWS CodePipeline",
    "Amazon S3・Amazon EBS・Amazon EFS・Amazon S3 Glacier",
    "Amazon VPC・Amazon Route 53・Amazon CloudFront・AWS Direct Connect"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "CodeCommitやCodeBuild、CodeDeploy、CodePipelineは、CI/CDを自動化するサービス群です。",
+  "explanation": "CodeBuild（ビルドとテスト）やCodePipeline（流れ全体の自動化）は、CI/CDを自動化するサービスです。",
   "wrongChoiceExplanations": {
    "0": "IAMなどはセキュリティ系のサービス群です。",
    "2": "S3などはストレージ系のサービス群です。",
@@ -44185,17 +44184,17 @@
   "question": "AWSの無料利用枠のうち「期限なく無料で使える」種類はどれですか。",
   "choices": [
    "Always Free（ずっと無料の枠）",
-   "12か月間のあいだ無料で使える枠",
-   "30日間だけ試せる期間限定の枠",
+   "最長6か月かクレジットを使い切るまで無料になる枠",
+   "新規アカウントに最初に付く100ドル分のクレジット",
    "有料化した後に全額返金される枠"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "正解はAlways Freeです。一定の利用範囲内であれば期限を設けずに無料で使い続けられる枠を指します。アカウント作成から12か月間だけ無料になる枠や、30日間だけ試せる期間限定のトライアルとは、無料が続く期間の長さの点で異なります。有料化後に全額返金される枠という区分はAWSにはありません。",
+  "explanation": "正解はAlways Freeです。一定の利用範囲内であれば期限を設けずに無料で使い続けられる枠を指します。新しい無料プランは最長6か月まで、クレジットは使い切るまでで、期限や上限があります。有料化後に全額返金される枠という区分はAWSにはありません。",
   "wrongChoiceExplanations": {
-   "1": "12か月間無料はアカウント作成から1年間限定の枠です。",
-   "2": "30日間の試用は期間限定のトライアルです。",
+   "1": "無料プランは最長6か月かクレジットを使い切るまでで、期限があります。",
+   "2": "クレジットは使い切ると終わりで、期限なしではありません。",
    "3": "返金される枠という区分はありません。"
   },
   "domain": "billing",
@@ -44371,19 +44370,19 @@
  },
  {
   "id": "qd-bil01-e10",
-  "question": "無料利用枠の「12か月間無料」の枠についての説明として正しいものはどれですか。",
+  "question": "2025年7月15日以降に作ったアカウントの無料プランについての説明として正しいものはどれですか。",
   "choices": [
    "期限なくずっと無料で使い続けられる",
    "一度使うと二度と使えなくなるということ",
    "すべてのAWSサービスが無制限にずっと無料になるということ",
-   "アカウント作成から1年間、一定量まで無料になる"
+   "最長6か月か、クレジットを使い切るまで（早いほう）無料で使える"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "正解は、アカウント作成日から12か月間、EC2やS3など対象サービスを一定量まで無料で使える期間限定の枠だから。期限なく使い続けられるAlways Free枠や、短期間だけ使える無料トライアルとは異なり、12か月間無料は期間と利用量に条件がある点が区別のポイント。",
+  "explanation": "正解は、最長6か月か、最初に付くクレジットを使い切るまで（早いほう）、課金されずに使える点です。使えるサービスも一部で、期間が終わるとアカウントが止まり、90日以内に有料プランへ上げないと閉じられます。期限なしで使えるのは「常に無料（Always Free）」のサービスだけです。",
   "wrongChoiceExplanations": {
-   "0": "期限なしはAlways Freeの説明です。",
+   "0": "期限なしは Always Free のサービスの説明です。",
    "1": "一度で使えなくなる仕組みではありません。",
    "2": "すべてが無制限で無料になるわけではありません。"
   },
@@ -44394,7 +44393,7 @@
    "無料利用枠",
    "ドリル"
   ],
-  "beginnerNote": "作成から1年＝12か月無料。"
+  "beginnerNote": "無料プラン＝最長6か月かクレジットが尽きるまで。"
  },
  {
   "id": "qd-bil01-e11",
@@ -46491,19 +46490,19 @@
   "id": "qd-bil06-e1",
   "question": "すべてのアカウントが追加料金なしで使える、最下位のサポートプランはどれですか。",
   "choices": [
-   "Basic",
-   "Developer",
-   "Business",
-   "Enterprise"
+   "Basic Support",
+   "AWS Business Support+",
+   "AWS Enterprise Support",
+   "AWS Unified Operations"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "正解は、Basicサポートがすべてのアカウントに標準で付いており、追加料金なしで利用できる最下位のプランだからです。技術的な問い合わせへの個別対応は含まれませんが、請求相談などの基本サポートが受けられます。似たDeveloper・Business・Enterpriseは、いずれも月額料金が発生する有料の上位プランという点で異なります。",
+  "explanation": "正解は、Basic Support がすべてのアカウントに標準で付き、追加料金なしで使える最下位のプランだからです。技術的な問い合わせ（ケース）は含まれませんが、カスタマーサービスやドキュメントなどが使えます。Business Support+・Enterprise Support・Unified Operations は有料の上位プランです。",
   "wrongChoiceExplanations": {
-   "1": "Developerは開発者向けの有料プランです。",
-   "2": "Businessは本番向けの有料プランです。",
-   "3": "Enterpriseは最上位の有料プランです。"
+   "1": "Business Support+ は月29ドルからの有料プランです。",
+   "2": "Enterprise Support は月5,000ドルからの有料プランです。",
+   "3": "Unified Operations は月50,000ドルからの最上位の有料プランです。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -46519,18 +46518,18 @@
   "question": "本番運用で24時間365日の技術サポートを受けるには、最低どのプラン以上が必要ですか。",
   "choices": [
    "無料利用枠",
-   "Business",
-   "Basic",
-   "Developer"
+   "AWS Business Support+",
+   "Basic Support",
+   "AWS Unified Operations"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "24時間365日体制で技術サポートを受けるには、最低でもBusinessプラン以上への加入が必要です。無料利用枠やBasicプランは基本サポートにとどまり、Developerプランも営業時間中心のメール対応が中心となる点が、Business以上との区別のポイントです。",
+  "explanation": "24時間365日体制で技術サポートを受けるには、最低でも Business Support+ への加入が必要です。無料利用枠や Basic Support は基本サポートにとどまります。",
   "wrongChoiceExplanations": {
    "0": "無料利用枠はサポートプランではありません。",
-   "2": "Basicは無料ですが24/7の技術サポートは含みません。",
-   "3": "Developerは営業時間中のメール中心で24/7ではありません。"
+   "2": "Basic は無料ですが24時間365日の技術サポートは含みません。",
+   "3": "Unified Operations は最上位ですが、最低限のプランではありません。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -46545,19 +46544,19 @@
   "id": "qd-bil06-e3",
   "question": "専任のTAM（テクニカルアカウントマネージャー）による伴走支援が付くのはどのプランですか。",
   "choices": [
-   "Developer（開発者向けの有料）",
-   "Business（本番向けの有料）",
-   "Enterprise（最上位の有料）",
-   "Basic（無料の基本）"
+   "Basic Support（無料の基本）",
+   "AWS Business Support+（本番向けの有料）",
+   "AWS Enterprise Support（TAMが付く有料）",
+   "無料利用枠"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "正解はEnterpriseです。専任のTAM（テクニカルアカウントマネージャー）による伴走支援は、サポートプランの中で最上位のEnterpriseで提供されます。開発者向けのDeveloper、本番向けのBusiness、無料のBasicとは提供内容が異なる点が区別のポイントです。",
+  "explanation": "正解は Enterprise Support です。専任のTAM（テクニカルアカウントマネージャー）による伴走支援は、Enterprise Support 以上で提供されます。Business Support+ や Basic Support には専任TAMは付きません。",
   "wrongChoiceExplanations": {
-   "0": "Developerは開発者向けで専任TAMは付きません。",
-   "1": "Businessは本番向けですが専任TAMは基本的に付きません。",
-   "3": "Basicは無料の基本サポートで専任TAMは付きません。"
+   "0": "Basic Support は無料の基本サポートで専任TAMは付きません。",
+   "1": "Business Support+ は本番向けですが専任TAMは付きません。",
+   "3": "無料利用枠はサポートプランではありません。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -46570,21 +46569,21 @@
  },
  {
   "id": "qd-bil06-e4",
-  "question": "開発中にメールで技術的な質問をしたい個人開発者に、最も費用対効果が高いプランはどれですか。",
+  "question": "無料の Basic Support で「できない」ことはどれですか。",
   "choices": [
-   "Enterprise",
-   "Business",
-   "Basic",
-   "Developer"
+   "re:Post（コミュニティ）での情報収集",
+   "AWS Health Dashboard の確認",
+   "技術的な問い合わせ（ケース）の起票",
+   "公式ドキュメントの参照"
   ],
   "correctAnswers": [
-   3
+   2
   ],
-  "explanation": "正解はDeveloper（開発者向けの有料）です。Developerプランは、営業時間内のメールによる技術的な質問対応を受けられる比較的安価なサポートプランで、開発中の個人利用に費用対効果が優れます。Basicでは技術的な質問はできず、Businessは本番運用向け、Enterpriseは大規模組織向けの最上位プランで、個人の開発用途にはやや過剰です。",
+  "explanation": "正解は技術的な問い合わせ（ケース）の起票です。Basic Support は全員に無料で付きますが、技術的な問い合わせはできません。ドキュメント、re:Post、AWS Health Dashboard は使えます。",
   "wrongChoiceExplanations": {
-   "0": "Enterpriseは最上位で個人開発には過剰です。",
-   "1": "Businessは本番向けで、個人の開発用途にはやや過剰です。",
-   "2": "Basicでは技術的な質問はできません。"
+   "0": "re:Post は Basic Support でも使えます。",
+   "1": "AWS Health Dashboard は Basic Support でも使えます。",
+   "3": "公式ドキュメントは誰でも参照できます。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -46593,25 +46592,25 @@
    "サポートプラン",
    "ドリル"
   ],
-  "beginnerNote": "開発者の技術質問＝Developer。"
+  "beginnerNote": "Basicは無料・ケース（技術問い合わせ）なし。"
  },
  {
   "id": "qd-bil06-e5",
   "question": "Basicサポートの説明として最も適切なものはどれですか。",
   "choices": [
-   "無料で使え、請求やアカウントの質問などに対応する",
+   "無料で使え、カスタマーサービスやドキュメントなどが使える",
    "24時間365日の技術サポートが含まれる",
    "専任のTAM（テクニカルアカウントマネージャー）が付く",
-   "最上位で最速の応答が保証される"
+   "本番の重大な停止に15分以内で応答する"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "Basicサポートは無料で利用でき、請求やアカウントに関する一般的な質問、ドキュメントの参照が中心のプランです。24時間365日の技術サポートはBusiness以上、専任のTAM（テクニカルアカウントマネージャー）はEnterpriseの特徴で、Basicには含まれません。最上位プランのような最速応答の保証もない点が区別のポイントです。",
+  "explanation": "Basic Support は無料で使え、カスタマーサービス、ドキュメント、re:Post などが中心のプランです。24時間365日の技術サポートは Business Support+ 以上、専任のTAMは Enterprise Support 以上の特徴で、Basic には含まれません。",
   "wrongChoiceExplanations": {
-   "1": "24/7の技術サポートはBusiness以上に含まれます。",
-   "2": "専任TAMはEnterpriseで提供されます。",
-   "3": "最速の応答は上位プランの特徴です。"
+   "1": "24時間365日の技術サポートは Business Support+ 以上に含まれます。",
+   "2": "専任TAMは Enterprise Support 以上で提供されます。",
+   "3": "15分以内の応答は Enterprise Support の特徴です。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -46626,19 +46625,19 @@
   "id": "qd-bil06-e6",
   "question": "Enterpriseサポートの説明として最も適切なものはどれですか。",
   "choices": [
-   "開発者向けにメールで対応するサポートである",
-   "専任TAMが付き最速級の応答で伴走支援する",
+   "月29ドルから使え、TAMは付かないプランである",
+   "専任TAMが付き、重大な停止に15分以内で応答する",
    "無料で全員がそのまま使える基本サポートである",
    "技術的な質問は一切できないサポートである"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "正解はEnterpriseサポートです。専任のTAM（Technical Account Manager）が付き、最速級の応答時間でビジネスに伴走する最上位のサポートプランです。メール中心で対応するDeveloperサポートや、無料で使える基本のBasicサポートとは異なり、手厚く迅速な支援を必要とする組織向けのプランである点が区別のポイントです。",
+  "explanation": "正解は Enterprise Support です。専任のTAM（Technical Account Manager）が付き、本番の重大な停止には15分以内に応答します。月29ドルからの Business Support+ や、無料の Basic Support とは異なり、手厚く迅速な支援を必要とする組織向けです。",
   "wrongChoiceExplanations": {
-   "0": "開発者向けのメール中心はDeveloperの説明です。",
-   "2": "無料の基本サポートはBasicの説明です。",
-   "3": "技術的な質問ができないのはBasicの制限です。"
+   "0": "月29ドルから使えてTAMが付かないのは Business Support+ の説明です。",
+   "2": "無料の基本サポートは Basic Support の説明です。",
+   "3": "技術的な質問ができないのは Basic Support の制限です。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -46655,17 +46654,17 @@
   "choices": [
    "どのプランを選んでもすべてフルに使える",
    "有料でもフルには使えない",
-   "Business以上（本番向け以上）",
-   "Basic（無料の基本）から"
+   "AWS Business Support+ 以上",
+   "Basic Support（無料の基本）から"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "正解はBusiness以上のサポートプランです。Trusted Advisorはコスト・パフォーマンス・セキュリティなどの観点でAWS環境をチェックしてくれる機能ですが、全項目をフルに使えるのは有料の上位プランからです。無料のBasicでは一部のチェックに限られる点が区別のポイントです。",
+  "explanation": "正解は Business Support+ 以上です。Trusted Advisor はコスト・パフォーマンス・セキュリティなどの観点でAWS環境をチェックしてくれる機能で、全チェック（500以上）を使えるのは Business Support+ 以上です。無料の Basic Support では一部のコアチェックに限られます。",
   "wrongChoiceExplanations": {
    "0": "どのプランでもフルというわけではありません。",
-   "1": "有料プランでは、利用できるチェック項目が増える場合があります。",
-   "3": "Basicでは一部のチェックのみで、フルには使えません。"
+   "1": "Business Support+ 以上では全チェックが使えます。",
+   "3": "Basic Support では一部のコアチェックのみで、フルには使えません。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -46675,25 +46674,25 @@
    "Trusted Advisor",
    "ドリル"
   ],
-  "beginnerNote": "全チェック＝Business以上。"
+  "beginnerNote": "全チェック＝Business Support+以上。"
  },
  {
   "id": "qd-bil06-e8",
   "question": "個人が学習中で、請求とアカウントの質問だけできれば十分なときに適したプランはどれですか。",
   "choices": [
-   "Enterprise",
-   "Business",
-   "Developer",
-   "Basic"
+   "AWS Enterprise Support",
+   "AWS Business Support+",
+   "AWS Unified Operations",
+   "Basic Support"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "正解は個人の学習用途なら無料のBasicプランで十分だからです。Basicは請求やアカウントに関する一般的な質問に対応し、追加費用がかかりません。技術的な問い合わせに応答してくれるDeveloperや、本番運用を支えるBusiness、最上位のEnterpriseのような有料プランは、学習段階で必要な範囲を超えた手厚いサポートを提供するものです。",
+  "explanation": "正解は個人の学習用途なら無料の Basic Support で十分だからです。請求やアカウントに関する質問（カスタマーサービス）に対応し、追加費用がかかりません。技術的な問い合わせができる Business Support+ や、専任TAMが付く Enterprise Support 以上は、学習段階には過剰です。",
   "wrongChoiceExplanations": {
-   "0": "Enterpriseは最上位で学習用途には過剰です。",
-   "1": "Businessは本番向けで学習には過剰です。",
-   "2": "Developerは有料で、質問だけなら必須ではありません。"
+   "0": "Enterprise Support は専任TAMが付く有料プランで、学習用途には過剰です。",
+   "1": "Business Support+ は本番向けの有料プランで、学習には過剰です。",
+   "2": "Unified Operations は月50,000ドルからの最上位で、学習には過剰です。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -46708,18 +46707,45 @@
   "id": "qd-bil06-e9",
   "question": "本番システムを24時間監視し、緊急時にすぐ技術サポートを受けたいときに最低限必要なプランはどれですか。",
   "choices": [
-   "Business",
-   "Basic",
-   "Developer",
-   "無料利用枠"
+   "AWS Business Support+",
+   "Basic Support",
+   "無料利用枠",
+   "re:Post（コミュニティ）だけ"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "結論として、本番システムの24時間監視と緊急時の即応サポートには、最低でもBusinessサポートプランが必要です。Basicは無料の基本サポートのみ、Developerは営業時間中のメール中心の対応であり、24時間365日の技術サポートを受けられない点が区別のポイントです。",
+  "explanation": "結論として、本番システムの24時間監視と緊急時の即応サポートには、最低でも AWS Business Support+ が必要です。ビジネスに重大な停止には30分以内に人が対応します。Basic Support は無料の基本サポートのみで、技術的なケース対応ができません。",
   "wrongChoiceExplanations": {
-   "1": "Basicには24/7の技術サポートは含まれません。",
-   "2": "Developerは24/7の緊急対応には向きません。",
+   "1": "Basic Support には24時間365日の技術サポートは含まれません。",
+   "2": "無料利用枠はサポートプランではありません。",
+   "3": "re:Post は利用者同士のコミュニティで、AWSの人による技術サポートではありません。"
+  },
+  "domain": "billing",
+  "service": "サポートプラン",
+  "difficulty": 2,
+  "tags": [
+   "サポートプラン",
+   "ドリル"
+  ],
+  "beginnerNote": "本番24時間＝Business Support+以上。"
+ },
+ {
+  "id": "qd-bil06-e10",
+  "question": "大企業が専任担当による伴走支援と、本番の重大な停止への最速級の応答を求めています。次のうち最適なプランはどれですか。",
+  "choices": [
+   "AWS Business Support+",
+   "AWS Enterprise Support",
+   "Basic Support",
+   "無料利用枠"
+  ],
+  "correctAnswers": [
+   1
+  ],
+  "explanation": "正解は Enterprise Support です。専任のTAM（技術アカウントマネージャー）による伴走支援と、本番の重大な停止への15分以内の応答を受けられます。無料の Basic Support や、専任TAMを含まない Business Support+ とは、支援の手厚さが異なる点が区別のポイントです。",
+  "wrongChoiceExplanations": {
+   "0": "Business Support+ は24時間365日対応ですが、専任TAMの伴走支援は含みません。",
+   "2": "Basic Support は無料の基本サポートです。",
    "3": "無料利用枠はサポートプランではありません。"
   },
   "domain": "billing",
@@ -46729,52 +46755,25 @@
    "サポートプラン",
    "ドリル"
   ],
-  "beginnerNote": "本番24/7＝Business以上。"
- },
- {
-  "id": "qd-bil06-e10",
-  "question": "大企業が専任担当による伴走支援と最速級の応答を求めているときに最適なプランはどれですか。",
-  "choices": [
-   "Business",
-   "Enterprise",
-   "Basic",
-   "Developer"
-  ],
-  "correctAnswers": [
-   1
-  ],
-  "explanation": "正解はEnterpriseです。専任のTAM（技術アカウントマネージャー）による伴走支援と、最速級の応答を受けられる最上位のサポートプランです。無料のBasicや開発者向けのDeveloper、専任担当を含まないBusinessとは支援の手厚さが異なる点が区別のポイントです。",
-  "wrongChoiceExplanations": {
-   "0": "Businessは本番向けですが専任TAMの伴走支援は基本含みません。",
-   "2": "Basicは無料の基本サポートです。",
-   "3": "Developerは開発者向けのプランです。"
-  },
-  "domain": "billing",
-  "service": "サポートプラン",
-  "difficulty": 2,
-  "tags": [
-   "サポートプラン",
-   "ドリル"
-  ],
-  "beginnerNote": "専任伴走＋最速＝Enterprise。"
+  "beginnerNote": "専任伴走＋15分以内＝Enterprise Support。"
  },
  {
   "id": "qd-bil06-e11",
   "question": "無料で全員が使える最下位のサポートプランは「＿＿＿＿＿」です。＿＿＿＿＿に入るのはどれですか。",
   "choices": [
-   "Business",
-   "Enterprise",
-   "Basic",
-   "Developer"
+   "AWS Business Support+",
+   "AWS Enterprise Support",
+   "Basic Support",
+   "AWS Unified Operations"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "正解はBasicです。無料で全AWSアカウントに自動付帯される最下位のサポートプランで、技術的な質問はできず、アカウントや請求に関する基本的なサポートのみが対象です。有料のDeveloper・Business・Enterpriseとは異なり、Basicだけが無料で全員に提供される点が区別のポイントです。",
+  "explanation": "正解は Basic Support です。無料で全AWSアカウントに自動で付く最下位のサポートプランで、技術的な問い合わせ（ケース）はできません。カスタマーサービス、ドキュメント、re:Post などが使えます。有料の Business Support+・Enterprise Support・Unified Operations とは違い、Basic だけが無料で全員に提供されます。",
   "wrongChoiceExplanations": {
-   "0": "Businessは本番向けの有料プランです。",
-   "1": "Enterpriseは最上位の有料プランです。",
-   "3": "Developerは開発者向けの有料プランです。"
+   "0": "Business Support+ は月29ドルからの有料プランです。",
+   "1": "Enterprise Support は月5,000ドルからの有料プランです。",
+   "3": "Unified Operations は月50,000ドルからの最上位の有料プランです。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -46787,21 +46786,21 @@
  },
  {
   "id": "qd-bil06-e13",
-  "question": "サポートプランの上下関係の並びとして正しいものはどれですか。",
+  "question": "サポートプランの手厚さの並び（下位から上位）として正しいものはどれですか。",
   "choices": [
-   "Basic ＜ Developer ＜ Business ＜ Enterprise",
-   "Enterprise ＜ Business ＜ Developer ＜ Basic",
-   "Developer ＜ Basic ＜ Enterprise ＜ Business",
+   "Basic ＜ Business Support+ ＜ Enterprise Support ＜ Unified Operations",
+   "Unified Operations ＜ Enterprise Support ＜ Business Support+ ＜ Basic",
+   "Business Support+ ＜ Basic ＜ Unified Operations ＜ Enterprise Support",
    "4つの区別はなくすべて同じ"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "正解は「Basic ＜ Developer ＜ Business ＜ Enterprise」です。AWSのサポートプランはこの順で手厚さが増していき、上位のプランほど対応の速さや専任サポートなどの内容が充実します。Enterpriseを最下位とする並びや順序が入れ替わった並びは誤りで、4つのプランには明確な手厚さの差があります。",
+  "explanation": "正解は「Basic ＜ Business Support+ ＜ Enterprise Support ＜ Unified Operations」です。無料の Basic から始まり、この順で手厚さが増します（月額は Business Support+ が29ドルから、Enterprise Support が5,000ドルから、Unified Operations が50,000ドルから）。",
   "wrongChoiceExplanations": {
-   "1": "Enterpriseが最下位という並びは逆です。",
-   "2": "この並びは順序が誤っています。",
-   "3": "4つのプランには手厚さの差があります。"
+   "1": "Basic（無料）が最上位になっていて、順序が逆です。",
+   "2": "順序が入れ替わっています。",
+   "3": "4つのプランには明確な手厚さの差があります。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -46810,25 +46809,25 @@
    "サポートプラン",
    "ドリル"
   ],
-  "beginnerNote": "Basic→Developer→Business→Enterprise。"
+  "beginnerNote": "Basic→Business Support+→Enterprise→Unified Operations。"
  },
  {
   "id": "qd-bil06-e14",
   "question": "サポートプランの説明として誤っているものはどれですか。",
   "choices": [
-   "Enterpriseは専任TAMが付く",
-   "Basicは24時間365日の技術サポートを含む",
-   "Basicは無料で使える基本サポートである",
-   "Businessは本番向けで24/7の技術サポートを含む"
+   "Enterprise Support は専任TAMが付く",
+   "Basic Support は24時間365日の技術サポートを含む",
+   "Basic Support は無料で使える基本サポートである",
+   "Business Support+ は24時間365日の技術サポートを含む"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "正解（誤っている記述）は「Basicは24時間365日の技術サポートを含む」です。Basicプランは無料で使える基本的なサポートで、24時間365日の技術サポートは含まれません。24時間365日の技術サポートを受けられるのはBusiness以上のプランで、専任の技術アカウントマネージャー（TAM）が付くのはEnterpriseプランという点も区別しておく必要があります。",
+  "explanation": "正解（誤っている記述）は「Basic Support は24時間365日の技術サポートを含む」です。Basic は無料で、技術的な問い合わせ（ケース）は含まれません。24時間365日の技術サポートは Business Support+ 以上、専任TAMは Enterprise Support 以上で付きます。",
   "wrongChoiceExplanations": {
-   "0": "Enterpriseに専任TAMが付くのは正しい説明です。",
-   "2": "Basicが無料の基本というのは正しい説明です。",
-   "3": "Businessが24/7を含むというのは正しい説明です。"
+   "0": "Enterprise Support に専任TAMが付くのは正しい説明です。",
+   "2": "Basic が無料の基本というのは正しい説明です。",
+   "3": "Business Support+ が24時間365日を含むというのは正しい説明です。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -46837,25 +46836,25 @@
    "サポートプラン",
    "ドリル"
   ],
-  "beginnerNote": "24/7技術サポート＝Business以上。"
+  "beginnerNote": "24時間365日の技術サポート＝Business Support+以上。"
  },
  {
   "id": "qd-bil06-e15",
   "question": "サポートプランの説明として誤っているものはどれですか。",
   "choices": [
-   "Businessから24/7の技術サポートが受けられる",
-   "Enterpriseは最上位で最速級の応答を提供する",
-   "専任TAMはBasicの無料プランに標準で付く",
-   "Basicは請求やアカウントの一般的な質問に対応する"
+   "Business Support+ から24時間365日の技術サポートが受けられる",
+   "Enterprise Support は専任TAMが付き、重大な停止に15分以内で応答する",
+   "専任TAMは Basic Support に標準で付く",
+   "Basic Support は請求やアカウントの一般的な質問に対応する"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "誤りは「専任のテクニカルアカウントマネージャー（TAM）がBasicの無料プランに標準で付く」という説明です。専任TAMが提供されるのはEnterpriseプランで、Basicは請求やアカウントに関する一般的な質問への対応が中心です。Businessプランから24時間365日の技術サポートが受けられ、Enterpriseは最上位で最速級の応答を提供するという説明はいずれも正しい内容です。",
+  "explanation": "誤りは「専任TAMは Basic Support に標準で付く」という説明です。専任TAMが付くのは Enterprise Support 以上で、Basic は請求やアカウントに関する一般的な質問への対応が中心です。Business Support+ から24時間365日の技術サポートが受けられる点などは正しい内容です。",
   "wrongChoiceExplanations": {
-   "0": "Businessから24/7というのは正しい説明です。",
-   "1": "Enterpriseが最速級というのは正しい説明です。",
-   "3": "Basicが一般的な質問に対応するのは正しい説明です。"
+   "0": "Business Support+ から24時間365日というのは正しい説明です。",
+   "1": "Enterprise Support の説明として正しい内容です。",
+   "3": "Basic が一般的な質問に対応するのは正しい説明です。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -46864,7 +46863,7 @@
    "サポートプラン",
    "ドリル"
   ],
-  "beginnerNote": "専任TAM＝Enterprise（Basicは無料基本）。"
+  "beginnerNote": "専任TAM＝Enterprise以上（Basicは無料の基本）。"
  },
  {
   "id": "b-bil-01-01",
@@ -47003,21 +47002,21 @@
  },
  {
   "id": "b-bil-01-06",
-  "question": "AWS無料利用枠の3種類のうち、特定サービスを短期間だけ試せる枠を何と呼びますか。",
+  "question": "2025年7月以降に作った新しいAWSアカウントで、最初にもらえるクレジットはどれですか。",
   "choices": [
-   "常に無料の枠",
-   "トライアルの枠",
-   "12か月無料の枠",
-   "永久無料の枠"
+   "100ドル分（決められた活動で最大100ドル追加）",
+   "10ドル分",
+   "1,000ドル分",
+   "クレジットはなく最初から全部有料"
   ],
   "correctAnswers": [
-   1
+   0
   ],
-  "explanation": "結論：AWS無料利用枠には12か月無料・常に無料・トライアルの3種類があります。トライアルは特定サービスを短期間だけ無料で試せる枠です。期間の定めがない『常に無料』や、アカウント開設から1年間の枠とは区別されます。",
+  "explanation": "結論：2025年7月以降の新しいアカウントでは、最初に100ドル分のクレジットがもらえます。決められた活動をすると、さらに最大100ドル追加され、合計で最大200ドルです。無料プランの間はこのクレジットの範囲で試せます。",
   "wrongChoiceExplanations": {
-   "0": "常に無料は期限なく使い続けられる枠です。",
-   "2": "12か月無料はアカウント作成から1年間有効な枠です。",
-   "3": "『永久無料』という名称の枠区分はありません。"
+   "1": "10ドルではなく、最初は100ドル分です。",
+   "2": "1,000ドルもらえるわけではありません。最大でも合計200ドルです。",
+   "3": "最初にクレジットがもらえるため、試す間は課金されません。"
   },
   "domain": "billing",
   "service": "無料利用枠",
@@ -47026,24 +47025,24 @@
    "基礎",
    "無料利用枠"
   ],
-  "beginnerNote": "『短期間だけ』という言葉がヒントです。"
+  "beginnerNote": "最初100ドル＋活動で最大100ドル＝合計最大200ドルと覚えましょう。"
  },
  {
   "id": "b-bil-01-07",
-  "question": "無料利用枠のうち「12か月無料」の対象となる期間はいつからですか。",
+  "question": "2025年7月15日以降に作ったAWSアカウントの「無料プラン」は、どのくらいの期間使えますか。",
   "choices": [
-   "サービスを解約した月から",
-   "料金プランを変更した月から",
-   "AWSアカウントを作成してから",
-   "サポートプランに加入してから"
+   "最長6か月、またはクレジットを使い切るまで（早いほう）",
+   "必ず12か月間",
+   "期限なしでずっと",
+   "サポートプランに加入している間"
   ],
   "correctAnswers": [
-   2
+   0
   ],
-  "explanation": "結論：無料利用枠の『12か月無料』は、AWSアカウントを作成してから1年間、対象サービスを一定量まで無料で使える枠です。期限のない『常に無料』や、特定サービスを試せる『トライアル』とは開始条件も期間も異なります。",
+  "explanation": "結論：2025年7月15日以降に作った新しいアカウントの無料プランは、最長6か月か、クレジット（最初に100ドル分、活動で最大100ドル追加）を使い切るまでの、早いほうです。その間は課金されません。2025年7月より前に作ったアカウントは、旧制度の「12か月無料」が適用されます。",
   "wrongChoiceExplanations": {
-   "0": "解約時期は12か月無料の起算点ではありません。",
-   "1": "料金プランの変更日は12か月無料の起算点ではありません。",
+   "1": "「12か月無料」は2025年7月より前に作ったアカウントの旧制度です。",
+   "2": "期限のない無料は「常に無料（Always Free）」の一部サービスだけです。",
    "3": "サポートプランの加入有無とは関係ありません。"
   },
   "domain": "billing",
@@ -47053,13 +47052,13 @@
    "基礎",
    "無料利用枠"
   ],
-  "beginnerNote": "『いつから数えるか』に注目しましょう。"
+  "beginnerNote": "新しいアカウントは『6か月かクレジットが尽きるまで』。"
  },
  {
   "id": "b-bil-01-08",
   "question": "無料利用枠のうち、期間の制限なく使い続けられる枠の名称はどれですか。",
   "choices": [
-   "12か月無料枠",
+   "最初にもらえるクレジット",
    "トライアル枠",
    "期間限定割引枠",
    "常に無料枠"
@@ -47067,9 +47066,9 @@
   "correctAnswers": [
    3
   ],
-  "explanation": "結論：無料利用枠のうち『常に無料（Always Free）』は期限の定めがなく、対象サービスを継続して無料で使えます。1年間限定の『12か月無料』や、短期間限定の『トライアル』とは期限の有無で区別されます。",
+  "explanation": "結論：無料利用枠のうち『常に無料（Always Free）』は期限の定めがなく、対象サービスを継続して無料で使えます。たとえばLambdaの毎月100万リクエストなどがあり、無料プランでも有料プランでも残ります。クレジットは使い切ると終わり、トライアルは短期間だけの枠です。",
   "wrongChoiceExplanations": {
-   "0": "12か月無料はアカウント作成から1年間限定です。",
+   "0": "クレジットは使い切るか期間が終わると使えなくなります。",
    "1": "トライアルは特定サービスを短期間だけ試す枠です。",
    "2": "『期間限定割引枠』という名称の区分はありません。"
   },
@@ -47111,9 +47110,9 @@
  },
  {
   "id": "b-bil-01-10",
-  "question": "2025年7月以降の新規アカウント制度で、Freeプランを利用できる期間はどれくらいですか。",
+  "question": "2025年7月以降の新規アカウント制度で、無料プランを利用できる期間はどれくらいですか。",
   "choices": [
-   "12か月間が上限",
+   "最長3か月間",
    "最長6か月間",
    "期限なく無期限",
    "30日間のみ"
@@ -47121,10 +47120,10 @@
   "correctAnswers": [
    1
   ],
-  "explanation": "結論：2025年7月以降の新規アカウント制度では、Freeプランの利用期間は最長6か月です。この期間内はクレジットの範囲で試用でき、期間終了後はPaidプランへ移行します。旧来の『12か月無料』とは対象・期間の考え方が異なります。",
+  "explanation": "結論：2025年7月以降の新規アカウント制度では、無料プランは最長6か月か、クレジットを使い切るまでの、早いほうまでです。この間は課金されません。期間が終わると、有料プランへ上げないとアカウントが閉じられます。",
   "wrongChoiceExplanations": {
-   "0": "12か月は旧来の無料利用枠の考え方です。",
-   "2": "Freeプランには利用期限があり、無期限ではありません。",
+   "0": "3か月ではなく、最長6か月です。",
+   "2": "無料プランには期限があり、無期限ではありません。",
    "3": "30日間という期限ではありません。"
   },
   "domain": "billing",
@@ -48220,19 +48219,19 @@
   "id": "b-bil-06-01",
   "question": "AWSのサポートプランのうち、無料ですべてのアカウントが利用できるのはどれですか。",
   "choices": [
-   "ベーシック（Basic）",
-   "デベロッパー（Developer）",
-   "ビジネス（Business）",
-   "エンタープライズ（Enterprise）"
+   "Basic Support",
+   "AWS Business Support+",
+   "AWS Enterprise Support",
+   "AWS Unified Operations"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "結論：ベーシック（Basic）サポートは、追加料金なしですべてのAWSアカウントが利用できる無料のプランです。ドキュメントやコミュニティフォーラムでの情報収集はできますが、個別の技術的な問い合わせ（ケース起票）によるサポートは含まれません。上位プランほど手厚い対応が受けられます。",
+  "explanation": "結論：Basic Support は、追加料金なしですべてのAWSアカウントが利用できる無料のプランです。ドキュメントやコミュニティ（re:Post）での情報収集はできますが、技術的な問い合わせ（ケース）によるサポートは含まれません。上位プランほど手厚い対応が受けられます。",
   "wrongChoiceExplanations": {
-   "1": "デベロッパーは開発時の技術サポートが受けられる有料プランです。",
-   "2": "ビジネスは本番運用向けで24時間365日対応の有料プランです。",
-   "3": "エンタープライズは専任TAMが付く最上位の有料プランです。"
+   "1": "Business Support+ は月29ドルからで、24時間365日の技術サポートが付く有料プランです。",
+   "2": "Enterprise Support は専任TAMが付く、月5,000ドルからの有料プランです。",
+   "3": "Unified Operations は月50,000ドルからの最上位の有料プランです。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -48245,21 +48244,21 @@
  },
  {
   "id": "b-bil-06-02",
-  "question": "開発中で、営業時間内のメールによる技術サポートがあれば十分な場合に向くプランはどれですか。",
+  "question": "Trusted Advisor の全チェックを使いたい場合に、最低限必要なサポートプランはどれですか。",
   "choices": [
-   "ベーシック",
-   "デベロッパー",
-   "ビジネス",
-   "エンタープライズ"
+   "Basic Support",
+   "AWS Business Support+",
+   "AWS Enterprise Support",
+   "AWS Unified Operations"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "結論：開発中で、営業時間内のメールによる技術サポートがあれば十分な場合は、デベロッパープランが向いています。個人や小規模の開発者が、コストを抑えつつ技術的な質問をしたいときの選択肢です。24時間対応が必要な本番運用にはビジネス以上が必要です。",
+  "explanation": "結論：Trusted Advisor の全チェック（500以上）は、AWS Business Support+ 以上で使えます。無料の Basic Support で使えるのはコアチェックの一部だけです。Enterprise Support や Unified Operations でも使えますが、最低限は Business Support+ です。",
   "wrongChoiceExplanations": {
-   "0": "ベーシックは無料ですが、個別の技術サポート（ケース対応）は含まれません。",
-   "2": "ビジネスは本番運用向けで24時間365日対応の、より上位の有料プランです。",
-   "3": "エンタープライズは専任TAMが付く最上位のプランで、開発初期には過剰です。"
+   "0": "Basic Support で使えるのは一部のコアチェックだけです。",
+   "2": "Enterprise Support でも使えますが、最低限のプランではありません。",
+   "3": "Unified Operations でも使えますが、最低限のプランではありません。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -48268,25 +48267,25 @@
    "基礎",
    "サポートプラン"
   ],
-  "beginnerNote": "『開発中』『営業時間内で十分』という条件に注目しましょう。"
+  "beginnerNote": "『全チェック』が要るなら Business Support+ 以上。"
  },
  {
   "id": "b-bil-06-03",
   "question": "本番システムを運用しており、24時間365日の技術サポートが必要な場合に最低限必要なプランはどれですか。",
   "choices": [
-   "ビジネス",
-   "デベロッパー",
-   "ベーシック（無料）",
-   "エンタープライズ（TAM付き）"
+   "AWS Business Support+",
+   "Basic Support（無料）",
+   "AWS Enterprise Support（TAM付き）",
+   "無料利用枠"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "結論：本番システムを運用し、24時間365日の技術サポートが必要な場合は、最低限ビジネスプランが必要です。ビジネスは本番運用を前提としたプランで、常時対応の技術サポートが受けられます。無料のベーシックや開発者向けのデベロッパーでは対応できません。",
+  "explanation": "結論：本番システムを運用し、24時間365日の技術サポートが必要な場合は、最低限 AWS Business Support+ が必要です。ビジネスに重大なシステム停止には30分以内に人が対応します。無料の Basic Support では技術的な問い合わせ（ケース）ができません。",
   "wrongChoiceExplanations": {
-   "1": "デベロッパーは営業時間内のメール対応が中心で、24時間対応ではありません。",
-   "2": "ベーシックは無料ですが個別の技術サポートは含まれません。",
-   "3": "エンタープライズはさらに上位で、専任TAMが付くプランです。"
+   "1": "Basic Support は無料ですが、技術的な問い合わせ（ケース）は含まれません。",
+   "2": "Enterprise Support はさらに上位で、専任TAMが付くプランです。",
+   "3": "無料利用枠はサポートプランではありません。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -48299,21 +48298,21 @@
  },
  {
   "id": "b-bil-06-04",
-  "question": "専任のテクニカルアカウントマネージャー（TAM）が付く最上位のサポートプランはどれですか。",
+  "question": "専任のテクニカルアカウントマネージャー（TAM）が付くプランのうち、月額が月5,000ドルからと、最も低いのはどれですか。",
   "choices": [
-   "ベーシック（無料）",
-   "デベロッパー",
-   "ビジネス（24時間対応）",
-   "エンタープライズ"
+   "Basic Support（無料）",
+   "AWS Business Support+（24時間対応）",
+   "AWS Unified Operations",
+   "AWS Enterprise Support"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "結論：エンタープライズは、専任のテクニカルアカウントマネージャー（TAM）が付く最上位のサポートプランです。伴走支援を受けながら、最速級の応答でサポートを受けられます。24時間対応はビジネスから含まれますが、専任TAMはエンタープライズだけの特徴です。",
+  "explanation": "結論：Enterprise Support は専任のTAMが付くプランで、月5,000ドルからです。さらに上位の Unified Operations（月50,000ドルから）にもTAMが付きます。Business Support+ は24時間対応ですが、専任TAMは付きません。",
   "wrongChoiceExplanations": {
-   "0": "ベーシックは無料で、個別の技術サポートは含まれません。",
-   "1": "デベロッパーは開発時のメールによる技術サポートが中心のプランです。",
-   "2": "ビジネスは24時間対応が中心で、専任TAMは付きません。"
+   "0": "Basic Support は無料で、個別の技術サポートは含まれません。",
+   "1": "Business Support+ は24時間対応が中心で、専任TAMは付きません。",
+   "2": "Unified Operations もTAMが付きますが、月50,000ドルからで、より高額です。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -48328,19 +48327,19 @@
   "id": "b-bil-06-05",
   "question": "サポートプランを下位から上位への並びで正しく示したものはどれですか。",
   "choices": [
-   "Basic＜Developer＜Business＜Enterprise",
-   "Enterprise＜Business＜Developer＜Basic",
-   "Developer＜Basic＜Enterprise＜Business",
-   "Business＜Enterprise＜Basic＜Developer"
+   "Basic＜Business Support+＜Enterprise Support＜Unified Operations",
+   "Unified Operations＜Enterprise Support＜Business Support+＜Basic",
+   "Business Support+＜Unified Operations＜Basic＜Enterprise Support",
+   "Enterprise Support＜Basic＜Unified Operations＜Business Support+"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "結論：AWSのサポートプランは、無料のBasicから始まり、Developer、Business、Enterpriseの順に手厚く・応答が速くなります。上位プランほど対応範囲が広がり、Enterpriseでは専任のTAMも付きます。並び自体を覚えておくと各プランの位置づけを判断しやすくなります。",
+  "explanation": "結論：AWSのサポートプランは、無料のBasicから始まり、Business Support+、Enterprise Support、Unified Operations の順に手厚くなります。Enterprise Support 以上で専任のTAMが付きます。並びを覚えておくと位置づけを判断しやすくなります。",
   "wrongChoiceExplanations": {
-   "1": "無料のBasicを最上位に置いており、手厚さの順序が正反対になっている。",
-   "2": "BasicとDeveloperの順は合っているが、BusinessをEnterpriseより上に置いており、後半が入れ替わっている。",
-   "3": "Businessを最下位に置いてBasicを上位に入れており、無料プランの位置が実態と合っていない。"
+   "1": "無料のBasicを最上位に置いており、順序が正反対です。",
+   "2": "順序がばらばらで、無料のBasicが下位になっていません。",
+   "3": "最上位の Unified Operations が下位になっており、実態と合いません。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -48355,19 +48354,19 @@
   "id": "b-bil-06-06",
   "question": "Trusted Advisorの全チェック項目をフルに活用できるのは、どのプランからですか。",
   "choices": [
-   "デベロッパーから",
-   "ビジネスから",
-   "ベーシックから",
-   "エンタープライズのみ"
+   "Basic Support から",
+   "AWS Business Support+ から",
+   "AWS Enterprise Support のみ",
+   "AWS Unified Operations のみ"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "結論：Trusted Advisorの全チェック項目をフルに活用できるのは、ビジネスプラン以上からです。ベーシックやデベロッパーでは一部のチェック項目しか使えません。本番運用を意識したプラン以上で、コスト・セキュリティなどの点検を全面的に活用できるようになります。",
+  "explanation": "結論：Trusted Advisor の全チェック項目（500以上）をフルに使えるのは、Business Support+ 以上からです。無料の Basic Support で使えるのは、コアチェックの一部だけです。",
   "wrongChoiceExplanations": {
-   "0": "デベロッパーではまだ一部のチェック項目しか使えません。",
-   "2": "ベーシックでは全チェック項目は使えません。",
-   "3": "全チェック項目を使えるプランは、エンタープライズだけに限られません。"
+   "0": "Basic Support では一部のコアチェックしか使えません。",
+   "2": "Enterprise Support だけでなく、Business Support+ でも全チェックが使えます。",
+   "3": "Unified Operations だけでなく、Business Support+ でも全チェックが使えます。"
   },
   "domain": "billing",
   "service": "Trusted Advisor",
@@ -48380,21 +48379,21 @@
  },
  {
   "id": "b-bil-06-07",
-  "question": "デベロッパーとビジネスのサポートプランの違いとして正しいものはどれですか。",
+  "question": "Basic Support と AWS Business Support+ の違いとして正しいものはどれですか。",
   "choices": [
    "両方とも無料で使える",
    "両方とも専任TAMが付く",
-   "ビジネスのみ24時間365日対応を含む",
-   "デベロッパーのみ24時間365日対応を含む"
+   "Business Support+ のみ24時間365日の技術サポートを含む",
+   "Basic Support のみ24時間365日の技術サポートを含む"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "結論：デベロッパーは営業時間内のメールによる技術サポートが中心ですが、ビジネスは24時間365日の技術サポートを含む点が大きな違いです。本番運用でいつでもサポートを受けたい場合はビジネス以上が必要になります。どちらも有料プランですが、対応時間の範囲が異なります。",
+  "explanation": "結論：Basic Support は無料で、技術的な問い合わせ（ケース）ができません。Business Support+ は月29ドルからで、24時間365日の技術サポートを含みます。どちらも専任TAMは付きません。",
   "wrongChoiceExplanations": {
-   "0": "両方とも有料プランで、無料ではありません。",
-   "1": "専任TAMが付くのはエンタープライズのみです。",
-   "3": "デベロッパープランの技術サポートは営業時間内のメール対応が中心です。"
+   "0": "Business Support+ は月29ドルからの有料プランです。",
+   "1": "専任TAMが付くのは Enterprise Support 以上です。",
+   "3": "Basic Support には技術的な問い合わせ（ケース）が含まれません。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -48407,21 +48406,21 @@
  },
  {
   "id": "b-bil-06-08",
-  "question": "AWS Supportのコンシェルジュサポートチームによる請求・アカウント支援が受けられるのはどのプランですか。",
+  "question": "本番の重大なシステム停止に15分以内で応答する、と決められているのは、次のうちどのプランですか。",
   "choices": [
-   "ベーシック（無料）",
-   "デベロッパー",
-   "ビジネス",
-   "エンタープライズ"
+   "Basic Support（無料）",
+   "AWS Business Support+",
+   "AWS Enterprise Support",
+   "無料利用枠"
   ],
   "correctAnswers": [
-   3
+   2
   ],
-  "explanation": "結論：AWS Supportのコンシェルジュサポートチームによる請求やアカウントに関する手厚い支援は、主にエンタープライズプランで受けられます。専任TAMと合わせて、大企業などが高度な運用支援を受けたい場合に選ぶ最上位のプランです。",
+  "explanation": "結論：AWS Enterprise Support は、本番の重大な停止に15分以内で応答します。専任のTAMも付き、Business Support+（30分以内）より速い応答です。",
   "wrongChoiceExplanations": {
-   "0": "ベーシックは無料で、個別の請求支援は含まれません。",
-   "1": "デベロッパーは開発時の技術サポートが中心のプランです。",
-   "2": "ビジネスは本番運用向けの24時間対応が中心のプランです。"
+   "0": "Basic Support は無料で、技術的な問い合わせ（ケース）ができません。",
+   "1": "Business Support+ はビジネスに重大な停止に30分以内の対応で、15分ではありません。",
+   "3": "無料利用枠はサポートプランではありません。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -48430,25 +48429,25 @@
    "基礎",
    "サポートプラン"
   ],
-  "beginnerNote": "『請求・アカウントの手厚い支援』が付くのはどのプランかを考えましょう。"
+  "beginnerNote": "15分以内＝Enterprise Support。"
  },
  {
   "id": "b-bil-06-09",
   "question": "個人が学習中で、請求とアカウントに関する質問だけできれば十分な場合に適したプランはどれですか。",
   "choices": [
-   "エンタープライズ",
-   "ベーシック",
-   "ビジネス",
-   "デベロッパー"
+   "AWS Enterprise Support",
+   "Basic Support",
+   "AWS Business Support+",
+   "AWS Unified Operations"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "結論：個人が学習中で、請求やアカウントに関する一般的な質問だけできれば十分な場合は、無料で使えるベーシックプランが適しています。個別の技術的な問い合わせが必要になった場合は、デベロッパーなど上位プランへの変更を検討します。",
+  "explanation": "結論：個人が学習中で、請求やアカウントに関する一般的な質問だけできれば十分な場合は、無料で使える Basic Support が適しています。技術的な問い合わせが必要になったら、Business Support+ など上位プランへの変更を検討します。",
   "wrongChoiceExplanations": {
-   "0": "エンタープライズは専任TAMが付く最上位の有料プランで、学習用途には過剰です。",
-   "2": "ビジネスは本番運用向けの24時間対応が中心の有料プランです。",
-   "3": "デベロッパーは開発時の技術サポートが受けられる有料プランです。"
+   "0": "Enterprise Support は専任TAMが付く有料プランで、学習用途には過剰です。",
+   "2": "Business Support+ は本番運用向けの24時間対応の有料プランです。",
+   "3": "Unified Operations は月50,000ドルからの最上位で、学習用途には過剰です。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -49123,7 +49122,7 @@
   "wrongChoiceExplanations": {
    "0": "利用者の近くの拠点から配信するのはCloudFrontのエッジロケーションの役割である。",
    "1": "インターネットを通らない専用線でつなぐのはAWS Direct Connectの特徴である。",
-   "2": "機器を郵送してデータを運ぶのはAWS Snowballのような移送サービスで、常時接続ではない。"
+   "2": "機器を郵送してデータを運ぶ方法は、常時接続ではなく、VPNの特徴でもない。"
   },
   "domain": "cloudConcepts",
   "service": "ハイブリッド",
@@ -49501,7 +49500,7 @@
   "wrongChoiceExplanations": {
    "1": "AZどうしはAWSのネットワークで結ばれており、インターネット経由に限られるわけではない。",
    "2": "AZどうしは通信でき、だからこそ複数AZにまたがる構成が組める。",
-   "3": "郵送でデータを運ぶのはSnowballのような移送サービスで、AZ間のつながりではない。"
+   "3": "AZ間のデータは高速なネットワークでやり取りされ、郵送ではない。"
   },
   "domain": "cloudConcepts",
   "service": "アベイラビリティーゾーン",
@@ -53024,30 +53023,30 @@
  },
  {
   "id": "b-sec-09-09",
-  "question": "監査に必要な証拠の収集を自動化し、監査準備を支援するのはどれですか。",
+  "question": "誰が・いつ・どの操作をしたかというAPI操作の履歴を記録し、監査や原因調査に使えるサービスはどれですか。",
   "choices": [
    "AWS CloudTrail",
-   "AWS Audit Manager",
    "AWS Organizations",
-   "AWS Artifact"
+   "AWS Artifact",
+   "AWS Budgets"
   ],
   "correctAnswers": [
-   1
+   0
   ],
-  "explanation": "結論：AWS Audit Managerは、監査に必要な証拠（ログや設定情報など）の収集を自動化し、監査の準備を支援するサービスです。記録そのものを行うCloudTrailやConfigとは異なり、それらの情報を監査対応向けにまとめる役割を担います。",
+  "explanation": "結論：AWS CloudTrailは、AWSアカウントで行われた操作（API呼び出し）の履歴を記録するサービスです。監査や、問題が起きたときの原因調査で、誰がいつ何をしたかを確かめるのに使います。",
   "wrongChoiceExplanations": {
-   "0": "AWS CloudTrailはAPI操作の履歴そのものを記録するサービスです。",
-   "2": "AWS Organizationsは複数アカウントを統括するサービスです。",
-   "3": "AWS ArtifactはAWS自身の第三者監査レポートを入手するサービスです。"
+   "1": "Organizationsは複数アカウントを統括するサービスです。",
+   "2": "ArtifactはAWS自身の第三者監査レポートを入手するサービスです。",
+   "3": "Budgetsは予算を管理するサービスです。"
   },
   "domain": "security",
-  "service": "Audit Manager",
+  "service": "AWS CloudTrail",
   "difficulty": 1,
   "tags": [
    "基礎",
-   "Audit Manager"
+   "AWS CloudTrail"
   ],
-  "beginnerNote": "記録そのものではなく『証拠のとりまとめ』を助ける点に注目しましょう。"
+  "beginnerNote": "『操作の記録』に注目しましょう。"
  },
  {
   "id": "b-sec-09-10",
@@ -53082,16 +53081,16 @@
   "choices": [
    "AWS Config",
    "AWS Artifact",
-   "AWS Audit Manager",
+   "AWS CloudTrail",
    "Amazon GuardDuty"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "結論：AWS Artifactは、AWSが取得したSOCレポートやISO認証など第三者監査の証拠をオンデマンドでダウンロードできるサービスです。監査対応でAWS基盤側の証明が必要なときに使います。自社の監査証拠を集めるAudit Managerとは、証拠の対象が『AWS側』か『自社側』かで異なります。",
+  "explanation": "結論：AWS Artifactは、AWSが取得したSOCレポートやISO認証など第三者監査の証拠をオンデマンドでダウンロードできるサービスです。監査対応でAWS基盤側の証明が必要なときに使います。",
   "wrongChoiceExplanations": {
    "0": "AWS Configはリソースの設定状態を評価するサービスです。",
-   "2": "AWS Audit Managerは自社の監査証拠収集を自動化するサービスです。",
+   "2": "AWS CloudTrailは自社アカウントでの操作の履歴を記録するサービスです。",
    "3": "Amazon GuardDutyは脅威となる不審な挙動を検知するサービスです。"
   },
   "domain": "security",
@@ -53460,16 +53459,16 @@
   "choices": [
    "Amazon SNS",
    "Amazon SQS",
-   "Amazon Pinpoint",
+   "Amazon EventBridge",
    "Amazon SES"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "結論：Amazon SNSは1つのメッセージを複数の宛先（メール・SMS・アプリなど）へまとめて配信するpub/sub型の通知サービスです。メッセージをためておくSQSとは異なり、SNSは即座に複数の受け手へ配信する点が特徴です。",
+  "explanation": "結論：Amazon SNSは1つのメッセージを複数の宛先（メール・SMS・アプリなど）へまとめて配信するpub/sub型の通知サービスです。メッセージをためておくSQSとは異なり、SNSは即座に複数の受け手へ届けます。",
   "wrongChoiceExplanations": {
    "1": "SQSはメッセージをキューにためておく仕組みです。",
-   "2": "Pinpointはマーケティング配信に特化したサービスです。",
+   "2": "EventBridgeはイベントをルールに従って別のサービスへ振り分けるサービスです。",
    "3": "SESはメール送信に特化したサービスです。"
   },
   "domain": "technology",
@@ -53540,18 +53539,18 @@
   "question": "テンプレートを使いインフラをコードとして構築・管理する仕組みはどれですか。",
   "choices": [
    "AWS Elastic Beanstalk",
-   "AWS CodeDeploy",
-   "AWS OpsWorks",
+   "AWS CodeBuild",
+   "AWS Systems Manager",
    "AWS CloudFormation"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "結論：AWS CloudFormationはテンプレートに書いた内容どおりにインフラを自動構築・管理する仕組みです。コードのみでデプロイを任せるElastic Beanstalkとは異なり、インフラ構成そのものをコード化して繰り返し再現できる点が特徴です。",
+  "explanation": "結論：AWS CloudFormationはテンプレートに書いた内容どおりにインフラを自動構築・管理する仕組みです。コードのアップロードだけで環境構築を任せるElastic Beanstalkとは異なり、インフラ構成そのものをコードで管理します。",
   "wrongChoiceExplanations": {
    "0": "Elastic Beanstalkはコードのアップロードのみで環境構築を任せる仕組みです。",
-   "1": "CodeDeployはビルド済みアプリを自動でデプロイするサービスです。",
-   "2": "OpsWorksは構成管理ツールを使ったサーバー管理サービスです。"
+   "1": "CodeBuildはソースコードのビルドとテストを行うサービスです。",
+   "2": "Systems Managerは運用管理や設定の自動化を行うサービスです。"
   },
   "domain": "technology",
   "service": "AWS CloudFormation",
@@ -54242,18 +54241,18 @@
   "question": "EC2・EBS・RDSなど複数サービスのバックアップを一元管理できるのはどれですか。",
   "choices": [
    "AWS Storage Gateway",
-   "AWS DataSync",
+   "AWS Direct Connect",
    "AWS Backup",
-   "AWS Snowball Edge"
+   "Amazon CloudFront"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "結論：AWS Backupは複数のAWSサービス（EC2・EBS・RDSなど）のバックアップ設定・実行・保存を一元管理できるサービスです。オンプレとS3をつなぐStorage Gatewayや、データ転送用のDataSyncとは目的が異なります。",
+  "explanation": "結論：AWS Backupは複数のAWSサービス（EC2・EBS・RDSなど）のバックアップ設定・実行・保存を一元管理できるサービスです。オンプレとS3をつなぐStorage Gatewayや、専用線のDirect Connectとは目的が異なります。",
   "wrongChoiceExplanations": {
    "0": "Storage Gatewayはオンプレとクラウドをつなぐ橋渡しの仕組みです。",
-   "1": "DataSyncは大量データを高速にAWSへ転送・同期するサービスです。",
-   "3": "Snowball Edgeは物理デバイスで大量データを輸送するサービスです。"
+   "1": "Direct Connectはオンプレとの専用線接続です。",
+   "3": "CloudFrontはコンテンツ配信のサービスです。"
   },
   "domain": "technology",
   "service": "AWS Backup",
@@ -54319,27 +54318,27 @@
   "beginnerNote": "「同じAZ内でしか使えない」という制約を考えましょう。"
  },
  {
-  "question": "ネットワークで送るには大きすぎるデータを、物理的な機器で運んでAWSへ移す仕組みはどれですか。",
+  "question": "社内とAWSを、インターネットを通さずに専用の回線で結ぶサービスはどれですか。",
   "choices": [
-   "AWS Snowファミリー",
-   "AWS DataSync",
+   "AWS Direct Connect",
+   "AWS Storage Gateway",
    "Amazon CloudFront",
    "AWS Site-to-Site VPN"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "正解は「AWS Snowファミリー」。Snowファミリーは、データを入れた専用の物理デバイスを輸送してAWSへ取り込む仕組みで、回線で送ると時間がかかりすぎる巨大なデータの移行に使う。DataSyncはネットワーク経由で大量データを高速に転送するサービスで、回線で間に合うならこちらを使う。",
+  "explanation": "正解は「AWS Direct Connect」。社内とAWSを専用線で直接つなぐので、インターネットを通らず、通信が安定しやすく、大量のデータ転送にも向く。VPNはインターネットの上に暗号化した通り道を作る方法で、専用線ではない。",
   "wrongChoiceExplanations": {
-   "1": "AWS DataSyncはネットワーク経由で大量データを高速に転送するサービスである。",
-   "2": "Amazon CloudFrontはコンテンツを利用者の近くから配信するCDNである。",
-   "3": "Site-to-Site VPNは社内とAWSを暗号化した通信でつなぐ接続手段である。"
+   "1": "Storage Gatewayは社内からAWSのストレージを使うための橋渡しで、回線そのものではない。",
+   "2": "CloudFrontはコンテンツを利用者の近くから配信するCDNである。",
+   "3": "Site-to-Site VPNは暗号化したインターネット経由の接続で、専用線ではない。"
   },
-  "beginnerNote": "「物理輸送が要るほど巨大」というレッスンの言葉を思い出す。",
-  "service": "Snowファミリー",
+  "beginnerNote": "『専用線でインターネットを通らない』という言葉を思い出す。",
+  "service": "AWS Direct Connect",
   "tags": [
    "基礎",
-   "Snowファミリー"
+   "AWS Direct Connect"
   ],
   "difficulty": 1,
   "id": "b-tec-04-07",
@@ -54351,16 +54350,16 @@
    "AWS Storage Gateway",
    "Amazon S3 Glacier",
    "Amazon EFS",
-   "AWS Snowファミリー"
+   "AWS Backup"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "正解は「AWS Storage Gateway」。Storage Gatewayは、社内（オンプレミス）のシステムから、S3などのAWSのストレージを使えるようにする橋渡しのサービスである。Glacierは長期保管向けのS3のクラス、EFSはAWS上の共有ファイルストレージ、Snowファミリーは物理的な機器で大量のデータを運ぶ仕組みである。",
+  "explanation": "正解は「AWS Storage Gateway」。Storage Gatewayは、社内（オンプレミス）のシステムから、S3などのAWSのストレージを使えるようにする橋渡しのサービスである。",
   "wrongChoiceExplanations": {
    "1": "Amazon S3 Glacierは、めったに使わないデータを長期保管するためのS3のクラスである。",
    "2": "Amazon EFSはAWS上で複数のEC2から共有するファイルストレージである。",
-   "3": "AWS Snowファミリーは物理デバイスでデータを運ぶ仕組みで、常時の橋渡しではない。"
+   "3": "AWS Backupは複数サービスのバックアップを一元管理するサービスで、橋渡しではない。"
   },
   "beginnerNote": "社内の仕組みとAWSの間の「出入り口」になるものを考える。",
   "service": "Storage Gateway",
@@ -54400,27 +54399,27 @@
   "beginnerNote": "「複製をどこに置くか」という保管場所を考えましょう。"
  },
  {
-  "question": "大量のデータを、ネットワーク経由で高速にAWSへ転送するサービスはどれですか。",
+  "question": "オンプレミスからAWSへの移行の進み具合を、1か所でまとめて確認・追跡できるサービスはどれですか。",
   "choices": [
-   "AWS DataSync",
-   "AWS Snowファミリー",
+   "AWS Migration Hub",
    "AWS Storage Gateway",
-   "Amazon EBS"
+   "Amazon EBS",
+   "Amazon CloudFront"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "正解は「AWS DataSync」。DataSyncは、社内のストレージとAWSの間で、大量のデータをネットワーク経由で高速に転送・同期するサービスである。回線で送るには大きすぎる場合は、物理デバイスで運ぶSnowファミリーを使う。Storage Gatewayは社内からAWSのストレージを使い続けるための橋渡しで、移行のための転送とは目的が違う。",
+  "explanation": "正解は「AWS Migration Hub」。Migration Hubは、複数の移行ツールで進めている移行の状況を、1か所で確認・追跡できるサービスである。",
   "wrongChoiceExplanations": {
-   "1": "AWS Snowファミリーは物理的な機器でデータを運ぶ仕組みで、ネットワーク転送ではない。",
-   "2": "Storage Gatewayは社内からAWSのストレージを使うための橋渡しで、転送専用ではない。",
-   "3": "Amazon EBSはEC2に接続する仮想ディスクで、転送のサービスではない。"
+   "1": "Storage Gatewayは社内からAWSのストレージを使うための橋渡しである。",
+   "2": "EBSはEC2につなぐブロックストレージである。",
+   "3": "CloudFrontはコンテンツ配信のCDNである。"
   },
-  "beginnerNote": "回線で送れる大きさなら、ネットワークで転送・同期するサービスを使う。",
-  "service": "DataSync",
+  "beginnerNote": "移行の進み具合を1か所で見る＝Migration Hub。",
+  "service": "AWS Migration Hub",
   "tags": [
    "基礎",
-   "DataSync"
+   "AWS Migration Hub"
   ],
   "difficulty": 1,
   "id": "b-tec-04-10",
@@ -54892,7 +54891,7 @@
    "AWS DMS",
    "AWS SCT",
    "AWS Batch",
-   "Amazon Kendra"
+   "Amazon Athena"
   ],
   "correctAnswers": [
    1
@@ -54901,7 +54900,7 @@
   "wrongChoiceExplanations": {
    "0": "稼働中のデータを移行するためのサービスで、スキーマ変換ではなくデータ移行が主です。",
    "2": "大量のバッチ計算ジョブを実行するサービスです。",
-   "3": "自然言語で検索できるエンタープライズ検索サービスです。"
+   "3": "S3のデータをSQLで分析するサービスです。"
   },
   "domain": "technology",
   "service": "データベース",
@@ -56210,57 +56209,57 @@
  },
  {
   "id": "b-tec-11-07",
-  "question": "既存のActiveMQ/RabbitMQ環境から、そのままの形で移行しやすいマネージド型メッセージブローカーはどれですか。",
+  "question": "複数の処理を決まった順番や条件で組み合わせ、流れ（ワークフロー）として管理できるサービスはどれですか。",
   "choices": [
    "Amazon SQS",
    "Amazon SNS",
-   "Amazon MQ",
+   "AWS Step Functions",
    "Amazon EventBridge"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "結論としてAmazon MQは、ActiveMQやRabbitMQなど標準的なプロトコルに対応したマネージド型メッセージブローカーです。既存のオンプレミス構成をそのまま移行したい場合に向きます。AWS独自プロトコルのSQSとは互換性の考え方が異なります。",
+  "explanation": "結論としてAWS Step Functionsは、複数の処理（Lambdaなど）を、順番や条件分岐を決めた流れとして組み立てて実行できるサービスです。コードをほとんど書かずに、処理の流れを見える形で管理できます。",
   "wrongChoiceExplanations": {
-   "0": "Amazon SQSは独自プロトコルのキューで、既存ブローカーの互換移行を主目的にしません。",
+   "0": "Amazon SQSはメッセージをためるキューです。",
    "1": "Amazon SNSは1つの通知を複数の宛先へ一斉配信するサービスです。",
-   "3": "Amazon EventBridgeはイベントを条件で振り分けるイベントバスです。"
+   "3": "Amazon EventBridgeはイベントを受け取って別のサービスへ振り分けるサービスで、処理の順番は管理しません。"
   },
   "domain": "technology",
-  "service": "Amazon MQ",
+  "service": "AWS Step Functions",
   "difficulty": 1,
   "tags": [
    "基礎",
-   "Amazon MQ"
+   "AWS Step Functions"
   ],
-  "beginnerNote": "「既存の仕組みをそのまま移行」という点が手がかりです。"
+  "beginnerNote": "『処理の流れを組み立てる』という点が手がかりです。"
  },
  {
   "id": "b-tec-11-08",
-  "question": "SalesforceなどのSaaSアプリとAWSサービスの間で、コードを書かずにデータ連携できるサービスはどれですか。",
+  "question": "アプリやAWSサービスで起きたイベントを受け取り、ルールに従ってLambdaなど別のサービスへ振り分けるサービスはどれですか。",
   "choices": [
    "Amazon SQS",
    "Amazon API Gateway",
    "AWS Step Functions",
-   "Amazon AppFlow"
+   "Amazon EventBridge"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "結論としてAmazon AppFlowはSalesforceなどのSaaSアプリとAWSサービスの間で、コードを書かずにデータをやり取りできる連携サービスです。定型的なデータ連携を素早く構築できます。APIの受付窓口であるAPI Gatewayとは目的が異なります。",
+  "explanation": "結論としてAmazon EventBridgeは、AWSサービスやアプリで起きたイベントを受け取り、決めたルールに合うものを、Lambdaなど別のサービスへ届けるサービスです。",
   "wrongChoiceExplanations": {
    "0": "Amazon SQSは処理待ちのメッセージをためるキューサービスです。",
    "1": "Amazon API GatewayはAPIリクエストを受け付ける窓口となるサービスです。",
    "2": "AWS Step Functionsは複数処理の実行順序を管理するサービスです。"
   },
   "domain": "technology",
-  "service": "Amazon AppFlow",
+  "service": "Amazon EventBridge",
   "difficulty": 1,
   "tags": [
    "基礎",
-   "Amazon AppFlow"
+   "Amazon EventBridge"
   ],
-  "beginnerNote": "「SaaSとの連携」という言葉に注目しましょう。"
+  "beginnerNote": "『イベントを受けてルールで振り分け』という言葉に注目しましょう。"
  },
  {
   "id": "b-tec-11-09",
@@ -56377,7 +56376,7 @@
    "Amazon Athena",
    "AWS Glue",
    "Amazon Kinesis",
-   "Amazon QuickSight"
+   "Amazon Quick"
   ],
   "correctAnswers": [
    2
@@ -56386,7 +56385,7 @@
   "wrongChoiceExplanations": {
    "0": "Amazon AthenaはS3のデータをSQLで直接分析するサービスです。",
    "1": "AWS Glueはデータの抽出・変換・統合（ETL）を行うサービスです。",
-   "3": "Amazon QuickSightはデータをグラフで可視化するBIサービスです。"
+   "3": "Amazon Quickはデータをグラフで可視化するBIサービスです。"
   },
   "domain": "technology",
   "service": "Amazon Kinesis",
@@ -56429,25 +56428,25 @@
   "question": "分析結果をグラフやダッシュボードで見える化するBIサービスはどれですか。",
   "choices": [
    "Amazon Athena",
-   "Amazon QuickSight",
+   "Amazon Quick",
    "Amazon Redshift",
    "AWS Glue"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "結論としてAmazon QuickSightは分析結果をグラフやダッシュボードにして見える化するBIサービスです。経営層への共有など、結果を分かりやすく提示したい場面で使います。データを整えるGlueや分析するAthena/Redshiftとは工程が異なります。",
+  "explanation": "結論としてAmazon Quick（旧 Amazon QuickSight）は分析結果をグラフやダッシュボードにして見える化するBIサービスです。経営層への共有など、結果を分かりやすく提示したい場面で使います。データを整えるGlueや分析するAthena/Redshiftとは工程が異なります。",
   "wrongChoiceExplanations": {
    "0": "Amazon AthenaはS3のデータをSQLで直接分析するサービスです。",
    "2": "Amazon Redshiftは大規模データを継続的に分析するデータウェアハウスです。",
    "3": "AWS Glueはデータの抽出・変換・統合（ETL）を行うサービスです。"
   },
   "domain": "technology",
-  "service": "Amazon QuickSight",
+  "service": "Amazon Quick",
   "difficulty": 1,
   "tags": [
    "基礎",
-   "Amazon QuickSight"
+   "Amazon Quick"
   ],
   "beginnerNote": "「見える化」という言葉に注目しましょう。"
  },
@@ -56463,9 +56462,9 @@
   "correctAnswers": [
    2
   ],
-  "explanation": "正解は「ためた大量データの一括（バッチ）分析」。Amazon EMRはHadoopやSparkといった分散処理の仕組みを使い、大量のデータをまとめて分析する。流れてくるデータをその場で扱うのはKinesis、見える化はQuickSight、S3のデータにSQLで直接問い合わせるのはAthenaである。「まとめて処理＝EMR」と覚える。",
+  "explanation": "正解は「ためた大量データの一括（バッチ）分析」。Amazon EMRはHadoopやSparkといった分散処理の仕組みを使い、大量のデータをまとめて分析する。流れてくるデータをその場で扱うのはKinesis、見える化はAmazon Quick、S3のデータにSQLで直接問い合わせるのはAthenaである。「まとめて処理＝EMR」と覚える。",
   "wrongChoiceExplanations": {
-   "0": "グラフやダッシュボードで見える化するのはAmazon QuickSightである。",
+   "0": "グラフやダッシュボードで見える化するのはAmazon Quickである。",
    "1": "流れてくるデータをリアルタイムに取り込むのはAmazon Kinesisである。",
    "3": "S3のデータにSQLで直接問い合わせるのはAmazon Athenaである。"
   },
@@ -56536,17 +56535,17 @@
   "id": "b-tec-12-09",
   "question": "分析の流れとして、レッスンの説明に合う順番はどれか。",
   "choices": [
-   "Glueで整え、QuickSightで見せる",
-   "QuickSightで整え、Glueで見せる",
+   "Glueで整え、Amazon Quickで見せる",
+   "Amazon Quickで整え、Glueで見せる",
    "Kinesisで見せ、Athenaで整える",
    "Redshiftで取り込み、Kinesisで見せる"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "正解は「Glueで整え、QuickSightで見せる」。レッスンでは、Glueがデータの抽出・変換・統合（ETL）で分析の下ごしらえをし、QuickSightがグラフやダッシュボードで見える化する、と説明している。流れてくるデータの取り込みはKinesis、ためたデータの分析はAthenaやRedshiftが担う。役割ごとに順番を整理しておく。",
+  "explanation": "正解は「Glueで整え、Amazon Quickで見せる」。レッスンでは、Glueがデータの抽出・変換・統合（ETL）で分析の下ごしらえをし、Amazon Quickがグラフやダッシュボードで見える化する、と説明している。流れてくるデータの取り込みはKinesis、ためたデータの分析はAthenaやRedshiftが担う。役割ごとに順番を整理しておく。",
   "wrongChoiceExplanations": {
-   "1": "QuickSightとGlueの役割が入れ替わっています。",
+   "1": "Amazon QuickとGlueの役割が入れ替わっています。",
    "2": "Kinesisはデータの取り込み、Athenaは分析の役割で、見せる・整える役ではない。",
    "3": "Redshiftはデータウェアハウスで分析を担い、Kinesisは見える化のサービスではない。"
   },
@@ -56571,10 +56570,10 @@
   "correctAnswers": [
    0
   ],
-  "explanation": "正解は「Kinesisはその場で、EMRはまとめて処理する」。Kinesisはセンサーやログなど絶え間なく流れるデータをリアルタイムに取り込み・処理し、EMRはHadoopやSparkでためた大量データを一括（バッチ）で分析する。可視化はQuickSight、S3をSQLで直接調べるのはAthenaの役割で、どちらにも当てはまらない。",
+  "explanation": "正解は「Kinesisはその場で、EMRはまとめて処理する」。Kinesisはセンサーやログなど絶え間なく流れるデータをリアルタイムに取り込み・処理し、EMRはHadoopやSparkでためた大量データを一括（バッチ）で分析する。可視化はAmazon Quick、S3をSQLで直接調べるのはAthenaの役割で、どちらにも当てはまらない。",
   "wrongChoiceExplanations": {
    "1": "KinesisとEMRの処理タイミングが入れ替わっています。",
-   "2": "グラフやダッシュボードで見える化するのはAmazon QuickSightである。",
+   "2": "グラフやダッシュボードで見える化するのはAmazon Quickである。",
    "3": "S3のデータにSQLで直接問い合わせるのはAmazon Athenaである。"
   },
   "domain": "technology",
@@ -56588,30 +56587,30 @@
  },
  {
   "id": "b-tec-13-01",
-  "question": "Amazon SageMakerとAmazon Bedrockの使い分けとして正しいものはどれか。",
+  "question": "Amazon SageMaker AIとAmazon Rekognitionの使い分けとして正しいものはどれか。",
   "choices": [
-   "自作ならBedrock、既存の基盤モデルならSageMaker",
-   "自作ならSageMaker、既存の基盤モデルならBedrock",
-   "どちらも画像認識専用のサービスである",
-   "どちらも文字を音声にするサービスである"
+   "自作ならAmazon SageMaker AI、すぐ使える画像認識ならRekognition",
+   "自作ならRekognition、すぐ使える画像認識ならAmazon SageMaker AI",
+   "どちらも文字を音声にするサービスである",
+   "どちらもS3を直接SQLで分析するサービスである"
   ],
   "correctAnswers": [
-   1
+   0
   ],
-  "explanation": "正解は「自作ならSageMaker、既存の基盤モデルならBedrock」。SageMakerは機械学習モデルを自分で構築・学習・デプロイする土台、Bedrockはさまざまな基盤モデル（生成AI）をAPIで手軽に使うサービスである。画像認識はRekognition、文字の読み上げはPollyが担う。作るのか、使うのかで選び分ける。",
+  "explanation": "正解は「自作ならAmazon SageMaker AI、すぐ使える画像認識ならRekognition」。Amazon SageMaker AIは機械学習モデルを自分で構築・学習・デプロイする土台、Rekognitionは画像や動画の認識をAPIですぐ使えるサービスである。文字を音声にするのはPolly、S3のSQL分析はAthenaである。",
   "wrongChoiceExplanations": {
-   "0": "SageMakerとBedrockの役割が入れ替わっています。",
-   "2": "画像や動画の認識を行うのはAmazon Rekognitionである。",
-   "3": "文字（テキスト）を音声に変換するのはAmazon Pollyである。"
+   "1": "Amazon SageMaker AIとRekognitionの役割が入れ替わっている。",
+   "2": "文字（テキスト）を音声に変換するのはAmazon Pollyである。",
+   "3": "S3のデータにSQLで直接問い合わせるのはAmazon Athenaである。"
   },
   "domain": "technology",
-  "service": "SageMaker",
+  "service": "Amazon SageMaker AI",
   "difficulty": 1,
   "tags": [
    "基礎",
-   "SageMaker"
+   "Amazon SageMaker AI"
   ],
-  "beginnerNote": "モデルを「作る」のか「使う」のかで考える。"
+  "beginnerNote": "モデルを「作る」のか「すぐ使う」のかで考える。"
  },
  {
   "id": "b-tec-13-02",
@@ -56625,18 +56624,18 @@
   "correctAnswers": [
    1
   ],
-  "explanation": "正解は「大量のデータで学習し、幅広い用途に使える大規模なモデル」。基盤モデルは、事前に大量のデータで学習済みで、文章生成や要約、チャットなど幅広い用途に使えるモデルである。Amazon Bedrockでは、こうした複数の基盤モデルをAPIで呼び出して使える。文字の読み取りだけを行うのはTextractのような用途特化のサービスである。",
+  "explanation": "正解は「大量のデータで学習し、幅広い用途に使える大規模なモデル」。基盤モデルは、事前に大量のデータで学習済みで、文章生成や要約、チャットなど幅広い用途に使えるモデルである。文字の読み取りだけを行うのはTextractのような用途特化のサービスである。",
   "wrongChoiceExplanations": {
    "0": "特定の用途に向けて学習したモデルの説明です。",
    "2": "規則に従って文章を生成する仕組みは、学習済みの基盤モデルの説明ではありません。",
    "3": "利用者ごとのデータから作る専用モデルの説明です。"
   },
   "domain": "technology",
-  "service": "Bedrock",
+  "service": "生成AI",
   "difficulty": 1,
   "tags": [
    "基礎",
-   "Bedrock"
+   "基盤モデル"
   ],
   "beginnerNote": "「土台（基盤）」になるほど、何にでも使える点に注目する。"
  },
@@ -56727,17 +56726,17 @@
   "choices": [
    "Amazon Rekognition",
    "Amazon Polly",
-   "Amazon SageMaker",
+   "Amazon SageMaker AI",
    "Amazon Q"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "正解は「Amazon Q」。Amazon Qは生成AIを使ったアシスタントで、質問に答えたり、開発や業務の作業を手伝ったりする。基盤モデルを自分のアプリに組み込むときの入り口はBedrock、モデルを自作する土台はSageMaker、画像認識はRekognition、読み上げはPollyである。すぐ使えるアシスタント＝Amazon Qと区別する。",
+  "explanation": "正解は「Amazon Q」。Amazon Qは生成AIを使ったアシスタントで、質問に答えたり、開発や業務の作業を手伝ったりする。モデルを自作する土台はAmazon SageMaker AI、画像認識はRekognition、音声合成はPollyで、役割が異なる。",
   "wrongChoiceExplanations": {
    "0": "Amazon Rekognitionは画像や動画を認識するサービスである。",
    "1": "Amazon Pollyは文字を音声で読み上げるサービスで、アシスタントではない。",
-   "2": "Amazon SageMakerは機械学習モデルを自分で構築・学習する土台である。"
+   "2": "Amazon SageMaker AIは機械学習モデルを自分で構築・学習する土台である。"
   },
   "domain": "technology",
   "service": "Amazon Q",
@@ -56760,10 +56759,10 @@
   "correctAnswers": [
    3
   ],
-  "explanation": "正解は「専門知識がなくてもAPIで使える」。すぐ使えるAIサービスは、AWSが学習済みの機能を提供しているので、機械学習の専門知識やモデル作りなしに、APIを呼ぶだけで画像認識や文字起こしを使える。自分でモデルを作りたい場合はSageMakerを使う。利用した分の料金はかかる点にも注意する。",
+  "explanation": "正解は「専門知識がなくてもAPIで使える」。すぐ使えるAIサービスは、AWSが学習済みの機能を提供しているので、機械学習の専門知識やモデル作りなしに、APIを呼ぶだけで画像認識や文字起こしを使える。自分でモデルを作りたい場合はSageMaker AIを使う。利用した分の料金はかかる点にも注意する。",
   "wrongChoiceExplanations": {
    "0": "すぐ使えるAIサービスも、使った分の料金がかかる。",
-   "1": "自分でモデルを学習させるのはSageMakerを使う場合で、すぐ使えるAIサービスでは不要。",
+   "1": "自分でモデルを学習させるのはSageMaker AIを使う場合で、すぐ使えるAIサービスでは不要。",
    "2": "AWSのサービスはネットワーク経由で使うもので、インターネットなしが利点ではない。"
   },
   "domain": "technology",
@@ -56787,7 +56786,7 @@
   "correctAnswers": [
    0
   ],
-  "explanation": "正解は「推論」。機械学習では、まずデータを使ってモデルを作る「学習」を行い、できあがったモデルに新しいデータを入れて答えや予測を出させることを「推論」と呼ぶ。SageMakerは学習から、推論のためのデプロイまでを一気通貫で支える。前処理は学習の前にデータを整える作業である。",
+  "explanation": "正解は「推論」。機械学習では、まずデータを使ってモデルを作る「学習」を行い、できあがったモデルに新しいデータを入れて答えや予測を出させることを「推論」と呼ぶ。SageMaker AIは学習から、推論のためのデプロイまでを一気通貫で支える。前処理は学習の前にデータを整える作業である。",
   "wrongChoiceExplanations": {
    "1": "学習は、データを使ってモデルを作る段階で、予測させる段階ではない。",
    "2": "前処理は、学習の前にデータを整える作業である。",
@@ -56804,9 +56803,9 @@
  },
  {
   "id": "b-tec-13-09",
-  "question": "社内文書を、自然な質問文でそのまま検索できるようにするサービスはどれか。",
+  "question": "質問に答えたり、文章の作成や業務を手伝ったりしてくれる、生成AIを使ったAWSのアシスタントはどれか。",
   "choices": [
-   "Amazon Kendra",
+   "Amazon Q",
    "Amazon Polly",
    "Amazon Translate",
    "Amazon Transcribe"
@@ -56814,47 +56813,47 @@
   "correctAnswers": [
    0
   ],
-  "explanation": "正解は「Amazon Kendra」。Kendraは機械学習を使った検索サービスで、社内のさまざまな文書を、キーワードだけでなく自然な質問文で検索できるようにする。Pollyは文字の読み上げ、Translateは翻訳、Transcribeは音声の文字起こしで、いずれも検索のサービスではない。",
+  "explanation": "正解は「Amazon Q」。Amazon Qは、生成AIを使って質問に答えたり、業務や開発を手伝ったりしてくれるアシスタントである。Pollyは文字の読み上げ、Translateは翻訳、Transcribeは音声の文字起こしで、会話で手伝うサービスではない。",
   "wrongChoiceExplanations": {
-   "1": "Amazon Pollyは文字を音声で読み上げるサービスで、検索は行わない。",
+   "1": "Amazon Pollyは文字を音声で読み上げるサービスである。",
    "2": "Amazon Translateは文章を別の言語に翻訳するサービスである。",
    "3": "Amazon Transcribeは音声を文字に起こすサービスである。"
   },
   "domain": "technology",
-  "service": "Amazon Kendra",
+  "service": "Amazon Q",
   "difficulty": 1,
   "tags": [
    "基礎",
-   "Amazon Kendra"
+   "Amazon Q"
   ],
-  "beginnerNote": "4つのうち、「探す」ことが役割のサービスを選ぶ。"
+  "beginnerNote": "4つのうち、「質問して手伝ってもらう」サービスを選ぶ。"
  },
  {
   "id": "b-tec-13-10",
-  "question": "Amazon Bedrockを使う場合、利用者がしなくてよいことはどれか。",
+  "question": "Amazon Rekognitionのような「すぐ使えるAIサービス」を使う場合、利用者がしなくてよいことはどれか。",
   "choices": [
-   "基盤モデルを一から学習させること",
+   "画像認識のモデルを一から学習させること",
    "アプリからAPIを呼び出すこと",
-   "使うモデルを選ぶこと",
-   "生成したい内容を指示すること"
+   "認識したい画像や動画を用意して送ること",
+   "返ってきた結果をどう使うか決めること"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "正解は「基盤モデルを一から学習させること」。Bedrockでは、AWSや各社が用意した基盤モデルをAPIで呼び出して使えるので、モデルを一から学習させる必要はない。利用者は使うモデルを選び、アプリからAPIを呼び出し、何を生成したいかを指示する。モデルを自分で作りたい場合はSageMakerを使う。",
+  "explanation": "正解は「画像認識のモデルを一から学習させること」。Rekognitionのようなすぐ使えるAIサービスは、AWSが学習済みの機能を用意しているので、モデルを一から学習させる必要はない。利用者は画像を送り、APIを呼び出し、返ってきた結果の使い道を決めればよい。",
   "wrongChoiceExplanations": {
-   "1": "BedrockはAPIで使うサービスなので、アプリからAPIを呼び出す作業は利用者が行う。",
-   "2": "Bedrockでは複数の基盤モデルから、使うモデルを利用者が選ぶ。",
-   "3": "何を生成したいか（プロンプト）は利用者が指示する必要がある。"
+   "1": "すぐ使えるAIサービスはAPIで使うので、アプリからAPIを呼び出す作業は利用者が行う。",
+   "2": "認識したい画像や動画は利用者が用意して送る必要がある。",
+   "3": "結果をどう使うかは、利用者がアプリの中で決める。"
   },
   "domain": "technology",
-  "service": "Bedrock",
+  "service": "Amazon Rekognition",
   "difficulty": 1,
   "tags": [
    "基礎",
-   "Bedrock"
+   "Amazon Rekognition"
   ],
-  "beginnerNote": "「用意されたモデルを使う」ことから、省ける作業を考える。"
+  "beginnerNote": "「用意された機能を使う」ことから、省ける作業を考える。"
  },
  {
   "id": "b-tec-14-01",
@@ -56912,30 +56911,30 @@
  },
  {
   "id": "b-tec-14-03",
-  "question": "ブラウザからすぐにAWS CLIのコマンドを使える環境を提供するものはどれか。",
+  "question": "リソースやアプリの状態（CPU使用率など）を集めて監視し、しきい値を超えたらアラームで知らせられるサービスはどれか。",
   "choices": [
    "Amazon CloudFront",
-   "AWS CloudShell",
+   "Amazon CloudWatch",
    "AWS CloudTrail",
-   "Amazon CloudWatch"
+   "AWS CloudFormation"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "正解は「AWS CloudShell」。CloudShellはマネジメントコンソールから開けるブラウザ上のコマンド環境で、自分のパソコンに準備をしなくてもAWS CLIを使える。名前が似ているCloudFrontはコンテンツ配信（CDN）、CloudTrailは操作履歴の記録、CloudWatchは監視のサービスで、役割がまったく違う。",
+  "explanation": "正解は「Amazon CloudWatch」。CloudWatchは、リソースやアプリの数値（メトリクス）やログを集めて監視し、しきい値を超えたときにアラームで知らせられる。名前が似ているCloudFrontはコンテンツ配信、CloudTrailは操作履歴の記録、CloudFormationはインフラの自動構築で、役割が違う。",
   "wrongChoiceExplanations": {
    "0": "Amazon CloudFrontはエッジロケーションからコンテンツを配信するCDNである。",
    "2": "AWS CloudTrailはAWSアカウントでの操作やAPI呼び出しの履歴を記録する。",
-   "3": "Amazon CloudWatchはリソースやアプリのメトリクス・ログを監視する。"
+   "3": "AWS CloudFormationはテンプレートからインフラを自動で作るサービスである。"
   },
   "domain": "technology",
-  "service": "CLI",
+  "service": "Amazon CloudWatch",
   "difficulty": 1,
   "tags": [
    "基礎",
    "CLI"
   ],
-  "beginnerNote": "「シェル（コマンドを打つ場所）」という名前に注目する。"
+  "beginnerNote": "「Watch（見張る）」という名前に注目する。"
  },
  {
   "id": "b-tec-14-04",
@@ -56949,11 +56948,11 @@
   "correctAnswers": [
    2
   ],
-  "explanation": "正解は「ソースコードのビルドとテストを行う」。CodeBuildはソースコードをビルド（実行できる形に組み立て）し、テストを実行する。サーバーなどへの配布はCodeDeploy、ビルドやデプロイをつないで流れ全体を自動化するのはCodePipelineである。フロントエンドやモバイルアプリの公開を手軽にするのはAmplifyである。",
+  "explanation": "正解は「ソースコードのビルドとテストを行う」。CodeBuildはソースコードをビルド（実行できる形に組み立て）し、テストを実行する。ビルドやデプロイをつないで流れ全体を自動化するのはCodePipelineである。",
   "wrongChoiceExplanations": {
    "0": "ビルドやデプロイをつないで流れ全体を自動化するのはAWS CodePipelineである。",
-   "1": "アプリをサーバーなどへ配布（デプロイ）するのはAWS CodeDeployである。",
-   "3": "Webやモバイルアプリの開発・公開を手軽にするのはAWS Amplifyである。"
+   "1": "アプリの配布（デプロイ）はビルドとテストのあとの工程で、CodeBuildの役割ではない。",
+   "3": "Webやモバイルアプリの画面側を手軽に公開するのはAWS Amplifyである。"
   },
   "domain": "technology",
   "service": "CI/CD",
@@ -56966,47 +56965,47 @@
  },
  {
   "id": "b-tec-14-05",
-  "question": "AWS CodeDeployの役割として正しいものはどれか。",
+  "question": "AWS Elastic Beanstalkの役割として正しいものはどれか。",
   "choices": [
    "操作の履歴を記録して監査に使う",
    "ソースコードをビルドしてテストする",
-   "アプリをEC2などへ自動で配布する",
+   "コードをアップロードするだけで、サーバーの準備から公開までを任せる",
    "画像から物体や顔を認識する"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "正解は「アプリをEC2などへ自動で配布する」。CodeDeployは、できあがったアプリをEC2やLambdaなどへ自動でデプロイ（配布・反映）する。ビルドとテストはCodeBuild、流れ全体をつなぐのはCodePipelineが担う。操作履歴の記録はCloudTrail、画像認識はRekognitionで、CI/CDとは別のサービスである。",
+  "explanation": "正解は「コードをアップロードするだけで、サーバーの準備から公開までを任せる」。Elastic Beanstalkは、アプリのコードをアップロードすれば、サーバーの用意・負荷分散・自動スケールなどをAWSが整えて公開してくれる。",
   "wrongChoiceExplanations": {
    "0": "操作やAPI呼び出しの履歴を記録するのはAWS CloudTrailである。",
    "1": "ソースコードをビルドしてテストするのはAWS CodeBuildである。",
    "3": "画像や動画から物体や顔を認識するのはAmazon Rekognitionである。"
   },
   "domain": "technology",
-  "service": "CI/CD",
+  "service": "AWS Elastic Beanstalk",
   "difficulty": 1,
   "tags": [
    "基礎",
    "CI/CD"
   ],
-  "beginnerNote": "名前の「Deploy（配置する）」から役割を考える。"
+  "beginnerNote": "コードを置くだけで公開まで任せる＝Elastic Beanstalk。"
  },
  {
   "id": "b-tec-14-06",
-  "question": "CodeBuildやCodeDeployをつなぎ、変更から公開までの流れをまとめるサービスはどれか。",
+  "question": "CodeBuildなどをつなぎ、変更から公開までの流れをまとめて自動で進めるサービスはどれか。",
   "choices": [
    "AWS CloudFormation",
-   "AWS CloudShell",
+   "AWS CloudTrail",
    "AWS Amplify",
    "AWS CodePipeline"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "正解は「AWS CodePipeline」。CodePipelineは、ソースの変更をきっかけに、ビルド（CodeBuild）、テスト、デプロイ（CodeDeploy）といった各段階を順につなぎ、流れ全体を自動で進めるサービスである。CloudShellはブラウザのコマンド環境、Amplifyはフロントエンドやモバイルの開発・公開、CloudFormationはテンプレートでインフラを作るサービスである。",
+  "explanation": "正解は「AWS CodePipeline」。CodePipelineは、ソースの変更をきっかけに、ビルド（CodeBuild）、テスト、デプロイといった各段階を順につなぎ、流れ全体を自動で進めるサービスである。",
   "wrongChoiceExplanations": {
    "0": "AWS CloudFormationはテンプレートからインフラを自動で作るサービスである。",
-   "1": "AWS CloudShellはブラウザからコマンドを使える環境で、流れをつなぐサービスではない。",
+   "1": "AWS CloudTrailは操作の履歴を記録するサービスで、流れをつなぐものではない。",
    "2": "AWS AmplifyはWebやモバイルアプリの開発・公開を手軽にするサービスである。"
   },
   "domain": "technology",
@@ -57111,7 +57110,7 @@
   "correctAnswers": [
    0
   ],
-  "explanation": "正解は「継続的デリバリーまたは継続的デプロイ」。CI/CDのCIは継続的インテグレーションで、変更をこまめに統合してビルド・テストする。継続的デリバリーは変更をいつでも本番にリリースできる状態に保ち、継続的デプロイはテストを通過した変更を自動で本番に反映する。AWSではCodePipelineやCodeBuild、CodeDeployがこれを支える。CDN（コンテンツ配信ネットワーク）とは別の言葉である。",
+  "explanation": "正解は「継続的デリバリーまたは継続的デプロイ」。CI/CDのCIは継続的インテグレーションで、変更をこまめに統合してビルド・テストする。継続的デリバリーは変更をいつでも本番にリリースできる状態に保ち、継続的デプロイはテストを通過した変更を自動で本番に反映する。AWSではCodePipelineやCodeBuildがこれを支える。CDN（コンテンツ配信ネットワーク）とは別の言葉である。",
   "wrongChoiceExplanations": {
    "1": "コンテンツ配信ネットワークはCDNで、CloudFrontが代表例。CI/CDのCDとは別物である。",
    "2": "コスト削減はCI/CDの略語とは関係しない。",
@@ -59616,17 +59615,17 @@
   "choices": [
    "AWS Lambda",
    "Amazon SQS",
-   "AWS Cloud9",
+   "AWS Elastic Beanstalk",
    "MySQL"
   ],
   "correctAnswers": [
    3
   ],
-  "explanation": "正解はMySQLです。Amazon RDSは、MySQLなどの表形式のデータベースをAWSに管理してもらうサービスです。ほかの選択肢はデータベースではなく、コード実行・メッセージキュー・開発環境のサービスです。",
+  "explanation": "正解はMySQLです。Amazon RDSは、MySQLなどの表形式のデータベースをAWSに管理してもらうサービスです。ほかの選択肢はデータベースではなく、コード実行・メッセージキュー・アプリの公開を任せるサービスです。",
   "wrongChoiceExplanations": {
    "0": "AWS Lambdaはサーバーを意識せずコードを実行するサービスです。",
    "1": "Amazon SQSはメッセージをためて取り出すキューのサービスです。",
-   "2": "AWS Cloud9はブラウザで使える統合開発環境（IDE）です。"
+   "2": "AWS Elastic Beanstalkはコードをアップロードして公開まで任せるサービスです。"
   },
   "domain": "technology",
   "service": "Amazon RDS",
@@ -60071,21 +60070,21 @@
  },
  {
   "id": "b-tec-04-15",
-  "question": "Storage Gateway・DataSync・Snowファミリーに共通する目的はどれですか。",
+  "question": "Storage Gateway・AWS DMS・AWS Application Migration Serviceに共通する目的はどれですか。",
   "choices": [
    "サーバーの増減",
-   "オンプレとの連携",
+   "オンプレミスとの連携・移行",
    "通信経路の決定",
    "アプリ権限の管理"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "3つはいずれも、オンプレミスとAWSの間でデータをつないだり移したりするためのサービスです。橋渡しがStorage Gateway、高速転送がDataSync、物理輸送がSnowファミリーです。手段の違いで使い分けます。",
+  "explanation": "3つはいずれも、オンプレミスとAWSの間でデータやサーバーをつないだり移したりするためのサービスです。橋渡しがStorage Gateway、データベースの移行がDMS、サーバーの移行がApplication Migration Serviceです。",
   "wrongChoiceExplanations": {
    "0": "サーバーの自動増減はAuto Scalingの役割で、これらのサービスの目的ではありません。",
-   "2": "通信の経路を決めるのはルートテーブルで、データ移行サービスの役割ではありません。",
-   "3": "アプリの権限管理はIAMの役割で、データ移行・連携とは別の分野です。"
+   "2": "通信の経路を決めるのはルートテーブルで、移行サービスの役割ではありません。",
+   "3": "アプリの権限を管理するのはIAMの役割で、これらのサービスの目的ではありません。"
   },
   "domain": "technology",
   "service": "オンプレ連携",
@@ -60094,7 +60093,7 @@
    "基礎",
    "オンプレ連携"
   ],
-  "beginnerNote": "3つのサービスは『社内のデータ』をどうするためのものかを考えましょう。"
+  "beginnerNote": "3つのサービスは『社内の環境』をどうするためのものかを考えましょう。"
  },
  {
   "id": "b-tec-05-11",
@@ -61043,7 +61042,7 @@
  },
  {
   "id": "b-tec-12-11",
-  "question": "QuickSightのようなBIツールの「BI」は、何の略ですか。",
+  "question": "Amazon QuickのようなBIツールの「BI」は、何の略ですか。",
   "choices": [
    "Backup Integration",
    "Business Intelligence",
@@ -61053,18 +61052,18 @@
   "correctAnswers": [
    1
   ],
-  "explanation": "BIはBusiness Intelligenceの略で、データを分析・可視化して経営や業務の判断に生かす考え方です。QuickSightはグラフやダッシュボードでデータを見える化するAWSのBIサービスです。",
+  "explanation": "BIはBusiness Intelligenceの略で、データを分析・可視化して経営や業務の判断に生かす考え方です。Amazon Quick（旧 Amazon QuickSight）はグラフやダッシュボードでデータを見える化するAWSのBIサービスです。",
   "wrongChoiceExplanations": {
    "0": "バックアップを連携させる意味に聞こえますが、そのような用語は存在せず、データ活用の話でもありません。",
    "2": "二進数でやり取りする接続口を連想させますが、分析や可視化とは関係のない語です。",
    "3": "ブロックや索引を並べた語で、一般に通用する略語ではありません。"
   },
   "domain": "technology",
-  "service": "Amazon QuickSight",
+  "service": "Amazon Quick",
   "difficulty": 1,
   "tags": [
    "基礎",
-   "Amazon QuickSight"
+   "Amazon Quick"
   ],
   "beginnerNote": "データを経営判断に生かす考え方を表す英語です。"
  },
@@ -61192,7 +61191,7 @@
   "wrongChoiceExplanations": {
    "0": "通話や録音の音声は、Amazon Transcribeが文字に変換します。",
    "1": "請求書などの文字や表の読み取りは、Amazon Textractの役割です。",
-   "3": "数値データから予測するモデル作りは、Amazon SageMakerで行います。"
+   "3": "数値データから予測するモデル作りは、Amazon SageMaker AIで行います。"
   },
   "domain": "technology",
   "service": "AI/ML",
@@ -61205,30 +61204,30 @@
  },
  {
   "id": "b-tec-13-12",
-  "question": "利用者の好みに合わせて、おすすめ商品を表示したいときに使うサービスはどれですか。",
+  "question": "写真や動画に写っている物体・人の顔・文字などを、自動で見つけたいときに使うサービスはどれですか。",
   "choices": [
-   "Amazon Personalize",
    "Amazon Rekognition",
+   "Amazon Polly",
    "Amazon Comprehend",
    "Amazon Transcribe"
   ],
   "correctAnswers": [
    0
   ],
-  "explanation": "Amazon Personalizeは、利用者の行動履歴などから好みを学び、おすすめ商品やコンテンツを提示する機械学習サービスです。ECサイトの推薦機能を、専門知識なしで組み込めます。画像認識や文章解析など別目的のAIとは用途が違います。",
+  "explanation": "Amazon Rekognitionは、画像や動画から、物体・顔・文字などを機械学習で自動的に見つけ出すサービスです。専門知識がなくても使えます。Pollyは音声合成、Comprehendは文章の解析、Transcribeは音声の文字起こしです。",
   "wrongChoiceExplanations": {
-   "1": "Rekognitionは、画像や動画の内容を認識するサービスです。",
+   "1": "Pollyは、文字を音声に変換するサービスです。",
    "2": "Comprehendは、文章の感情やキーフレーズを解析するサービスです。",
    "3": "Transcribeは、音声を文字に変換するサービスです。"
   },
   "domain": "technology",
-  "service": "AI/ML",
+  "service": "Amazon Rekognition",
   "difficulty": 1,
   "tags": [
    "基礎",
    "AI/ML"
   ],
-  "beginnerNote": "『その人向けに薦める』仕組みを持つAIサービスを探します。"
+  "beginnerNote": "『画像や動画の中身を見分ける』AIサービスを探します。"
  },
  {
   "id": "b-tec-13-13",
@@ -61276,11 +61275,11 @@
    "3": "データセットは、学習や評価に使うデータのまとまりです。"
   },
   "domain": "technology",
-  "service": "Bedrock",
+  "service": "生成AI",
   "difficulty": 1,
   "tags": [
    "基礎",
-   "Bedrock"
+   "生成AI"
   ],
   "beginnerNote": "AIに『何をしてほしいか』を伝える、入力側の言葉です。"
  },
@@ -61296,18 +61295,18 @@
   "correctAnswers": [
    2
   ],
-  "explanation": "学習（トレーニング）は、用意したデータをもとにモデルにパターンを覚えさせる工程です。SageMakerはこの学習から公開までを一貫して支援します。学習が済んだモデルで予測する工程は推論と呼び、順序が異なります。",
+  "explanation": "学習（トレーニング）は、用意したデータをもとにモデルにパターンを覚えさせる工程です。SageMaker AIはこの学習から公開までを一貫して支援します。学習が済んだモデルで予測する工程は推論と呼び、順序が異なります。",
   "wrongChoiceExplanations": {
    "0": "予測の実行は推論と呼び、学習が済んだモデルで行う工程です。",
    "1": "本番への公開はデプロイと呼び、学習の後の工程です。",
    "3": "データの収集は、学習の前に行う準備の工程です。"
   },
   "domain": "technology",
-  "service": "SageMaker",
+  "service": "Amazon SageMaker AI",
   "difficulty": 1,
   "tags": [
    "基礎",
-   "SageMaker"
+   "Amazon SageMaker AI"
   ],
   "beginnerNote": "モデルが賢くなる過程は、人間でいう勉強にあたります。"
  },
@@ -61315,18 +61314,18 @@
   "id": "b-tec-14-11",
   "question": "Webやモバイルアプリの画面側を、手早く開発して公開したい。向くサービスはどれですか。",
   "choices": [
-   "AWS CodeDeploy",
+   "AWS CodePipeline",
    "AWS Amplify",
-   "AWS CloudShell",
+   "AWS CloudFormation",
    "AWS CodeBuild"
   ],
   "correctAnswers": [
    1
   ],
-  "explanation": "AWS Amplifyは、Webやモバイルアプリのフロントエンドを手軽に開発し、公開（ホスティング）までまとめて支援するサービスです。アプリの画面側を素早く世に出せます。CodeBuildやCodeDeployは、ビルドや配布という開発の一工程を担う別サービスです。",
+  "explanation": "AWS Amplifyは、Webやモバイルアプリのフロントエンドを手軽に開発し、公開（ホスティング）までまとめて支援するサービスです。アプリの画面側を素早く世に出せます。CodeBuildやCodePipelineは、ビルドやデプロイの流れを自動化するサービスです。",
   "wrongChoiceExplanations": {
-   "0": "CodeDeployは、アプリをEC2などへ自動で配布するサービスです。",
-   "2": "CloudShellは、ブラウザからAWS CLIを使える環境です。",
+   "0": "CodePipelineは、ビルドやデプロイの流れを自動で進めるサービスです。",
+   "2": "CloudFormationは、テンプレートからインフラを自動で作るサービスです。",
    "3": "CodeBuildは、ソースコードのビルドとテストを行うサービスです。"
   },
   "domain": "technology",
@@ -61831,16 +61830,16 @@
    "AWS CodeBuild",
    "Amazon Polly",
    "メールやAmazon SNS",
-   "AWS CodeDeploy"
+   "Amazon Rekognition"
   ],
   "correctAnswers": [
    2
   ],
-  "explanation": "Budgetsは、しきい値を超えそうなときに、メールやAmazon SNSへ通知できます。SNS経由でチャットなど他の仕組みへつなぐこともできます。CodeBuildなどは開発の自動化サービスで、通知先ではありません。",
+  "explanation": "Budgetsは、しきい値を超えそうなときに、メールやAmazon SNSへ通知できます。SNS経由でチャットなど他の仕組みへつなぐこともできます。CodeBuildなどは通知先ではありません。",
   "wrongChoiceExplanations": {
    "0": "CodeBuildは、ソースコードのビルドとテストを行うサービスです。",
    "1": "Pollyは、文字を音声に変換するサービスです。",
-   "3": "CodeDeployは、アプリの自動配布を行うサービスです。"
+   "3": "Rekognitionは、画像や動画の内容を認識するサービスです。"
   },
   "domain": "billing",
   "service": "AWS Budgets",
@@ -62123,7 +62122,7 @@
  },
  {
   "id": "b-bil-06-11",
-  "question": "Basicサポートで利用できるものはどれですか。",
+  "question": "Basic Support で利用できるものはどれですか。",
   "choices": [
    "ドキュメントとフォーラム",
    "電話による技術相談",
@@ -62133,11 +62132,11 @@
   "correctAnswers": [
    0
   ],
-  "explanation": "Basicは無料で誰でも使え、ドキュメントやコミュニティフォーラムなどの情報を自分で調べる形のサポートです。技術的な問い合わせのケース起票や専任担当は、上位プランの内容です。　まずは無料で学習や情報収集を始めたい場合の入り口になるプランです。",
+  "explanation": "Basic Support は無料で誰でも使え、ドキュメントやコミュニティ（re:Post）などの情報を自分で調べる形のサポートです。技術的な問い合わせのケース起票や専任担当は、上位プランの内容です。まずは無料で学習や情報収集を始めたい場合の入り口になるプランです。",
   "wrongChoiceExplanations": {
    "1": "電話での技術相談は、上位の有料プランで使えます。",
-   "2": "専任のTAMが付くのは、最上位のEnterpriseです。",
-   "3": "メールでの技術ケース対応は、Developer以上のプランです。"
+   "2": "専任のTAMが付くのは、Enterprise Support 以上です。",
+   "3": "メールなどでの技術ケース対応は、有料プラン（Business Support+ 以上）の内容です。"
   },
   "domain": "billing",
   "service": "サポートプラン",
@@ -62160,7 +62159,7 @@
   "correctAnswers": [
    2
   ],
-  "explanation": "TAMはテクニカルアカウントマネージャーの略で、Enterpriseプランに付く専任の技術担当者です。構成の相談や運用の改善などを継続的に支援します。ほかの選択肢はTAMの正式名称ではありません。　TAMはEnterprise向けの特典です。",
+  "explanation": "TAMはテクニカルアカウントマネージャーの略で、Enterprise Support 以上に付く専任の技術担当者です。構成の相談や運用の改善などを継続的に支援します。ほかの選択肢はTAMの正式名称ではありません。TAMは Enterprise Support 以上の特典です。",
   "wrongChoiceExplanations": {
    "0": "研修担当に見えますが、サポートで付く専任者は教育ではなく技術面の窓口です。",
    "1": "通信量やアクセス制御を想起させる語ですが、AWSの担当者を指す言葉ではありません。",
@@ -62214,7 +62213,7 @@
   "correctAnswers": [
    1
   ],
-  "explanation": "サポートプランは、システムがどれだけ重要か、障害時にどれだけ速い対応が必要かで選びます。本番で24時間の対応が必要ならBusiness以上、専任担当が欲しければEnterpriseが定番です。迷ったら、この2点から考えます。",
+  "explanation": "サポートプランは、システムがどれだけ重要か、障害時にどれだけ速い対応が必要かで選びます。本番で24時間の対応が必要なら Business Support+ 以上、専任担当が欲しければ Enterprise Support 以上が定番です。迷ったら、この2点から考えます。",
   "wrongChoiceExplanations": {
    "0": "リージョン数は、プラン選択の主な基準ではありません。",
    "2": "台数ではなく、必要な対応の速さや手厚さで選びます。",
@@ -62231,7 +62230,7 @@
  },
  {
   "id": "b-bil-06-15",
-  "question": "Basicサポートで使えるTrusted Advisorのチェックはどの範囲ですか。",
+  "question": "Basic Support で使える Trusted Advisor のチェックはどの範囲ですか。",
   "choices": [
    "一部の基本的な項目",
    "すべてのチェック項目",
@@ -62241,11 +62240,11 @@
   "correctAnswers": [
    0
   ],
-  "explanation": "Basicでは、Trusted Advisorのうち一部の基本的なチェックだけを利用できます。全項目を使うには、Business以上のサポートプランが必要です。無料でも、最低限の点検は受けられます。　上位プランほど点検の範囲が広がります。",
+  "explanation": "Basic Support では、Trusted Advisor のうち一部の基本的なコアチェックだけを利用できます。全チェックを使うには、Business Support+ 以上のサポートプランが必要です。無料でも、最低限の点検は受けられます。上位プランほど点検の範囲が広がります。",
   "wrongChoiceExplanations": {
-   "1": "全項目を使えるのは、Business以上のプランです。",
-   "2": "BasicでもTrusted Advisorを利用できます。",
-   "3": "コスト関連の全項目も、Business以上で使えます。"
+   "1": "全項目を使えるのは、Business Support+ 以上のプランです。",
+   "2": "Basic Support でも Trusted Advisor を利用できます。",
+   "3": "コスト関連の全項目も、Business Support+ 以上で使えます。"
   },
   "domain": "billing",
   "service": "サポートプラン",

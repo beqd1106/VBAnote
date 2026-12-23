@@ -134,7 +134,7 @@
  },
  {
   "id": "s-sagemaker",
-  "name": "Amazon SageMaker",
+  "name": "Amazon SageMaker AI",
   "category": "AI/ML",
   "oneLiner": "機械学習モデルの構築・運用。",
   "domain": "technology"
