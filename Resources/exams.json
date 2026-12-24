@@ -482,7 +482,7 @@
     "id": "mgmt",
     "title": "情報セキュリティマネジメント",
     "shortTitle": "マネジメント",
-    "weight": 0.22,
+    "weight": 0.26,
     "color": "blue",
     "icon": "arrow.triangle.2.circlepath"
    },
@@ -490,7 +490,7 @@
     "id": "control",
     "title": "情報セキュリティ対策",
     "shortTitle": "対策",
-    "weight": 0.24,
+    "weight": 0.3,
     "color": "green",
     "icon": "lock.fill"
    },
@@ -498,7 +498,7 @@
     "id": "law",
     "title": "法規と倫理",
     "shortTitle": "法規",
-    "weight": 0.14,
+    "weight": 0.12,
     "color": "orange",
     "icon": "building.columns.fill"
    },
@@ -506,7 +506,7 @@
     "id": "gov",
     "title": "ガバナンス・監査と周辺知識",
     "shortTitle": "ガバナンス",
-    "weight": 0.18,
+    "weight": 0.2,
     "color": "purple",
     "icon": "checkmark.seal.fill"
    }

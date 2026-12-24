@@ -51,19 +51,102 @@
  ],
  "keyTermIds": [],
  "domains": [
-  {"id": "threat", "title": "脅威と攻撃", "shortTitle": "脅威", "weight": 0.12, "color": "rose", "icon": "exclamationmark.triangle.fill"},
-  {"id": "mgmt", "title": "情報セキュリティマネジメント", "shortTitle": "マネジメント", "weight": 0.22, "color": "blue", "icon": "arrow.triangle.2.circlepath"},
-  {"id": "control", "title": "情報セキュリティ対策", "shortTitle": "対策", "weight": 0.24, "color": "green", "icon": "lock.fill"},
-  {"id": "law", "title": "法規と倫理", "shortTitle": "法規", "weight": 0.14, "color": "orange", "icon": "building.columns.fill"},
-  {"id": "gov", "title": "ガバナンス・監査と周辺知識", "shortTitle": "ガバナンス", "weight": 0.18, "color": "purple", "icon": "checkmark.seal.fill"}
+  {
+   "id": "threat",
+   "title": "脅威と攻撃",
+   "shortTitle": "脅威",
+   "weight": 0.12,
+   "color": "rose",
+   "icon": "exclamationmark.triangle.fill"
+  },
+  {
+   "id": "mgmt",
+   "title": "情報セキュリティマネジメント",
+   "shortTitle": "マネジメント",
+   "weight": 0.26,
+   "color": "blue",
+   "icon": "arrow.triangle.2.circlepath"
+  },
+  {
+   "id": "control",
+   "title": "情報セキュリティ対策",
+   "shortTitle": "対策",
+   "weight": 0.3,
+   "color": "green",
+   "icon": "lock.fill"
+  },
+  {
+   "id": "law",
+   "title": "法規と倫理",
+   "shortTitle": "法規",
+   "weight": 0.12,
+   "color": "orange",
+   "icon": "building.columns.fill"
+  },
+  {
+   "id": "gov",
+   "title": "ガバナンス・監査と周辺知識",
+   "shortTitle": "ガバナンス",
+   "weight": 0.2,
+   "color": "purple",
+   "icon": "checkmark.seal.fill"
+  }
  ],
  "roadmap": [
-  {"week": 1, "title": "脅威と考え方", "detail": "脅威・脆弱性と不正の仕組み／攻撃の手口／情報セキュリティの考え方", "domains": ["threat", "mgmt"]},
-  {"week": 2, "title": "リスクとルール", "detail": "情報資産とリスクアセスメント／リスク対応／規程づくり／ISMS／関係する組織と制度", "domains": ["mgmt"]},
-  {"week": 3, "title": "守る仕組み", "detail": "組織的・人的・物理的管理策／アクセス管理と認証／マルウェア対策とログ", "domains": ["control"]},
-  {"week": 4, "title": "技術と法律", "detail": "ネットワーク／暗号と署名／安全な開発／個人情報保護法／セキュリティの法律／ビジネスの法律と倫理", "domains": ["control", "law"]},
-  {"week": 5, "title": "ガバナンスと周辺知識", "detail": "内部統制／監査／サービスマネジメントと事業継続／経営と会計／クラウドとネットワーク／データと AI", "domains": ["gov"]},
-  {"week": 6, "title": "ケースで仕上げ", "detail": "部門のリスク評価／計画と調達／外部委託とクラウド／日々の運用／インシデント／ルールを根付かせる・模試", "domains": ["threat", "mgmt", "control", "law", "gov"]}
+  {
+   "week": 1,
+   "title": "脅威と考え方",
+   "detail": "脅威・脆弱性と不正の仕組み／攻撃の手口／情報セキュリティの考え方",
+   "domains": [
+    "threat",
+    "mgmt"
+   ]
+  },
+  {
+   "week": 2,
+   "title": "リスクとルール",
+   "detail": "情報資産とリスクアセスメント／リスク対応／規程づくり／ISMS／関係する組織と制度",
+   "domains": [
+    "mgmt"
+   ]
+  },
+  {
+   "week": 3,
+   "title": "守る仕組み",
+   "detail": "組織的・人的・物理的管理策／アクセス管理と認証／マルウェア対策とログ",
+   "domains": [
+    "control"
+   ]
+  },
+  {
+   "week": 4,
+   "title": "技術と法律",
+   "detail": "ネットワーク／暗号と署名／安全な開発／個人情報保護法／セキュリティの法律／ビジネスの法律と倫理",
+   "domains": [
+    "control",
+    "law"
+   ]
+  },
+  {
+   "week": 5,
+   "title": "ガバナンスと周辺知識",
+   "detail": "内部統制／監査／サービスマネジメントと事業継続／経営と会計／クラウドとネットワーク／データと AI",
+   "domains": [
+    "gov"
+   ]
+  },
+  {
+   "week": 6,
+   "title": "ケースで仕上げ",
+   "detail": "部門のリスク評価／計画と調達／外部委託とクラウド／日々の運用／インシデント／ルールを根付かせる・模試",
+   "domains": [
+    "threat",
+    "mgmt",
+    "control",
+    "law",
+    "gov"
+   ]
+  }
  ],
  "questionCount": 0,
  "lessonCount": 0,
