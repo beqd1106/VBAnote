@@ -1,0 +1,1576 @@
+{
+ "lesson": {
+  "id": "l-sl1",
+  "title": "標準ライブラリめぐり1",
+  "domain": "stdlib",
+  "estimatedMinutes": 15,
+  "summary": "os と glob でファイルを探し、sys と argparse でコマンドラインとつなぎ、re で文字列を探して置きかえ、math・random・statistics で計算・抽選・集計する方法を、業務の小さな自動化の例で学びます。",
+  "sections": [
+   {
+    "heading": "標準ライブラリと os・glob",
+    "body": "Python には、インストールした時点で一緒に入っている大きなモジュールの集まりがあります。これを標準ライブラリ（standard library）と呼びます。pip で追加しなくても、import と書くだけで使えます。このレッスンでは、よく使うモジュールを順に見ていきます。\nos モジュールは、OS（オペレーティングシステム）とやり取りするための関数をまとめたものです。\n・os.getcwd() は、今の作業フォルダ（カレントディレクトリ）のパスを文字列で返します。\n・os.chdir(パス) は、作業フォルダを変えます。\n・os.system('コマンド') は、OS のコマンドを実行します。ターミナルでコマンドを打つのと同じ働きで、戻り値はそのコマンドの終了状態です。\n```text\n>>> import os\n>>> os.getcwd()\n'C:\\\\work\\\\report'\n```\n表示される値は、実行した場所によって変わります。\nos は import os の形で読み込み、os.getcwd() のようにモジュール名を付けて使います。from os import * は避けます。os の中にも open という名前の関数があり、* で全部を取り込むと、組み込みの open() が os の open に置きかわって隠れてしまうからです。os の open は引数の形が違うので、ファイルを開くつもりで open('memo.txt', 'w') と書くと TypeError になります。\n中身を調べたいときは、対話モードで dir(os) や help(os) と入力します。\nglob モジュールの glob.glob() は、ワイルドカードを使ったパターンに合うファイル名を探し、文字列のリストで返します。\n・* は、0文字以上の任意の文字の並びに合います。\n・? は、ちょうど1文字に合います。\n・合うファイルが1つも無ければ、空のリスト [] が返ります。例外にはなりません。\n・リストの順番は決まっていないので、順にそろえたいときは sorted() で並べます。\n・返るのはファイル名で、中身ではありません。中身は open() で読みます。\n作業フォルダに sales_04.csv・sales_05.csv・sales_2024.csv・memo.txt の4つがあるとします。\n```text\n>>> import glob\n>>> sorted(glob.glob('sales_*.csv'))\n['sales_04.csv', 'sales_05.csv', 'sales_2024.csv']\n>>> sorted(glob.glob('sales_0?.csv'))\n['sales_04.csv', 'sales_05.csv']\n>>> glob.glob('*.xlsx')\n[]\n```\n* は 04・05・2024 のどれにも合うので3つとも返ります。sales_0? は sales_ の後ろが 0 と1文字の計2文字の名前にだけ合い、sales_2024.csv は合いません。xlsx は無いので空のリストです。\n実務では、月ごとの CSV を sorted(glob.glob('sales_*.csv')) で順に開いて集計します。"
+   },
+   {
+    "heading": "sys と argparse：コマンドラインとの橋渡し",
+    "body": "sys モジュールのうち、argv・stderr・exit を見ます。\nsys.argv は、スクリプトを起動したときのコマンドライン引数を並べたリストです。先頭の sys.argv[0] にはスクリプトの名前が入り、その後ろに引数が順に入ります。引数はすべて文字列です。\n```python\nimport sys\n\nprint(len(sys.argv))\nprint(sys.argv[0])\nfor arg in sys.argv[1:]:\n    print(arg, type(arg).__name__)\n```\n```text\n$ python args_demo.py 2024 東京\n3\nargs_demo.py\n2024 str\n東京 str\n```\nsys.argv は ['args_demo.py', '2024', '東京'] で、長さは3です。2024 も数値ではなく文字列の '2024' なので、計算に使うときは int(sys.argv[1]) のように変換します。変換せずに sys.argv[1] + 1 と書くと、文字列と整数を足すことになり TypeError です。\nsys.stderr は、標準エラー出力（standard error）を表すファイルオブジェクトです。print() はふつう標準出力に書きますが、エラーや警告の知らせは標準エラー出力に分けて書くのが習慣です。標準出力をファイルに保存（リダイレクト）していても、標準エラー出力の文字は画面に出るので、知らせが結果のファイルに混ざりません。書き方は print(…, file=sys.stderr) か、sys.stderr.write('…\\n') です。write() は改行を自動では付けません。\n```python\nimport sys\n\nrows = [120, -5, 300]\ntotal = 0\nfor r in rows:\n    if r < 0:\n        print('負の値を飛ばします:', r, file=sys.stderr)\n        continue\n    total += r\nprint('合計', total)\n```\n```text\n合計 420\n```\n実行すると、標準出力に出るのは「合計 420」の1行だけです。警告の行は標準エラー出力に出るので、標準出力を保存したファイルには残りません。\nsys.exit() は、その時点でスクリプトを終わらせ、後ろの行は実行されません。sys.exit(1) のように渡した数は終了コードで、0 は正常、0 以外は異常を表すのが慣習です。\nargparse モジュールは、コマンドライン引数を解釈するためのモジュールです。sys.argv を自分で分解する代わりに、受け取る引数を宣言しておくと、次のことを引き受けてくれます。\n・必ず要る引数（位置引数）と、-n のような省略できるオプションを区別して取り出す\n・type=int で型を変換し、default= で省いたときの値を決める\n・-h を付けて起動すると、使い方（ヘルプ）を自動で表示する\n・足りない・おかしい引数には、エラーの知らせを出して終了する\n```python\nimport argparse\n\nparser = argparse.ArgumentParser(description='売上ファイルを集計する')\nparser.add_argument('filename')\nparser.add_argument('-n', '--top', type=int, default=3)\nargs = parser.parse_args(['sales.csv', '-n', '5'])\nprint(args.filename, args.top, type(args.top).__name__)\n```\n```text\nsales.csv 5 int\n```\nふつうは parse_args() を引数なしで呼び、sys.argv[1:] を読ませます。ここでは結果を見せるため、リストを直接渡しています。実行すると「sales.csv 5 int」と表示され、-n の値が整数に変換されています。-n を省けば args.top は 3 です。"
+   },
+   {
+    "heading": "re：正規表現で探す・置きかえる",
+    "body": "re モジュールは、正規表現（regular expression）で文字列を調べます。正規表現は「数字が1文字以上続く」のような、文字の並びのパターンを表す書き方です。よく使う記号は次のとおりです。\n・\\d は数字1文字、\\s は空白1文字（スペース・タブ・改行）\n・+ は直前のものの1回以上のくり返し、* は0回以上のくり返し\n・[A-Z] は角かっこの中のどれか1文字、. は改行以外の任意の1文字\n・( ) で囲んだ部分はグループになる\nパターンは r'\\d+' のように raw 文字列で書くのが基本です。普通の文字列では \\ がエスケープとして先に解釈され、たとえば '\\b' はバックスペースの1文字になってしまいます。r を付けると、\\ をそのまま re に渡せます。\nre.findall(パターン, 文字列) は、パターンに合う部分をすべて探し、文字列のリストで返します。合う部分が無ければ空のリストです。パターンを先、調べる文字列を後に書きます。\n```python\nimport re\n\nmemo = '注文A12 個数3 単価450'\nnums = re.findall(r'\\d+', memo)\nprint(nums)\nprint(sum([int(n) for n in nums]))\nprint(re.findall(r'\\d', '型番K7-20'))\nprint(re.findall(r'[A-Z]\\d+', memo))\nprint(re.findall(r'(\\d+)円', '本体120円 送料80円'))\n```\n```text\n['12', '3', '450']\n465\n['7', '2', '0']\n['A12']\n['120', '80']\n```\n実行すると、1行目は数字の並びが3つ取り出されます。値は文字列なので、合計するには int() で数に直します。sum(nums) のように文字列のリストをそのまま足すと TypeError です。3行目のパターンには + が無いので、数字が1文字ずつ別々に取り出されます。最後の行はグループの中身だけが返り、「円」は含まれません。文字列のリストの max は先頭の文字から比べるので、max(['120', '80']) は '80' です。\nre.sub(パターン, 置きかえる文字列, 文字列) は、合う部分をすべて置きかえた新しい文字列を返します。文字列は不変なので、元の文字列は変わりません。結果を使うには変数に代入します。\n```python\nimport re\n\ntel = '090-1234-5678'\nprint(re.sub(r'-', '', tel))\nprint(re.sub(r'\\d', '*', tel))\nprint(re.sub(r'\\d+', '*', tel))\nprint(re.sub(r'\\s+', ' ', '東京都   港区\\t芝'))\nprint(tel)\n```\n```text\n09012345678\n***-****-****\n*-*-*\n東京都 港区 芝\n090-1234-5678\n```\n\\d は数字1文字ずつ置きかわるので * が数字の数だけ並び、\\d+ は続いた数字のまとまりごとに * 1つになります。4行目は、続いた空白やタブを1つのスペースにそろえています。最後の行のとおり、tel 自体は変わっていません。\nログから件数を拾う、住所の空白をそろえる、といった前処理に使います。ただし、決まった文字を消すだけなら tel.replace('-', '') のような文字列のメソッドの方が読みやすく、こちらで済むならそれで十分です。"
+   },
+   {
+    "heading": "math：数学の関数",
+    "body": "math モジュールは、平方根・切り上げ・切り捨て・対数・円周率など、浮動小数点数を扱う数学の関数と定数をまとめたものです。\n・math.sqrt(x) は平方根を返します。結果は割り切れても float です。負の数を渡すと ValueError です。\n・math.floor(x) は x 以下で最大の整数、math.ceil(x) は x 以上で最小の整数を返します。\n・int(x) は小数点以下を捨てて 0 の方へ寄せます。負の数では floor と結果が変わります。\n・math.gcd(a, b) は最大公約数、math.factorial(n) は階乗を返します。\n・math.log(x, 底) は対数、math.pi は円周率の値です。pi は関数ではないのでかっこを付けません。\n・math.isclose(a, b) は、2つの小数がほぼ等しいかを調べます。\n```python\nimport math\n\nprint(math.sqrt(49))\nprint(math.floor(-2.5), math.ceil(-2.5), int(-2.5))\nprint(math.gcd(12, 18), math.factorial(5))\nprint(math.log(8, 2))\nprint(round(math.pi, 2))\nprint(0.1 + 0.2 == 0.3, math.isclose(0.1 + 0.2, 0.3))\n```\n```text\n7.0\n-3 -2 -2\n6 120\n3.0\n3.14\nFalse True\n```\nsqrt(49) は整数の 7 ではなく 7.0 です。-2.5 は数直線で -3 と -2 の間にあるので、floor は小さい方の -3、ceil は大きい方の -2 です。int(-2.5) は小数点以下を捨てるので -2 になり、floor とは一致しません。0.1 + 0.2 は誤差のため 0.3 とぴったり等しくはならず == は False ですが、isclose なら True と判定できます。\n実務でよくあるのは切り上げの計算です。商品23個を1箱6個ずつ詰めるとき、箱の数は 23 / 6 = 3.83… を切り上げた math.ceil(23 / 6) で 4 箱です。// で割ると 3 になり、5個があふれます。\n"
+   },
+   {
+    "heading": "random：乱数で選ぶ",
+    "body": "random モジュールは、乱数で値を選んだり作ったりします。抽選やテスト用データ作りに使います。\n・random.choice(シーケンス) は、要素を1つ選んで返します。文字列を渡すと1文字を選びます。空のリストを渡すと IndexError です。\n・random.sample(シーケンス, k) は、重複なしで k 個を選び、新しいリストで返します。元のリストは変わりません。k が要素の数より大きいと ValueError です。\n・random.random() は、0.0 以上 1.0 未満の小数を返します。1.0 そのものは出ません。\n・random.randrange(stop) は 0 以上 stop 未満の整数、random.randrange(start, stop) は start 以上 stop 未満の整数を返します。range() と同じく終わりの値は含みません。引数は整数で、リストは渡せません。\n```text\n>>> import random\n>>> random.choice(['佐藤', '鈴木', '高橋'])\n'鈴木'\n>>> random.sample(range(1, 51), 3)\n[17, 4, 38]\n>>> random.random()\n0.7194302581069236\n>>> random.randrange(1, 7)\n4\n```\n値は一例で、実行するたびに変わります。randrange(1, 7) は 1〜6 のどれかで、サイコロの代わりになります。randrange(6) と書くと 0〜5、randrange(1, 6) と書くと 1〜5 になってしまいます。同じ並びの乱数をもう一度出したいとき（テストの再現など）は、random.seed(数) で種を決めておきます。\n選ばれる値は毎回変わりますが、個数や重複の有無は決まっています。\n```python\nimport random\n\nmembers = ['佐藤', '鈴木', '高橋', '田中', '伊藤']\nwinners = random.sample(members, 3)\nprint(len(winners), len(set(winners)))\nprint(len(members))\nprint(random.choice('ABC') in 'ABC')\n```\n```text\n3 3\n5\nTrue\n```\n選ばれた3人を集合にしても3人のままなので、重複はありません。members も5人のままで、sample は元のリストを変えません。\nchoice と sample の違いに注意します。[random.choice(members) for i in range(3)] のように choice を3回くり返すと、同じ人が重ねて選ばれることがあります。重複なく選びたいときは sample を使います。random.choice(members, 3) のように個数を渡す書き方はできず、TypeError になります。"
+   },
+   {
+    "heading": "statistics：平均・中央値・分散",
+    "body": "statistics モジュールは、数のデータの基本的な統計量を計算します。\n・statistics.mean(データ) は平均（合計を個数で割った値）です。\n・statistics.median(データ) は中央値です。小さい順に並べたときの真ん中の値で、並べ替えは関数の中で行われるので、事前に並べなくてかまいません。個数が偶数のときは、真ん中2つの平均になります。\n・statistics.variance(データ) は分散で、データのばらつきの大きさを表します。平均との差を2乗して足し、個数から1を引いた数で割ります（標本分散）。個数そのもので割る分散は pvariance() です。\n・データが空だと mean も median も StatisticsError になります。variance は2個以上のデータが要ります。StatisticsError は ValueError の仲間です。\n```python\nimport statistics\n\nscores = [72, 85, 90, 64, 85]\nprint(statistics.mean(scores))\nprint(statistics.median(scores))\nprint(statistics.median([72, 85, 90, 64]))\nprint(statistics.variance([2, 4, 6]))\n```\n```text\n79.2\n85\n78.5\n4\n```\n実行すると、平均は 396 / 5 で 79.2 です。中央値は、並べると 64・72・85・85・90 なので真ん中の 85 です。4個のデータでは、並べた 64・72・85・90 の真ん中2つ、72 と 85 の平均で 78.5 になります。分散は、平均 4 との差が -2・0・2 なので2乗の和が 8、それを 3 - 1 = 2 で割って 4 です。整数のデータで割り切れるときは、mean や variance の結果も整数で表示されます。偶数個の median は平均を取るので、70 と 90 なら 80.0 のように小数です。\n実務では平均と中央値を並べて見ます。売上が 10・12・11・100 のように1つだけ極端だと、平均は 33.25 に引っぱられますが、中央値は 11.5 でふだんの水準に近くなります。\n"
+   },
+   {
+    "heading": "間違えやすい点のまとめ",
+    "body": "・標準ライブラリは import するだけで使える。pip で入れる外部のパッケージとは別。\n・os は import os で読み込む。from os import * は os の open が組み込みの open() を隠すので避ける。\n・glob.glob() はファイル名のリストを返す。* は0文字以上、? はちょうど1文字。合わなければ空のリストで、例外にならない。順番は決まっていないので sorted() で並べる。\n・sys.argv[0] はスクリプト名。引数は [1] から入り、すべて文字列。計算には int() で変換する。\n・print(…, file=sys.stderr) は標準エラー出力に書く。標準出力を保存したファイルには残らない。\n・sys.exit() はその場でスクリプトを終える。後ろの行は実行されない。\n・argparse は引数の解釈・型の変換・既定値・-h のヘルプを引き受ける。\n・re.findall() は文字列のリストを返す（数ではない）。グループがあればグループの中身だけ。合わなければ空のリスト。\n・re.sub() は新しい文字列を返し、元の文字列は変わらない。\\d は1文字ずつ、\\d+ はまとまりごとに置きかわる。\n・パターンは r'…' の raw 文字列で書く。引数はパターンが先、調べる文字列が後。\n・math.sqrt() は float を返す。負の数は ValueError。floor は小さい方へ、ceil は大きい方へ、int() は 0 の方へ寄せる。\n・random.random() は 1.0 を含まない。randrange(1, 7) は 1〜6。sample は重複なし・元のリストは変わらない・個数が多すぎると ValueError。choice のくり返しは重複しうる。\n・median は並べ替えてから真ん中を取り、偶数個なら真ん中2つの平均。variance は個数から1を引いて割る。空のデータは StatisticsError。"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "b-sl1-01",
+   "question": "標準ライブラリ（standard library）の説明として正しいものはどれか。",
+   "choices": [
+    "pip で1つずつ追加してから使う、外部の人が公開したモジュールの集まり",
+    "import しなくても名前だけで呼び出せる、print や len のような関数の集まり",
+    "Python と一緒に入っていて、import と書くだけで使えるモジュールの集まり",
+    "Python の文法の決まりを書いた文書で、プログラムからは呼び出せないもの"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "標準ライブラリは Python をインストールした時点で一緒に入っているモジュール群です。追加の手続きなしに、import os や import re と書くだけで使えます。",
+   "wrongChoiceExplanations": {
+    "0": "pip で追加するのは外部のパッケージで、こちらは最初から入っていないものです。",
+    "1": "import なしで呼べる print や len は組み込み関数で、モジュールとは別の仕組みです。",
+    "3": "文法を定めた文書はプログラムから呼べる部品ではなく、ここで言うモジュール群とは別物です。"
+   },
+   "domain": "stdlib",
+   "service": "標準ライブラリとは",
+   "difficulty": 1,
+   "tags": [
+    "標準ライブラリ",
+    "import"
+   ],
+   "beginnerNote": "import するだけで使える道具箱です。"
+  },
+  {
+   "id": "b-sl1-02",
+   "question": "os.getcwd() の働きとして正しいものはどれか。",
+   "choices": [
+    "今の作業フォルダのパスを文字列で返す",
+    "作業フォルダを指定した場所に変える",
+    "OS のコマンドを実行して終了状態を返す",
+    "フォルダの中のファイル名をリストで返す"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "getcwd は今の作業フォルダ（カレントディレクトリ）を調べる関数で、パスを文字列で返します。値は実行した場所によって変わります。",
+   "wrongChoiceExplanations": {
+    "1": "作業フォルダを移るのは os.chdir() の役割で、調べるだけの関数とは別です。",
+    "2": "コマンドを実行するのは os.system() で、ターミナルで打つのと同じ働きをします。",
+    "3": "ワイルドカードでファイル名を集めるのは glob.glob() の役割です。"
+   },
+   "domain": "stdlib",
+   "service": "os の基本",
+   "difficulty": 1,
+   "tags": [
+    "os",
+    "getcwd"
+   ],
+   "beginnerNote": "cwd は今いるフォルダのこと。"
+  },
+  {
+   "id": "b-sl1-03",
+   "question": "os モジュールを from os import * ではなく import os の形で読み込むよう勧められる理由として正しいものはどれか。",
+   "choices": [
+    "from os import * という書き方は文法エラーになるから",
+    "* で読み込むと、os.getcwd() の形でしか呼べなくなるから",
+    "* で読み込むと、os の関数が読み取り専用になるから",
+    "os にある open が、組み込みの open() を隠してしまうから"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "os には open という名前の関数があり、* で全部取り込むと組み込みの open() と入れかわります。os の open は引数の形が違うため、ファイルを開くつもりのコードが TypeError になります。",
+   "wrongChoiceExplanations": {
+    "0": "from os import * は文法としては正しく、エラーにはならずに読み込めてしまいます。",
+    "1": "* で取り込むと、むしろモジュール名を付けずに getcwd() と呼べるようになります。",
+    "2": "読み込み方によって関数が読み取り専用になるような仕組みはありません。"
+   },
+   "domain": "stdlib",
+   "service": "os の読み込み方",
+   "difficulty": 2,
+   "tags": [
+    "os",
+    "import"
+   ],
+   "beginnerNote": "名前がぶつかる関数に注意します。"
+  },
+  {
+   "id": "b-sl1-04",
+   "question": "glob.glob() の説明として正しいものはどれか。",
+   "choices": [
+    "パターンに合うファイルの中身を、1つの文字列にまとめて返す",
+    "パターンに合うファイル名を探し、文字列のリストで返す",
+    "パターンに合うファイルを開き、ファイルオブジェクトで返す",
+    "パターンに合う最初のファイル名を、1つの文字列で返す"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "glob.glob() はワイルドカードを使ったパターンに合うファイル名を集め、文字列のリストで返します。中身が要るときは、返ったファイル名を open() で開いて読みます。",
+   "wrongChoiceExplanations": {
+    "0": "ファイル名を集めるだけで、中身を読むところまではしません。",
+    "2": "ファイルを開く処理は行わず、開くのは open() の役割です。",
+    "3": "合うものが複数あれば全部を返すので、1つに限りません。"
+   },
+   "domain": "stdlib",
+   "service": "glob の基本",
+   "difficulty": 1,
+   "tags": [
+    "glob",
+    "ワイルドカード"
+   ],
+   "beginnerNote": "返るのは名前の一覧です。"
+  },
+  {
+   "id": "b-sl1-05",
+   "question": "glob のパターンで使う * と ? の意味として正しいものはどれか。",
+   "choices": [
+    "* は1文字以上の任意の並び、? は0文字か1文字に合う",
+    "* はちょうど1文字、? は0文字以上の任意の並びに合う",
+    "* は0文字以上の任意の並び、? はちょうど1文字に合う",
+    "* は数字だけの並び、? は英字1文字だけに合う"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "* は文字がなくても、いくつ続いても合います。? は必ず1文字分なので、sales_0?.csv は sales_04.csv には合いますが、sales_ の後ろが4文字ある sales_2024.csv には合いません。",
+   "wrongChoiceExplanations": {
+    "0": "* は文字が無い場合にも合い、? は1文字分を必ず埋める記号です。",
+    "1": "1文字と任意の並びの役割を、2つの記号で入れかえています。",
+    "3": "どちらも文字の種類を区別せず、数字にも英字にも合います。"
+   },
+   "domain": "stdlib",
+   "service": "ワイルドカード",
+   "difficulty": 1,
+   "tags": [
+    "glob",
+    "ワイルドカード"
+   ],
+   "beginnerNote": "? は1文字ぶんの穴です。"
+  },
+  {
+   "id": "b-sl1-06",
+   "question": "sys.argv の説明として正しいものはどれか。",
+   "choices": [
+    "コマンドライン引数だけを並べたリストで、スクリプト名は入らない",
+    "スクリプト名を先頭に、コマンドライン引数を文字列で並べたリスト",
+    "コマンドライン引数を数値に変換して並べた、変更できないタプル",
+    "コマンドライン引数がいくつ渡されたかを表す1つの整数"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "sys.argv[0] にはスクリプトの名前が入り、[1] から後ろに引数が並びます。数字を渡しても文字列として入るので、計算には int() で変換します。",
+   "wrongChoiceExplanations": {
+    "0": "先頭の要素はスクリプト名で、引数は2番目の位置から始まります。",
+    "2": "中身は文字列のままで、型の変換は自分で行います。また入れ物はリストです。",
+    "3": "個数が欲しいときは len(sys.argv) のように数えます。"
+   },
+   "domain": "stdlib",
+   "service": "sys.argv",
+   "difficulty": 1,
+   "tags": [
+    "sys",
+    "argv"
+   ],
+   "beginnerNote": "[0] はスクリプト名です。"
+  },
+  {
+   "id": "b-sl1-07",
+   "question": "sys.stderr に書き込む主な目的として正しいものはどれか。",
+   "choices": [
+    "標準出力に書いた内容を、あとから読み戻して確かめるため",
+    "発生した例外を、すべて記録ファイルに自動で残してもらうため",
+    "画面に表示する文字の色を、目立つように変えるため",
+    "エラーや警告を、標準出力とは別の出力先に分けて知らせるため"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "標準エラー出力はエラーや警告のための出力先です。標準出力をファイルに保存していても画面に出るので、結果のデータに知らせが混ざりません。書き方は print(…, file=sys.stderr) などです。",
+   "wrongChoiceExplanations": {
+    "0": "書いたものを読み戻す仕組みではなく、出力先の1つです。",
+    "1": "書いた文字が出るだけで、例外を自動で記録してくれる機能は持っていません。",
+    "2": "出力先を分けるもので、文字の色を変える働きはありません。"
+   },
+   "domain": "stdlib",
+   "service": "sys.stderr",
+   "difficulty": 1,
+   "tags": [
+    "sys",
+    "stderr"
+   ],
+   "beginnerNote": "エラーの知らせ専用の出口です。"
+  },
+  {
+   "id": "b-sl1-08",
+   "question": "スクリプトの途中で sys.exit() を呼んだときの動きとして正しいものはどれか。",
+   "choices": [
+    "その時点でスクリプトが終わり、後ろの行は実行されない",
+    "今のループの回だけを終え、次の回から処理を続ける",
+    "今いる関数だけを抜けて、呼び出し元の次の行に戻る",
+    "画面の表示だけを止め、処理は最後の行まで続ける"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "sys.exit() はスクリプトそのものを終わらせます。sys.exit(1) のように数を渡すと終了コードになり、0 以外は異常を表すのが慣習です。",
+   "wrongChoiceExplanations": {
+    "1": "ループの次の回に進むのは continue の働きです。",
+    "2": "関数から呼び出し元に戻るのは return の働きです。",
+    "3": "表示だけ止まるのではなく、処理そのものがそこで止まります。"
+   },
+   "domain": "stdlib",
+   "service": "sys.exit",
+   "difficulty": 1,
+   "tags": [
+    "sys",
+    "exit"
+   ],
+   "beginnerNote": "残りの行は動きません。"
+  },
+  {
+   "id": "b-sl1-09",
+   "question": "argparse モジュールの役割として正しいものはどれか。",
+   "choices": [
+    "スクリプトのソースを読み、文法の誤りを実行前に一覧にする",
+    "引数を受け取らず、決まった設定ファイルから値を読み込む",
+    "コマンドライン引数を解釈し、-h の使い方表示や誤りの知らせも作る",
+    "関数の引数の型を調べ、合わないときに自動で直してくれる"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "argparse は受け取る引数を宣言しておくと、位置引数とオプションの取り出し、型の変換、既定値、-h のヘルプ、誤った引数への知らせを引き受けます。",
+   "wrongChoiceExplanations": {
+    "0": "文法の確かめは実行前にインタープリタが行うもので、このモジュールの仕事ではありません。",
+    "1": "設定ファイルを読む仕組みではなく、起動時に渡された引数を扱います。",
+    "3": "関数の引数とは関係がなく、扱うのはスクリプトの起動時の引数です。"
+   },
+   "domain": "stdlib",
+   "service": "argparse の役割",
+   "difficulty": 1,
+   "tags": [
+    "argparse",
+    "コマンドライン"
+   ],
+   "beginnerNote": "コマンドの引数の受付係です。"
+  },
+  {
+   "id": "b-sl1-10",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nimport re\nprint(re.findall(r'\\d+', '4月は12件、5月は7件'))\n```",
+   "choices": [
+    "['4月', '12件', '5月', '7件']",
+    "['4', '12', '5', '7']",
+    "[4, 12, 5, 7]",
+    "['4']"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "\\d+ は数字が1文字以上続く部分に合います。findall は合う部分をすべて探し、文字列のリストで返します。月や件は数字ではないのでパターンに合いません。",
+   "wrongChoiceExplanations": {
+    "0": "パターンは数字の並びだけに合うので、後ろの漢字は含まれません。",
+    "2": "取り出した値は文字列のままで、数に変換はされません。",
+    "3": "最初に合った1か所だけでなく、合う部分をすべて集めます。"
+   },
+   "domain": "stdlib",
+   "service": "re.findall",
+   "difficulty": 2,
+   "tags": [
+    "re",
+    "findall"
+   ],
+   "beginnerNote": "合う所を全部、文字列で集めます。",
+   "run": {
+    "stdout": "['4', '12', '5', '7']"
+   }
+  },
+  {
+   "id": "b-sl1-11",
+   "question": "re.sub(パターン, 置きかえる文字列, 文字列) の動きとして正しいものはどれか。",
+   "choices": [
+    "元の文字列をその場で書きかえ、戻り値として None を返す",
+    "最初に合った1か所だけを置きかえた、新しい文字列を返す",
+    "置きかえを行わず、合う部分がいくつあったかを整数で返す",
+    "合う部分をすべて置きかえた新しい文字列を返し、元の文字列は変わらない"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "文字列は不変なので、re.sub は置きかえた結果を新しい文字列として返します。結果を使うには addr = re.sub(…) のように代入します。",
+   "wrongChoiceExplanations": {
+    "0": "文字列は書きかえられない型なので、その場で変える動きはできません。",
+    "1": "合う部分は1か所だけでなく、すべてが置きかわります。",
+    "2": "数を返す関数ではなく、置きかえ後の文字列が戻ります。"
+   },
+   "domain": "stdlib",
+   "service": "re.sub",
+   "difficulty": 1,
+   "tags": [
+    "re",
+    "sub"
+   ],
+   "beginnerNote": "戻り値を受け取らないと結果が消えます。"
+  },
+  {
+   "id": "b-sl1-12",
+   "question": "正規表現のパターンを r'\\d+' のように r を付けて書く理由として正しいものはどれか。",
+   "choices": [
+    "\\ をエスケープとして先に解釈させず、そのまま re に渡すため",
+    "パターンを前もって変換し、検索を速くするための印として",
+    "英字の大文字と小文字を区別せずに探すための指定として",
+    "同じパターンを何度でもくり返し使えるようにする印として"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "r を付けた raw 文字列では \\ が普通の文字として扱われます。付けないと、たとえば '\\b' はバックスペースの1文字に変わり、意図したパターンが re に届きません。",
+   "wrongChoiceExplanations": {
+    "1": "r は文字列の書き方の指定で、検索の速さとは関係がありません。",
+    "2": "大文字と小文字の扱いは、文字列の前に付ける記号では変わりません。",
+    "3": "パターンはどの書き方でも何度でも使えるので、そのための印ではありません。"
+   },
+   "domain": "stdlib",
+   "service": "raw 文字列",
+   "difficulty": 1,
+   "tags": [
+    "re",
+    "raw文字列"
+   ],
+   "beginnerNote": "r は \\ を守る印です。"
+  },
+  {
+   "id": "b-sl1-13",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nimport math\nprint(math.floor(-2.5), math.ceil(-2.5))\n```",
+   "choices": [
+    "-2 -3",
+    "-2 -2",
+    "-3 -2",
+    "-3 -3"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "floor は値以下で最大の整数、ceil は値以上で最小の整数です。-2.5 は -3 と -2 の間にあるので、floor は小さい方の -3、ceil は大きい方の -2 になります。",
+   "wrongChoiceExplanations": {
+    "0": "負の数で切り捨てを 0 の方へ寄せることと考え、向きを逆にした値です。",
+    "1": "両方とも小数点以下を捨てるだけと考えた値で、int(-2.5) と同じ結果です。",
+    "3": "両方とも小さい方へ寄せると考えた値です。"
+   },
+   "domain": "stdlib",
+   "service": "切り上げと切り捨て",
+   "difficulty": 2,
+   "tags": [
+    "math",
+    "floor",
+    "ceil"
+   ],
+   "beginnerNote": "負の数は数直線で考えます。",
+   "run": {
+    "stdout": "-3 -2"
+   }
+  },
+  {
+   "id": "b-sl1-14",
+   "question": "random.random() が返す値の範囲として正しいものはどれか。",
+   "choices": [
+    "0.0 以上 1.0 以下の小数",
+    "0.0 以上 1.0 未満の小数",
+    "0 か 1 のどちらかの整数",
+    "-1.0 以上 1.0 未満の小数"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "random.random() は 0.0 以上 1.0 未満の float を返します。0.0 は出ることがありますが、1.0 そのものは出ません。",
+   "wrongChoiceExplanations": {
+    "0": "上の端も含むと考えていますが、上の端の値は出ない作りです。",
+    "2": "整数ではなく、間の小数が返ります。",
+    "3": "負の値は出ず、下の端は 0.0 です。"
+   },
+   "domain": "stdlib",
+   "service": "random の基本",
+   "difficulty": 1,
+   "tags": [
+    "random"
+   ],
+   "beginnerNote": "端の値が入るかに注意。"
+  },
+  {
+   "id": "b-sl1-15",
+   "question": "statistics.median() が返す値の説明として正しいものはどれか。",
+   "choices": [
+    "小さい順に並べたときの真ん中の値で、偶数個なら真ん中2つの平均",
+    "データの合計を、データの個数で割った値で、外れた値にも引っぱられる",
+    "データの中で最も多く出てくる値で、出てきた回数を数えて決める",
+    "最大値と最小値だけを使い、その2つをたして2で割った値"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "median は中央値です。並べ替えは関数の中で行うので、元のデータが並んでいなくてもかまいません。4個なら2番目と3番目の平均になります。",
+   "wrongChoiceExplanations": {
+    "1": "合計を個数で割るのは mean（平均）の計算です。",
+    "2": "最も多く出る値は最頻値で、中央値とは別の統計量です。",
+    "3": "両端だけで決まる値で、間のデータの並びが反映されません。"
+   },
+   "domain": "stdlib",
+   "service": "中央値",
+   "difficulty": 1,
+   "tags": [
+    "statistics",
+    "median"
+   ],
+   "beginnerNote": "並べた真ん中を取ります。"
+  },
+  {
+   "id": "q-sl1-01",
+   "question": "作業フォルダに sales_04.csv・sales_05.csv・sales_2024.csv・memo.txt の4つのファイルがある。sorted(glob.glob('sales_0?.csv')) の値として正しいものはどれか。",
+   "choices": [
+    "['sales_04.csv', 'sales_05.csv', 'sales_2024.csv']",
+    "['sales_2024.csv']",
+    "['sales_0?.csv']",
+    "['sales_04.csv', 'sales_05.csv']"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "パターンは sales_ の後ろが 0 と任意の1文字の、ちょうど2文字の名前に合います。04 と 05 は合い、2024 は4文字で 2 から始まるので合いません。memo.txt は形が違うので対象外です。",
+   "wrongChoiceExplanations": {
+    "0": "? を * と同じく何文字にでも合うと考えた結果です。",
+    "1": "? が1文字であることを逆に読み、長い名前だけが残ると考えた結果です。",
+    "2": "? を記号そのものとして探すと考えた結果で、ワイルドカードとして働く点を見落としています。"
+   },
+   "domain": "stdlib",
+   "service": "ワイルドカード",
+   "difficulty": 2,
+   "tags": [
+    "glob",
+    "ワイルドカード"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-sl1-02",
+   "question": "作業フォルダに .csv のファイルしか無いとき、glob.glob('*.xlsx') を実行するとどうなるか。正しいものを選べ。",
+   "choices": [
+    "空のリストが返り、処理はそのまま続く",
+    "FileNotFoundError が発生して止まる",
+    "None が返り、処理はそのまま続く",
+    "['*.xlsx'] というリストが返る"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "合うファイルが無いとき、glob.glob() は空のリスト [] を返し、例外は起きません。for で回すと1回も回らずに次へ進みます。",
+   "wrongChoiceExplanations": {
+    "1": "ファイルを開くときの open() とは違い、探して見つからなくても止まりません。",
+    "2": "見つからない場合も入れ物は返り、None にはなりません。",
+    "3": "パターンの文字列がそのまま入ることはなく、合ったファイル名だけが入ります。"
+   },
+   "domain": "stdlib",
+   "service": "glob の結果",
+   "difficulty": 2,
+   "tags": [
+    "glob"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-sl1-03",
+   "question": "次のようにスクリプトを起動した。スクリプトの中の sys.argv[1] として正しいものはどれか。\n```text\n$ python report.py 2024 東京\n```",
+   "choices": [
+    "整数の 2024",
+    "文字列の '2024'",
+    "文字列の 'report.py'",
+    "文字列の '東京'"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "sys.argv は ['report.py', '2024', '東京'] です。添字 1 は最初の引数で、数字の並びでも文字列のまま入ります。",
+   "wrongChoiceExplanations": {
+    "0": "引数は数値に変換されずに入るので、計算するには自分で int() を通します。",
+    "2": "スクリプト名は先頭の添字 0 の位置に入ります。",
+    "3": "添字を1つずらして数えた位置で、2つ目の引数に当たります。"
+   },
+   "domain": "stdlib",
+   "service": "sys.argv",
+   "difficulty": 2,
+   "tags": [
+    "sys",
+    "argv"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-sl1-04",
+   "question": "次のコードを実行したとき、標準出力に出る内容はどれか（改行は空白で示す）。\n```python\nimport sys\nprint('集計開始')\nprint('欠損のある行があります', file=sys.stderr)\nsys.stderr.write('3行目を飛ばしました\\n')\nprint('集計終了')\n```",
+   "choices": [
+    "集計開始 欠損のある行があります 3行目を飛ばしました 集計終了",
+    "欠損のある行があります 3行目を飛ばしました",
+    "集計開始 集計終了",
+    "集計開始 欠損のある行があります 集計終了"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "file=sys.stderr を付けた print と sys.stderr.write は、標準エラー出力に書きます。標準出力に出るのは、何も指定しない print の2行だけです。",
+   "wrongChoiceExplanations": {
+    "0": "画面に出る文字をすべて同じ出力先と見なした結果です。",
+    "1": "標準出力と標準エラー出力を逆にとらえた結果です。",
+    "3": "print なら file= を付けても標準出力に出ると考えた結果です。"
+   },
+   "domain": "stdlib",
+   "service": "sys.stderr",
+   "difficulty": 2,
+   "tags": [
+    "sys",
+    "stderr"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "集計開始\n集計終了"
+   }
+  },
+  {
+   "id": "q-sl1-05",
+   "question": "次のコードを実行したときの動きとして正しいものはどれか。\n```python\nimport sys\nrows = ['A', '', 'C']\nfor i, row in enumerate(rows):\n    if row == '':\n        print('空の行:', i)\n        sys.exit(1)\n    print('処理:', row)\nprint('完了')\n```",
+   "choices": [
+    "処理: A と 空の行: 1 を表示したあと、処理: C と 完了 も表示する",
+    "処理: A と 空の行: 1 を表示して終わり、完了 は表示されない",
+    "空の行: 1 だけを表示して終わり、ほかには何も表示されない",
+    "処理: A と 空の行: 1 と 完了 を表示して、そこで終わる"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "1回目は A を処理します。2回目は空の文字列なので、添字 1 を表示して sys.exit(1) でスクリプトが終わります。3回目のループも、最後の print も実行されません。",
+   "wrongChoiceExplanations": {
+    "0": "sys.exit() をループの次の回へ進む命令のように読んだ動きです。",
+    "2": "最初の要素の処理より先に空の行を調べると考えた動きで、A の行の出力を落としています。",
+    "3": "sys.exit() でループだけを抜け、後ろの行は続くと考えた動きです。"
+   },
+   "domain": "stdlib",
+   "service": "sys.exit",
+   "difficulty": 2,
+   "tags": [
+    "sys",
+    "exit",
+    "enumerate"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "処理: A\n空の行: 1\n終了: 1",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-sl1-06",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nimport argparse\nparser = argparse.ArgumentParser()\nparser.add_argument('filename')\nparser.add_argument('-n', '--top', type=int, default=3)\nargs = parser.parse_args(['-n', '5', 'sales.csv'])\nprint(args.filename, args.top * 2)\n```",
+   "choices": [
+    "sales.csv 55",
+    "sales.csv 6",
+    "-n 10",
+    "sales.csv 10"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "-n の後ろの 5 は --top の値になり、type=int で整数に変換されます。オプションでない sales.csv が位置引数の filename に入ります。5 * 2 で 10 です。",
+   "wrongChoiceExplanations": {
+    "0": "値が文字列の '5' のまま入り、文字列のくり返しになると考えた結果です。",
+    "1": "-n が渡されているのに、default の 3 が使われると考えた結果です。",
+    "2": "リストの先頭の要素が、そのまま位置引数に入ると考えた結果です。"
+   },
+   "domain": "stdlib",
+   "service": "argparse の型変換",
+   "difficulty": 3,
+   "tags": [
+    "argparse",
+    "コマンドライン"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "sales.csv 10"
+   }
+  },
+  {
+   "id": "q-sl1-07",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\nimport re\nlog = '受注 12件、返品 3件、保留 105件'\ncounts = re.findall(r'\\d+', log)\nprint(counts)\nprint(sum([int(c) for c in counts]))\n```",
+   "choices": [
+    "['12', '3', '105'] 120",
+    "[12, 3, 105] 120",
+    "['1', '2', '3', '1', '0', '5'] 12",
+    "['12'] 12"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "\\d+ は続いた数字をまとめて取り出すので、文字列の 12・3・105 のリストになります。内包表記で int() を通してから足すので、合計は 120 です。",
+   "wrongChoiceExplanations": {
+    "1": "取り出した直後のリストは文字列のままで、まだ数には変わっていません。",
+    "2": "+ が無いパターンと同じく、数字を1文字ずつ取り出すと考えた結果です。",
+    "3": "最初に合った部分だけを返す関数と取り違えた結果です。"
+   },
+   "domain": "stdlib",
+   "service": "re.findall",
+   "difficulty": 2,
+   "tags": [
+    "re",
+    "findall",
+    "内包表記"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['12', '3', '105']\n120"
+   }
+  },
+  {
+   "id": "q-sl1-08",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\nimport re\ncode = 'ID-2024-0815'\nprint(re.sub(r'\\d', '#', code))\nprint(re.sub(r'\\d+', '#', code))\n```",
+   "choices": [
+    "ID-#-# ID-####-####",
+    "ID-####-#### ID-####-####",
+    "ID-####-#### ID-#-#",
+    "ID-#-# ID-#-#"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "\\d は数字1文字に合うので、数字1文字ごとに # へ置きかわります。\\d+ は続いた数字のまとまりに合うので、2024 と 0815 がそれぞれ # 1つになります。",
+   "wrongChoiceExplanations": {
+    "0": "1文字ずつとまとまりごとの置きかえを、2つの行で逆にした結果です。",
+    "1": "+ を付けても置きかわる単位は変わらないと考えた結果です。",
+    "3": "+ が無くても、続いた数字をまとめて置きかえると考えた結果です。"
+   },
+   "domain": "stdlib",
+   "service": "re.sub",
+   "difficulty": 2,
+   "tags": [
+    "re",
+    "sub"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "ID-####-####\nID-#-#"
+   }
+  },
+  {
+   "id": "q-sl1-09",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\nimport re\naddr = '大阪府  大阪市\\t北区'\nre.sub(r'\\s+', ' ', addr)\nprint(addr == '大阪府 大阪市 北区')\naddr = re.sub(r'\\s+', ' ', addr)\nprint(addr == '大阪府 大阪市 北区')\n```",
+   "choices": [
+    "True True",
+    "False False",
+    "True False",
+    "False True"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "3行目の re.sub は新しい文字列を返すだけで、戻り値を受け取っていないので addr は元のままです。5行目で代入して初めて、空白とタブが1つのスペースにそろった文字列になります。",
+   "wrongChoiceExplanations": {
+    "0": "re.sub が呼んだだけで元の文字列を書きかえると考えた結果です。",
+    "1": "\\s がタブにも合うことを見落とし、代入後も一致しないと考えた結果です。",
+    "2": "1回目の呼び出しで変わり、2回目でさらに別の形になると考えた結果です。"
+   },
+   "domain": "stdlib",
+   "service": "re.sub",
+   "difficulty": 3,
+   "tags": [
+    "re",
+    "sub",
+    "不変"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "False\nTrue"
+   }
+  },
+  {
+   "id": "q-sl1-10",
+   "question": "商品23個を1箱6個ずつ詰める。次のコードを実行したときの出力はどれか。\n```python\nimport math\norders = 23\nper_box = 6\nprint(orders // per_box, math.ceil(orders / per_box), math.floor(orders / per_box))\n```",
+   "choices": [
+    "3 3 3",
+    "3 4 3",
+    "4 4 3",
+    "3 4 4"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "23 / 6 は 3.83… です。// は切り捨てた商の 3、ceil は切り上げの 4、floor は切り捨ての 3 です。箱が足りるかを考えるときは、切り上げの 4 箱が必要になります。",
+   "wrongChoiceExplanations": {
+    "0": "ceil も小数点以下を捨てると考え、すべて切り捨てにした結果です。",
+    "2": "// が四捨五入や切り上げをすると考えた結果です。",
+    "3": "floor を切り上げの関数と取り違えた結果です。"
+   },
+   "domain": "stdlib",
+   "service": "切り上げと切り捨て",
+   "difficulty": 2,
+   "tags": [
+    "math",
+    "ceil",
+    "//"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "3 4 3"
+   }
+  },
+  {
+   "id": "q-sl1-11",
+   "question": "次のコードを実行したときの動きとして正しいものはどれか。\n```python\nimport math\nfor x in [16, 2.25, -4]:\n    print(math.sqrt(x))\n```",
+   "choices": [
+    "4.0 と 1.5 を表示したあと、ValueError で止まる",
+    "4 と 1.5 を表示したあと、ValueError で止まる",
+    "4.0 と 1.5 と 2.0 を表示して、最後まで終わる",
+    "4.0 と 1.5 を表示し、-4 は飛ばして終わる"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "math.sqrt() は割り切れる値でも float を返すので、16 の平方根は 4.0 です。負の数の平方根は実数にならないため、-4 で ValueError が発生してループが止まります。",
+   "wrongChoiceExplanations": {
+    "1": "割り切れるときは整数で返ると考えた動きです。",
+    "2": "負の数の符号を無視して平方根を求めると考えた動きです。",
+    "3": "計算できない値を黙って飛ばすと考えた動きで、例外で止まる点を見落としています。"
+   },
+   "domain": "stdlib",
+   "service": "math.sqrt",
+   "difficulty": 2,
+   "tags": [
+    "math",
+    "sqrt",
+    "ValueError"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "4.0\n1.5\n例外: ValueError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-sl1-12",
+   "question": "サイコロの代わりに、1〜6 の整数をどれも同じ確率で1つ得たい。条件を満たすコードはどれか。",
+   "choices": [
+    "random.randrange(6) と書く",
+    "random.randrange(1, 6) と書く",
+    "random.randrange(1, 7) と書く",
+    "int(random.random() * 6) と書く"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "randrange(start, stop) は start 以上 stop 未満の整数を返すので、1〜6 を得るには終わりを 7 にします。range() と同じく、終わりの値は含みません。",
+   "wrongChoiceExplanations": {
+    "0": "始まりを省くと 0 から数えるので、出る目は 0〜5 です。",
+    "1": "終わりに書いた 6 そのものは出ないため、6 の目が欠けます。",
+    "3": "0.0 以上 6.0 未満の小数を int() で切り捨てるので、0 が出て 6 が出ません。"
+   },
+   "domain": "stdlib",
+   "service": "random.randrange",
+   "difficulty": 2,
+   "tags": [
+    "random",
+    "randrange"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-sl1-13",
+   "question": "次のコードを実行したときの動きとして正しいものはどれか。\n```python\nimport random\nstaff = ['佐藤', '鈴木', '高橋']\nprint(len(random.sample(staff, 3)))\nprint(len(staff))\nprint(random.sample(staff, 4))\n```",
+   "choices": [
+    "3 と 0 を表示したあと、ValueError で止まる",
+    "3 と 3 を表示したあと、ValueError で止まる",
+    "3 と 3 を表示したあと、4人の名前のリストを表示する",
+    "3 と 3 を表示したあと、IndexError で止まる"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "sample は元のリストを変えずに新しいリストを返すので、staff は3人のままです。重複なしで選ぶため、3人から4人は選べず ValueError になります。",
+   "wrongChoiceExplanations": {
+    "0": "sample で選んだ要素が、元のリストから取り除かれると考えた動きです。",
+    "2": "同じ人を重ねて選べると考えた動きで、重複なしで選ぶ点を見落としています。",
+    "3": "空のリストから choice で選ぼうとしたときの例外と取り違えています。"
+   },
+   "domain": "stdlib",
+   "service": "random.sample",
+   "difficulty": 3,
+   "tags": [
+    "random",
+    "sample"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "3\n3\n例外: ValueError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-sl1-14",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\nimport statistics\nsales = [120, 80, 100, 300]\nprint(statistics.mean(sales))\nprint(statistics.median(sales))\n```",
+   "choices": [
+    "150 90.0",
+    "150 100",
+    "110.0 150",
+    "150 110.0"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "平均は 600 / 4 で 150 です。中央値は並べた 80・100・120・300 の真ん中2つ、100 と 120 の平均で 110.0 になります。",
+   "wrongChoiceExplanations": {
+    "0": "並べ替えずに、書いた順の真ん中2つ（80 と 100）を平均した結果です。",
+    "1": "偶数個のとき、真ん中2つの小さい方を取ると考えた結果です。",
+    "2": "平均と中央値の関数を取り違えた結果です。"
+   },
+   "domain": "stdlib",
+   "service": "mean と median",
+   "difficulty": 2,
+   "tags": [
+    "statistics",
+    "mean",
+    "median"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "150\n110.0"
+   }
+  },
+  {
+   "id": "q-sl1-15",
+   "question": "次のコードを実行したときの動きとして正しいものはどれか。\n```python\nimport statistics\ndata = [3, 5, 7]\nprint(statistics.variance(data))\nprint(statistics.variance(data[:1]))\n```",
+   "choices": [
+    "4 を表示したあと、StatisticsError で止まる",
+    "2.6666666666666665 を表示したあと、StatisticsError で止まる",
+    "4 と 0 を表示して、最後まで終わる",
+    "4 を表示したあと、IndexError で止まる"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "平均 5 との差は -2・0・2 で、2乗の和は 8 です。variance は個数から1を引いた 2 で割るので 4 です。data[:1] は要素1個なので、分散を計算できず StatisticsError になります。",
+   "wrongChoiceExplanations": {
+    "1": "個数そのものの 3 で割った値で、pvariance の計算と同じです。",
+    "2": "要素1個ならばらつきは 0 と考えた動きで、2個以上が要る点を見落としています。",
+    "3": "スライスの範囲外を読んだときのような例外と考えていますが、data[:1] は要素1個のリストを返します。"
+   },
+   "domain": "stdlib",
+   "service": "statistics.variance",
+   "difficulty": 3,
+   "tags": [
+    "statistics",
+    "variance"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "4\n例外: StatisticsError",
+    "choice": false
+   }
+  },
+  {
+   "id": "d-sl1-01",
+   "question": "標準ライブラリの関数の説明として誤っているものはどれか。",
+   "choices": [
+    "re.sub() は、置きかえた結果を新しい文字列として返す",
+    "glob.glob() は、合うファイルが無いと FileNotFoundError を出す",
+    "statistics.median() は、偶数個なら真ん中2つの平均を返す",
+    "random.sample() は、同じ要素を重ねて選ばない"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "glob.glob() は合うファイルが無いとき空のリストを返し、例外は起こしません。ほかの3つは正しい説明です。",
+   "wrongChoiceExplanations": {
+    "0": "文字列は不変なので、re.sub は元を変えずに新しい文字列を返します。",
+    "2": "並べた真ん中2つの平均を返すので、整数のデータでも 2.5 のような小数になることがあります。",
+    "3": "sample は重複なしで選ぶので、要素の数より多くは選べません。"
+   },
+   "domain": "stdlib",
+   "service": "標準ライブラリの比較",
+   "difficulty": 3,
+   "tags": [
+    "glob",
+    "re",
+    "statistics",
+    "random"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-sl1-02",
+   "question": "次の変数 s から数を取り出して合計し、15 を画面に出したい。条件を満たすコードはどれか。\n```python\nimport re\ns = '受注12件 返品3件'\n```",
+   "choices": [
+    "print(sum(re.findall(r'\\d+', s))) と書く",
+    "print(sum([int(x) for x in re.findall(r'\\d', s)])) と書く",
+    "print(sum([int(x) for x in re.findall(s, r'\\d+')])) と書く",
+    "print(sum([int(x) for x in re.findall(r'\\d+', s)])) と書く"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "findall で 12 と 3 を文字列として取り出し、内包表記で int() を通してから sum で足すと 15 です。取り出した値は文字列なので、数への変換が欠かせません。",
+   "wrongChoiceExplanations": {
+    "0": "文字列のリストをそのまま sum に渡すので、数と文字列を足すことになり TypeError です。",
+    "1": "+ が無いので 1・2・3 が1文字ずつ取り出され、合計は 6 になります。",
+    "2": "パターンと調べる文字列の順番が逆で、何も合わずに合計は 0 になります。"
+   },
+   "domain": "stdlib",
+   "service": "re と内包表記",
+   "difficulty": 3,
+   "tags": [
+    "re",
+    "findall",
+    "内包表記"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-sl1-03",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\nimport statistics\nscores = {'営業': [70, 90], '総務': [60, 80, 100], '開発': [85]}\nfor dept, vals in scores.items():\n    if len(vals) < 2:\n        continue\n    m = statistics.mean(vals)\n    print(f'{dept} {m} {statistics.median(vals)}')\n```",
+   "choices": [
+    "営業 80 80 総務 80 80",
+    "営業 80 80.0 総務 80 80 開発 85 85",
+    "営業 80 80.0 総務 80 80",
+    "営業 80.0 80.0 総務 80.0 80"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "営業は2個なので中央値は 70 と 90 の平均で 80.0 です。総務は3個なので真ん中の 80 がそのまま返ります。平均はどちらも割り切れるので 80 と表示されます。開発は1個なので continue で飛ばされます。",
+   "wrongChoiceExplanations": {
+    "0": "偶数個の中央値も、真ん中の値がそのまま返ると考えた結果です。",
+    "1": "continue で飛ばす条件を見落とし、要素1個の部署も表示した結果です。",
+    "3": "平均がいつも小数で表示されると考えた結果です。"
+   },
+   "domain": "stdlib",
+   "service": "辞書と statistics",
+   "difficulty": 3,
+   "tags": [
+    "statistics",
+    "辞書",
+    "continue"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "営業 80 80.0\n総務 80 80"
+   }
+  },
+  {
+   "id": "d-sl1-04",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nimport math\nx = -7 / 2\nprint(int(x), math.floor(x), math.ceil(x), -7 // 2)\n```",
+   "choices": [
+    "-3 -4 -3 -4",
+    "-4 -4 -3 -4",
+    "-3 -4 -3 -3",
+    "-3 -3 -4 -4"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "x は -3.5 です。int() は 0 の方へ寄せて -3、floor は小さい方へ寄せて -4、ceil は大きい方へ寄せて -3 です。// は割った結果を floor と同じ向きに丸めるので -4 になります。",
+   "wrongChoiceExplanations": {
+    "1": "int() も負の数では小さい方へ寄せると考えた結果です。",
+    "2": "// を、小数点以下を捨てて 0 の方へ寄せる計算と考えた結果です。",
+    "3": "floor と ceil の向きを逆に覚えた結果です。"
+   },
+   "domain": "stdlib",
+   "service": "整数への丸め比較",
+   "difficulty": 3,
+   "tags": [
+    "math",
+    "floor",
+    "int",
+    "//"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "-3 -4 -3 -4"
+   }
+  },
+  {
+   "id": "d-sl1-05",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\nimport re\ntext = '商品A 120円、商品B 80円、送料 500円'\nprices = re.findall(r'(\\d+)円', text)\nprint(prices)\nprint(max(prices))\n```",
+   "choices": [
+    "['120', '80', '500'] 500",
+    "['120円', '80円', '500円'] 80円",
+    "[120, 80, 500] 500",
+    "['120', '80', '500'] 80"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "グループ ( ) があるので、findall は数字の部分だけを文字列で返します。max は文字列どうしを先頭の文字から比べるので、8 で始まる '80' が最も大きいと判定されます。",
+   "wrongChoiceExplanations": {
+    "0": "値を数として比べたときの結果で、リストの中身が文字列である点を見落としています。",
+    "1": "グループがあっても、パターン全体に合った部分が返ると考えた結果です。",
+    "2": "findall が数を数値に変換して返すと考えた結果です。"
+   },
+   "domain": "stdlib",
+   "service": "findall のグループ",
+   "difficulty": 3,
+   "tags": [
+    "re",
+    "findall",
+    "文字列の比較"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['120', '80', '500']\n80"
+   }
+  },
+  {
+   "id": "d-sl1-06",
+   "question": "応募者のリスト entrants から、当選者を重複なく3人選びたい。どの実行でも条件を満たすコードはどれか。\n```python\nimport random\nentrants = ['A', 'B', 'C', 'D', 'E', 'F']\n```",
+   "choices": [
+    "winners = [random.choice(entrants) for i in range(3)] と書く",
+    "winners = random.choice(entrants, 3) と書く",
+    "winners = random.sample(entrants, 3) と書く",
+    "winners = random.randrange(entrants, 3) と書く"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "sample は重複なしで指定した個数を選び、新しいリストで返します。元の entrants は6人のまま残ります。",
+   "wrongChoiceExplanations": {
+    "0": "choice を3回くり返すと毎回独立に選ぶので、同じ人が2回以上選ばれることがあります。",
+    "1": "choice は1つだけを選ぶ関数で、個数を渡すと TypeError です。",
+    "3": "randrange は整数の範囲を受け取る関数で、リストを渡すと TypeError です。"
+   },
+   "domain": "stdlib",
+   "service": "choice と sample",
+   "difficulty": 3,
+   "tags": [
+    "random",
+    "sample",
+    "choice",
+    "内包表記"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-sl1-07",
+   "question": "次のように起動し、続くコードで 2025 を画面に出したい。コメントの行に入れる1行として正しいものはどれか。\n```text\n$ python monthly.py 2024 4 5 6\n```\n```python\nimport sys\n# ここに year を作る1行が入る\nprint(year + 1)\n```",
+   "choices": [
+    "year = sys.argv[1] と書く",
+    "year = int(sys.argv[1]) と書く",
+    "year = int(sys.argv[0]) と書く",
+    "year = int(sys.argv[2]) と書く"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "sys.argv は ['monthly.py', '2024', '4', '5', '6'] です。2024 は添字 1 にあり、文字列なので int() で整数にしてから 1 を足すと 2025 になります。",
+   "wrongChoiceExplanations": {
+    "0": "文字列の '2024' に整数の 1 を足すことになり、TypeError です。",
+    "2": "添字 0 はスクリプト名の 'monthly.py' で、整数に変換できず ValueError です。",
+    "3": "添字 2 は月の '4' なので、表示されるのは 5 です。"
+   },
+   "domain": "stdlib",
+   "service": "sys.argv と型変換",
+   "difficulty": 3,
+   "tags": [
+    "sys",
+    "argv",
+    "int"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-sl1-08",
+   "question": "次のコードはファイルに書き込めない。原因の説明として正しいものはどれか。\n```python\nfrom os import *\nwith open('memo.txt', 'w') as f:\n    f.write('test')\n```",
+   "choices": [
+    "with 文のブロックの中では、write() を呼び出せない決まりだから",
+    "'w' モードでは、まだ無いファイルを新しく作れないから",
+    "os の open が組み込みの open() と入れかわり、引数の形が合わないから",
+    "os を読み込むと、それ以降はファイルへの書き込みが止められるから"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "from os import * で os の open も取り込まれ、組み込みの open() が隠れます。os の open は2つ目の引数に整数のフラグを求めるので、'w' を渡すと TypeError です。import os なら起きません。",
+   "wrongChoiceExplanations": {
+    "0": "with 文の中でも write() は使え、ブロックを抜けたときにファイルが閉じられます。",
+    "1": "'w' は無ければファイルを作り、あれば中身を消してから書くモードです。",
+    "3": "モジュールを読み込んだだけで書き込みが禁止される仕組みはありません。"
+   },
+   "domain": "stdlib",
+   "service": "os の読み込み方",
+   "difficulty": 3,
+   "tags": [
+    "os",
+    "import",
+    "open"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-sl1-09",
+   "question": "正規表現と re モジュールの説明として誤っているものはどれか。",
+   "choices": [
+    "パターンを普通の文字列で書いても、'\\b' は2文字のまま re に渡る",
+    "re.findall() は、合う部分が無いと空のリストを返す",
+    "パターンの \\d+ は、数字が1文字以上続く部分に合う",
+    "決まった文字を消すだけなら、str.replace() でも書ける"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "普通の文字列では \\ が先にエスケープとして解釈され、'\\b' はバックスペースの1文字になります。\\ をそのまま re に渡すには r'\\b' と raw 文字列で書きます。",
+   "wrongChoiceExplanations": {
+    "1": "合わなくても例外にはならず、中身の無いリストが返ります。",
+    "2": "\\d は数字1文字、+ は直前の1回以上のくり返しを表します。",
+    "3": "電話番号のハイフンを消すような単純な置きかえは、文字列のメソッドの方が読みやすく書けます。"
+   },
+   "domain": "stdlib",
+   "service": "raw 文字列",
+   "difficulty": 3,
+   "tags": [
+    "re",
+    "raw文字列"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-sl1-10",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\nimport math\nimport statistics\nvalues = [9, -4, 36]\nroots = []\nfor v in values:\n    try:\n        roots.append(math.sqrt(v))\n    except ValueError:\n        roots.append(0)\nprint(roots)\nprint(statistics.mean(roots))\n```",
+   "choices": [
+    "[3, 0, 6] 3",
+    "[3.0, 6.0] 4.5",
+    "[3.0, 0, 6.0] 4.5",
+    "[3.0, 0, 6.0] 3.0"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "9 と 36 の平方根は float の 3.0 と 6.0 です。-4 では ValueError が起き、except で 0 を加えます。3 つの平均は 9.0 / 3 で 3.0 です。",
+   "wrongChoiceExplanations": {
+    "0": "平方根が割り切れるときは整数で返ると考えた結果です。",
+    "1": "例外が起きた値は、リストに何も加えずに飛ばすと考えた結果です。",
+    "2": "リストには 0 が入るのに、平均では 0 を数に入れずに計算した結果です。"
+   },
+   "domain": "stdlib",
+   "service": "try と math",
+   "difficulty": 3,
+   "tags": [
+    "math",
+    "statistics",
+    "try"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[3.0, 0, 6.0]\n3.0"
+   }
+  }
+ ],
+ "cards": {
+  "id": "l-sl1",
+  "units": [
+   {
+    "title": "標準ライブラリと os",
+    "goal": "標準ライブラリとは何か、os の主な関数と読み込み方が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "標準ライブラリ",
+      "body": "Python と一緒に入っているモジュールの集まりです。pip で追加しなくても、import と書くだけで使えます。print や len のような import 不要の組み込み関数とは別の仕組みです。",
+      "ex": "import re と書けば正規表現がすぐ使える"
+     },
+     {
+      "t": "point",
+      "head": "os の3つの関数",
+      "body": "os は OS とやり取りするモジュールです。\n・os.getcwd() 今の作業フォルダのパスを文字列で返す\n・os.chdir(パス) 作業フォルダを変える\n・os.system('コマンド') コマンドを実行し終了状態を返す"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl1-01"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl1-02"
+     },
+     {
+      "t": "point",
+      "head": "import os で読む",
+      "body": "from os import * は避けます。os にも open という関数があり、組み込みの open() と入れかわって隠れます。* で取り込むと getcwd() のように名前だけで呼べますが、この衝突が起きます。"
+     },
+     {
+      "t": "point",
+      "head": "隠れた open の失敗",
+      "body": "os の open は2つ目の引数に整数のフラグを求めます。from os import * の後で open('memo.txt', 'w') と書くと TypeError です。with 文や 'w' モードのせいではありません。'w' は無いファイルを作ります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl1-03"
+     },
+     {
+      "t": "point",
+      "head": "os の調べ方",
+      "body": "対話モードで dir(os) と入力すると名前の一覧、help(os) で説明が出ます。"
+     }
+    ]
+   },
+   {
+    "title": "glob",
+    "goal": "glob のワイルドカードと、返る値の形が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "glob.glob()",
+      "body": "パターンに合うファイル名を探し、文字列のリストで返します。中身は読まず、ファイルを開くこともしません。合うものは全部返ります。中身は open() で読みます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl1-04"
+     },
+     {
+      "t": "point",
+      "head": "* と ?",
+      "body": "・* は0文字以上の任意の並び\n・? はちょうど1文字\nどちらも文字の種類（数字・英字）は区別しません。",
+      "ex": "sales_0?.csv は sales_04.csv に合い、sales_2024.csv には合わない"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl1-05"
+     },
+     {
+      "t": "point",
+      "head": "無いときと順番",
+      "body": "合うファイルが無いと空のリスト [] が返り、例外は起きません。パターンの文字列がそのまま入ることもありません。順番は決まっていないので sorted() で並べます。"
+     }
+    ]
+   },
+   {
+    "title": "sys",
+    "goal": "argv・stderr・exit の働きを区別できる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "sys.argv",
+      "body": "起動時の引数のリストです。[0] はスクリプト名、[1] から引数が並びます。値はすべて文字列です。",
+      "ex": "python report.py 2024 東京 なら ['report.py', '2024', '東京']"
+     },
+     {
+      "t": "point",
+      "head": "argv は文字列",
+      "body": "数として使うには int(sys.argv[1]) と変換します。'2024' + 1 は TypeError、int('report.py') は ValueError です。個数は len(sys.argv) で数えます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl1-06"
+     },
+     {
+      "t": "point",
+      "head": "sys.stderr",
+      "body": "標準エラー出力です。エラーや警告は標準出力と分けてここに書きます。標準出力をファイルに保存しても画面に出ます。例外を自動で記録したり色を変えたりはしません。"
+     },
+     {
+      "t": "point",
+      "head": "stderr への書き方",
+      "body": "print(…, file=sys.stderr) か sys.stderr.write('…\\n') と書きます。write は改行を付けません。どちらも標準出力には出ず、何も指定しない print だけが標準出力に出ます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl1-07"
+     },
+     {
+      "t": "point",
+      "head": "sys.exit()",
+      "body": "その時点でスクリプト全体を終えます。後ろの行もループの残りも実行されません。sys.exit(1) の数は終了コードで、0 以外は異常の印です。continue や return とは別物です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl1-08"
+     }
+    ]
+   },
+   {
+    "title": "argparse",
+    "goal": "argparse が引き受ける仕事と、値の受け取り方が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "argparse の役割",
+      "body": "コマンドライン引数を解釈するモジュールです。受け取る引数を宣言すると、取り出し・型の変換・既定値・-h の使い方表示・誤った引数への知らせを引き受けます。文法の確認や設定ファイル読みはしません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl1-09"
+     },
+     {
+      "t": "point",
+      "head": "宣言と受け取り",
+      "body": "add_argument('filename') は位置引数、'-n', '--top' はオプションです。オプションはどの位置に書いてもよく、値は args.top で受け取ります。\n```python\nparser.add_argument('-n', '--top', type=int, default=3)\n```"
+     },
+     {
+      "t": "point",
+      "head": "type と default",
+      "body": "type=int を付けると '5' が整数の 5 になります。-n を省くと default の 3 です。parse_args() はふつう引数なしで呼び、sys.argv[1:] を読みます。",
+      "ex": "parse_args(['-n', '5', 'sales.csv']) なら filename は sales.csv、top は 5"
+     }
+    ]
+   },
+   {
+    "title": "re の基本",
+    "goal": "findall と sub の戻り値、パターンの記号が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "パターンの記号",
+      "body": "・\\d 数字1文字、\\s 空白1文字（タブ・改行も）\n・+ 直前の1回以上、* 0回以上\n・[A-Z] どれか1文字、. 改行以外の1文字\n・( ) はグループ"
+     },
+     {
+      "t": "point",
+      "head": "re.findall()",
+      "body": "re.findall(パターン, 文字列) は合う部分をすべて探し、文字列のリストで返します。数には変わりません。合わなければ空のリストです。パターンが先です。逆に書くと何も合いません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl1-10"
+     },
+     {
+      "t": "point",
+      "head": "\\d と \\d+ の差",
+      "body": "\\d は1文字ずつ、\\d+ は続いた数字のまとまりで合います。",
+      "ex": "'受注12件' から \\d なら '1' と '2'、\\d+ なら '12'"
+     },
+     {
+      "t": "point",
+      "head": "取り出した後",
+      "body": "findall の値は文字列なので、合計は [int(x) for x in …] で数にしてから sum します。そのまま sum すると TypeError です。max も文字列の比較になり、先頭の文字から比べます。",
+      "ex": "max(['120', '80', '500']) は '80'"
+     },
+     {
+      "t": "point",
+      "head": "グループ",
+      "body": "パターンに ( ) があると、findall はグループの中身だけを返します。",
+      "ex": "r'(\\d+)円' で '本体120円' から '120'（円は含まない）"
+     },
+     {
+      "t": "point",
+      "head": "re.sub()",
+      "body": "re.sub(パターン, 置きかえ, 文字列) は、合う部分をすべて置きかえた新しい文字列を返します。元の文字列は変わらないので、変数に代入して使います。",
+      "ex": "re.sub(r'\\d+', '*', '090-1234') は '*-*'"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl1-11"
+     },
+     {
+      "t": "point",
+      "head": "raw 文字列 r''",
+      "body": "パターンは r'\\d+' と書きます。普通の文字列だと \\ が先にエスケープとして解釈され、'\\b' はバックスペース1文字になります。r は速さや大文字小文字とは無関係です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl1-12"
+     },
+     {
+      "t": "point",
+      "head": "replace で足りる時",
+      "body": "決まった文字を消すだけなら tel.replace('-', '') の方が読みやすく書けます。パターンが要るときに re を使います。"
+     }
+    ]
+   },
+   {
+    "title": "math",
+    "goal": "math の関数の戻り値と、丸めの向きの違いが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "sqrt は float",
+      "body": "math.sqrt(49) は 7 ではなく 7.0 です。負の数を渡すと ValueError で止まり、飛ばしたり符号を無視したりはしません。import math の後、math.sqrt() と名前を付けて呼びます。"
+     },
+     {
+      "t": "point",
+      "head": "floor と ceil",
+      "body": "・floor(x) x 以下で最大の整数（小さい方へ）\n・ceil(x) x 以上で最小の整数（大きい方へ）\n・int(x) 小数点以下を捨てる（0 の方へ）",
+      "ex": "-2.5 は floor で -3、ceil で -2、int で -2"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl1-13"
+     },
+     {
+      "t": "point",
+      "head": "// は floor の向き",
+      "body": "// は割った結果を floor と同じく小さい方へ丸めます。-7 // 2 は -4 です。",
+      "ex": "23個を6個ずつ箱詰め: 23 // 6 は 3、math.ceil(23 / 6) は 4 箱"
+     },
+     {
+      "t": "point",
+      "head": "ほかの関数と定数",
+      "body": "gcd は最大公約数、factorial は階乗、log(x, 底) は対数です。math.pi は円周率の値でかっこは付けません。isclose(0.1 + 0.2, 0.3) は True です。"
+     }
+    ]
+   },
+   {
+    "title": "random",
+    "goal": "random の4つの関数の範囲と、choice と sample の違いが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "random() の範囲",
+      "body": "random.random() は 0.0 以上 1.0 未満の小数です。0.0 は出ることがあり、1.0 は出ません。負の値も整数も出ません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl1-14"
+     },
+     {
+      "t": "point",
+      "head": "randrange",
+      "body": "range() と同じく終わりを含みません。\n・randrange(6) は 0〜5\n・randrange(1, 7) は 1〜6\n・randrange(1, 6) は 1〜5\nint(random.random() * 6) も 0〜5 です。整数の範囲を受け取るので、リストは渡せません。"
+     },
+     {
+      "t": "point",
+      "head": "choice",
+      "body": "random.choice(シーケンス) は要素を1つ選びます。空のリストだと IndexError です。個数は渡せず、choice(リスト, 3) は TypeError です。"
+     },
+     {
+      "t": "point",
+      "head": "sample",
+      "body": "random.sample(シーケンス, k) は重複なしで k 個を新しいリストで返します。元のリストは変わりません。k が要素数より多いと ValueError です。"
+     },
+     {
+      "t": "point",
+      "head": "choice のくり返し",
+      "body": "[random.choice(x) for i in range(3)] は毎回独立に選ぶので、同じ要素が重なることがあります。重複なく選ぶなら sample です。"
+     }
+    ]
+   },
+   {
+    "title": "statistics",
+    "goal": "mean・median・variance の計算と、表示される形が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "mean と median",
+      "body": "・mean 合計を個数で割った平均\n・median 小さい順に並べた真ん中の値\n最も多く出る値（最頻値）や、最大と最小の真ん中とは別です。"
+     },
+     {
+      "t": "point",
+      "head": "偶数個の median",
+      "body": "並べ替えは関数の中で行います。偶数個なら並べた真ん中2つの平均です。小さい方を取るのではありません。",
+      "ex": "[120, 80, 100, 300] は 100 と 120 の平均で 110.0"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl1-15"
+     },
+     {
+      "t": "point",
+      "head": "表示される形",
+      "body": "整数のデータで割り切れると、mean は 80 のように整数で表示されます。偶数個の median は平均を取るので 80.0 のように小数です。奇数個なら真ん中の値そのものです。"
+     },
+     {
+      "t": "point",
+      "head": "variance",
+      "body": "分散はばらつきの大きさです。平均との差の2乗の和を、個数から1を引いた数で割ります。個数そのもので割るのは pvariance です。",
+      "ex": "[3, 5, 7] は 8 / 2 で 4"
+     },
+     {
+      "t": "point",
+      "head": "足りないデータ",
+      "body": "空のデータは mean も median も StatisticsError です。variance は2個以上が要り、1個でも StatisticsError です。0 にはなりません。StatisticsError は ValueError の仲間です。"
+     }
+    ]
+   }
+  ]
+ },
+ "hints": {
+  "b-sl1-01": "pip で追加する外部のものか、インストールした時点で手元にあるものか、という入手の違いに注目します。",
+  "b-sl1-02": "4つの働きを、今の状態を教えるだけのものと、何かを変える・動かすものに分けて考えます。",
+  "b-sl1-03": "* で全部を取り込んだとき、手元で使える名前の一覧にどんな変化が起きるかを考えます。",
+  "b-sl1-04": "返す値の中身が名前か中身か、入れ物が1つの値か複数をまとめた形か、の2つの軸で比べます。",
+  "b-sl1-05": "sales_0?.csv が sales_04.csv に合い、sales_2024.csv に合わない理由を、記号1つが受け持つ文字数で考えます。",
+  "b-sl1-06": "python report.py 2024 と起動したとき、先頭に何が入るか、2024 は数か文字かの2点を考えます。",
+  "b-sl1-07": "標準出力をファイルに保存しているとき、警告まで結果のファイルに混ざると何が困るかを考えます。",
+  "b-sl1-08": "sys は「インタープリタ自身」に関わるモジュールです。止まる範囲がループや関数より大きいかで考えます。",
+  "b-sl1-09": "スクリプトを起動するときに後ろへ並べる値を、誰が受け取って整理するのかを考えます。",
+  "b-sl1-10": "\\d+ がどこからどこまでに合うか、月・件の文字が含まれるか、返る値は文字か数かを順に確かめます。",
+  "b-sl1-11": "文字列は変更できない型です。その性質から、置きかえの結果がどこに現れるかを考えます。",
+  "b-sl1-12": "普通の文字列の中で \\ の後ろに文字が来ると、Python がまず何をするかを思い出します。",
+  "b-sl1-13": "-2.5 を数直線に置き、-3 と -2 のどちらが小さい側かを確かめてから、2つの関数の向きを当てはめます。",
+  "b-sl1-14": "下の端と上の端のそれぞれについて、その値が出ることがあるかを分けて考えます。",
+  "b-sl1-15": "平均を求める関数は mean という別の名前です。median が表す代表値を、データの並びとの関係で思い出します。",
+  "q-sl1-01": "? が埋める文字数を数え、各ファイル名で sales_ の後ろ .csv の前に何があるかを比べます。",
+  "q-sl1-02": "ファイルを開く関数とは違い、glob は探すだけの関数です。見つからなかったときの入れ物の中身を考えます。",
+  "q-sl1-03": "スクリプト名も含めて先頭を添字 0 として数え、コマンドラインの値は数に変換されるかも確かめます。",
+  "q-sl1-04": "file=sys.stderr を付けた行と、stderr.write の行がどの出口に書かれるかを1行ずつ仕分けます。",
+  "q-sl1-05": "2回目のループで row が空になったとき、sys.exit(1) の後ろに残っている処理がどうなるかを追います。",
+  "q-sl1-06": "-n の後ろの値に type=int がどう働くか、オプションでない値がどの名前に入るかを分けて考えます。",
+  "q-sl1-07": "\\d+ が続いた数字をどうまとめるか、print(counts) の時点で中身はまだ文字列かを確かめます。",
+  "q-sl1-08": "+ の有無で、1回の置きかえが数字1文字分か、続いた数字のまとまりかが変わります。2行目を別々に追います。",
+  "q-sl1-09": "3行目と5行目の書き方の違いが、addr の中身にどう響くかを比べます。\\s がどんな文字に合うかも確かめます。",
+  "q-sl1-10": "23 / 6 は 3.83… です。// と ceil と floor がそれぞれどちらの向きに丸めるかを当てはめます。",
+  "q-sl1-11": "sqrt の戻り値の型と、負の数を渡したときの扱いの2点を順に確かめます。",
+  "q-sl1-12": "randrange は range() と同じく終わりの値を含むかどうか、という性質で4つを比べます。",
+  "q-sl1-13": "sample は元のリストを変えるか、重複して選べるかの2点を確かめ、3人から4人を選ぶ行を考えます。",
+  "q-sl1-14": "median は関数の中で並べ替えます。4個を小さい順に並べ、偶数個のときの決め方を当てはめます。",
+  "q-sl1-15": "平均との差の2乗の和を何で割るかと、data[:1] の要素数が分散の計算に足りるかの2点を考えます。",
+  "d-sl1-01": "4つの関数それぞれについて、合うものが無い・偶数個・重複といった端の場合の動きを照らし合わせます。",
+  "d-sl1-02": "findall の引数の順番、\\d と \\d+ の違い、取り出した値の型の3点を、4つのコードそれぞれで確かめます。",
+  "d-sl1-03": "要素の数が2個・3個・1個の部署で、median が返す値の形と continue で飛ぶ部署を順に確かめます。",
+  "d-sl1-04": "x は -3.5 です。int・floor・ceil・// がそれぞれ 0 の方・小さい方・大きい方のどれへ寄せるかを当てはめます。",
+  "d-sl1-05": "グループの ( ) があるとき findall が返す部分と、max が文字列どうしをどう比べるかの2点を確かめます。",
+  "d-sl1-06": "毎回独立に1つ選ぶことを3回くり返すと、重なりが起こりうるかを考えます。関数が受け取る引数の形も見ます。",
+  "d-sl1-07": "sys.argv の添字 0 に何が入るかと、取り出した値の型を確かめてから 1 を足す計算を考えます。",
+  "d-sl1-08": "1行目の読み込み方が2行目にどう響くかを、open に渡している引数の形と合わせて考えます。",
+  "d-sl1-09": "普通の文字列と raw 文字列で、\\ の後ろの文字の扱いがどう違うかを1つずつ照らします。",
+  "d-sl1-10": "try の中で例外が起きた回も、except で何かがリストに加わるかを追い、最後に要素数を数えます。"
+ },
+ "glossary": [
+  {
+   "term": "標準ライブラリ（standard library）",
+   "explanation": "Python と一緒に入っているモジュール群。import するだけで使える。"
+  },
+  {
+   "term": "ワイルドカード",
+   "explanation": "ファイル名のパターンの記号。* は0文字以上、? はちょうど1文字に合う。"
+  },
+  {
+   "term": "コマンドライン引数",
+   "explanation": "起動時にスクリプト名の後ろに並べる値。sys.argv に文字列で入る。"
+  },
+  {
+   "term": "標準エラー出力",
+   "explanation": "エラーや警告用の出力先。sys.stderr。標準出力を保存しても画面に出る。"
+  },
+  {
+   "term": "正規表現（regular expression）",
+   "explanation": "文字の並びのパターンを表す書き方。re モジュールで検索や置きかえに使う。"
+  },
+  {
+   "term": "中央値",
+   "explanation": "小さい順に並べた真ん中の値。偶数個なら真ん中2つの平均。statistics.median。"
+  }
+ ]
+}

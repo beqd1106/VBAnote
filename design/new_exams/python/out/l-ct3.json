@@ -1,0 +1,1491 @@
+{
+ "lesson": {
+  "id": "l-ct3",
+  "title": "関数の定義",
+  "domain": "control",
+  "estimatedMinutes": 15,
+  "summary": "def で関数を作り、return で値を返す仕組みを学びます。戻り値の None、ドキュメンテーション文字列の位置、ローカル変数とグローバル変数、引数が参照で渡ること、関数もオブジェクトであることを、短いコードで確かめます。",
+  "sections": [
+   {
+    "heading": "関数を定義して呼び出す",
+    "body": "関数（function）は、ひとまとまりの処理に名前を付けて、必要なときに何度でも呼び出せるようにしたものです。同じ計算を何か所にも書くと、直すときに全部を探して直す必要があります。関数にまとめておけば、直す場所は1か所で済みます。\n関数は def 文で定義します。def の後に関数名、丸括弧の中に受け取る値の名前、行末にコロンを書きます。その下の字下げしたブロックが関数の本体です。丸括弧の中の名前を仮引数（parameter）、呼び出すときに渡す値を実引数（argument）と呼びます。受け取る値がない関数でも、丸括弧は省略できません。\ndef 文を実行しても、本体の処理はまだ行われません。def 文がするのは、関数オブジェクトを作って、その関数名に結び付けることだけです。本体が実行されるのは、関数名の後に丸括弧を付けて呼び出したときです。\n```python\ndef show_total(prices):\n    total = 0\n    for p in prices:\n        total = total + p\n    print('合計', total)\n\nprint('開始')\nshow_total([120, 80, 300])\nshow_total([50])\n```\n```text\n開始\n合計 500\n合計 50\n```\n実行すると、開始、合計 500、合計 50 の順に表示されます。最初の行で def 文が実行されますが、その時点では何も表示されません。開始が先に出るのはそのためです。そのあと2回呼び出しているので、本体も2回実行されます。呼び出すたびに、実引数のリストが仮引数 prices に入ります。\n呼び出しの丸括弧を付け忘れて show_total とだけ書くと、関数オブジェクトそのものを指すだけで、本体は実行されません。エラーにもならないので、気づきにくい間違いです。\n関数を使えるのは、def 文が実行された後です。スクリプトの上の方で呼び出し、下の方で定義していると、呼び出した時点ではまだその名前が無いため NameError が発生します。また、仮引数の数と実引数の数が合わない呼び出しをすると TypeError が発生します。仮引数が2つの関数に1つだけ渡した場合や、3つ渡した場合です。\n実務では、売上の集計・名簿の整形・ファイル名の組み立てなど、何度も使う処理を関数にします。名前を見れば何をする処理か分かるので、読む人にとっても分かりやすくなります。"
+   },
+   {
+    "heading": "return と戻り値",
+    "body": "return 文は、関数の結果の値を呼び出し元に返し、その場で関数の実行を終えます。返された値を戻り値（return value）と呼びます。呼び出しの式そのものが戻り値に置きかわると考えると、変数に代入したり、別の計算に使ったりできることが分かります。\n```python\ndef with_tax(price):\n    return price * 110 // 100\n\na = with_tax(200)\nb = with_tax(1000) + with_tax(50)\nprint(a, b)\n```\n```text\n220 1155\n```\n実行すると 220 1155 と表示されます。with_tax(1000) は 1100、with_tax(50) は 55 になり、その2つを足した値が b に入ります。\nreturn 文が実行されると、その後ろにある文は実行されません。繰り返しの途中に return を置けば、条件に合った時点で関数から抜けられます。\n```python\ndef first_over(values, limit):\n    for v in values:\n        if v > limit:\n            return v\n    return -1\n\nprint(first_over([3, 8, 12, 20], 10))\nprint(first_over([1, 2], 10))\n```\n```text\n12\n-1\n```\n実行すると 12 と -1 が表示されます。1回目は 12 を見つけた時点で戻るので、20 は調べません。2回目はどの値も 10 を超えないので、for 文が最後まで進み、その後の return -1 が実行されます。\nreturn 文を書かずに本体の最後まで進んだ関数や、値を書かずに return とだけ書いた関数は、None を返します。None は「値が無い」ことを表す特別な値です。\n```python\ndef greet(name):\n    print('こんにちは', name)\n\nresult = greet('森')\nprint(result)\n```\n```text\nこんにちは 森\nNone\n```\n実行すると、こんにちは 森 と None が表示されます。1行目は関数の中の print が表示したものです。2行目は、戻り値の None を print が表示したものです。\nここで大事なのは、print と return の違いです。print は画面に表示するだけで、呼び出し元に値を渡しません。計算結果を後で使いたい関数では、print ではなく return で返します。\n対話モードでは、式の値が None のときは何も表示されません。print に渡すと None と表示されます。\n```text\n>>> def do_nothing():\n...     return\n...\n>>> do_nothing()\n>>> print(do_nothing())\nNone\n```\n実務では、計算や判定をする関数は値を返し、表示は呼び出し元でまとめて行う形にしておくと、同じ関数を別の場面でも使い回せます。"
+   },
+   {
+    "heading": "ドキュメンテーション文字列",
+    "body": "ドキュメンテーション文字列（docstring）は、関数が何をするかを説明する文字列です。関数の本体の最初の文として文字列リテラルを書くと、それがドキュメンテーション文字列になります。複数行で書けるように、三重引用符で囲むのが慣習です。\n書いた文字列は、関数オブジェクトの __doc__ という属性に保存されます。help(関数名) を使うと、この説明が表示されます。開発ツールの中には、この文字列を読み取って説明書を作るものもあります。\n```python\ndef average(values):\n    \"\"\"数値のリストの平均を返す。\"\"\"\n    return sum(values) / len(values)\n\ndef ratio(a, b):\n    result = a / b\n    \"\"\"割合を返す。\"\"\"\n    return result\n\nprint(average.__doc__)\nprint(ratio.__doc__)\n```\n```text\n数値のリストの平均を返す。\nNone\n```\n実行すると、1行目に説明の文字列、2行目に None が表示されます。ratio では、文字列が本体の2番目の文になっています。この位置の文字列は、何もしない式として実行されるだけで、ドキュメンテーション文字列にはなりません。そのため __doc__ は None です。\nまた、# で始まるコメントも、ドキュメンテーション文字列にはなりません。コメントは実行時には読み飛ばされ、どこにも保存されないからです。関数の外、def 文の上の行に文字列を書いた場合も、その関数の説明にはなりません。\n実務では、関数の目的や受け取る値、返す値を短く書いておきます。半年後の自分やチームの人が、本体を読まなくても使い方が分かるようにするためです。"
+   },
+   {
+    "heading": "ローカル変数とグローバル変数",
+    "body": "関数の中で代入した変数は、その関数のローカル変数（local variable）になります。ローカル変数は呼び出しのたびに新しく作られ、関数から戻ると消えます。仮引数もローカル変数の一つです。関数の外で、その名前を参照すると NameError が発生します。\n一方、関数の外（モジュールの一番上の階層）で代入した変数はグローバル変数（global variable）です。関数の中で代入せずに参照するだけなら、グローバル変数の値を読めます。名前を探すときは、まずその関数のローカル変数、無ければグローバル変数、最後に print や len などの組み込みの名前の順に探します。\n```python\ncount = 0\n\ndef add_local():\n    count = 10\n    print('中', count)\n\nadd_local()\nprint('外', count)\n```\n```text\n中 10\n外 0\n```\n実行すると、中 10、外 0 と表示されます。関数の中の count = 10 は、同じ名前の新しいローカル変数を作るだけです。グローバル変数の count は 0 のまま変わりません。\n関数の中からグローバル変数に代入したいときは、global 文でその名前を宣言します。\n```python\ncount = 0\n\ndef add_global():\n    global count\n    count = count + 1\n\nadd_global()\nadd_global()\nprint(count)\n```\n```text\n2\n```\n実行すると 2 と表示されます。global count と宣言したので、関数の中の count はグローバル変数を指します。2回呼び出したので、0 に1ずつ2回足されます。global 文には名前だけを書きます。global count = 0 のように、宣言と代入を1行に書くことはできません（文法エラー）。なお、count を書きかえる関数の呼び出しと count そのものを、同じ print の引数に並べたときは、引数が左から順に評価されます。先に書いた呼び出しが count を書きかえるので、後ろの count には書きかえた後の値が使われます。\n間違えやすいのは、同じ関数の中で、グローバル変数と同じ名前を「読んでから代入する」場合です。関数の中のどこかに代入があると、その名前は関数全体でローカル変数として扱われます。そのため、代入より前の読み出しで、まだ値の無いローカル変数を読むことになり、UnboundLocalError が発生します。これは NameError の一種です。\n```text\n>>> stock = 5\n>>> def sell():\n...     stock = stock - 1\n...\n>>> sell()\nTraceback (most recent call last):\n  ...\nUnboundLocalError: local variable 'stock' referenced before assignment\n```\nグローバル変数は、関数を呼び出した時点の値が読まれます。関数を定義した後で値を変えれば、その後の呼び出しでは変えた後の値が使われます。\n実務では、グローバル変数を書きかえる関数を増やすと、どこで値が変わったのか追いにくくなります。必要な値は引数で受け取り、結果は return で返す形が基本です。global 文は、件数の記録など、本当に必要な場面に絞ります。"
+   },
+   {
+    "heading": "引数の受け渡しと関数オブジェクト",
+    "body": "関数を呼び出すと、実引数のオブジェクトへの参照が仮引数に渡されます。値をまるごと複製して渡すのではありません。そのため、リストのような変更できるオブジェクトを渡し、関数の中で要素を書きかえると、呼び出し元から見たリストも変わります。\n```python\ndef discount(prices):\n    for i in range(len(prices)):\n        prices[i] = prices[i] * 9 // 10\n\ndef reset(prices):\n    prices = []\n\nitems = [100, 250]\ndiscount(items)\nreset(items)\nprint(items)\n```\n```text\n[90, 225]\n```\n実行すると [90, 225] と表示されます。discount は、受け取ったリストの要素に代入しているので、呼び出し元の items が書きかわります。reset は、仮引数 prices に新しい空のリストを代入しているだけです。これは関数の中の名前の付けかえなので、呼び出し元の items には影響しません。\n文字列や数値は変更できないオブジェクトです。関数の中で s = s + '様' のように書いても、新しい文字列を作ってローカル変数に結び付けるだけで、呼び出し元の変数は変わりません。結果を使いたいときは return で返します。\n関数そのものもオブジェクトです。def 文は関数オブジェクトを作り、関数名をそれに結び付けます。ほかの変数に代入すれば、別名で呼び出せます。関数を別の関数の引数として渡すこともできます。\n```python\ndef double(n):\n    return n * 2\n\ndef apply_all(func, values):\n    result = []\n    for v in values:\n        result = result + [func(v)]\n    return result\n\ntwice = double\nprint(twice(21), twice.__name__)\nprint(apply_all(double, [1, 5]))\n```\n```text\n42 double\n[2, 10]\n```\n実行すると、42 double と [2, 10] が表示されます。twice は double と同じ関数オブジェクトを指すので、twice(21) は 42 です。関数オブジェクトの __name__ には def で付けた名前が入っているので、別名から見ても double のままです。twice == double と比べると、同じ関数を指しているので True になります。apply_all には、丸括弧を付けずに double を渡しています。丸括弧を付けると、呼び出した結果を渡すことになります。\n別名を作った後で、元の名前に別の def 文で新しい関数を定義しても、別名は古い関数を指したままです。また、関数名に数値などを代入すると、その名前ではもう呼び出せず、呼び出すと TypeError が発生します。\n実務では、並べかえや集計の方法を関数として渡し、処理の一部だけを差しかえる場面で使います。"
+   },
+   {
+    "heading": "間違えやすい点のまとめ",
+    "body": "・def 文は関数を作って名前に結び付けるだけ。本体は呼び出したときに実行される\n・呼び出しには丸括弧が要る。名前だけ書くと関数オブジェクトを指すだけ\n・定義より前に呼び出すと NameError。仮引数と実引数の数が合わないと TypeError\n・return は値を返して、その場で関数を終える。後ろの文は実行されない\n・return が無い関数、値の無い return の関数は None を返す\n・print は表示するだけで戻り値にならない。print(関数呼び出し) で None が表示されることがある\n・ドキュメンテーション文字列は本体の最初の文。__doc__ に入る。2番目以降の文字列やコメントは入らない\n・関数の中で代入した名前はローカル変数。呼び出しのたびに新しく作られ、外からは参照できない\n・グローバル変数への代入には global 文が要る。global 名前 と書き、代入は別の行にする\n・同じ関数の中で、代入より前に同じ名前を読むと UnboundLocalError\n・グローバル変数は呼び出した時点の値が読まれる\n・引数はオブジェクトへの参照が渡される。リストの要素を書きかえると呼び出し元も変わる。仮引数に別のリストを代入しても呼び出し元は変わらない\n・関数もオブジェクト。別名で呼べるが __name__ は元の名前のまま"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "b-ct3-01",
+   "question": "def 文の働きとして正しいものはどれか。",
+   "choices": [
+    "関数オブジェクトを作り、関数名をそれに結び付ける",
+    "関数を定義すると同時に、本体を1回実行する",
+    "すでにある関数を呼び出して、その結果を受け取る",
+    "関数の結果の値を、呼び出し元に返す"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "def 文を実行すると関数オブジェクトが作られ、関数名がそれに結び付きます。この時点では本体の処理は行われず、関数名の後に丸括弧を付けて呼び出したときに本体が実行されます。",
+   "wrongChoiceExplanations": {
+    "1": "定義の時点では本体は動かず、丸括弧を付けて呼び出したときに初めて実行されます。",
+    "2": "呼び出しは関数名の後に丸括弧を付けて書く式で、def という語は使いません。",
+    "3": "値を呼び出し元に返すのは return 文の働きです。"
+   },
+   "domain": "control",
+   "service": "def 文の役割",
+   "difficulty": 1,
+   "tags": [
+    "関数",
+    "def"
+   ],
+   "beginnerNote": "def は「作る」だけ。動かすのは呼び出しです。"
+  },
+  {
+   "id": "b-ct3-02",
+   "question": "関数 report を定義した後、呼び出しのつもりで丸括弧を付けずに report とだけ書いた。このときの動きとして正しいものはどれか。",
+   "choices": [
+    "丸括弧を省略した呼び出しとして、本体が実行される",
+    "文法エラーになり、プログラムが動かない",
+    "関数オブジェクトを指すだけで、本体は実行されない",
+    "NameError が発生し、そこで止まる"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "関数名だけを書くと、その名前が指す関数オブジェクトを取り出すだけの式になります。本体を実行するには report() のように丸括弧を付けて呼び出します。エラーにならないので気づきにくい間違いです。",
+   "wrongChoiceExplanations": {
+    "0": "Python では丸括弧が呼び出しの印で、省略して呼び出せる書き方はありません。",
+    "1": "名前だけを書いた行も正しい式なので、書き方の誤りにはなりません。",
+    "3": "report はすでに定義されていて、名前が見つからないエラーは起きません。"
+   },
+   "domain": "control",
+   "service": "関数の呼び出し",
+   "difficulty": 1,
+   "tags": [
+    "関数",
+    "呼び出し"
+   ],
+   "beginnerNote": "呼び出すには丸括弧が必要です。"
+  },
+  {
+   "id": "b-ct3-03",
+   "question": "return 文の働きとして正しいものはどれか。",
+   "choices": [
+    "値を画面に表示し、関数の続きを実行する",
+    "値を呼び出し元に返し、その場で関数を終える",
+    "値を呼び出し元に返し、関数の最後の文まで続ける",
+    "値をグローバル変数に保存し、関数を終える"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "return 文は値を呼び出し元に返し、その時点で関数の実行を終えます。呼び出しの式がその値に置きかわるので、変数に代入したり別の計算に使ったりできます。return より後ろの文は実行されません。",
+   "wrongChoiceExplanations": {
+    "0": "画面に表示するのは print の働きで、表示した値は呼び出し元に渡りません。",
+    "2": "return が実行されると、その後ろに書いた文は動かず、本体の最後まで進むことはありません。",
+    "3": "return は呼び出しの式の結果として値を渡すもので、グローバル変数には代入しません。"
+   },
+   "domain": "control",
+   "service": "return 文の役割",
+   "difficulty": 1,
+   "tags": [
+    "関数",
+    "return"
+   ],
+   "beginnerNote": "return は「返して終わる」文です。"
+  },
+  {
+   "id": "b-ct3-04",
+   "question": "return 文を書かずに、本体の最後まで実行された関数の戻り値はどれか。",
+   "choices": [
+    "0",
+    "空の文字列 ''",
+    "最後に計算した式の値",
+    "None"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "return 文を書かずに本体の最後まで進んだ関数は None を返します。値を書かずに return とだけ書いた場合も同じです。None は値が無いことを表す特別な値で、対話モードでは式の値が None だと何も表示されません。",
+   "wrongChoiceExplanations": {
+    "0": "数値の 0 は計算結果として返せる値の一つで、return を書かなかったときに自動で返るものとは別です。",
+    "1": "空の文字列は文字が0個の文字列で、return の無い関数のために自動で作られる値ではありません。",
+    "2": "最後の行で計算した値も、return を書かなければ呼び出し元には渡りません。"
+   },
+   "domain": "control",
+   "service": "戻り値と None",
+   "difficulty": 1,
+   "tags": [
+    "関数",
+    "None"
+   ],
+   "beginnerNote": "何も返さない関数の戻り値は特別な値です。"
+  },
+  {
+   "id": "b-ct3-05",
+   "question": "関数の中で print を使う場合と return を使う場合の違いとして、正しいものはどれか。",
+   "choices": [
+    "print は表示するだけで、値を呼び出し元に渡さない",
+    "print で表示した値は、そのまま呼び出し元に戻り値として渡る",
+    "return で返した値は、スクリプトでも自動で画面に表示される",
+    "print を使った関数で return 文を書くと文法エラーになる"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "print は画面に表示するだけで、呼び出し元には値を渡しません。計算した結果を後で変数に入れたり、別の計算に使ったりしたいときは return で返します。print だけの関数を呼び出した式の値は None です。",
+   "wrongChoiceExplanations": {
+    "1": "表示と戻り値は別物で、print だけの関数を呼び出した式は、表示した値になりません。",
+    "2": "スクリプトでは、返した値を表示するには呼び出し元で print に渡す必要があります。",
+    "3": "1つの関数の中で print と return を両方使っても、文法上の問題はありません。"
+   },
+   "domain": "control",
+   "service": "print と return",
+   "difficulty": 1,
+   "tags": [
+    "関数",
+    "return",
+    "print"
+   ],
+   "beginnerNote": "表示と、値を返すことは別の働きです。"
+  },
+  {
+   "id": "b-ct3-06",
+   "question": "ドキュメンテーション文字列になるのは、どこに書いた文字列か。",
+   "choices": [
+    "def 文の直前の行に書いた文字列",
+    "関数の本体の最初の文として書いた文字列",
+    "関数の本体の最後の文として書いた文字列",
+    "関数の本体に # を付けて書いた説明"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "関数の本体の最初の文として文字列リテラルを書くと、それがドキュメンテーション文字列になります。三重引用符で囲むのが慣習です。2番目以降の文として書いた文字列や、# のコメントは説明として保存されません。",
+   "wrongChoiceExplanations": {
+    "0": "関数の外に書いた文字列はその関数と結び付かず、説明として保存されません。",
+    "2": "本体の途中や終わりに置いた文字列は、何もしない式として実行されるだけです。",
+    "3": "# で始まる部分はコメントで、実行時に読み飛ばされ、どこにも保存されません。"
+   },
+   "domain": "control",
+   "service": "docstring の位置",
+   "difficulty": 1,
+   "tags": [
+    "関数",
+    "docstring"
+   ],
+   "beginnerNote": "説明の文字列は書く位置で決まります。"
+  },
+  {
+   "id": "b-ct3-07",
+   "question": "関数 average のドキュメンテーション文字列を取り出す書き方として正しいものはどれか。",
+   "choices": [
+    "average.__name__",
+    "average()",
+    "グローバル変数 __doc__",
+    "average.__doc__"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "ドキュメンテーション文字列は、関数オブジェクトの __doc__ 属性に保存されます。help(average) で表示される説明もここから読まれます。ドキュメンテーション文字列が無い関数では __doc__ は None です。",
+   "wrongChoiceExplanations": {
+    "0": "__name__ には def で付けた関数名が入っていて、説明の文字列は入りません。",
+    "1": "丸括弧を付けると関数が呼び出され、得られるのは本体を実行した戻り値です。",
+    "2": "モジュールに用意される同名の変数はファイル全体の説明用で、関数ごとの説明ではありません。"
+   },
+   "domain": "control",
+   "service": "docstring の保存先",
+   "difficulty": 1,
+   "tags": [
+    "関数",
+    "docstring"
+   ],
+   "beginnerNote": "関数オブジェクトの属性に入ります。"
+  },
+  {
+   "id": "b-ct3-08",
+   "question": "global 文を使わずに、関数の中で total = 0 と代入した。この total についての説明として正しいものはどれか。",
+   "choices": [
+    "同じ名前のグローバル変数があれば、その値が 0 に変わる",
+    "関数から戻った後も、関数の外から total で参照できる",
+    "その関数のローカル変数になり、外の total は変わらない",
+    "その関数を2回目に呼び出したときは、前回の値から始まる"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "関数の中で代入した名前は、その関数のローカル変数になります。グローバル変数に同じ名前があっても書きかわりません。ローカル変数は呼び出しのたびに新しく作られ、関数から戻ると消えます。",
+   "wrongChoiceExplanations": {
+    "0": "関数の中の代入は外の変数に届かず、外を書きかえるには宣言が別に必要です。",
+    "1": "関数の中で作った名前は呼び出しが終わると消えるので、外からは使えません。",
+    "3": "呼び出しのたびに名前は新しく作られ、前回の値は引き継がれません。"
+   },
+   "domain": "control",
+   "service": "ローカル変数",
+   "difficulty": 1,
+   "tags": [
+    "関数",
+    "スコープ"
+   ],
+   "beginnerNote": "関数の中で代入した名前は、その関数だけのものです。"
+  },
+  {
+   "id": "b-ct3-09",
+   "question": "関数の中からグローバル変数 count に代入するための書き方として正しいものはどれか。",
+   "choices": [
+    "関数の中で global count と宣言してから代入する",
+    "関数の外で global count と宣言してから代入する",
+    "関数の中で global count = 1 と1行で書く",
+    "関数の中で count を代入する前に一度 print する"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "関数の中で global count と宣言すると、その関数の中の count はグローバル変数を指します。宣言の後で count = count + 1 のように代入すれば、外の count が書きかわります。宣言の行には名前だけを書きます。",
+   "wrongChoiceExplanations": {
+    "1": "宣言は代入する関数の中に書くもので、外に書いても関数の中の代入はローカルのままです。",
+    "2": "宣言の行に代入まで書くと、Python 3.9 では文法エラーになります。",
+    "3": "代入がある名前を先に読むと、まだ値の無いローカル変数を読むことになり、例外が起きます。"
+   },
+   "domain": "control",
+   "service": "global 文",
+   "difficulty": 1,
+   "tags": [
+    "関数",
+    "global"
+   ],
+   "beginnerNote": "外の変数に代入するには宣言が要ります。"
+  },
+  {
+   "id": "b-ct3-10",
+   "question": "次のコードを実行したときの結果として正しいものはどれか。\n```python\ndef make_code():\n    code = 'A-01'\n    return code\n\nmake_code()\nprint(code)\n```",
+   "choices": [
+    "A-01 と表示される",
+    "None と表示される",
+    "NameError が発生する",
+    "TypeError が発生する"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "code は make_code の中で代入したローカル変数なので、関数から戻ると消えます。関数の外の print(code) では code という名前が見つからず、NameError が発生します。値を使うには c = make_code() のように戻り値を受け取ります。",
+   "wrongChoiceExplanations": {
+    "0": "make_code() の戻り値は受け取られずに捨てられ、外の code という名前には何も代入されていません。",
+    "1": "この関数は return で文字列を返しており、そもそも最後の行で読んでいるのは戻り値ではありません。",
+    "3": "TypeError は型に合わない操作をしたときの例外で、このコードの中に型の合わない操作はありません。"
+   },
+   "domain": "control",
+   "service": "ローカル変数の寿命",
+   "difficulty": 2,
+   "tags": [
+    "関数",
+    "スコープ",
+    "例外"
+   ],
+   "beginnerNote": "関数の中の名前は外から見えません。",
+   "run": {
+    "stdout": "例外: NameError",
+    "choice": false
+   }
+  },
+  {
+   "id": "b-ct3-11",
+   "question": "def price(base, rate): で定義した関数を price(500, 8) で呼び出した。base・rate・500・8 についての説明として正しいものはどれか。",
+   "choices": [
+    "base と rate は実引数で、500 と 8 は仮引数である",
+    "base と rate はグローバル変数で、呼び出し後も残る",
+    "base には 8、rate には 500 が入る",
+    "base と rate は仮引数で、500 と 8 は実引数である"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "def の丸括弧の中の名前を仮引数、呼び出すときに渡す値を実引数と呼びます。price(500, 8) では、書いた順に base に 500、rate に 8 が入ります。仮引数は関数のローカル変数として扱われます。",
+   "wrongChoiceExplanations": {
+    "0": "定義する側と呼び出す側の呼び名が入れかわった説明です。",
+    "1": "定義の丸括弧の中の名前は関数の中だけの名前で、呼び出しが終わると消えます。",
+    "2": "値は書いた順に受け取られるので、先頭の値が後ろの名前に入ることはありません。"
+   },
+   "domain": "control",
+   "service": "仮引数と実引数",
+   "difficulty": 1,
+   "tags": [
+    "関数",
+    "引数"
+   ],
+   "beginnerNote": "定義側の名前と、渡す値の呼び名を区別します。"
+  },
+  {
+   "id": "b-ct3-12",
+   "question": "関数を呼び出すとき、実引数として渡されるものの説明として正しいものはどれか。",
+   "choices": [
+    "値を丸ごと複製したもので、関数の中の変更は呼び出し元に一切伝わらない",
+    "オブジェクトへの参照で、リストを渡すと関数の中から要素を書きかえられる",
+    "変数そのもので、仮引数に代入すると呼び出し元の変数も書きかわる",
+    "変数の名前の文字列で、関数の中で名前から値を探し直す"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "呼び出しのときは、実引数のオブジェクトへの参照が仮引数に渡されます。リストのように変更できるオブジェクトなら、関数の中で要素に代入すると呼び出し元のリストも変わります。一方、仮引数に別のオブジェクトを代入しても呼び出し元には影響しません。",
+   "wrongChoiceExplanations": {
+    "0": "複製が作られて渡るわけではないので、リストの要素を書きかえると呼び出し元のリストも変わります。",
+    "2": "仮引数への代入は関数の中の名前を付けかえるだけで、呼び出し元の変数は元のものを指したままです。",
+    "3": "名前の文字列を渡す仕組みではなく、関数は渡されたものをそのまま仮引数で受け取ります。"
+   },
+   "domain": "control",
+   "service": "引数の受け渡し",
+   "difficulty": 2,
+   "tags": [
+    "関数",
+    "引数",
+    "参照"
+   ],
+   "beginnerNote": "複製ではなく、同じものを指す形で渡ります。"
+  },
+  {
+   "id": "b-ct3-13",
+   "question": "次のコードの出力はどれか。\n```python\ndef half(n):\n    return n // 2\n\ncut = half\nprint(cut(9))\n```",
+   "choices": [
+    "4.5",
+    "9",
+    "4",
+    "NameError が発生する"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "cut = half で、cut にも half と同じ関数オブジェクトが結び付きます。cut(9) は half(9) と同じ呼び出しになり、9 // 2 の 4 が返って表示されます。関数もオブジェクトなので、別の名前に代入して呼び出せます。",
+   "wrongChoiceExplanations": {
+    "0": "// は小数点以下を切り捨てた整数の商で、/ のように小数を返す演算ではありません。",
+    "1": "cut を呼び出すと half の本体が動くので、渡した値がそのまま出るわけではありません。",
+    "3": "cut = half の行で cut にも関数が結び付いているので、cut という名前は存在します。"
+   },
+   "domain": "control",
+   "service": "関数オブジェクト",
+   "difficulty": 2,
+   "tags": [
+    "関数",
+    "関数オブジェクト"
+   ],
+   "beginnerNote": "関数も変数に代入できるオブジェクトです。",
+   "run": {
+    "stdout": "4"
+   }
+  },
+  {
+   "id": "b-ct3-14",
+   "question": "次のコードを実行したときの結果として正しいものはどれか。\n```python\nprint(add_point(10))\n\ndef add_point(score):\n    return score + 5\n```",
+   "choices": [
+    "NameError が発生する",
+    "15 と表示される",
+    "10 と表示される",
+    "SyntaxError が発生する"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "スクリプトは上から順に実行され、def 文も実行された時点で初めて関数名が使えるようになります。1行目では add_point はまだ定義されていないので NameError が発生します。呼び出しは定義より後に書きます。",
+   "wrongChoiceExplanations": {
+    "1": "スクリプトは上から1文ずつ実行されるので、下にある定義は1行目の時点では済んでいません。",
+    "2": "仮に関数が使えたとしても、本体で 5 を足すので渡した値のままにはなりません。",
+    "3": "どの行も書き方としては正しく、文法の誤りは含まれていません。"
+   },
+   "domain": "control",
+   "service": "定義と呼び出しの順",
+   "difficulty": 2,
+   "tags": [
+    "関数",
+    "例外"
+   ],
+   "beginnerNote": "関数は定義した後でないと呼べません。",
+   "run": {
+    "stdout": "例外: NameError",
+    "choice": false
+   }
+  },
+  {
+   "id": "b-ct3-15",
+   "question": "次のコードを実行したときの結果として正しいものはどれか。\n```python\ndef area(width, height):\n    return width * height\n\nprint(area(5))\n```",
+   "choices": [
+    "5 と表示される",
+    "None と表示される",
+    "NameError が発生する",
+    "TypeError が発生する"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "area は仮引数を2つ受け取る関数ですが、area(5) では実引数が1つしかありません。仮引数と実引数の数が合わない呼び出しでは TypeError が発生します。実引数が多すぎる場合も同じです。",
+   "wrongChoiceExplanations": {
+    "0": "足りない引数が 1 として補われることはなく、height は値を受け取れません。",
+    "1": "本体に進む前の呼び出しの段階で止まるので、何かの値が返ることはありません。",
+    "2": "area は呼び出しより前に定義されていて、名前は見つかります。"
+   },
+   "domain": "control",
+   "service": "引数の数",
+   "difficulty": 2,
+   "tags": [
+    "関数",
+    "引数",
+    "例外"
+   ],
+   "beginnerNote": "仮引数と実引数の数をそろえます。",
+   "run": {
+    "stdout": "例外: TypeError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-ct3-01",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\ndef find_late(times):\n    for t in times:\n        if t > 9:\n            return t\n        print('確認', t)\n    return 0\n\nprint(find_late([8, 10, 7]))\n```",
+   "choices": [
+    "確認 8 確認 7 10",
+    "確認 8 10",
+    "10",
+    "確認 8 確認 10 10"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "8 は 9 を超えないので 確認 8 と表示して次の回へ進みます。10 は条件に合うので return 10 で関数を抜け、7 は調べません。戻り値の 10 を最後の print が表示します。",
+   "wrongChoiceExplanations": {
+    "0": "値を見つけた後も for 文が続くと考えた結果で、残りの 7 は調べられません。",
+    "2": "8 は条件に合わないので、その回は print まで進んで表示します。",
+    "3": "条件に合った回は print より前に関数を抜けるので、10 の確認は表示されません。"
+   },
+   "domain": "control",
+   "service": "return と繰り返し",
+   "difficulty": 2,
+   "tags": [
+    "関数",
+    "return",
+    "for"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "確認 8\n10"
+   }
+  },
+  {
+   "id": "q-ct3-02",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\ndef show_sum(a, b):\n    print('合計', a + b)\n\nx = show_sum(10, 20)\nprint(x)\n```",
+   "choices": [
+    "合計 30 30",
+    "合計 30",
+    "None 合計 30",
+    "合計 30 None"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "show_sum(10, 20) を呼び出すと、関数の中の print が 合計 30 と表示します。この関数には return が無いので戻り値は None で、x に None が入ります。最後の print(x) が None と表示します。",
+   "wrongChoiceExplanations": {
+    "0": "関数の中の print は表示するだけで、x には合計の値が入りません。",
+    "1": "x を表示する最後の print も実行されるので、表示は1行で終わりません。",
+    "2": "代入の右辺で関数を呼んだ時点で中の print が先に動くので、表示の順が逆です。"
+   },
+   "domain": "control",
+   "service": "print と return",
+   "difficulty": 2,
+   "tags": [
+    "関数",
+    "None"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "合計 30\nNone"
+   }
+  },
+  {
+   "id": "q-ct3-03",
+   "question": "次のコードの出力はどれか。\n```python\nname = '本社'\n\ndef set_name():\n    name = '支店'\n    return name\n\nresult = set_name()\nprint(result, name)\n```",
+   "choices": [
+    "支店 本社",
+    "支店 支店",
+    "本社 本社",
+    "本社 支店"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "set_name の中の name = '支店' は、関数のローカル変数を作るだけです。戻り値の '支店' が result に入り、グローバル変数の name は '本社' のままなので、支店 本社 と表示されます。",
+   "wrongChoiceExplanations": {
+    "1": "関数の中の代入は関数の中だけの name に入り、外の name には届きません。",
+    "2": "関数は自分の中で代入した文字列を返していて、外の name の値を返してはいません。",
+    "3": "result には戻り値、name には外の変数が入るので、並びを逆に読んでいます。"
+   },
+   "domain": "control",
+   "service": "ローカルとグローバル",
+   "difficulty": 2,
+   "tags": [
+    "関数",
+    "スコープ"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "支店 本社"
+   }
+  },
+  {
+   "id": "q-ct3-04",
+   "question": "次のコードの出力はどれか。\n```python\nvisits = 0\n\ndef visit():\n    global visits\n    visits = visits + 1\n    return visits\n\nvisit()\nvisit()\nprint(visit(), visits)\n```",
+   "choices": [
+    "1 0",
+    "3 0",
+    "3 3",
+    "1 1"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "global visits の宣言で、関数の中の visits はグローバル変数を指します。呼ぶたびに 1 ずつ増え、3回目の呼び出しで 3 が返ります。print の引数は左から評価され、その時点の visits も 3 です。",
+   "wrongChoiceExplanations": {
+    "0": "宣言があるので関数の中の代入は外の visits に届き、呼ぶたびに増えていきます。",
+    "1": "関数の中の visits は外の変数そのものなので、外から読んでも関数が返した値と同じです。",
+    "3": "前の2回の呼び出しで増えた値が残っているので、3回目は 0 から数え直しません。"
+   },
+   "domain": "control",
+   "service": "global 文",
+   "difficulty": 2,
+   "tags": [
+    "関数",
+    "global"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "3 3"
+   }
+  },
+  {
+   "id": "q-ct3-05",
+   "question": "次のコードを実行したときの結果として正しいものはどれか。\n```python\nstock = 10\n\ndef ship(n):\n    print('出荷前', stock)\n    stock = stock - n\n    return stock\n\nprint(ship(3))\n```",
+   "choices": [
+    "出荷前 10 と 7 が表示される",
+    "UnboundLocalError が発生する",
+    "出荷前 10 と表示され、そのあと例外で止まる",
+    "SyntaxError が発生する"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "関数の中に stock = stock - n という代入があるので、この関数の中の stock は全体でローカル変数として扱われます。最初の print でまだ値の無いローカル変数を読もうとして UnboundLocalError が発生します。外の値を使うなら global 文が要ります。",
+   "wrongChoiceExplanations": {
+    "0": "関数の中に stock への代入があるので、この関数の stock は外の変数を読みにいきません。",
+    "2": "最初の print の引数を評価する段階で止まるので、出荷前の表示も出ません。",
+    "3": "書き方の誤りはなく、問題が起きるのは実行して名前を読む時点です。"
+   },
+   "domain": "control",
+   "service": "代入前の参照",
+   "difficulty": 3,
+   "tags": [
+    "関数",
+    "スコープ",
+    "例外"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "例外: UnboundLocalError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-ct3-06",
+   "question": "次のコードの出力はどれか。\n```python\ndef add_fee(amounts):\n    for i in range(len(amounts)):\n        amounts[i] = amounts[i] + 100\n\norders = [500, 1200]\nadd_fee(orders)\nprint(orders)\n```",
+   "choices": [
+    "[600, 1300]",
+    "[500, 1200]",
+    "[600, 1200]",
+    "None"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "add_fee には orders と同じリストへの参照が渡ります。関数の中で amounts[i] に代入すると同じリストの要素が書きかわるので、呼び出し元の orders も変わり、各要素に 100 が足されたリストが表示されます。",
+   "wrongChoiceExplanations": {
+    "1": "関数には複製ではなく同じリストが渡るので、要素への代入は orders にも表れます。",
+    "2": "range(len(amounts)) は 0 と 1 を順に作るので、2つ目の要素も処理されます。",
+    "3": "表示しているのは関数の戻り値ではなく、orders というリストの中身です。"
+   },
+   "domain": "control",
+   "service": "リストを渡す",
+   "difficulty": 2,
+   "tags": [
+    "関数",
+    "参照",
+    "リスト"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[600, 1300]"
+   }
+  },
+  {
+   "id": "q-ct3-07",
+   "question": "次のコードの出力はどれか。\n```python\ndef clear_list(items):\n    items = []\n    return len(items)\n\nstocks = [3, 0, 5]\nn = clear_list(stocks)\nprint(n, stocks)\n```",
+   "choices": [
+    "0 []",
+    "3 [3, 0, 5]",
+    "3 []",
+    "0 [3, 0, 5]"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "items = [] は、仮引数 items に新しい空のリストを結び付け直すだけです。呼び出し元の stocks は元のリストを指したままなので変わりません。len(items) は空のリストの長さ 0 を返します。",
+   "wrongChoiceExplanations": {
+    "0": "仮引数に空のリストを代入しても関数の中の名前が付けかわるだけで、stocks は元のリストを指したままです。",
+    "1": "len で数えているのは代入した後の空のリストで、元のリストの長さではありません。",
+    "2": "len が元のリストの要素数を数え、さらに stocks まで空になると考えた結果ですが、仮引数への代入は呼び出し元に届かず、数えるのは代入後のリストです。"
+   },
+   "domain": "control",
+   "service": "仮引数への代入",
+   "difficulty": 3,
+   "tags": [
+    "関数",
+    "参照",
+    "リスト"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "0 [3, 0, 5]"
+   }
+  },
+  {
+   "id": "q-ct3-08",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\ndef add_title(s):\n    s = s + '様'\n    print(s)\n\nclient = '田中'\nadd_title(client)\nprint(client)\n```",
+   "choices": [
+    "田中様 田中様",
+    "田中 田中",
+    "田中様 田中",
+    "田中様 None"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "s = s + '様' は新しい文字列 '田中様' を作り、ローカル変数 s に結び付けます。関数の中の print は 田中様 を表示しますが、文字列は変更できないので client は '田中' のままです。",
+   "wrongChoiceExplanations": {
+    "0": "文字列は変更できないので、関数の中の連結は新しい文字列を作るだけで、client は書きかわりません。",
+    "1": "関数の中の print は、様 を連結した後の s を表示しています。",
+    "3": "最後に表示しているのは client で、関数の戻り値ではありません。"
+   },
+   "domain": "control",
+   "service": "文字列を渡す",
+   "difficulty": 2,
+   "tags": [
+    "関数",
+    "参照",
+    "文字列"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "田中様\n田中"
+   }
+  },
+  {
+   "id": "q-ct3-09",
+   "question": "次のコードの出力はどれか。\n```python\ndef summary(rows):\n    return len(rows)\n\nreport = summary\nprint(report.__name__, report([1, 2, 3]))\n```",
+   "choices": [
+    "report 3",
+    "summary 3",
+    "summary [1, 2, 3]",
+    "report None"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "report = summary で、report は summary と同じ関数オブジェクトを指します。関数オブジェクトの __name__ は def で付けた summary のままです。report([1, 2, 3]) は要素の数 3 を返します。",
+   "wrongChoiceExplanations": {
+    "0": "__name__ には def で付けた名前が入っていて、後から代入した別名には変わりません。",
+    "2": "report はリストをそのまま返すのではなく、len で数えた要素の数を返します。",
+    "3": "別名の扱いに加えて、return で長さを返している点も見落としています。"
+   },
+   "domain": "control",
+   "service": "関数の別名",
+   "difficulty": 2,
+   "tags": [
+    "関数",
+    "関数オブジェクト"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "summary 3"
+   }
+  },
+  {
+   "id": "q-ct3-10",
+   "question": "次のコードの出力はどれか。\n```python\ndef to_yen(n):\n    return str(n) + '円'\n\ndef convert(func, values):\n    out = ''\n    for v in values:\n        out = out + func(v) + '/'\n    return out\n\nprint(convert(to_yen, [300, 50]))\n```",
+   "choices": [
+    "300/50/",
+    "300円/",
+    "TypeError が発生する",
+    "300円/50円/"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "convert には丸括弧を付けずに to_yen を渡しているので、func は to_yen と同じ関数を指します。for 文で各値を func に渡し、円 を付けた文字列を / と一緒に順につないでいきます。",
+   "wrongChoiceExplanations": {
+    "0": "func には to_yen が渡されているので、各値は 円 を付けた文字列に変わってからつながれます。",
+    "1": "return は for 文の後にあるので、すべての値を処理してから返します。",
+    "2": "str(n) で数値を文字列に変えてから連結しているので、型の合わない連結は起きません。"
+   },
+   "domain": "control",
+   "service": "関数を引数に渡す",
+   "difficulty": 3,
+   "tags": [
+    "関数",
+    "関数オブジェクト",
+    "for"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "300円/50円/"
+   }
+  },
+  {
+   "id": "q-ct3-11",
+   "question": "次のコードの出力はどれか。\n```python\ndef check_stock(n):\n    # 在庫が足りるか調べる\n    ok = n > 0\n    \"\"\"在庫の確認\"\"\"\n    return ok\n\nprint(check_stock.__doc__)\n```",
+   "choices": [
+    "None",
+    "在庫の確認",
+    "在庫が足りるか調べる",
+    "True"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "ドキュメンテーション文字列になるのは、本体の最初の文として書いた文字列だけです。この関数の最初の文は ok = n > 0 で、# のコメントは文に数えません。説明の文字列が無いので __doc__ は None です。",
+   "wrongChoiceExplanations": {
+    "1": "この文字列は本体の2番目の文なので、何もしない式として実行されるだけで、説明として保存されません。",
+    "2": "# で始まる部分はコメントで、実行時に読み飛ばされて保存されません。",
+    "3": "__doc__ は関数を呼び出した結果ではなく、説明の文字列を入れておく属性です。"
+   },
+   "domain": "control",
+   "service": "docstring の位置",
+   "difficulty": 3,
+   "tags": [
+    "関数",
+    "docstring"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "None"
+   }
+  },
+  {
+   "id": "q-ct3-12",
+   "question": "次の4つの関数のうち、x = 関数名(5) と代入したとき、x が 10 になる関数はどれか。\n```python\ndef show(v):\n    print(v * 2)\ndef give(v):\n    return v * 2\ndef calc(v):\n    v * 2\ndef stop(v):\n    return\n    v * 2\n```",
+   "choices": [
+    "show",
+    "calc",
+    "give",
+    "stop"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "give は v * 2 を return で返すので、x に 10 が入ります。show は表示するだけ、calc は計算した値を返さず、stop は値の無い return で先に抜けるので、どれも呼び出しの値は None です。",
+   "wrongChoiceExplanations": {
+    "0": "画面に 10 と表示はしますが、値を呼び出し元に渡す文が無いので、x には別の値が入ります。",
+    "1": "v * 2 を計算しても、その値を呼び出し元に渡す文が無いので、結果は捨てられます。",
+    "3": "値の無い return で関数を抜けるので、次の行の計算は実行されません。"
+   },
+   "domain": "control",
+   "service": "戻り値を返す書き方",
+   "difficulty": 2,
+   "tags": [
+    "関数",
+    "return"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-ct3-13",
+   "question": "次のコードの出力はどれか。\n```python\ndef label(n):\n    if n % 2 == 0:\n        return '偶'\n    return '奇'\n\ns = ''\nfor i in range(1, 5):\n    s = s + label(i)\nprint(s)\n```",
+   "choices": [
+    "偶奇偶奇",
+    "奇偶奇偶",
+    "奇偶奇偶奇",
+    "奇奇奇奇"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "range(1, 5) は 1, 2, 3, 4 を順に作ります。label は偶数なら最初の return で 偶 を返し、そうでなければ次の return で 奇 を返します。順に連結した文字列が表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "range(1, 5) は 1 から始まるので、最初に渡る値は 2 で割り切れない数です。",
+    "2": "range(1, 5) の終わりの 5 は含まれないので、繰り返しは4回で終わります。",
+    "3": "2つ目の return まで必ず進むと考えた結果ですが、割り切れる数のときは先の return で戻ります。"
+   },
+   "domain": "control",
+   "service": "if と return",
+   "difficulty": 2,
+   "tags": [
+    "関数",
+    "return",
+    "range"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "奇偶奇偶"
+   }
+  },
+  {
+   "id": "q-ct3-14",
+   "question": "次のコードの出力はどれか。\n```python\ndef next_no():\n    no = 0\n    no = no + 1\n    return no\n\nprint(next_no(), next_no(), next_no())\n```",
+   "choices": [
+    "1 2 3",
+    "0 0 0",
+    "3 3 3",
+    "1 1 1"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "no は next_no のローカル変数で、呼び出しのたびに 0 から新しく作られ、関数から戻ると消えます。そのため毎回同じ値が返ります。回数を数え続けたいなら、グローバル変数と global 文などを使います。",
+   "wrongChoiceExplanations": {
+    "0": "前回の呼び出しの値が残ると考えた結果ですが、no は呼び出しのたびに 0 から作り直されます。",
+    "1": "return の前に 1 を足しているので、返るのは足した後の値です。",
+    "2": "3回の呼び出しは別々に実行され、呼び出した回数がまとめて入るわけではありません。"
+   },
+   "domain": "control",
+   "service": "ローカル変数の寿命",
+   "difficulty": 2,
+   "tags": [
+    "関数",
+    "スコープ"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "1 1 1"
+   }
+  },
+  {
+   "id": "q-ct3-15",
+   "question": "次のコードの出力はどれか。\n```python\nrate = 10\n\ndef total(price):\n    return price + price * rate // 100\n\nrate = 20\nprint(total(500))\n```",
+   "choices": [
+    "600",
+    "550",
+    "UnboundLocalError が発生する",
+    "520"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "関数の中で rate に代入していないので、rate はグローバル変数として読まれます。読まれるのは呼び出した時点の値で、そのときの rate は 20 です。500 + 500 * 20 // 100 で 600 が表示されます。",
+   "wrongChoiceExplanations": {
+    "1": "定義した時点の rate が覚えられると考えた結果で、実際に読まれるのは呼び出した時点の値です。",
+    "2": "関数の中で rate に代入していないので、外の rate をそのまま読めます。",
+    "3": "price * rate // 100 は 500 に対する割合の計算で、rate の数をそのまま足す計算ではありません。"
+   },
+   "domain": "control",
+   "service": "グローバル変数を読む",
+   "difficulty": 3,
+   "tags": [
+    "関数",
+    "スコープ"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "600"
+   }
+  },
+  {
+   "id": "d-ct3-01",
+   "question": "return と戻り値の説明として誤っているものはどれか。",
+   "choices": [
+    "値を書かずに return とだけ書いた関数は None を返す",
+    "1つの関数の中に return 文を複数書いてもよい",
+    "return 文の後ろに書いた文も、関数を抜ける前に実行される",
+    "戻り値は変数に代入したり、計算に使ったりできる"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "return 文が実行されると、その場で関数の実行が終わり、後ろに書いた文は実行されません。繰り返しの中に置けば、条件に合った時点で関数を抜けられます。値を書かない return と、return の無い関数は None を返します。",
+   "wrongChoiceExplanations": {
+    "0": "値の無い return の戻り値は None で、正しい説明です。",
+    "1": "条件ごとに別の値を返すために、return を何か所にも置けます。",
+    "3": "呼び出しの式が戻り値に置きかわるので、代入にも計算にも使えます。"
+   },
+   "domain": "control",
+   "service": "return の性質",
+   "difficulty": 3,
+   "tags": [
+    "関数",
+    "return"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-ct3-02",
+   "question": "空欄に入れると、count_up() の呼び出しでグローバル変数 counter が 1 になる行はどれか。\n```python\ncounter = 0\n\ndef count_up():\n    ____\n    counter = counter + 1\n\ncount_up()\n```",
+   "choices": [
+    "global counter = 0",
+    "global counter",
+    "counter = global counter",
+    "counter = 0"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "global counter と宣言すると、関数の中の counter はグローバル変数を指し、counter = counter + 1 で外の値が 1 になります。宣言が無いと、代入のある counter はローカル変数になり、足し算で読む時点で UnboundLocalError が発生します。",
+   "wrongChoiceExplanations": {
+    "0": "宣言の文に代入まで書く形は Python 3.9 では受け付けられず、実行の前に止まります。",
+    "2": "global は値を取り出す式として使えるものではなく、この行は文法エラーです。",
+    "3": "関数の中で 0 を代入すると関数の中だけの変数になり、次の行の足し算もその値で計算されます。"
+   },
+   "domain": "control",
+   "service": "global 文の書き方",
+   "difficulty": 3,
+   "tags": [
+    "関数",
+    "global"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-ct3-03",
+   "question": "次のコードの出力はどれか。\n```python\ndef update(items):\n    items[0] = 'X'\n    items = ['Y', 'Y']\n    items[1] = 'Z'\n\ndata = ['a', 'b']\nupdate(data)\nprint(data)\n```",
+   "choices": [
+    "['Y', 'Z']",
+    "['a', 'b']",
+    "['X', 'Z']",
+    "['X', 'b']"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "最初の items[0] = 'X' は data と同じリストの要素を書きかえます。次の items = ['Y', 'Y'] で items は別のリストを指すようになるので、その後の代入は data に影響しません。",
+   "wrongChoiceExplanations": {
+    "0": "items = ['Y', 'Y'] は仮引数を新しいリストに付けかえるだけで、data はそのリストを指しません。",
+    "1": "関数の最初の代入は、data と同じリストの要素を書きかえています。",
+    "2": "'Z' を代入した時点の items は新しく作ったリストを指していて、data とは別物です。"
+   },
+   "domain": "control",
+   "service": "参照の付けかえ",
+   "difficulty": 3,
+   "tags": [
+    "関数",
+    "参照",
+    "リスト"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['X', 'b']"
+   }
+  },
+  {
+   "id": "d-ct3-04",
+   "question": "次のコードの出力はどれか。\n```python\ndef tax(p):\n    return p * 10 // 100\n\ncalc = tax\n\ndef tax(p):\n    return p * 8 // 100\n\nprint(calc(1000), tax(1000))\n```",
+   "choices": [
+    "100 80",
+    "80 80",
+    "100 100",
+    "80 100"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "calc = tax の時点で、calc は 10% を計算する最初の関数を指します。2つ目の def 文は tax という名前を新しい関数に結び付け直すだけで、calc は最初の関数を指したままです。",
+   "wrongChoiceExplanations": {
+    "1": "calc は代入した時点の関数オブジェクトを指したままで、tax という名前の付けかえについていきません。",
+    "2": "2つ目の def 文で、tax という名前は新しい関数に結び付け直されています。",
+    "3": "後から定義した関数を calc が、先の関数を tax が指すと逆に読んだ結果です。"
+   },
+   "domain": "control",
+   "service": "関数の再定義",
+   "difficulty": 3,
+   "tags": [
+    "関数",
+    "関数オブジェクト"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "100 80"
+   }
+  },
+  {
+   "id": "d-ct3-05",
+   "question": "関数の中の変数とドキュメンテーション文字列について、誤っているものはどれか。",
+   "choices": [
+    "仮引数は、その関数のローカル変数として扱われる",
+    "代入せずに参照するだけなら、関数の中からグローバル変数を読める",
+    "関数の中で代入した変数は、関数から戻った後も外から参照できる",
+    "ドキュメンテーション文字列は、関数の __doc__ 属性に入る"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "関数の中で代入した変数はローカル変数で、関数から戻ると消えます。外から参照すると NameError が発生します。値を外で使いたいときは return で返して、呼び出し元で受け取ります。",
+   "wrongChoiceExplanations": {
+    "0": "仮引数は呼び出しのたびに実引数を受け取る関数の中だけの名前で、正しい説明です。",
+    "1": "代入の無い名前は関数の外の名前を探しにいくので、この説明は合っています。",
+    "3": "本体の最初の文に書いた説明の文字列は、この属性で取り出せます。"
+   },
+   "domain": "control",
+   "service": "スコープと docstring",
+   "difficulty": 3,
+   "tags": [
+    "関数",
+    "スコープ",
+    "docstring"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-ct3-06",
+   "question": "次のコードの出力はどれか。\n```python\ntotal = 100\n\ndef a():\n    total = 5\n    return total\n\ndef b():\n    global total\n    total = total + 1\n    return total\n\nprint(a(), b(), total)\n```",
+   "choices": [
+    "5 101 100",
+    "5 101 101",
+    "5 6 6",
+    "105 106 106"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "a の中の total = 5 はローカル変数なので、外の total は 100 のままです。b は global 宣言で外の total を 101 にして返します。print の引数は左から評価されるので、最後の total は b() の後の値です。",
+   "wrongChoiceExplanations": {
+    "0": "print の引数は左から順に評価され、最後の total を読むのは b() が外の値を書きかえた後です。",
+    "2": "a の中の total は関数の中だけの変数なので、外の total は 5 になっていません。",
+    "3": "a は外の値に足しているのではなく、関数の中の変数に 5 を代入して返しています。"
+   },
+   "domain": "control",
+   "service": "global とローカル",
+   "difficulty": 3,
+   "tags": [
+    "関数",
+    "global",
+    "スコープ"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "5 101 101"
+   }
+  },
+  {
+   "id": "d-ct3-07",
+   "question": "次のコードの出力はどれか。\n```python\ndef has_negative(values):\n    for v in values:\n        if v < 0:\n            return True\n        else:\n            return False\n\nprint(has_negative([3, -1, 5]))\n```",
+   "choices": [
+    "False",
+    "True",
+    "None",
+    "TypeError が発生する"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "最初の値 3 で v < 0 が偽になり、else の return で関数が終わります。2つ目以降の値は調べられません。全部を調べたいなら、偽を返す return を for 文の後に置きます。",
+   "wrongChoiceExplanations": {
+    "1": "-1 を調べる前に、最初の 3 の回で else 側の return に進み、関数が終わっています。",
+    "2": "最初の回で if と else のどちらかの return が実行されるので、for 文の後まで進みません。",
+    "3": "比べているのは数値どうしで、型の合わない比較はありません。"
+   },
+   "domain": "control",
+   "service": "return の位置",
+   "difficulty": 3,
+   "tags": [
+    "関数",
+    "return",
+    "for"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "False"
+   }
+  },
+  {
+   "id": "d-ct3-08",
+   "question": "次のコードの出力はどれか。\n```python\ndef today():\n    return '月曜'\n\na = today\nb = today()\nprint(a == today, b)\n```",
+   "choices": [
+    "False 月曜",
+    "True today",
+    "False today",
+    "True 月曜"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "a = today は丸括弧が無いので、a は関数オブジェクトそのものを指し、today と比べると等しくなります。b = today() は呼び出しなので、戻り値の '月曜' が入ります。",
+   "wrongChoiceExplanations": {
+    "0": "a と today は同じ関数オブジェクトを指しているので、比べると等しくなります。",
+    "1": "b には丸括弧を付けて呼び出した結果が入っていて、関数の名前ではありません。",
+    "2": "a の比較と b の中身の両方を取り違えています。比べる相手は同じもので、b は呼び出しの結果です。"
+   },
+   "domain": "control",
+   "service": "丸括弧の有無",
+   "difficulty": 3,
+   "tags": [
+    "関数",
+    "関数オブジェクト"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "True 月曜"
+   }
+  },
+  {
+   "id": "d-ct3-09",
+   "question": "次の関数 area を使って、変数 s に 24 を入れたい。エラーにならずに s が 24 になる文はどれか。\n```python\ndef area(w, h):\n    return w * h\n```",
+   "choices": [
+    "s = area[3, 4] * 2",
+    "s = area * 24",
+    "s = area(3, 4) * 2",
+    "s = area(3) * 4 * 2"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "area(3, 4) と丸括弧で2つの実引数を渡して呼び出すと 12 が返り、それを 2 倍して 24 になります。関数を呼び出すには丸括弧が要り、仮引数と実引数の数もそろえる必要があります。",
+   "wrongChoiceExplanations": {
+    "0": "角括弧は要素を取り出す書き方で、関数オブジェクトに使うと TypeError が発生します。",
+    "1": "丸括弧の無い area は関数そのもので、数値との掛け算は型が合わず TypeError です。",
+    "3": "仮引数が2つの関数に実引数を1つしか渡していないので、呼び出しの時点で止まります。"
+   },
+   "domain": "control",
+   "service": "正しい呼び出し方",
+   "difficulty": 3,
+   "tags": [
+    "関数",
+    "呼び出し",
+    "引数"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-ct3-10",
+   "question": "次のコードの出力はどれか。\n```python\nlog = ''\n\ndef record(code):\n    global log\n    log = log + code\n    return len(log)\n\nn = 0\nfor c in ['A', 'BC', 'D']:\n    n = record(c)\nprint(n, log)\n```",
+   "choices": [
+    "1 ABCD",
+    "4 ABCD",
+    "3 ABCD",
+    "1 D"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "record は global 宣言した log に code をつなぎ、つないだ後の長さを返します。A、BC、D の順に呼ばれて log は ABCD になります。n には毎回の戻り値が上書きされ、最後の呼び出しの値が残ります。",
+   "wrongChoiceExplanations": {
+    "0": "len で数えているのは渡された code ではなく、つないだ後の log です。",
+    "2": "返しているのは呼び出した回数ではなく、文字をつないだ log の長さです。",
+    "3": "宣言によって外の log につなぎ続けるので、最後の文字だけが残るわけではありません。"
+   },
+   "domain": "control",
+   "service": "global と繰り返し",
+   "difficulty": 3,
+   "tags": [
+    "関数",
+    "global",
+    "for"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "4 ABCD"
+   }
+  }
+ ],
+ "cards": {
+  "id": "l-ct3",
+  "units": [
+   {
+    "title": "関数の定義と呼び出し",
+    "goal": "def と呼び出しの関係が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "関数とは",
+      "body": "関数は、ひとまとまりの処理に名前を付けたものです。何度でも呼び出せ、直す場所も1か所で済みます。def 関数名(仮引数): と書き、その下に字下げした本体を書きます。"
+     },
+     {
+      "t": "point",
+      "head": "def は作るだけ",
+      "body": "def 文がするのは、関数オブジェクトを作って関数名に結び付けることだけです。本体はまだ実行されません。本体が動くのは、関数名の後に丸括弧を付けて呼び出したときです。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct3-01"
+     },
+     {
+      "t": "point",
+      "head": "丸括弧を忘れると",
+      "body": "丸括弧を付けずに関数名だけ書くと、関数オブジェクトを指すだけの式になり、本体は実行されません。文法エラーにも NameError にもならないので、気づきにくい間違いです。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct3-02"
+     },
+     {
+      "t": "point",
+      "head": "仮引数と実引数",
+      "body": "def の丸括弧の中の名前が仮引数、呼び出しで渡す値が実引数です。値は書いた順に仮引数に入ります。仮引数はその関数のローカル変数で、呼び出しが終わると消えます。",
+      "ex": "def price(base, rate): を price(500, 8) で呼ぶと、base に 500、rate に 8 が入ります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct3-11"
+     },
+     {
+      "t": "point",
+      "head": "呼び出しで起きる例外",
+      "body": "・def 文より前に呼び出す：まだ名前が無いので NameError\n・仮引数と実引数の数が合わない：TypeError（多すぎても少なすぎても）\n・関数に角括弧を使う、関数そのものに数値を掛ける：TypeError\n・正しい形は area(3, 4) のように丸括弧で数をそろえる"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct3-14"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct3-15"
+     }
+    ]
+   },
+   {
+    "title": "return と戻り値",
+    "goal": "return・print・None の違いが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "return の働き",
+      "body": "return は値を呼び出し元に返し、その場で関数を終えます。呼び出しの式が戻り値に置きかわるので、変数への代入や計算に使えます。return は1つの関数に何か所でも書けます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct3-03"
+     },
+     {
+      "t": "point",
+      "head": "return の後ろ",
+      "body": "return が実行されると、後ろの文は実行されません。繰り返しの中の return は、その回で関数ごと抜けるので、残りの値は調べません。if と else の両方に return があると、最初の回で必ず抜けます。"
+     },
+     {
+      "t": "point",
+      "head": "None が返るとき",
+      "body": "return を書かずに最後まで進んだ関数や、値の無い return の関数は None を返します。None は値が無いことを表す特別な値です。対話モードでは表示されませんが、print すると None と表示されます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct3-04"
+     },
+     {
+      "t": "point",
+      "head": "print と return",
+      "body": "print は表示するだけで、呼び出し元に値を渡しません。print だけの関数や、計算しただけで返さない関数を x = 関数() としても、x は None です。表示は呼び出したときに先に出ます。\n```python\ndef show(v):\n    print(v + 1)\n\ny = show(1)\nprint(y)\n```",
+      "ex": "2 と表示された後、y の None が表示されます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct3-05"
+     }
+    ]
+   },
+   {
+    "title": "説明の文字列",
+    "goal": "docstring の位置と保存先が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "docstring とは",
+      "body": "ドキュメンテーション文字列は、関数が何をするかを書く説明の文字列です。本体の最初の文として書いた文字列だけがこれになります。三重引用符で囲むのが慣習です。"
+     },
+     {
+      "t": "point",
+      "head": "なるもの・ならないもの",
+      "body": "・本体の最初の文の文字列：なる\n・本体の2番目以降の文の文字列：ならない（何もしない式）\n・# のコメント：ならない（文に数えない）\n・def の上の行の文字列：ならない"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct3-06"
+     },
+     {
+      "t": "point",
+      "head": "__doc__ に入る",
+      "body": "説明の文字列は関数オブジェクトの __doc__ 属性に入り、help() でも表示されます。説明が無い関数の __doc__ は None です。__name__ のほうには def で付けた関数名が入ります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct3-07"
+     }
+    ]
+   },
+   {
+    "title": "ローカルとグローバル",
+    "goal": "関数の中の名前がどれを指すか分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "ローカル変数",
+      "body": "関数の中で代入した名前は、その関数のローカル変数です。外に同じ名前があっても書きかわりません。呼び出しのたびに新しく作られ、戻ると消えるので、前回の値は残りません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct3-08"
+     },
+     {
+      "t": "point",
+      "head": "外からは見えない",
+      "body": "ローカル変数を関数の外で参照すると NameError です。値を外で使うには return で返し、c = make() のように戻り値を受け取ります。呼んだだけで受け取らない戻り値は捨てられます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct3-10"
+     },
+     {
+      "t": "point",
+      "head": "グローバル変数を読む",
+      "body": "関数の中で代入せずに参照するだけなら、外のグローバル変数を読めます。読まれるのは呼び出した時点の値で、定義の後で値を変えると変えた後の値が使われます。",
+      "ex": "名前は、ローカル、グローバル、組み込みの順に探します。"
+     },
+     {
+      "t": "point",
+      "head": "global 文",
+      "body": "関数の中から外の変数に代入するには、関数の中で global 名前 と宣言します。宣言の行には名前だけを書き、代入を同じ行に書くと文法エラーです。関数の外での宣言は効きません。\n```python\nn = 0\ndef up():\n    global n\n    n = n + 1\n```"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct3-09"
+     },
+     {
+      "t": "point",
+      "head": "代入前に読むと例外",
+      "body": "関数の中のどこかに代入がある名前は、関数全体でローカル変数として扱われます。代入より前にその名前を読むと UnboundLocalError（NameError の一種）が起きます。print で読むだけでも起きます。"
+     },
+     {
+      "t": "point",
+      "head": "引数を評価する順",
+      "body": "print(a(), b(), x) のような呼び出しでは、引数は左から順に評価されます。b() が外の x を書きかえるなら、x はその後の値で表示されます。"
+     }
+    ]
+   },
+   {
+    "title": "参照と関数オブジェクト",
+    "goal": "引数の渡り方と関数の別名が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "参照が渡る",
+      "body": "呼び出しでは、実引数のオブジェクトへの参照が仮引数に渡ります。複製ではありません。リストを渡して要素に代入すると、呼び出し元のリストも変わります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct3-12"
+     },
+     {
+      "t": "point",
+      "head": "付けかえは届かない",
+      "body": "仮引数に items = [] のように別のオブジェクトを代入しても、関数の中の名前が付けかわるだけです。呼び出し元の変数は元のものを指したままで、付けかえた後の変更も届きません。"
+     },
+     {
+      "t": "point",
+      "head": "文字列と数値",
+      "body": "文字列や数値は変更できません。関数の中で s = s + '様' としても、新しい文字列を作ってローカル変数に結び付けるだけで、呼び出し元の変数は変わりません。"
+     },
+     {
+      "t": "point",
+      "head": "関数もオブジェクト",
+      "body": "関数もオブジェクトです。twice = double のように代入すると別名で呼べます。丸括弧なしで別の関数の引数に渡すこともできます。__name__ は def で付けた名前のままです。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct3-13"
+     },
+     {
+      "t": "point",
+      "head": "名前の付けかえ",
+      "body": "別名を作った後で元の名前に別の def をしても、別名は古い関数を指したままです。a = f は関数そのもの、b = f() は戻り値です。同じ関数を指す名前どうしを == で比べると True です。"
+     }
+    ]
+   }
+  ]
+ },
+ "hints": {
+  "b-ct3-01": "def 文を実行した瞬間に本体の処理が動くかどうか、関数名には何が結び付くかを考えます。",
+  "b-ct3-02": "Python で関数の本体を動かす合図は何か、名前の後ろに書く記号に注目します。",
+  "b-ct3-03": "return の後ろにまだ文があるとき、それが実行されるかどうかを考えます。",
+  "b-ct3-04": "値を返さない関数の呼び出しを print に渡したとき、何と表示されるかを思い出します。",
+  "b-ct3-05": "関数を呼び出した式を変数に代入したとき、その変数に何が入るかで2つを比べます。",
+  "b-ct3-06": "書く場所が本体の中か外か、本体の中なら何番目の文かに注目します。",
+  "b-ct3-07": "関数オブジェクトには下線2つで囲まれた属性がいくつかあり、名前用と説明用は別です。",
+  "b-ct3-08": "代入した場所が関数の中か外かで、その名前の持ち主と寿命が決まります。",
+  "b-ct3-09": "宣言を書く場所と、宣言の行に何を書けるかの2点を確かめます。",
+  "b-ct3-10": "最後の行の code は、関数の中で作った名前か、外の名前かを考えます。",
+  "b-ct3-11": "定義の丸括弧の中にある名前と、呼び出しで書く具体的な値の呼び名を区別します。",
+  "b-ct3-12": "リストを渡して関数の中で要素に代入したら、呼び出し元のリストはどうなるかを考えます。",
+  "b-ct3-13": "cut = half の行で cut に何が入るか、// の計算結果が整数か小数かに注目します。",
+  "b-ct3-14": "スクリプトは上から順に実行されます。1行目の時点で def 文は済んでいるでしょうか。",
+  "b-ct3-15": "定義の仮引数の数と、呼び出しで渡している値の数を数えます。",
+  "q-ct3-01": "各回で if の判定と print のどちらが先に来るか、10 の回の動きを追います。",
+  "q-ct3-02": "show_sum に return があるかを確かめ、x に入る値と表示の順番を追います。",
+  "q-ct3-03": "関数の中の name = '支店' が、外の name に影響するかどうかがカギです。",
+  "q-ct3-04": "global 宣言の有無と、print の引数が左から評価される順に注目します。",
+  "q-ct3-05": "関数の中のどこかに stock への代入があると、その関数の stock は何として扱われるかを考えます。",
+  "q-ct3-06": "amounts と orders が同じリストを指しているかどうか、range が作る番号に注目します。",
+  "q-ct3-07": "items = [] の行が、呼び出し元のリストを変えるのか、名前を付けかえるだけなのかを考えます。",
+  "q-ct3-08": "文字列は変更できない型です。関数の中の s の変化が client に届くかを考えます。",
+  "q-ct3-09": "別名に代入したとき、関数オブジェクトの __name__ が変わるかどうかを考えます。",
+  "q-ct3-10": "convert に渡した func が何を指すか、for 文が何回まわってから return するかを追います。",
+  "q-ct3-11": "本体の最初の文はどれか、# のコメントは文に数えるかに注目します。",
+  "q-ct3-12": "各関数で、計算した値を呼び出し元に渡す文が実際に実行されるかを1つずつ確かめます。",
+  "q-ct3-13": "range(1, 5) が作る数を並べ、それぞれ 2 で割った余りを調べます。",
+  "q-ct3-14": "no が作られるのはいつか、呼び出しごとに前回の値が残るかを考えます。",
+  "q-ct3-15": "rate を読むのは関数を定義したときか、呼び出したときかがカギです。",
+  "d-ct3-01": "4つの説明を、return 文の働きと None の決まりに1つずつ照らし合わせます。",
+  "d-ct3-02": "global 文の行に書けるのは何か、代入を同じ行に書けるかを考えます。",
+  "d-ct3-03": "items が data と同じリストを指しているのは、どの行までかを追います。",
+  "d-ct3-04": "calc = tax の時点で calc が指す関数と、2つ目の def の後に tax が指す関数を分けて考えます。",
+  "d-ct3-05": "代入した名前の寿命、仮引数の扱い、説明の保存先を、それぞれ定義と照らします。",
+  "d-ct3-06": "a と b のどちらが外の total を変えるか、print の引数を評価する順に注目します。",
+  "d-ct3-07": "最初の値 3 の回で、if と else のどちらに進み、その後どうなるかを追います。",
+  "d-ct3-08": "丸括弧が付いているのは a と b のどちらか、それぞれに何が入るかを考えます。",
+  "d-ct3-09": "関数を呼び出す括弧の種類と、渡す値の数が定義と合っているかを確かめます。",
+  "d-ct3-10": "log は呼ぶたびに長くなります。len で数える対象と、n が最後に受け取る値に注目します。"
+ },
+ "glossary": [
+  {
+   "term": "関数",
+   "explanation": "処理のまとまりに名前を付けたもの。def で定義し、丸括弧を付けて呼び出す。"
+  },
+  {
+   "term": "戻り値",
+   "explanation": "return で呼び出し元に返す値。return が無い関数は None を返す。"
+  },
+  {
+   "term": "ドキュメンテーション文字列",
+   "explanation": "関数の本体の最初の文に書く説明の文字列。__doc__ 属性に入る。"
+  },
+  {
+   "term": "ローカル変数",
+   "explanation": "関数の中で代入した変数。呼び出しごとに作られ、関数から戻ると消える。"
+  },
+  {
+   "term": "global 文",
+   "explanation": "関数の中からグローバル変数に代入するための宣言。名前だけを書く。"
+  },
+  {
+   "term": "仮引数と実引数",
+   "explanation": "定義の丸括弧の中の名前が仮引数、呼び出しで渡す値が実引数。"
+  }
+ ]
+}

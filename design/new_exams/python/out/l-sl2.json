@@ -1,0 +1,1478 @@
+{
+ "lesson": {
+  "id": "l-sl2",
+  "title": "標準ライブラリめぐり2",
+  "domain": "stdlib",
+  "estimatedMinutes": 20,
+  "summary": "「電池付属」の考え方、urllib.request と smtplib の役割、datetime の日付計算と strftime、zlib・gzip の圧縮、timeit の性能計測、doctest と unittest の違いを学びます。",
+  "sections": [
+   {
+    "heading": "「電池付属」の標準ライブラリとインターネット",
+    "body": "Python には、よく使う機能をまとめた標準ライブラリ（standard library）が最初から付いています。追加のインストールをしなくても、import を書くだけで使えます。これを、電池が同梱されたおもちゃにたとえて、電池付属（batteries included）の考え方と呼びます。\n・json：辞書やリストを JSON 形式の文字列に変えたり、文字列から戻したりします。\n・csv：カンマ区切りのデータ（CSV）を1行ずつ読み書きします。\n・sqlite3：SQLite というデータベースを扱います。データベース用のサーバーを別に用意しなくても、ファイル1つにデータを保存して SQL で検索できます。\n・email：メールの本文や添付ファイルを組み立てます。\nどれも使う前に import が必要で、print や len のような組み込み関数とは区別します。また、版が上がると機能が追加・変更されることもあります。\ncsv モジュールの csv.reader は、1行ずつ文字列を取り出せるもの（開いたファイルや、文字列のリスト）を受け取り、1行をカンマで区切ったリストを順に返します。\n```python\nimport csv\nlines = ['日付,件数,担当', '12/01,8,佐藤', '12/02,11,田中']\nfor row in csv.reader(lines):\n    print(row)\n```\n```text\n['日付', '件数', '担当']\n['12/01', '8', '佐藤']\n['12/02', '11', '田中']\n```\n実行すると、各行が文字列のリストとして表示されます。'8' や '11' のように、数字に見える値も文字列のまま入っている点に注意します。計算に使うときは int(row[1]) のように整数に変換します。変換しないまま '8' * '3' のように文字列どうしを掛けると TypeError になります。反対に int('佐藤') のように、数値として読めない文字列を変換しようとすると ValueError になります。\nインターネットを使うためのモジュールも標準ライブラリにあります。\n・urllib.request：URL を指定して、Web 上のデータ（HTML や JSON など）を取り出します。\n・smtplib：メールサーバー（SMTP サーバー）に接続して、メールを送ります。サーバーにたまったメールを受け取って読むためのモジュールではありません。\n```python\nfrom urllib.request import urlopen\nwith urlopen('https://example.com/') as res:\n    page = res.read().decode('utf-8')\n```\nread() で読み出した中身はバイト列（bytes）なので、decode で文字列に直しています。smtplib で送るには、送信に使えるメールサーバーが必要です。どちらもネットワークへ接続するので、ここでは結果を示しません。"
+   },
+   {
+    "heading": "日付の計算：date と timedelta",
+    "body": "日付を扱うのが datetime モジュールです。中には、日付だけを表す date クラス、日付と時刻を表す datetime クラス、2つの日時の差（期間）を表す timedelta クラスなどがあります。from datetime import date, timedelta のように、使うクラスを取り出して書くことが多いです。\n・date(2027, 1, 5) のように、年・月・日の順に整数を渡すと、その日付を表すオブジェクトができます。\n・date.today() は、実行した日の日付を返します。実行する日によって値が変わります。\n・存在しない日付を作ろうとすると ValueError になります。たとえば2027年はうるう年ではないので、date(2027, 2, 29) は ValueError です。\n日付どうしの引き算をすると、結果は日付ではなく timedelta オブジェクトになります。何日離れているかは、結果に .days を付けると整数で取り出せます。反対に、日付に timedelta を足したり引いたりすると、新しい日付になります。\n```python\nfrom datetime import date, timedelta\norder = date(2026, 12, 20)\narrive = date(2027, 1, 8)\ngap = arrive - order\nprint(gap.days)\nprint(order + timedelta(days=14))\nprint(order - timedelta(weeks=1))\nprint(order < arrive)\n```\n```text\n19\n2027-01-03\n2026-12-13\nTrue\n```\n実行すると、1行目は12月20日から1月8日までの差の 19 です。月や年をまたいでもカレンダーどおりに数えます。差は「間の日数」なので、両端の日をどちらも数えた 20 にはなりません。引き算の順番を逆にした (order - arrive).days は -19 です。\n日付を print すると、2027-01-03 のように月と日を0で補った「年-月-日」の形です。date どうしは < や > で比べられ、後の日付ほど大きいとみなされます。そのため、日付のリストに sorted や min、max が使えます。\n間違えやすい点です。\n・日付に整数を直接足す（order + 14）と TypeError になります。日数を足すときは timedelta(days=14) を足します。\n・timedelta には days・weeks・hours・minutes・seconds などを指定できますが、months（月）や years（年）はありません。timedelta(months=1) と書くと TypeError です。月の長さは28〜31日とそろっていないので、「1か月後」は日数では決められません。\n・date に timedelta(hours=30) のような時間の期間を足すと、日の単位の部分（ここでは1日）だけが進みます。\n・date(2027, 1, 5 + 30) のように日の数に直接足すと、31を超えて存在しない日付になり ValueError です。\n実務では、請求書の支払期限や納期までの残り日数の計算に使います。"
+   },
+   {
+    "heading": "時刻と書式：datetime と strftime",
+    "body": "日付だけでなく時・分・秒も扱うときは datetime クラスを使います。datetime(2027, 3, 5, 9, 7) は2027年3月5日9時7分です。datetime.now() は実行した瞬間の日時を返します。\n日付や日時を、決まった形の文字列にするのが strftime メソッドです。書式の文字列の中に % で始まる書式コードを書くと、その部分が値に置きかわります。\n・%Y は4桁の年（2027）、%y は下2桁の年（27）\n・%m は月、%d は日（どちらも0を補った2桁）\n・%H は24時間制の時、%M は分、%S は秒（どれも2桁）\n・/ や - や 年 など、書式コード以外の文字はそのまま残ります。\n```python\nfrom datetime import date, datetime\nstart = datetime(2027, 3, 5, 9, 7)\nprint(start.strftime('%Y/%m/%d %H:%M'))\nprint(start.strftime('%y年%m月%d日'))\nday = date(2027, 3, 5)\nprint('log_' + day.strftime('%Y%m%d') + '.txt')\nprint(start)\n```\n```text\n2027/03/05 09:07\n27年03月05日\nlog_20270305.txt\n2027-03-05 09:07:00\n```\n実行すると、月・日・時・分が 03 や 09 のように0を補った2桁で表示されます。%m（小文字）は月、%M（大文字）は分なので、取り違えに注意します。strftime の戻り値は文字列なので、+ でほかの文字列とつないでファイル名を作れます。date オブジェクトそのものを文字列と + でつなぐと TypeError になります。また str(day) は 2027-03-05 のようにハイフン付きの文字列になります。なお、向きが逆の「文字列を読み取って日時を作る」メソッドとして strptime もあります。\ndatetime どうしの引き算も timedelta になります。.days には日の部分が、.seconds には1日に満たない残りの部分が秒で入ります。全体を秒で知りたいときは total_seconds() を使います。\n```python\nfrom datetime import datetime\nstart = datetime(2027, 1, 10, 8, 0)\nend = datetime(2027, 1, 11, 10, 15)\ngap = end - start\nprint(gap)\nprint(gap.days, gap.seconds)\nprint(gap.total_seconds())\n```\n```text\n1 day, 2:15:00\n1 8100\n94500.0\n```\n実行すると、差は1日と2時間15分です。.seconds は残りの2時間15分を秒にした 8100 で、日の部分は入りません。total_seconds() は全体の秒数を小数で返します。timedelta を print すると、日数と 時:分:秒 が並んだ形になり、30日ちょうどなら 30 days, 0:00:00 と表示されます。\n実務では、ログのファイル名に日付を入れたり、勤務時間を求めたりするのに使います。"
+   },
+   {
+    "heading": "データ圧縮：zlib と gzip",
+    "body": "データを小さくするモジュールもそろっています。\n・zlib：バイト列を圧縮（compress）し、元に戻します（decompress、展開とも言います）。\n・gzip：gzip 形式の圧縮を扱います。.gz の圧縮ファイルを gzip.open で読み書きできます。\n・bz2・lzma：それぞれ別の方式の圧縮を扱います。\n・zipfile・tarfile：複数のファイルをまとめた書庫（ZIP 形式・tar 形式）を扱います。\nzlib.compress が受け取るのはバイト列（bytes）で、返すのも圧縮したバイト列です。文字列を圧縮したいときは、encode('utf-8') でバイト列に変えてから渡します。文字列のまま渡すと TypeError になります。\n```python\nimport zlib\nmemo = '在庫確認済み。'.encode('utf-8') * 30\npacked = zlib.compress(memo)\nprint(type(packed).__name__)\nprint(len(packed) < len(memo))\nprint(zlib.decompress(packed) == memo)\nprint(zlib.crc32(memo) == zlib.crc32(memo + b'!'))\n```\n```text\nbytes\nTrue\nTrue\nFalse\n```\n実行すると、圧縮した結果は bytes で、同じ文のくり返しなので元より短くなっています。zlib.decompress で戻すと元のデータと等しくなります。zlib.decompress に、圧縮していないふつうのバイト列を渡すとエラーになります。\n最後の zlib.crc32 は、データからチェック用の数値（チェックサム）を計算する関数です。データが途中で変わっていないかを確かめるのに使います。\n縮み方はデータしだいです。同じ並びのくり返しが多いデータはよく縮みますが、短いデータや規則性の少ないデータは、圧縮のための情報が加わって、かえって元より大きくなることもあります。\ngzip モジュールにも compress と decompress があり、使い方は似ています。\n```python\nimport gzip\nraw = b'id,qty'\nback = gzip.decompress(gzip.compress(raw))\nprint(back)\nprint(back.decode('utf-8'))\n```\n```text\nb'id,qty'\nid,qty\n```\n実行すると、戻したデータはバイト列なので、print すると b'id,qty' のように b の付いた形で表示されます。文字列として扱うには decode します。gzip はバイト列を扱うので、テキストに限らず画像などのデータも圧縮できます。\n実務では、たまったログを .gz にして保存場所を節約するのに使います。"
+   },
+   {
+    "heading": "性能を計る：timeit と profile",
+    "body": "小さなコード片の実行時間を計り、書き方の速さを比べるのが timeit モジュールです。決まった時刻に処理を始めるような、予約の機能ではありません。\ntimeit.timeit(文, setup=準備, number=回数) は、次のように動きます。\n1. setup に書いた準備のコードを、計測の前に1回だけ実行します。この時間は計測に含まれません。\n2. 文を number 回くり返して実行します（number を省くと100万回です）。\n3. くり返し全体にかかった合計の時間を、秒を単位とする小数（float）で返します。1回あたりの時間は、この値を number で割って求めます。\n文と準備は、ふつうコードの文字列で渡します。文字列で渡したコードは、timeit が用意した別の名前空間で実行されます。そのため、プログラムの中で作った変数は文字列のコードからは見えず、NameError になります。使う変数は setup の文字列の中で作ります。文や setup に、リストや計算済みの数値をそのまま渡すと、実行できるコードではないのでエラー（ValueError）です。文字列のほかに、関数を渡すこともできます。\n```python\nimport timeit\nsetup = 'codes = [str(n) for n in range(500)]'\nt1 = timeit.timeit(\"''.join(codes)\", setup=setup, number=2000)\nt2 = timeit.timeit('max(codes)', setup=setup, number=2000)\nprint(type(t1).__name__)\nprint(t1 > 0, t2 > 0)\nr = timeit.repeat(\"''.join(codes)\", setup=setup, number=100, repeat=5)\nprint(type(r).__name__, len(r))\n```\n```text\nfloat\nTrue True\nlist 5\n```\n実行すると、t1 の型は float です。秒数は計るたびに少し変わるので、0 より大きいかだけを表示しています。timeit.repeat は、number 回の計測を repeat 回行い、各回の合計時間をリストで返します。timeit は文の結果を表示しません。\nコマンドラインからは python -m timeit \"文\" の形でも計れます。\ntimeit が向くのは、数行のコード片どうしの比較です。大きなプログラムのどの関数にどれだけ時間がかかっているかを調べたいときは、profile モジュール（速い版の cProfile もあります）で計測し、pstats モジュールで結果を並べかえて読みます。\n間違えやすいのは、戻り値を1回分や平均と思い込むことです。また文と準備を逆に書くと、準備の側で変数がまだ無いためエラーになります。"
+   },
+   {
+    "heading": "テストを書く：doctest と unittest",
+    "body": "doctest は、関数の docstring の中に、対話モードの形（>>> の行と、その次の行に期待する結果）で使い方の例を書いておき、その例を実際に実行して、表示が書いた結果と一致するかを確かめます。説明に書いた例が、そのままテストになるのが利点です。\n```python\ndef per_person(total, people):\n    \"\"\"1人あたりの金額を返す。端数は切り捨てる。\n\n    >>> per_person(3000, 4)\n    750\n    >>> per_person(1000, 3)\n    333\n    \"\"\"\n    return total // people\n\nif __name__ == '__main__':\n    import doctest\n    doctest.testmod()\n```\nこのファイルを実行すると、doctest.testmod() が docstring から例を集めて実行します。2つの例とも通るので、何も表示されません。// を / に変えると、例を実行したときの表示が 750.0 と 333.3333333333333 になり、書いた 750 や 333 と文字が一致しないので、Failed example（失敗した例）、Expected（書いた結果）、Got（実際の表示）が表示されます。\ndoctest が比べるのは、値ではなく表示された文字です。300 と 300.0 は == で比べると等しいのですが、doctest では一致しません。文字列を返す関数なら、対話モードと同じく '750' のように引用符付きで表示されるので、例もそのように書きます。# で始まるコメントを読み取る仕組みではありません。\nunittest は、たくさんの場合を細かく確かめる道具で、テストを本体とは別のファイルに分けて書けます。\n```python\nimport unittest\nfrom calc import per_person\n\nclass TestPerPerson(unittest.TestCase):\n    def test_even(self):\n        self.assertEqual(per_person(3000, 4), 750)\n\n    def test_zero(self):\n        with self.assertRaises(ZeroDivisionError):\n            per_person(1000, 0)\n\nif __name__ == '__main__':\n    unittest.main()\n```\nunittest.TestCase を継承したクラスの中に、名前が test で始まるメソッドを書きます。unittest.main() は、そうしたメソッドを集めて実行します。メソッドを呼び出す行を書く必要はありません。反対に、check_total のように test で始まらない名前のメソッドは、テストとしては実行されず、テストの中から呼ぶ補助として使えます。\n・assertEqual(a, b) は a と b が等しいかを確かめます。\n・assertRaises(例外の型) を with 文で使うと、その例外が起きるかを確かめられます。\nすべて通ると最後に OK、失敗があると失敗したテストの内容と FAILED が表示されます。\n手軽な使い方の例は doctest、境界の値や例外などの細かい場合分けは unittest と使い分け、1つのプログラムで両方を使ってもかまいません。どちらも型をアノテーションと照らし合わせる道具ではありません。"
+   },
+   {
+    "heading": "間違えやすい点のまとめ",
+    "body": "・電池付属は、よく使う道具が標準ライブラリとして最初から入っている考え方。使うときは import が要る。\n・csv.reader が返すのは文字列のリスト。計算前に int() で変換する。\n・urllib.request は URL からデータを取り出す。smtplib はメールを送る。メールの中身を組み立てるのは email。\n・date どうしの差は timedelta。日数の整数は .days。差は間の日数で、逆向きに引くとマイナス。\n・日付に足すのは timedelta(days=…)。整数を足すと TypeError。months は無い。\n・strftime の %m は月、%M は分。%Y は4桁、%y は下2桁。数字は0を補った2桁。\n・zlib.compress はバイト列を受け取りバイト列を返す。文字列は encode してから。decompress で元に戻る。\n・圧縮で縮むかはデータしだい。くり返しの多いデータはよく縮むが、短いデータはかえって大きくなることもある。\n・timeit.timeit は number 回の合計秒数（float）。setup は1回だけで時間に入らない。文字列の文からプログラムの変数は見えない。\n・doctest は docstring の例の表示を文字で比べる。300 と 300.0 は不一致。\n・unittest は TestCase を継承し、test で始まるメソッドがテストになる。"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "b-sl2-01",
+   "question": "Python の標準ライブラリについて言われる「電池付属（batteries included）」の考え方として、正しいものはどれか。",
+   "choices": [
+    "よく使う機能が標準ライブラリとして最初から入っていて、追加のインストールなしで使える",
+    "必要な機能は pip で外部から入れる前提にして、本体には最小限の機能だけを入れておく",
+    "標準ライブラリのモジュールは、import を書かなくても組み込み関数として呼び出せる",
+    "標準ライブラリの関数は、Python の版が変わっても動きが変わらないことが約束されている"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "電池付属は、電池が同梱されたおもちゃのように、json・csv・sqlite3 など業務でよく使う道具が Python に最初から入っているという考え方です。追加のインストールは要りませんが、使うときは import を書きます。",
+   "wrongChoiceExplanations": {
+    "1": "pip で入れる外部のパッケージを前提にする考え方で、言葉の向きが反対です。",
+    "2": "標準ライブラリでも import は必要で、print や len のような組み込み関数とは扱いが別です。",
+    "3": "この言葉は版の間で動きが変わらないことを約束するものではなく、版が上がると機能が追加・変更されることもあります。"
+   },
+   "domain": "stdlib",
+   "service": "電池付属の考え方",
+   "difficulty": 1,
+   "tags": [
+    "標準ライブラリ",
+    "電池付属"
+   ],
+   "beginnerNote": "道具が最初から箱に入っている、という意味です。"
+  },
+  {
+   "id": "b-sl2-02",
+   "question": "標準ライブラリの urllib.request モジュールの主な役割として、正しいものはどれか。",
+   "choices": [
+    "メールサーバーに接続して、作ったメールを送信する",
+    "URL を指定して、Web 上のデータを取り出す",
+    "バイト列のデータを圧縮したり、元に戻したりする",
+    "短いコードを何度も実行して、かかった時間を計る"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "urllib.request は、urlopen で URL を開き、Web 上の HTML や JSON などのデータを読み出すためのモジュールです。read() で読み出した中身はバイト列なので、文字列として扱うときは decode します。",
+   "wrongChoiceExplanations": {
+    "0": "メールの送信は smtplib が受け持つ仕事です。",
+    "2": "データを小さくするのは zlib や gzip など圧縮用のモジュールの仕事です。",
+    "3": "短いコードの実行時間を計るのは timeit モジュールです。"
+   },
+   "domain": "stdlib",
+   "service": "インターネットアクセス",
+   "difficulty": 1,
+   "tags": [
+    "urllib.request",
+    "インターネット"
+   ],
+   "beginnerNote": "Web からデータを取ってくる係です。"
+  },
+  {
+   "id": "b-sl2-03",
+   "question": "smtplib モジュールの役割として、正しいものはどれか。",
+   "choices": [
+    "サーバーにたまったメールを受け取り、一覧にして読む",
+    "URL を指定して、Web ページの HTML を読み出す",
+    "メールサーバーに接続して、メールを送信する",
+    "メールの本文や添付ファイルを組み立てて形を整える"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "smtplib は、SMTP サーバー（メールを送るためのサーバー）に接続して、メールを送るためのモジュールです。実際に送るには、送信に使えるメールサーバーが必要です。",
+   "wrongChoiceExplanations": {
+    "0": "たまったメールを受け取って読むのは受信の仕組みの役目で、smtplib はその用途のモジュールではありません。",
+    "1": "URL を開いて Web のデータを読み出すのは urllib.request です。",
+    "3": "メールの中身を組み立てるのは email パッケージの担当で、smtplib の仕事ではありません。"
+   },
+   "domain": "stdlib",
+   "service": "インターネットアクセス",
+   "difficulty": 1,
+   "tags": [
+    "smtplib",
+    "メール"
+   ],
+   "beginnerNote": "SMTP はメールを送る仕組みの名前です。"
+  },
+  {
+   "id": "b-sl2-04",
+   "question": "次のコードで、変数 gap が指すものの説明として正しいものはどれか。\n```python\nfrom datetime import date\nstart = date(2027, 4, 1)\nend = date(2027, 4, 15)\ngap = end - start\n```",
+   "choices": [
+    "整数の 14",
+    "2027年4月14日を表す date オブジェクト",
+    "文字列の '14 days, 0:00:00'",
+    "14日間という期間を表す timedelta オブジェクト"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "date どうしを引き算すると、結果は2つの日付の差を表す timedelta オブジェクトになります。日数を整数で取り出すには gap.days と書き、ここでは 14 です。",
+   "wrongChoiceExplanations": {
+    "0": "整数が得られるのは .days を付けて取り出したときで、引き算の結果そのものは整数ではありません。",
+    "1": "日付どうしの引き算の結果は、4月14日のような特定の日付にはなりません。",
+    "2": "'14 days, 0:00:00' は結果を print したときに表示される文字で、gap そのものは文字列ではありません。"
+   },
+   "domain": "stdlib",
+   "service": "日付の差",
+   "difficulty": 2,
+   "tags": [
+    "datetime",
+    "timedelta"
+   ],
+   "beginnerNote": "日付の差は「日付」とは別の型になります。"
+  },
+  {
+   "id": "b-sl2-05",
+   "question": "date オブジェクト d に対して、30日後の日付を求める書き方として正しいものはどれか。なお、date と timedelta は datetime モジュールから読み込み済みとする。",
+   "choices": [
+    "d + timedelta(days=30) と書く",
+    "d + 30 と書く",
+    "d + timedelta(hours=30) と書く",
+    "date(d.year, d.month, d.day + 30) と書く"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "日付に日数を足すときは、期間を表す timedelta を作って足します。days=30 で30日分になり、月末や年末をまたいでもカレンダーどおりに計算されます。",
+   "wrongChoiceExplanations": {
+    "1": "date に整数を直接足すことはできず、TypeError になります。",
+    "2": "hours=30 は30時間、つまり1日と6時間です。date に足すと日の単位の1日だけが進みます。",
+    "3": "日の数に30を足すと31を超えることが多く、存在しない日付として ValueError になります。"
+   },
+   "domain": "stdlib",
+   "service": "日付に日数を足す",
+   "difficulty": 1,
+   "tags": [
+    "datetime",
+    "timedelta"
+   ],
+   "beginnerNote": "日付に足すのは整数ではなく期間です。"
+  },
+  {
+   "id": "b-sl2-06",
+   "question": "date や datetime の strftime メソッドの役割として、正しいものはどれか。",
+   "choices": [
+    "'2027/03/05' のような文字列を読み取って日付のオブジェクトを作る",
+    "日付や時刻を、書式コードで指定した形の文字列にする",
+    "2つの日付の差を求めて、日数を整数で返す",
+    "実行した瞬間の日付と時刻を取得して返す"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "strftime は、%Y や %m などの書式コードを並べた文字列を受け取り、日付や時刻をその形の文字列にして返します。戻り値は文字列なので、ファイル名などに組み込めます。",
+   "wrongChoiceExplanations": {
+    "0": "文字列を読み取って日時を作るのは、向きが逆の strptime というメソッドです。",
+    "2": "日付の差は引き算で求め、日数は結果の .days で取り出します。",
+    "3": "実行した瞬間の日時を返すのは datetime.now() です。"
+   },
+   "domain": "stdlib",
+   "service": "日付の書式化",
+   "difficulty": 1,
+   "tags": [
+    "datetime",
+    "strftime"
+   ],
+   "beginnerNote": "日付を「好きな形の文字列」にする道具です。"
+  },
+  {
+   "id": "b-sl2-07",
+   "question": "strftime の書式コードで、月を2桁（01〜12）で表すものはどれか。",
+   "choices": [
+    "%M",
+    "%d",
+    "%m",
+    "%y"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "%m（小文字）は月を 01〜12 の2桁で表します。大文字の %M は分なので、%Y/%m/%d %H:%M のように、日付側の月は小文字、時刻側の分は大文字と区別して書きます。",
+   "wrongChoiceExplanations": {
+    "0": "大文字の %M は分を表します。月と取り違えやすい書式コードです。",
+    "1": "%d は日を2桁で表すコードです。",
+    "3": "%y は西暦の下2桁の年を表すコードです。"
+   },
+   "domain": "stdlib",
+   "service": "書式コード",
+   "difficulty": 1,
+   "tags": [
+    "strftime",
+    "書式コード"
+   ],
+   "beginnerNote": "小文字と大文字で意味が変わります。"
+  },
+  {
+   "id": "b-sl2-08",
+   "question": "zlib モジュールの役割として、正しいものはどれか。",
+   "choices": [
+    "CSV 形式のデータを1行ずつ読み書きする",
+    "日付や時刻を決まった形の文字列にする",
+    "小さなコードの実行時間をくり返し計る",
+    "バイト列のデータを圧縮し、元に戻す"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "zlib はデータ圧縮のためのモジュールです。zlib.compress でバイト列を圧縮し、zlib.decompress で元に戻します。データが変わっていないか確かめる数値を計算する zlib.crc32 もあります。",
+   "wrongChoiceExplanations": {
+    "0": "CSV の読み書きは csv モジュールの担当です。",
+    "1": "日付を文字列にするのは datetime の strftime です。",
+    "2": "コード片の時間を計る道具は timeit で、zlib とは別のモジュールです。"
+   },
+   "domain": "stdlib",
+   "service": "データ圧縮",
+   "difficulty": 1,
+   "tags": [
+    "zlib",
+    "圧縮"
+   ],
+   "beginnerNote": "データを小さくする道具の1つです。"
+  },
+  {
+   "id": "b-sl2-09",
+   "question": "次のコードについての説明として、正しいものはどれか。\n```python\nimport zlib\nnote = '本日の在庫確認は完了'\npacked = zlib.compress(note.encode('utf-8'))\n```",
+   "choices": [
+    "文字列をバイト列に変えてから渡しているので、圧縮できる",
+    "文字列はそのまま渡せるので、encode は書かなくても同じように動く",
+    "zlib.compress は、圧縮したデータを文字列の型で返す",
+    "zlib.compress で圧縮したデータは、元の内容には戻せない"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "zlib.compress が受け取るのはバイト列（bytes）です。文字列は encode でバイト列に変えてから渡します。戻り値もバイト列で、zlib.decompress を使うと元のバイト列に戻せます。",
+   "wrongChoiceExplanations": {
+    "1": "文字列をそのまま zlib.compress に渡すと TypeError になります。",
+    "2": "圧縮した結果は文字の並びではなく、バイトの並びとして返されます。",
+    "3": "圧縮は元に戻せる方式で、zlib.decompress で元のデータが得られます。"
+   },
+   "domain": "stdlib",
+   "service": "zlib の使い方",
+   "difficulty": 2,
+   "tags": [
+    "zlib",
+    "bytes"
+   ],
+   "beginnerNote": "圧縮の道具が扱うのはバイト列です。"
+  },
+  {
+   "id": "b-sl2-10",
+   "question": "gzip モジュールの説明として、正しいものはどれか。",
+   "choices": [
+    "複数のファイルを ZIP 形式の書庫にまとめて1つにする",
+    "データを圧縮・展開でき、.gz の圧縮ファイルも読み書きできる",
+    "文字列を渡すと、圧縮の前に自動でバイト列に変えてくれる",
+    "圧縮した結果を、バイト列ではなく文字列の型で返す"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "gzip は gzip 形式の圧縮を扱うモジュールです。gzip.compress と gzip.decompress でバイト列を圧縮・展開でき、gzip.open で .gz の圧縮ファイルを直接読み書きできます。",
+   "wrongChoiceExplanations": {
+    "0": "複数のファイルを ZIP 形式でまとめるのは zipfile モジュールです。",
+    "2": "gzip.compress もバイト列を受け取るので、文字列は自分で encode してから渡します。",
+    "3": "圧縮・展開した結果はバイト列で、print すると b の付いた形で表示されます。"
+   },
+   "domain": "stdlib",
+   "service": "データ圧縮",
+   "difficulty": 1,
+   "tags": [
+    "gzip",
+    "圧縮"
+   ],
+   "beginnerNote": ".gz という拡張子のファイルでおなじみの形式です。"
+  },
+  {
+   "id": "b-sl2-11",
+   "question": "timeit モジュールの主な用途として、正しいものはどれか。",
+   "choices": [
+    "プログラム全体を実行して、関数ごとにかかった時間の内訳を表にする",
+    "決まった時刻になったら、指定した関数を自動で実行する",
+    "小さなコード片を何度もくり返し実行して、かかった時間を計る",
+    "現在の日付と時刻を取得して、決まった形の文字列にする"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "timeit は、短いコード片を指定した回数くり返し実行して、合計の時間を秒で返します。2つの書き方のどちらが速いかを比べるときに使い、コマンドラインから python -m timeit でも計れます。",
+   "wrongChoiceExplanations": {
+    "0": "プログラム全体の関数ごとの内訳を調べるのは、profile や pstats の役割です。",
+    "1": "決まった時刻に処理を始めるような予約の機能は持っていません。",
+    "3": "現在の日時を文字列にするのは、datetime の now と strftime の組み合わせです。"
+   },
+   "domain": "stdlib",
+   "service": "性能の計測",
+   "difficulty": 1,
+   "tags": [
+    "timeit",
+    "性能計測"
+   ],
+   "beginnerNote": "速さを比べたいときの道具です。"
+  },
+  {
+   "id": "b-sl2-12",
+   "question": "大きなプログラムで、どの関数にどれだけ時間がかかっているかを調べたい。このときに使う標準ライブラリのモジュールとして、適切なものはどれか。",
+   "choices": [
+    "doctest と unittest",
+    "zlib と gzip",
+    "urllib.request と smtplib",
+    "profile と pstats"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "timeit は数行のコード片を計る道具です。大きなプログラムの関数ごとの時間の内訳は、profile（速い版の cProfile もあります）で計測し、pstats で結果を並べかえて読みます。",
+   "wrongChoiceExplanations": {
+    "0": "これらはプログラムが正しく動くかを確かめるテストの道具で、時間の内訳は調べません。",
+    "1": "これらはデータを圧縮したり元に戻したりする道具です。",
+    "2": "これらはインターネットからデータを取り出したり、メールを送ったりする道具です。"
+   },
+   "domain": "stdlib",
+   "service": "性能の計測",
+   "difficulty": 2,
+   "tags": [
+    "profile",
+    "pstats"
+   ],
+   "beginnerNote": "小さなコード片用と全体用で道具が分かれます。"
+  },
+  {
+   "id": "b-sl2-13",
+   "question": "doctest モジュールの仕組みとして、正しいものはどれか。",
+   "choices": [
+    "docstring に書いた対話モードの形の例を実行し、表示が書いた結果と同じか確かめる",
+    "test で始まる名前のメソッドを集めて実行し、結果を最後にまとめて表示する",
+    "関数の引数と戻り値の型を調べ、アノテーションと合わない呼び出しを止める",
+    "期待する値をコメントに書いておき、その値を読み取って変数の値と比べる"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "doctest は、docstring の中に >>> で書いた例を実際に実行し、その次の行に書いた期待する結果と、表示される文字が一致するかを比べます。説明に書いた使い方の例が、そのままテストになります。",
+   "wrongChoiceExplanations": {
+    "1": "test で始まるメソッドを集めて実行するのは unittest の仕組みです。",
+    "2": "アノテーションは実行時に強制されず、doctest も型を調べる道具ではありません。",
+    "3": "doctest は # で始まるコメントの中身を読み取って比べる仕組みではありません。"
+   },
+   "domain": "stdlib",
+   "service": "doctest",
+   "difficulty": 1,
+   "tags": [
+    "doctest",
+    "テスト"
+   ],
+   "beginnerNote": "説明の中の使い方の例を、試しに動かす道具です。"
+  },
+  {
+   "id": "b-sl2-14",
+   "question": "doctest と比べたときの unittest の特徴として、正しいものはどれか。",
+   "choices": [
+    "テストを docstring の中に書くので、説明とテストを1か所にまとめられる",
+    "テストを別のファイルに分けて書け、多くの場合や例外も細かく確かめやすい",
+    "テストはふつうの関数として並べ、クラスを作らずに書いて動かす",
+    "print で表示した結果を、人が目で見比べて合否を決める"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "unittest は、unittest.TestCase を継承したクラスにテストのメソッドを書きます。テストを本体とは別のファイルに分けて置け、境界の値や例外が起きる場合など、たくさんの場合を細かく確かめるのに向きます。",
+   "wrongChoiceExplanations": {
+    "0": "説明の中に例を書いてそのままテストにするのは doctest の特徴です。",
+    "2": "unittest では、テストは unittest.TestCase を継承したクラスのメソッドとして書きます。",
+    "3": "unittest は assertEqual などで期待する値と自動で比べ、失敗すると FAILED と表示します。"
+   },
+   "domain": "stdlib",
+   "service": "unittest",
+   "difficulty": 2,
+   "tags": [
+    "unittest",
+    "doctest"
+   ],
+   "beginnerNote": "テスト専用の書き方をする道具です。"
+  },
+  {
+   "id": "b-sl2-15",
+   "question": "unittest でテストを書くとき、unittest.main() によってテストとして自動で実行されるメソッドの名前の付け方として、正しいものはどれか。",
+   "choices": [
+    "クラス名と同じ名前にする",
+    "名前の最後を _test にする",
+    "名前を test で始める",
+    "名前を check で始める"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "unittest は、TestCase を継承したクラスの中で、名前が test で始まるメソッドをテストとして集めて実行します。test_empty のような名前にします。それ以外の名前のメソッドは、テストの中から呼ぶ補助として使えます。",
+   "wrongChoiceExplanations": {
+    "0": "クラス名と同じ名前のメソッドは特別扱いされず、テストとして集められません。",
+    "1": "stock_test のように末尾に付けても、unittest は対象のメソッドと見なしません。",
+    "3": "check_total のような名前は、テストの中から呼ぶ補助のメソッドの扱いになり、自動では動きません。"
+   },
+   "domain": "stdlib",
+   "service": "unittest",
+   "difficulty": 1,
+   "tags": [
+    "unittest",
+    "命名"
+   ],
+   "beginnerNote": "名前の付け方だけで、テストかどうかが決まります。"
+  },
+  {
+   "id": "q-sl2-01",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nfrom datetime import date\norder = date(2026, 11, 25)\ndue = date(2026, 12, 10)\nprint((due - order).days)\n```",
+   "choices": [
+    "16",
+    "-15",
+    "15 days, 0:00:00",
+    "15"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "11月25日から12月10日までは、11月の残りの5日と12月の10日で15日です。日付の引き算の結果は timedelta で、.days を付けると日数が整数で表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "両端の日をどちらも数えた値です。引き算の差は間の日数で、端の1日は入りません。",
+    "1": "引き算の向きを逆に読んだ値です。後の日付から前の日付を引いています。",
+    "2": "これは .days を付けずに差をそのまま print したときの表示です。"
+   },
+   "domain": "stdlib",
+   "service": "日付の差",
+   "difficulty": 2,
+   "tags": [
+    "datetime",
+    "timedelta"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "15"
+   }
+  },
+  {
+   "id": "q-sl2-02",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nfrom datetime import date, timedelta\nissued = date(2027, 1, 20)\ndeadline = issued + timedelta(days=14)\nprint(deadline)\n```",
+   "choices": [
+    "2027-02-03",
+    "2027-02-04",
+    "2027/02/03",
+    "2027-2-3"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "1月20日の14日後は、1月の残りの11日と2月の3日で2月3日です。月をまたいでもカレンダーどおりに進みます。date を print すると、月と日を0で補った 年-月-日 の形で表示されます。",
+   "wrongChoiceExplanations": {
+    "1": "発行日を1日目として数えた値です。timedelta を足すと、ちょうど14日だけ進みます。",
+    "2": "区切りを / にしたいときは strftime で書式を指定します。print するだけでは区切りは変わりません。",
+    "3": "print したときの表示では、月と日は0で補われた2桁になります。"
+   },
+   "domain": "stdlib",
+   "service": "日付に日数を足す",
+   "difficulty": 2,
+   "tags": [
+    "datetime",
+    "timedelta"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2027-02-03"
+   }
+  },
+  {
+   "id": "q-sl2-03",
+   "question": "次のコードを実行したときの結果として、正しいものはどれか。\n```python\nfrom datetime import date\nd = date(2026, 12, 24)\nprint(d + 7)\n```",
+   "choices": [
+    "2026-12-31 と表示される",
+    "TypeError が発生する",
+    "2026-12-24 7 と表示される",
+    "ValueError が発生する"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "date に整数を直接足すことはできず、TypeError が発生します。日数を足すときは d + timedelta(days=7) のように、期間を表す timedelta を足します。",
+   "wrongChoiceExplanations": {
+    "0": "整数がそのまま日数として扱われると考えた結果です。日数を足すには専用の期間の型を使います。",
+    "2": "+ を、print のカンマのように値を並べて表示する記号と取り違えた結果です。",
+    "3": "ValueError は、存在しない日付を作ったときのように、型は合っていても値がおかしいときに起きます。"
+   },
+   "domain": "stdlib",
+   "service": "日付の計算の誤り",
+   "difficulty": 2,
+   "tags": [
+    "datetime",
+    "例外"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "例外: TypeError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-sl2-04",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nfrom datetime import datetime\nt = datetime(2027, 3, 5, 9, 7)\nprint(t.strftime('%Y/%m/%d %H:%M'))\n```",
+   "choices": [
+    "2027/3/5 9:7",
+    "2027/07/05 09:03",
+    "2027/03/05 09:07",
+    "27/03/05 09:07"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "%Y は4桁の年、%m は月、%d は日、%H は時、%M は分です。数字は0を補った2桁になるので、3月5日9時7分は 2027/03/05 09:07 と表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "書式コードで出す月・日・時・分の数字は、0を補った2桁になります。",
+    "1": "小文字の %m と大文字の %M の役割を入れかえて読んだ結果です。",
+    "3": "年を下2桁で表すのは小文字の %y で、ここは大文字の %Y です。"
+   },
+   "domain": "stdlib",
+   "service": "書式コード",
+   "difficulty": 2,
+   "tags": [
+    "strftime",
+    "書式コード"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2027/03/05 09:07"
+   }
+  },
+  {
+   "id": "q-sl2-05",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\nfrom datetime import date\nvisits = [date(2027, 1, 5), date(2026, 12, 28), date(2027, 1, 2)]\nprint(min(visits))\nprint(sorted(visits)[-1])\n```",
+   "choices": [
+    "2027-01-02 2027-01-05",
+    "2027-01-05 2026-12-28",
+    "2026-12-28 2027-01-02",
+    "2026-12-28 2027-01-05"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "date どうしは前後で比べられ、早い日付ほど小さいとみなされます。min は最も早い 2026-12-28 を返し、sorted で早い順に並べた最後の要素は最も遅い 2027-01-05 です。",
+   "wrongChoiceExplanations": {
+    "0": "年を見ずに、月と日の数字の小ささだけで比べた結果です。",
+    "1": "並べかえる前のリストの先頭と末尾をそのまま読んだ結果です。",
+    "2": "[-1] を、最後から2番目の要素と取り違えた結果です。"
+   },
+   "domain": "stdlib",
+   "service": "日付の比較",
+   "difficulty": 2,
+   "tags": [
+    "datetime",
+    "sorted"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2026-12-28\n2027-01-05"
+   }
+  },
+  {
+   "id": "q-sl2-06",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\nfrom datetime import date\nfor day in (28, 29):\n    try:\n        print(date(2027, 2, day))\n    except ValueError:\n        print('なし')\n```",
+   "choices": [
+    "2027-02-28 なし",
+    "2027-02-28 2027-02-29",
+    "2027-02-28 2027-03-01",
+    "なし なし"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "2027年はうるう年ではないので、2月は28日までです。date(2027, 2, 29) は存在しない日付として ValueError になり、except で受けて なし を表示します。",
+   "wrongChoiceExplanations": {
+    "1": "2月29日が毎年あると考えた結果です。",
+    "2": "存在しない日付が翌月に繰り越されると考えた結果です。date は日付を自動で繰り越しません。",
+    "3": "28日も作れないと考えた結果です。2月28日はどの年にもあります。"
+   },
+   "domain": "stdlib",
+   "service": "存在しない日付",
+   "difficulty": 2,
+   "tags": [
+    "datetime",
+    "ValueError"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2027-02-28\nなし"
+   }
+  },
+  {
+   "id": "q-sl2-07",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\nimport zlib\nlog = b'ERROR disk full\\n' * 40\npacked = zlib.compress(log)\nprint(type(packed).__name__, len(packed) < len(log))\nprint(zlib.decompress(packed) == log)\n```",
+   "choices": [
+    "str True True",
+    "bytes True True",
+    "bytes False True",
+    "bytes True False"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "zlib.compress はバイト列を受け取り、圧縮したバイト列（bytes）を返します。同じ行が40回くり返されるデータはよく縮むので元より短くなり、decompress で元と同じデータに戻ります。",
+   "wrongChoiceExplanations": {
+    "0": "圧縮した結果が文字列の型で返ると考えた結果です。",
+    "2": "くり返しの多いデータが、圧縮しても縮まないと考えた結果です。",
+    "3": "圧縮すると元のデータには戻せないと考えた結果です。"
+   },
+   "domain": "stdlib",
+   "service": "zlib の使い方",
+   "difficulty": 2,
+   "tags": [
+    "zlib",
+    "bytes"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "bytes True\nTrue"
+   }
+  },
+  {
+   "id": "q-sl2-08",
+   "question": "次の文字列 text を zlib で圧縮したい。エラーにならずに圧縮できる書き方はどれか。\n```python\nimport zlib\ntext = '月次報告：売上は前月比で増加'\n```",
+   "choices": [
+    "zlib.compress(text) と書く",
+    "zlib.compress(str(text)) と書く",
+    "zlib.compress(text.encode('utf-8')) と書く",
+    "zlib.decompress(text.encode('utf-8')) と書く"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "zlib.compress が受け取るのはバイト列です。encode('utf-8') で文字列をバイト列に変えてから渡すと圧縮できます。元に戻すときは zlib.decompress のあと、decode('utf-8') で文字列にします。",
+   "wrongChoiceExplanations": {
+    "0": "str 型をそのまま渡しているので、型が合わず TypeError になります。",
+    "1": "str() を通しても文字列のままなので、型が合わない点は変わりません。",
+    "3": "decompress は圧縮済みのデータを戻す関数で、ふつうの文字のバイト列を渡すとエラーになります。"
+   },
+   "domain": "stdlib",
+   "service": "zlib の使い方",
+   "difficulty": 2,
+   "tags": [
+    "zlib",
+    "encode"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-sl2-09",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\nimport gzip\nraw = b'sales=1200'\nback = gzip.decompress(gzip.compress(raw))\nprint(back)\nprint(back == raw)\n```",
+   "choices": [
+    "sales=1200 True",
+    "b'sales=1200' False",
+    "'sales=1200' True",
+    "b'sales=1200' True"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "gzip.compress で圧縮したデータを gzip.decompress で戻すと、元と同じバイト列になります。バイト列を print すると b の付いた形で表示され、raw と比べると等しくなります。",
+   "wrongChoiceExplanations": {
+    "0": "バイト列を print しても b の付かない形で表示されると考えた結果です。文字列にするには decode が要ります。",
+    "1": "圧縮と展開を通すと、元と違うデータになると考えた結果です。",
+    "2": "decompress の戻り値を文字列の型と考えた結果です。"
+   },
+   "domain": "stdlib",
+   "service": "gzip の使い方",
+   "difficulty": 2,
+   "tags": [
+    "gzip",
+    "bytes"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "b'sales=1200'\nTrue"
+   }
+  },
+  {
+   "id": "q-sl2-10",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\nimport timeit\nt = timeit.timeit('sorted(range(100))', number=500)\nprint(type(t).__name__)\nr = timeit.repeat('sorted(range(100))', number=500, repeat=3)\nprint(type(r).__name__, len(r))\n```",
+   "choices": [
+    "float list 3",
+    "int list 3",
+    "float list 500",
+    "float tuple 3"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "timeit.timeit は、number 回くり返した合計の時間を、秒を単位とする小数（float）で返します。timeit.repeat はその計測を repeat 回行い、各回の合計時間をリストで返すので、長さは 3 です。",
+   "wrongChoiceExplanations": {
+    "1": "計った時間が整数の型で返ると考えた結果です。",
+    "2": "くり返しの回数 number と、計測の回数 repeat を取り違えた結果です。",
+    "3": "repeat の結果が、変更できない組の型で返ると考えた結果です。"
+   },
+   "domain": "stdlib",
+   "service": "timeit の使い方",
+   "difficulty": 2,
+   "tags": [
+    "timeit",
+    "性能計測"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "float\nlist 3"
+   }
+  },
+  {
+   "id": "q-sl2-11",
+   "question": "次のコードを実行したときの結果として、正しいものはどれか。\n```python\nimport timeit\nprices = list(range(1000))\nt = timeit.timeit('sum(prices)', number=100)\nprint('計測完了')\n```",
+   "choices": [
+    "計測完了 と表示される",
+    "NameError が発生する",
+    "TypeError が発生する",
+    "計測完了 と合計の 499500 が表示される"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "文字列で渡したコードは、timeit が用意した別の名前空間で実行されます。プログラムで作った prices はそこから見えないので NameError が発生します。setup に準備のコードを書くか、関数を渡して計ります。",
+   "wrongChoiceExplanations": {
+    "0": "文字列の中の prices が、同じプログラムの変数として見えると考えた結果です。",
+    "2": "sum に数のリストを渡すこと自体は正しい書き方で、型の食い違いは起きません。",
+    "3": "timeit は文の値を表示せず、計った時間を返すだけです。しかもこのコードは計測の途中で止まります。"
+   },
+   "domain": "stdlib",
+   "service": "timeit の使い方",
+   "difficulty": 3,
+   "tags": [
+    "timeit",
+    "名前空間"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "例外: NameError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-sl2-12",
+   "question": "timeit で sum(prices) の速さを計りたい。prices は 0〜999 の整数のリストとする。エラーにならずに計測できる書き方はどれか。\n```python\nimport timeit\nstmt = 'sum(prices)'\n```",
+   "choices": [
+    "timeit.timeit(stmt, setup=list(range(1000)), number=100) と書く",
+    "timeit.timeit('prices = list(range(1000))', setup=stmt, number=100) と書く",
+    "timeit.timeit(stmt, setup='prices = list(range(1000))', number=100) と書く",
+    "timeit.timeit(sum(list(range(1000))), number=100) と書く"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "setup には、計測の前に1回だけ実行する準備のコードを文字列で渡します。setup で prices を作っておくと、計る文 sum(prices) からその名前が見えます。setup の実行時間は計測に含まれません。",
+   "wrongChoiceExplanations": {
+    "0": "setup に渡しているのはリストそのもので、実行するコードの文字列ではないのでエラーになります。",
+    "1": "計る文と準備の文が逆で、準備の側で prices を使う時点では、まだ作られていません。",
+    "3": "先に sum を計算した整数を渡していて、timeit が実行できるコードになっていません。"
+   },
+   "domain": "stdlib",
+   "service": "timeit の使い方",
+   "difficulty": 3,
+   "tags": [
+    "timeit",
+    "setup"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-sl2-13",
+   "question": "次の関数を doctest で確かめる。最後の return ... の行をどれにすると、docstring の例が失敗せずに通るか。\n```python\ndef with_tax(price):\n    \"\"\"税込み金額を返す。\n\n    >>> with_tax(1000)\n    1100\n    \"\"\"\n    return ...\n```",
+   "choices": [
+    "return price * 110 / 100 と書く",
+    "return str(price * 110 // 100) と書く",
+    "return f'{price * 110 // 100}円' と書く",
+    "return price * 110 // 100 と書く"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "doctest は、例を実行したときの表示が、次の行に書いた 1100 と文字として一致するかを比べます。// は整数の割り算なので結果は整数の 1100 になり、表示が一致して通ります。",
+   "wrongChoiceExplanations": {
+    "0": "/ の割り算は小数を返すので 1100.0 と表示され、書いた例と文字が一致しません。",
+    "1": "文字列を返すと、対話モードと同じく引用符付きの形で表示され、書いた例と一致しません。",
+    "2": "単位の付いた文字列が引用符付きで表示され、書いた例とは違う文字になります。"
+   },
+   "domain": "stdlib",
+   "service": "doctest",
+   "difficulty": 3,
+   "tags": [
+    "doctest",
+    "docstring"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-sl2-14",
+   "question": "次のテストを unittest.main() で動かしたとき、テストとして実行されるメソッドはいくつか。\n```python\nimport unittest\n\nclass TestStock(unittest.TestCase):\n    def test_add(self):\n        self.assertEqual(3 + 2, 5)\n\n    def check_total(self):\n        self.assertEqual(sum([1, 2]), 3)\n\n    def test_empty(self):\n        self.assertEqual(len([]), 0)\n```",
+   "choices": [
+    "2つ",
+    "3つ",
+    "1つ",
+    "なし"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "unittest は、TestCase を継承したクラスの中から、名前が test で始まるメソッドを集めて実行します。test_add と test_empty が該当し、check_total は自動では実行されません。",
+   "wrongChoiceExplanations": {
+    "1": "名前に関係なく、クラスの中のメソッドが全部実行されると考えた結果です。",
+    "2": "クラスの先頭に書いたメソッドだけが実行されると考えた結果です。",
+    "3": "メソッドを呼び出す行が無くても、unittest.main() が対象のメソッドを探して実行します。"
+   },
+   "domain": "stdlib",
+   "service": "unittest",
+   "difficulty": 2,
+   "tags": [
+    "unittest",
+    "TestCase"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-sl2-15",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\nimport csv\nlines = ['ペン,120', 'ノート,250']\nfor row in csv.reader(lines):\n    print(row)\n```",
+   "choices": [
+    "['ペン', 120] ['ノート', 250]",
+    "['ペン', '120'] ['ノート', '250']",
+    "ペン,120 ノート,250",
+    "['ペン,120'] ['ノート,250']"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "csv.reader は、1行をカンマで区切って、文字列のリストにして返します。数字に見える 120 も文字列のまま入るので、計算に使うときは int() で変換します。",
+   "wrongChoiceExplanations": {
+    "0": "数字の部分が自動で整数に変換されると考えた結果です。",
+    "2": "区切らずに、元の行の文字列をそのまま表示すると考えた結果です。",
+    "3": "1行がカンマで区切られず、1つの文字列のまま入ると考えた結果です。"
+   },
+   "domain": "stdlib",
+   "service": "csv の読み込み",
+   "difficulty": 2,
+   "tags": [
+    "csv",
+    "電池付属"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['ペン', '120']\n['ノート', '250']"
+   }
+  },
+  {
+   "id": "d-sl2-01",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nfrom datetime import date, timedelta\nstart = date(2027, 1, 29)\ndays = [start + timedelta(days=n) for n in range(0, 5, 2)]\nprint([d.strftime('%m/%d') for d in days])\n```",
+   "choices": [
+    "['01/29', '01/31', '02/02', '02/04']",
+    "['1/29', '1/31', '2/2']",
+    "['01/29', '01/31', '02/02']",
+    "['01/31', '02/02', '02/04']"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "range(0, 5, 2) は 0, 2, 4 なので、1月29日の0日後・2日後・4日後が作られます。1月は31日までなので、4日後は2月2日です。%m/%d は0を補った2桁で表示します。",
+   "wrongChoiceExplanations": {
+    "0": "range が終わりの値を越えて 6 まで進むと考え、6日後まで作った結果です。",
+    "1": "%m や %d が0を補わずに表示されると考えた結果です。",
+    "3": "range の最初の値を 0 ではなく 2 と読んだ結果です。"
+   },
+   "domain": "stdlib",
+   "service": "日付の一覧づくり",
+   "difficulty": 3,
+   "tags": [
+    "datetime",
+    "内包表記"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['01/29', '01/31', '02/02']"
+   }
+  },
+  {
+   "id": "d-sl2-02",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nfrom datetime import datetime\nstart = datetime(2026, 12, 24, 22, 0)\nend = datetime(2026, 12, 26, 1, 30)\ngap = end - start\nprint(gap.days, gap.seconds)\n```",
+   "choices": [
+    "2 12600",
+    "1 99000",
+    "1 210",
+    "1 12600"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "差は1日と3時間30分です。.days は日の部分の 1、.seconds は1日に満たない残りの3時間30分を秒にした 12600 です。全体を秒で知りたいときは total_seconds() を使います。",
+   "wrongChoiceExplanations": {
+    "0": "日付の数字 26 と 24 の差だけを見た結果です。時刻まで合わせると、丸2日には届きません。",
+    "1": "日の部分も含めた全体の秒数と取り違えた結果です。その値は total_seconds() で得られます。",
+    "2": "残りの部分を、秒ではなく分で数えた結果です。"
+   },
+   "domain": "stdlib",
+   "service": "時刻つきの差",
+   "difficulty": 3,
+   "tags": [
+    "datetime",
+    "timedelta"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "1 12600"
+   }
+  },
+  {
+   "id": "d-sl2-03",
+   "question": "datetime モジュールについての説明として、誤っているものはどれか。",
+   "choices": [
+    "timedelta(months=1) と書けば、ちょうど1か月後を表す期間を作れる",
+    "date どうしは < で比べられ、後の日付ほど大きいとみなされる",
+    "date(2027, 2, 29) を作ろうとすると ValueError になる",
+    "date.today() が返す日付は、実行する日によって変わる"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "timedelta には days・weeks・hours などは指定できますが、months は指定できず TypeError になります。月の長さは28〜31日とそろっていないので、1か月後は日数では決められません。",
+   "wrongChoiceExplanations": {
+    "1": "正しい説明です。早い日付ほど小さいので、sorted や min で並べかえや最小を求められます。",
+    "2": "正しい説明です。2027年はうるう年ではないので、2月29日は存在しません。",
+    "3": "正しい説明です。today は、実行したその日の日付を返します。"
+   },
+   "domain": "stdlib",
+   "service": "datetime の性質",
+   "difficulty": 3,
+   "tags": [
+    "datetime",
+    "timedelta"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-sl2-04",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\nfrom datetime import date\na = date(2026, 12, 1)\nb = date(2027, 1, 1)\nprint(b - a)\nprint((a - b).days)\n```",
+   "choices": [
+    "31 -31",
+    "31 days, 0:00:00 -31",
+    "31 days, 0:00:00 31",
+    "31 days -31"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "差を .days なしで print すると、timedelta の表示 31 days, 0:00:00 になります。2行目は前の日付から後の日付を引いているので、日数はマイナスです。",
+   "wrongChoiceExplanations": {
+    "0": "1行目は .days を付けていないので、整数だけの表示にはなりません。",
+    "2": "引き算の向きを見落とし、差がいつも正の数になると考えた結果です。",
+    "3": "期間を print した表示には、日数のあとに 時:分:秒 の部分も付きます。"
+   },
+   "domain": "stdlib",
+   "service": "日付の差の表示",
+   "difficulty": 3,
+   "tags": [
+    "datetime",
+    "timedelta"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "31 days, 0:00:00\n-31"
+   }
+  },
+  {
+   "id": "d-sl2-05",
+   "question": "データ圧縮のモジュールについての説明として、誤っているものはどれか。",
+   "choices": [
+    "zlib.compress で縮めたバイト列は、zlib.decompress で元のデータに戻る",
+    "gzip.open を使うと、.gz の圧縮ファイルを読み書きできる",
+    "zlib で圧縮すると、数バイトの短いデータでも元より小さくなる",
+    "zipfile や tarfile は、ファイルをまとめた書庫を扱うモジュールである"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "圧縮で縮むかどうかはデータしだいです。くり返しの多いデータはよく縮みますが、短いデータは圧縮のための情報が加わって、かえって元より大きくなることがあります。",
+   "wrongChoiceExplanations": {
+    "0": "正しい説明です。compress で縮めたバイト列は decompress で元に戻ります。",
+    "1": "正しい説明です。gzip.open は読み書きのときに、圧縮と展開を行います。",
+    "3": "正しい説明です。zipfile は ZIP 形式、tarfile は tar 形式の書庫を扱います。"
+   },
+   "domain": "stdlib",
+   "service": "データ圧縮",
+   "difficulty": 3,
+   "tags": [
+    "zlib",
+    "gzip"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-sl2-06",
+   "question": "次のコードについての説明として、正しいものはどれか。\n```python\nimport timeit\nsetup = 'names = [str(n) for n in range(300)]'\nt = timeit.timeit(\"','.join(names)\", setup=setup, number=1000)\n```",
+   "choices": [
+    "t は join を1回だけ実行したときの時間で、1000回分の平均ではない",
+    "setup の文も1000回くり返され、その時間も t に含まれる",
+    "t はミリ秒を単位とする整数で、何度計っても同じ値になる",
+    "t は join を1000回くり返した合計の秒数で、1回あたりは t / 1000 で求める"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "timeit.timeit は、number 回くり返した合計の時間を秒の小数で返します。1回あたりの時間は number で割って求めます。setup は計測の前に1回だけ実行され、その時間は含まれません。",
+   "wrongChoiceExplanations": {
+    "0": "number=1000 は計る文をくり返す回数の指定で、1回分だけを計る指定ではありません。",
+    "1": "setup は計測の前に一度だけ実行され、計る時間には入りません。",
+    "2": "時間は小数で返り、計るたびに少しずつ変わります。"
+   },
+   "domain": "stdlib",
+   "service": "timeit の使い方",
+   "difficulty": 3,
+   "tags": [
+    "timeit",
+    "性能計測"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-sl2-07",
+   "question": "次の関数を doctest.testmod() で確かめたときの報告として、正しいものはどれか。\n```python\ndef unit_price(total, qty):\n    \"\"\"1個あたりの金額を返す。\n\n    >>> unit_price(900, 3)\n    300\n    >>> unit_price(1000, 4)\n    250\n    \"\"\"\n    return total / qty\n```",
+   "choices": [
+    "2つの例がどちらも失敗と報告される",
+    "値が等しいので、2つの例とも通って何も表示されない",
+    "1つ目の例だけが失敗と報告される",
+    "docstring の例は実行されないので、何も報告されない"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "/ の割り算は小数を返すので、例を実行した表示は 300.0 と 250.0 になります。doctest は値ではなく表示された文字を比べるため、300 と 300.0 は一致せず、2つとも失敗になります。",
+   "wrongChoiceExplanations": {
+    "1": "300 と 300.0 は == では等しいものの、doctest が比べるのは表示された文字です。",
+    "2": "割り切れるかどうかに関係なく、/ の結果はどちらの例も同じ形で表示されます。",
+    "3": "doctest は docstring の中の >>> の行を実際に実行して確かめます。"
+   },
+   "domain": "stdlib",
+   "service": "doctest",
+   "difficulty": 3,
+   "tags": [
+    "doctest",
+    "割り算"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-sl2-08",
+   "question": "doctest と unittest の説明として、誤っているものはどれか。",
+   "choices": [
+    "doctest では、docstring に書いた使い方の例がそのままテストになる",
+    "unittest のテストは、関数の docstring の中に >>> の形で書く",
+    "unittest では、assertEqual などのメソッドで期待する値と比べる",
+    "1つのプログラムで doctest と unittest の両方を使ってもよい"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "unittest のテストは、unittest.TestCase を継承したクラスのメソッドとして書きます。docstring に書く必要はなく、本体とは別のファイルに分けて置けます。docstring に例を書くのは doctest のやり方です。",
+   "wrongChoiceExplanations": {
+    "0": "正しい説明です。説明に書いた例が、実際の動きと合っているかを確かめられます。",
+    "2": "正しい説明です。assertEqual(a, b) は a と b が等しいかを確かめます。",
+    "3": "正しい説明です。手軽な例は doctest、細かい場合分けは unittest と使い分けられます。"
+   },
+   "domain": "stdlib",
+   "service": "テストの道具",
+   "difficulty": 3,
+   "tags": [
+    "doctest",
+    "unittest"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-sl2-09",
+   "question": "次のコードを実行したときの結果として、正しいものはどれか。\n```python\nimport csv\nlines = ['ペン,120,3', 'ノート,250,2']\ntotal = 0\nfor name, price, qty in csv.reader(lines):\n    total += price * qty\nprint(total)\n```",
+   "choices": [
+    "860 と表示される",
+    "120120120250250 と表示される",
+    "TypeError が発生する",
+    "ValueError が発生する"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "csv.reader が返す値はすべて文字列なので、price は '120'、qty は '3' です。文字列どうしを * で掛けることはできず、TypeError が発生します。計算するには int(price) * int(qty) と変換します。",
+   "wrongChoiceExplanations": {
+    "0": "数字に見える値が、自動で整数になると考えた結果です。",
+    "1": "文字列の繰り返しを考えた結果ですが、* の右側も文字列なので繰り返しにもなりません。",
+    "3": "ValueError は int('ペン') のように、数として読めない文字列を変換しようとしたときに起きます。"
+   },
+   "domain": "stdlib",
+   "service": "csv の読み込み",
+   "difficulty": 3,
+   "tags": [
+    "csv",
+    "例外"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "例外: TypeError",
+    "choice": false
+   }
+  },
+  {
+   "id": "d-sl2-10",
+   "question": "日付 d から、ファイル名 report_20270105.csv を作りたい。この名前になる書き方はどれか。\n```python\nfrom datetime import date\nd = date(2027, 1, 5)\n```",
+   "choices": [
+    "'report_' + d + '.csv' と書く",
+    "'report_' + d.strftime('%y%m%d') + '.csv' と書く",
+    "'report_' + str(d) + '.csv' と書く",
+    "'report_' + d.strftime('%Y%m%d') + '.csv' と書く"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "strftime('%Y%m%d') は、4桁の年・2桁の月・2桁の日を区切りなしで並べた文字列を返します。戻り値は文字列なので、+ で前後の文字列とつなげられます。",
+   "wrongChoiceExplanations": {
+    "0": "date オブジェクトを文字列と + でつなぐことはできず、TypeError になります。",
+    "1": "小文字の %y は年を下2桁で表すので、report_270105.csv になります。",
+    "2": "str(d) は年・月・日をハイフンでつないだ形なので、report_2027-01-05.csv になります。"
+   },
+   "domain": "stdlib",
+   "service": "ファイル名づくり",
+   "difficulty": 3,
+   "tags": [
+    "strftime",
+    "文字列の連結"
+   ],
+   "beginnerNote": null
+  }
+ ],
+ "cards": {
+  "id": "l-sl2",
+  "units": [
+   {
+    "title": "電池付属とネット",
+    "goal": "標準ライブラリの考え方と、ネット用モジュールの役割が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "電池付属とは",
+      "body": "Python には、よく使う道具が標準ライブラリとして最初から入っています。追加のインストールなしで使えることを、電池付属（batteries included）と呼びます。ただし使うときは import を書きます。組み込み関数とは別です。",
+      "ex": "電池が同梱されたおもちゃは、買ってすぐ遊べます。"
+     },
+     {
+      "t": "point",
+      "head": "代表的な道具",
+      "body": "・json：JSON 形式との変換\n・csv：カンマ区切りの読み書き\n・sqlite3：サーバーなしで、ファイル1つのデータベース\n・email：メールの中身の組み立て\n版が上がると機能が変わることもあります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl2-01"
+     },
+     {
+      "t": "point",
+      "head": "csv は文字列で返す",
+      "body": "csv.reader は1行をカンマで区切り、文字列のリストにして返します。数字も文字列のままなので、計算には int() で変換します。文字列どうしを * で掛けると TypeError、int('ペン') のような変換は ValueError です。",
+      "ex": "'ペン,120' → ['ペン', '120']"
+     },
+     {
+      "t": "point",
+      "head": "URL から取り出す",
+      "body": "urllib.request は、urlopen で URL を開き、Web 上のデータを取り出すモジュールです。read() で読んだ中身はバイト列なので、文字列にするには decode します。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl2-02"
+     },
+     {
+      "t": "point",
+      "head": "メールを送る",
+      "body": "smtplib は、SMTP サーバー（送信用のメールサーバー）に接続してメールを送るモジュールです。たまったメールを受け取って読む用途ではありません。メールの中身を組み立てるのは email パッケージです。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl2-03"
+     }
+    ]
+   },
+   {
+    "title": "日付の計算",
+    "goal": "date と timedelta で、日数の差や期限を計算できる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "3つのクラス",
+      "body": "datetime モジュールの date は日付、datetime は日付と時刻、timedelta は2つの日時の差（期間）を表します。date(2027, 1, 5) のように年・月・日の順に渡します。date.today() は実行した日の日付で、日によって変わります。"
+     },
+     {
+      "t": "point",
+      "head": "日付の引き算",
+      "body": "date どうしを引くと、日付ではなく timedelta になります。日数の整数は .days で取り出します。差は間の日数なので、両端を両方数えた数にはなりません。逆向きに引くとマイナスです。",
+      "ex": "12月20日から1月8日までの .days は 19"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl2-04"
+     },
+     {
+      "t": "point",
+      "head": "期間を足す",
+      "body": "日付に timedelta(days=14) を足すと新しい日付になり、月末や年末もカレンダーどおりに進みます。日付に整数を直接足すと TypeError です。date に hours=30 の期間を足すと、日の単位の1日だけ進みます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl2-05"
+     },
+     {
+      "t": "point",
+      "head": "表示と比べ方",
+      "body": "date を print すると 2027-01-03 のように、0で補った 年-月-日 の形です。date どうしは < で比べられ、早い日ほど小さいので、sorted・min・max が使えます。"
+     },
+     {
+      "t": "point",
+      "head": "作れない指定",
+      "body": "存在しない日付（2027年2月29日など）は ValueError です。date(年, 月, 日 + 30) のように日に直接足すのも同じです。timedelta に months や years は無く、timedelta(months=1) は TypeError です。"
+     }
+    ]
+   },
+   {
+    "title": "書式と時刻",
+    "goal": "strftime の書式コードと、時刻つきの差が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "strftime とは",
+      "body": "strftime は日付や時刻を、書式コードで指定した形の文字列にするメソッドです。戻り値は文字列なので + でつなげます。逆に文字列から日時を作るのは strptime、今の日時を返すのは datetime.now() です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl2-06"
+     },
+     {
+      "t": "point",
+      "head": "書式コード",
+      "body": "・%Y：4桁の年、%y：下2桁の年\n・%m：月、%d：日（0を補った2桁）\n・%H：時、%M：分、%S：秒\n・/ や - などほかの文字はそのまま残ります。",
+      "ex": "datetime(2027,3,5,9,7) を '%Y/%m/%d %H:%M' にすると 2027/03/05 09:07"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl2-07"
+     },
+     {
+      "t": "point",
+      "head": "ファイル名を作る",
+      "body": "date を文字列と + でつなぐと TypeError です。strftime で文字列にしてからつなぎます。str(d) は 2027-01-05 のようにハイフン付きになります。",
+      "ex": "'log_' + d.strftime('%Y%m%d') → log_20270305"
+     },
+     {
+      "t": "point",
+      "head": "時刻つきの差",
+      "body": "datetime どうしの差も timedelta です。.days は日の部分、.seconds は1日に満たない残りを秒にした値で、全体の秒数は total_seconds() です。print すると 1 day, 2:15:00 や 31 days, 0:00:00 の形です。"
+     }
+    ]
+   },
+   {
+    "title": "データ圧縮",
+    "goal": "zlib と gzip などの圧縮モジュールの使い方が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "圧縮のモジュール",
+      "body": "・zlib：バイト列を圧縮・展開\n・gzip：gzip 形式。.gz ファイルも gzip.open で\n・bz2・lzma：別の方式の圧縮\n・zipfile・tarfile：ファイルをまとめた書庫"
+     },
+     {
+      "t": "point",
+      "head": "zlib の使い方",
+      "body": "zlib.compress はバイト列（bytes）を受け取り、圧縮したバイト列を返します。zlib.decompress で元に戻せます。文字列は encode してから渡し、そのままや str() では TypeError です。圧縮していないデータの decompress もエラーです。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl2-08"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl2-09"
+     },
+     {
+      "t": "point",
+      "head": "縮み方とチェック",
+      "body": "くり返しの多いデータはよく縮みます。短いデータや規則性の少ないデータは、かえって大きくなることもあり、いつも縮むわけではありません。zlib.crc32 は、データが変わったかを確かめる数値を計算します。"
+     },
+     {
+      "t": "point",
+      "head": "gzip",
+      "body": "gzip.compress と gzip.decompress で圧縮・展開し、戻り値はバイト列です。バイト列を print すると b'id,qty' のように b 付きで表示されます。扱うのはバイト列なので、画像などのデータも圧縮できます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl2-10"
+     }
+    ]
+   },
+   {
+    "title": "性能を計る",
+    "goal": "timeit の使い方と、profile との違いが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "timeit とは",
+      "body": "timeit は、小さなコード片を何度もくり返し実行して、かかった時間を計るモジュールです。2つの書き方のどちらが速いかを比べるときに使います。決まった時刻に処理を動かす機能はありません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl2-11"
+     },
+     {
+      "t": "point",
+      "head": "戻り値は合計",
+      "body": "timeit.timeit(文, setup=準備, number=回数) は、文を number 回くり返した合計の秒数を float で返します。1回あたりは number で割ります。setup は計測前に1回だけで、時間に入りません。値は計るたびに少し変わります。"
+     },
+     {
+      "t": "point",
+      "head": "名前が見える範囲",
+      "body": "文字列で渡した文は別の名前空間で動くので、プログラムの変数は見えず NameError です。使う変数は setup の文字列で作ります。リストや数値をそのまま渡すとエラーで、文と準備を逆にしてもエラーです。"
+     },
+     {
+      "t": "point",
+      "head": "repeat と全体計測",
+      "body": "timeit.repeat は計測を repeat 回行い、各回の合計時間をリストで返します。timeit は文の値を表示しません。大きなプログラムの関数ごとの内訳は、profile（cProfile）と pstats で調べます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl2-12"
+     }
+    ]
+   },
+   {
+    "title": "テストの道具",
+    "goal": "2つのテストの道具の違いと書き方が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "doctest",
+      "body": "doctest は、docstring に対話モードの形（>>> と期待する結果）で書いた例を実行し、表示が一致するか確かめます。doctest.testmod() で動かし、全部通ると何も表示されません。# のコメントや型は調べません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl2-13"
+     },
+     {
+      "t": "point",
+      "head": "表示の文字で比べる",
+      "body": "比べるのは値ではなく表示の文字です。/ の割り算は 300.0 と表示されるので、例に 300 と書くと失敗です。文字列を返すと引用符付きで表示されます。// なら整数になります。"
+     },
+     {
+      "t": "point",
+      "head": "unittest",
+      "body": "unittest は unittest.TestCase を継承したクラスにテストを書きます。本体と別のファイルに分けられ、多くの場合や例外も細かく確かめられます。assertEqual(a, b) で比べ、失敗すると FAILED と表示されます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl2-14"
+     },
+     {
+      "t": "point",
+      "head": "テストになる名前",
+      "body": "unittest.main() は、名前が test で始まるメソッドを集めて実行します。呼び出す行は要りません。check_total や、stock_test のように末尾に付けた名前は自動では動かず、補助として使えます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl2-15"
+     },
+     {
+      "t": "point",
+      "head": "使い分け",
+      "body": "docstring に例を書くのは doctest だけです。手軽な例は doctest、細かい場合分けは unittest と、1つのプログラムで両方を使えます。"
+     }
+    ]
+   }
+  ]
+ },
+ "hints": {
+  "b-sl2-01": "「電池が同梱されたおもちゃ」のたとえで、買った人が何をしなくて済むのかを考えます。import が要るかどうかも確かめます。",
+  "b-sl2-02": "インターネットの道具の中でも、メールではなく Web の側を受け持つモジュールです。相手に何を渡して、何を受け取るかを考えます。",
+  "b-sl2-03": "SMTP はメールの仕組みの片側だけを受け持ちます。メールの「送る・受け取る・組み立てる」のどれに当たるかを考えます。",
+  "b-sl2-04": "日付から日付を引くと「いつ」ではなく「どれだけ離れているか」が得られます。その差を表す型の名前を思い出します。",
+  "b-sl2-05": "date は整数との足し算を受け付けません。足す相手の型と、指定する単位が日か時間かの2点を確かめます。",
+  "b-sl2-06": "変換の向きに注目します。日付オブジェクトから何かを作るのか、日付オブジェクトを作るのかを区別します。",
+  "b-sl2-07": "書式コードは大文字と小文字で意味が変わります。時刻の側で使うのはどちらの文字かを先に思い出します。",
+  "b-sl2-08": "ログを .gz にして保存場所を節約する場面と同じ系統の道具です。その場面でデータに何をしているかを考えます。",
+  "b-sl2-09": "encode を通したあとの値の型を考えます。圧縮の関数が受け取る型と、返す型をそれぞれ確かめます。",
+  "b-sl2-10": "拡張子 .gz のファイルを思い浮かべます。複数ファイルをまとめる書庫の形式とは別物です。",
+  "b-sl2-11": "計る対象の大きさに注目します。数行のコード片か、プログラム全体の関数ごとの内訳かを区別します。",
+  "b-sl2-12": "timeit は小さなコード片向けです。大きなプログラムの「内訳」を測って、その結果を並べかえて読む2つ組を探します。",
+  "b-sl2-13": "例を書く場所と、その例の書き方に注目します。対話モードで >>> の次の行に何が出るかを思い出します。",
+  "b-sl2-14": "doctest はテストを説明の中に書きます。unittest ではテストをどこに、どんな形で書くかを比べます。",
+  "b-sl2-15": "unittest はメソッドの名前の決まった位置にある語で、テストかどうかを見分けます。末尾か先頭かがポイントです。",
+  "q-sl2-01": "11月の残りの日数と12月の日数を足します。.days を付けているので、表示の形も確かめます。",
+  "q-sl2-02": "1月は31日まであります。1月20日から14日進めたとき、1月の残りで何日使うかを先に数えます。",
+  "q-sl2-03": "日付に足しているのが timedelta ではなく整数の 7 である点に注目します。",
+  "q-sl2-04": "%m と %M、%Y と %y の大文字・小文字の違いと、数字が何桁で出るかを1つずつ確かめます。",
+  "q-sl2-05": "日付は年から順に比べられます。sorted で並べた後の [-1] がどこを指すかも確かめます。",
+  "q-sl2-06": "2027年がうるう年かどうかを考えます。作れない日付を作ろうとしたときの動きは except が受けます。",
+  "q-sl2-07": "同じ行を40回くり返したデータです。compress が返す型と、decompress で戻した値を元と比べた結果を考えます。",
+  "q-sl2-08": "zlib.compress が受け取れる型を考えます。text のままの型と、各書き方で渡る値の型を比べます。",
+  "q-sl2-09": "decompress の戻り値の型を考えます。その型の値を print すると、先頭に何が付いて表示されるかがカギです。",
+  "q-sl2-10": "timeit.timeit が返す時間の型と、repeat が「何回計ったか」の数をまとめて返す入れ物を考えます。",
+  "q-sl2-11": "文字列 'sum(prices)' は timeit の中の別の場所で実行されます。そこから prices が見えるかを考えます。",
+  "q-sl2-12": "setup は計る前に1回だけ実行される準備のコードです。setup と計る文に、それぞれ何の型の値が渡っているかを確かめます。",
+  "q-sl2-13": "doctest は表示された文字を 1100 と比べます。各書き方で返る値を対話モードで表示すると、どう見えるかを考えます。",
+  "q-sl2-14": "3つのメソッドの名前の先頭を見比べます。unittest.main() が集めるのはどんな名前のメソッドでしょうか。",
+  "q-sl2-15": "csv.reader が1行から作るものの型と、数字の部分の型を考えます。print したときの引用符の有無がカギです。",
+  "d-sl2-01": "まず range(0, 5, 2) が作る数を並べます。次に1月が何日まであるかと、%m/%d の桁数を確かめます。",
+  "d-sl2-02": "差を「何日と何時間何分」に分けます。.seconds に入るのは、そのうちどの部分かを考えます。",
+  "d-sl2-03": "4つの記述を1つずつ確かめます。日付の作り方・比べ方・期間の指定のしかたに分けて照らします。",
+  "d-sl2-04": "1行目は .days が付いているか、2行目は引き算の向きがどちらかを確かめます。",
+  "d-sl2-05": "4つの記述を1つずつ、各モジュールの役割と、圧縮したときの性質に分けて照らします。",
+  "d-sl2-06": "number=1000 が何の回数か、setup がいつ何回実行されるか、戻り値の単位と型を順に確かめます。",
+  "d-sl2-07": "total / qty の結果を対話モードで表示すると、どんな形になるかを考えます。doctest が比べるのは値か文字かがカギです。",
+  "d-sl2-08": "4つの記述を、doctest と unittest のどちらの話かに分けて、それぞれの書き方と照らします。",
+  "d-sl2-09": "csv.reader が返す price と qty の型を考えます。その型どうしに * を使えるかがポイントです。",
+  "d-sl2-10": "目標の名前は年が4桁で、区切りがありません。各書き方で、年の桁数と区切りの文字、つなぐ値の型を確かめます。"
+ },
+ "glossary": [
+  {
+   "term": "電池付属（batteries included）",
+   "explanation": "よく使う道具が標準ライブラリとして最初から入っているという Python の考え方。"
+  },
+  {
+   "term": "timedelta",
+   "explanation": "2つの日時の差（期間）を表す型。date に足すと日付が進み、.days で日数を取り出す。"
+  },
+  {
+   "term": "strftime",
+   "explanation": "日付や時刻を、%Y・%m などの書式コードで指定した形の文字列にするメソッド。"
+  },
+  {
+   "term": "データ圧縮（zlib・gzip）",
+   "explanation": "バイト列を小さくし、元に戻す。zlib は compress と decompress、gzip は .gz を扱う。"
+  },
+  {
+   "term": "timeit",
+   "explanation": "小さなコード片を指定回数くり返し、合計の実行時間を秒で返すモジュール。"
+  },
+  {
+   "term": "doctest と unittest",
+   "explanation": "doctest は docstring の例を実行し、unittest は TestCase のクラスにテストを書く。"
+  }
+ ]
+}

@@ -1,0 +1,1534 @@
+{
+ "lesson": {
+  "id": "l-dt1",
+  "title": "リストのメソッド",
+  "domain": "data",
+  "estimatedMinutes": 20,
+  "summary": "append・extend・insert・remove・pop・index・count・sort・copy などリストのメソッドの動きと戻り値、sort と sorted の違い、スタックとキュー（deque）の作り方を学びます。",
+  "sections": [
+   {
+    "heading": "メソッドの呼び出し方と要素の追加",
+    "body": "リストには、中身を操作するための専用の関数が備わっています。これをメソッド（method）と呼び、リスト.メソッド名(引数) の形で呼び出します。多くは新しいリストを作らず、リストそのものを書き換えます。\n要素を加えるメソッドは3つあります。\n・append(x)：x を1つの要素として末尾に加える\n・extend(x)：x の中身を1つずつ取り出して末尾に加える\n・insert(i, x)：番号 i の要素の前に x を差し込む\n```python\ntasks = ['見積書', '請求書']\ntasks.append('納品書')\nprint(tasks)\ntasks.extend(['領収書', '発注書'])\nprint(tasks)\ntasks.insert(1, '注文書')\nprint(tasks)\nprint(len(tasks))\n```\n```text\n['見積書', '請求書', '納品書']\n['見積書', '請求書', '納品書', '領収書', '発注書']\n['見積書', '注文書', '請求書', '納品書', '領収書', '発注書']\n6\n```\n実行すると、末尾に納品書が加わり、次に2つの書類が末尾に加わり、最後に番号1の位置へ注文書が差し込まれます。insert(i, x) は番号 i の要素を置き換えるのではなく、その前に x を入れる動きです。もともと番号1にあった請求書から後ろは、1つずつ後ろへずれます。insert(0, x) なら先頭に入り、insert(len(a), x) なら末尾に入るので、後者は append(x) と同じ結果です。要素数より大きな番号を指定してもエラーにはならず、末尾に入ります。負の番号も使えますが、insert(-1, x) は最後の要素の前に入ります。末尾に入るわけではない点に注意します。\nいちばん間違えやすいのは append と extend の違いです。append は引数を丸ごと1つの要素として加えるので、リストを渡すとリストのまま1つの要素として入ります。extend は引数の中身を1つずつ取り出して加えます。\n```python\na = [1, 2]\nb = [1, 2]\na.append([3, 4])\nb.extend([3, 4])\nprint(a, len(a))\nprint(b, len(b))\nc = ['x']\nc.extend('yz')\nprint(c)\n```\n```text\n[1, 2, [3, 4]] 3\n[1, 2, 3, 4] 4\n['x', 'y', 'z']\n```\n実行すると、a は要素が3つ（最後の要素がリスト）、b は要素が4つになります。文字列も1文字ずつ取り出せるので、extend に文字列を渡すと1文字ずつ別の要素として加わります。extend に整数を1つ渡すと、中身を取り出せないので TypeError になります。また、append も extend も受け取る引数は1つだけです。2つの値を a.append(1, 2) や a.extend(1, 2) のように並べて渡すと TypeError になります。\nなお、a.extend(x) は前に習ったスライスへの代入 a[len(a):] = x と同じ働きで、a.append(x) は a[len(a):] = [x] と同じ働きです。\n実務では、届いた受付データを append でためる、別の一覧を extend でまとめる、急ぎの案件を insert(0, x) で先頭に入れる、といった使い方をします。"
+   },
+   {
+    "heading": "要素を取り除く（remove・pop・clear）",
+    "body": "要素を取り除くメソッドは、何を手がかりに取り除くかで使い分けます。\n・remove(x)：値が x と等しい最初の要素を1つ取り除く\n・pop(i)：番号 i の要素を取り除き、その要素を返す。i を省略すると最後の要素\n・clear()：すべての要素を取り除き、空のリストにする\n```python\nstock = ['A', 'B', 'C', 'B', 'D']\nstock.remove('B')\nprint(stock)\nlast = stock.pop()\nprint(last, stock)\nfirst = stock.pop(0)\nprint(first, stock)\nstock.clear()\nprint(stock, len(stock))\n```\n```text\n['A', 'C', 'B', 'D']\nD ['A', 'C', 'B']\nA ['C', 'B']\n[] 0\n```\n実行すると、remove('B') で先頭側の B だけが消え、後ろの B は残ります。続く pop() は最後の D を取り除いて返し、pop(0) は先頭の A を取り除いて返します。最後の clear() でリストは空になり、要素数は0です。\nremove は値で指定し、pop は番号で指定します。この違いは、数値のリストで特に紛らわしくなります。\n```python\ncodes = [30, 10, 20]\ncodes.remove(10)\nprint(codes)\nx = codes.pop(1)\nprint(x, codes)\n```\n```text\n[30, 20]\n20 [30]\n```\n実行すると、remove(10) は番号10ではなく値が10の要素を消し、pop(1) は番号1にある20を取り除いて返します。pop の引数は番号なので、names.pop('山田') のように値を渡すと TypeError になります。値で探して取り除き、その値も受け取りたいときは、次の節の index で番号を調べてから pop に渡します。\n取り除けないときは例外が発生します。\n・remove に、リストに含まれない値を渡すと ValueError\n・空のリストに pop を使う、または範囲外の番号を pop に渡すと IndexError\nまた、for で回しているリストから remove すると、後ろの要素が前に詰まるので、次の要素を読み飛ばします。[1, 2, 2, 3] を回して 2 を消すと、2つ目の 2 は調べられずに残ります。\nclear は、リストの変数に空のリスト [] を代入し直すのとは違います。clear() はそのリストそのものを空にするので、同じリストを別の名前で指している変数からも空に見えます。一方、a = [] は a という名前に新しい空のリストを結びつけ直すだけで、元のリストは変わりません。\n```python\na = ['会議', '電話']\nb = a\na.clear()\nprint(b)\nc = ['会議', '電話']\nd = c\nc = []\nprint(d)\n```\n```text\n[]\n['会議', '電話']\n```\n実行すると、b は空のリストとして表示され、d は元の2つの要素のまま表示されます。\n実務では、済んだ案件を remove で外す、といった場面で使います。"
+   },
+   {
+    "heading": "探す・数える・写す（index・count・copy）",
+    "body": "リストの中を調べるメソッドと、リストを写すメソッドです。どれも元のリストは変えません。\n・index(x)：値が x と等しい最初の要素の番号を返す\n・count(x)：値が x と等しい要素の個数を返す\n・copy()：同じ要素を並べた新しいリストを作って返す\n```python\nlog = ['ok', 'ng', 'ok', 'ok', 'ng']\nprint(log.index('ng'))\nprint(log.index('ng', 2))\nprint(log.count('ok'), log.count('skip'))\n```\n```text\n1\n4\n3 0\n```\n実行すると、最初の ng の番号1、番号2から探した ng の番号4、ok と skip の個数が表示されます。index は2つ目の引数で探し始める番号を、3つ目の引数で探し終える番号を指定できます。このとき返る番号は、探し始めた位置から数えた番号ではなく、リストの先頭から数えた番号です。\n見つからないときの動きが、index と count で違います。count は個数として0を返しますが、index は ValueError を発生させます。-1 のような特別な値を返すことはありません。\ncopy() は、元と同じ要素を並べた新しいリストを返します。前に習ったスライス a[:] と同じ働きです。代入の b = a では新しいリストは作られず、同じリストに別の名前が付くだけなので、違いに注意します。\n```python\nbase = [100, 200]\nsame = base\ndup = base.copy()\nbase.append(300)\nprint(same)\nprint(dup)\n```\n```text\n[100, 200, 300]\n[100, 200]\n```\n実行すると、same は base と同じリストなので300が加わって見え、dup は写した時点の中身のままです。\nただし copy() は浅いコピー（shallow copy）です。新しく作られるのは外側のリストだけで、中に入っている要素は元のリストと同じものを指します。要素がリストのときは、中のリストを書き換えるとコピーの側にも表れます。\n```python\nteams = [['田中'], ['鈴木']]\nbackup = teams.copy()\nteams[0].append('佐藤')\nteams.append(['高橋'])\nprint(backup)\nprint(len(teams), len(backup))\n```\n```text\n[['田中', '佐藤'], ['鈴木']]\n3 2\n```\n実行すると、中のリストに加えた佐藤は backup にも表れますが、外側の teams に加えた ['高橋'] は backup には入りません。外側への追加は、コピーした側に影響しないからです。\n実務では、count で件数を確かめる、index で伝票の位置を調べる、加工前の一覧を copy で残す、といった場面で使います。"
+   },
+   {
+    "heading": "並べ替える（sort・reverse）と sorted",
+    "body": "リストを並べ替える方法は2つあります。リストのメソッド sort() と、組み込み関数の sorted() です。\n・a.sort()：リスト a そのものを小さい順（昇順）に並べ替える\n・sorted(a)：小さい順に並べた新しいリストを返し、a は変えない\nどちらも reverse=True を指定すると大きい順（降順）になります。これとは別に、reverse() というメソッドがあります。reverse() は大小を比べず、今の並びを逆の順にするだけです。\n```python\nsales = [320, 150, 480, 210]\nprint(sorted(sales))\nprint(sales)\nsales.sort(reverse=True)\nprint(sales)\nids = [3, 1, 2]\nids.reverse()\nprint(ids)\n```\n```text\n[150, 210, 320, 480]\n[320, 150, 480, 210]\n[480, 320, 210, 150]\n[2, 1, 3]\n```\n実行すると、sorted の結果は並んでいても元の sales は変わっていないこと、sort(reverse=True) で sales 自体が大きい順になったこと、reverse() で [3, 1, 2] が逆順の [2, 1, 3] になったことが分かります。reverse() の結果は大きい順ではありません。\nsorted はリスト以外も受け取れます。文字列を渡すと1文字ずつに分けて並べたリストを、タプルを渡すと並べたリストを返します。sorted('cab') は ['a', 'b', 'c'] です。一方、sort() はリストのメソッドなので、リストにしか使えません。\n並べ替えの基準は、key に関数を渡して変えられます。並べ替えのときに各要素をその関数に通し、戻り値どうしで大小を比べます。並んだ結果に入るのは、関数の戻り値ではなく元の要素です。\n```python\nnames = ['tanaka', 'Sato', 'ito', 'Kimura']\nprint(sorted(names))\nprint(sorted(names, key=str.lower))\nprint(sorted(names, key=len))\n```\n```text\n['Kimura', 'Sato', 'ito', 'tanaka']\n['ito', 'Kimura', 'Sato', 'tanaka']\n['ito', 'Sato', 'tanaka', 'Kimura']\n```\n実行すると、何も指定しないときは大文字で始まる名前が先に並びます。文字列は文字の番号（文字コード）で比べるので、英字の大文字は小文字より前になるからです。key=str.lower では小文字にした値で比べるので、大文字と小文字を区別せずに並びます。key=len では文字数で比べます。tanaka と Kimura はどちらも6文字で、元の順番のまま tanaka が先です。このように比べる値が等しい要素は、元の順番が保たれます（安定な並べ替え）。\n[3, '1', 2] のように数値と文字列が混ざったリストに sort() や sorted() を使うと、TypeError になります。数値が先に並ぶ、といった決まりはありません。\n実務では、売上を大きい順に並べて上位を確かめる、元の並びを残したまま並べた結果だけを見る、といった場面で sort と sorted を使い分けます。"
+   },
+   {
+    "heading": "戻り値に注意する（None を返すメソッド）",
+    "body": "リストをその場で書き換えるメソッドの多くは、処理のあとに何も返しません。正確には None という「値がないこと」を表す値を返します。\n・None を返す：append・extend・insert・remove・clear・sort・reverse\n・値を返す：pop は取り除いた要素、index は番号、count は個数、copy は新しいリスト\nこの違いを知らないと、並べ替えたつもりのリストが None になってしまいます。\n```python\nscores = [70, 90, 80]\nresult = scores.sort()\nprint(result)\nprint(scores)\ntop = sorted(scores, reverse=True)\nprint(top[0])\n```\n```text\nNone\n[70, 80, 90]\n90\n```\n実行すると、result は None で、並べ替えられたのは scores そのものだと分かります。scores = scores.sort() と書くと、並べ替えたあとで scores に None を代入し直すことになり、リストが失われます。その後に scores.append(100) などを書くと、None にはリストのメソッドがないので AttributeError になります。並べ替えた結果を変数に入れたいときは sorted を使います。\n同じ理由で、print(a.append(1)) は None を表示し、a.copy().sort() の結果を変数に入れても None が入ります。\nリストを関数に渡したときも、メソッドの動きに注意します。関数の引数には、リストのコピーではなく同じリストへの参照が渡されます。そのため、関数の中で append などのメソッドを使うと、呼び出した側のリストも変わります。\n```python\ndef register(queue, name):\n    queue.append(name)\n    return len(queue)\n\nwaiting = ['受付1']\nn = register(waiting, '受付2')\nprint(n, waiting)\n```\n```text\n2 ['受付1', '受付2']\n```\n実行すると、関数は要素数2を返し、呼び出した側の waiting にも受付2が加わっています。関数の中で queue = queue + [name] のように新しいリストを代入した場合は、関数の中の名前が別のリストを指すだけで、waiting は変わりません。\n実務で一覧を受け取る関数を作るときは、元の一覧を変えてよいか、写してから加工すべきかを意識します。"
+   },
+   {
+    "heading": "スタックとキュー（append・pop と deque）",
+    "body": "データをためて順に取り出す使い方には、取り出す順番によって2つの型があります。\n・スタック（stack）：最後に入れたものを最初に取り出す（後入れ先出し）\n・キュー（queue）：最初に入れたものを最初に取り出す（先入れ先出し）\nリストは、append で末尾に加え、引数なしの pop() で末尾から取り出すと、そのままスタックとして使えます。\n```python\nhistory = []\nhistory.append('入力A')\nhistory.append('入力B')\nhistory.append('入力C')\nprint(history.pop())\nprint(history.pop())\nprint(history)\n```\n```text\n入力C\n入力B\n['入力A']\n```\n実行すると、最後に入れた入力Cが最初に、次に入力Bが取り出され、入力Aだけが残ります。\nキューもリストで作ることはできます。append で末尾に加え、pop(0) で先頭から取り出せば、入れた順に取り出せます。ただし、リストの先頭から取り除くと、残りの要素をすべて1つずつ前へずらす処理が起こるので、要素が多いと遅くなります。末尾での append と pop() は、ほかの要素をずらさないので速く動きます。\nそこで、キューには標準ライブラリの collections モジュールにある deque（デック）を使います。deque は両端での追加と取り出しが速いように作られた型で、先頭から取り出すメソッド popleft() を持っています。\n```python\nfrom collections import deque\nline = deque(['客1', '客2'])\nline.append('客3')\nprint(line.popleft())\nprint(line.popleft())\nprint(line)\n```\n```text\n客1\n客2\ndeque(['客3'])\n```\n実行すると、客1、客2の順に取り出され、残った客3が deque([…]) の形で表示されます。deque には、末尾に加える append、末尾から取り出す pop のほかに、先頭に加える appendleft もあります。空の deque に popleft() や pop() を使うと、リストの pop と同じく IndexError になります。\n実務では、届いた順に処理する問い合わせの待ち行列をキューで管理します。件数が多くなる処理では deque を選びます。"
+   },
+   {
+    "heading": "間違えやすい点のまとめ",
+    "body": "・append(x) は x を1つの要素として加える。リストを渡すとリストのまま1つの要素になる\n・extend(x) は x の中身を1つずつ加える。文字列を渡すと1文字ずつ加わる。整数は渡せない（TypeError）\n・append も extend も引数は1つだけ。2つ並べて渡すと TypeError\n・insert(i, x) は番号 i の要素の前に入れる。置き換えではない。範囲外の大きな番号なら末尾、insert(-1, x) は最後の要素の前\n・remove(x) は値で指定し、最初の1つだけ取り除く。ないと ValueError\n・pop(i) は番号で指定し、取り除いた要素を返す。省略すると最後の要素。空や範囲外なら IndexError\n・clear() はそのリスト自体を空にする。a = [] は名前を新しいリストに結びつけ直すだけ\n・index(x) は最初の番号を返す。ないと ValueError（-1 は返らない）。開始位置を指定しても、返る番号は先頭から数えた番号\n・count(x) は見つからなければ0を返す\n・copy() は a[:] と同じ浅いコピー。b = a はコピーではなく同じリストの別名\n・sort() はリスト自体を並べ替え、sorted() は新しいリストを返す。sorted は文字列なども受け取れる\n・reverse() は逆順にするだけで、大きい順に並べ替えるのではない\n・key で比べる値を変えても、結果に入るのは元の要素。比べる値が同じなら元の順番のまま\n・数値と文字列が混ざったリストは並べ替えられない（TypeError）\n・append・extend・insert・remove・clear・sort・reverse は None を返す。a = a.sort() は a を None にしてしまう\n・関数にリストを渡して中で append すると、呼び出した側のリストも変わる\n・スタックは append と pop()、キューは deque の append と popleft()。リストの pop(0) は残りの要素をずらすので遅い"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "b-dt1-01",
+   "question": "引数に渡した値を、そのまま1つの要素としてリストの末尾に加えるメソッドはどれか。",
+   "choices": [
+    "extend",
+    "append",
+    "insert",
+    "copy"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "append(x) は x を1つの要素としてリストの末尾に加えます。x がリストでも、リストのまま1つの要素として入ります。",
+   "wrongChoiceExplanations": {
+    "0": "extend は引数の中身を1つずつ取り出して加えるので、リストを渡すと要素がばらばらに入ります。",
+    "2": "insert は1つ目の引数で位置を指定して差し込むメソッドで、末尾専用ではありません。",
+    "3": "copy は同じ要素を並べた新しいリストを返すだけで、要素を加えません。"
+   },
+   "domain": "data",
+   "service": "要素の追加",
+   "difficulty": 1,
+   "tags": [
+    "リスト",
+    "メソッド",
+    "append"
+   ],
+   "beginnerNote": "末尾に1つ加える基本のメソッドです。"
+  },
+  {
+   "id": "b-dt1-02",
+   "question": "リストの extend メソッドの説明として正しいものはどれか。",
+   "choices": [
+    "引数を丸ごと1つの要素として、元のリストの末尾に加える",
+    "引数の中身を1つずつ取り出し、元のリストの先頭に加える",
+    "引数の中身を1つずつ取り出し、元のリストの末尾に加える",
+    "引数と連結した新しいリストを返し、元のリストは変えない"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "extend(x) は x の中身を1つずつ取り出して末尾に加え、元のリストそのものを書き換えます。a[len(a):] = x と同じ働きです。",
+   "wrongChoiceExplanations": {
+    "0": "これはリストを渡してもリストのまま1つの要素として入れるメソッドの動きです。",
+    "1": "extend が加える場所はリストの先頭側ではありません。",
+    "3": "新しいリストを作って元を変えないのは + による連結の動きで、extend は元のリストを書き換えます。"
+   },
+   "domain": "data",
+   "service": "要素の追加",
+   "difficulty": 1,
+   "tags": [
+    "リスト",
+    "メソッド",
+    "extend"
+   ],
+   "beginnerNote": "リストどうしをつなげるときに使います。"
+  },
+  {
+   "id": "b-dt1-03",
+   "question": "a.insert(i, x) の動きとして正しいものはどれか。",
+   "choices": [
+    "番号 i の要素の前に x を差し込む",
+    "番号 i の要素を x で置き換える",
+    "番号 i の要素の後ろに x を差し込む",
+    "値が x の要素を探し、その前に i を差し込む"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "insert(i, x) は番号 i の要素の前に x を入れ、i 以降の要素は1つずつ後ろへずれます。insert(0, x) なら先頭に入ります。",
+   "wrongChoiceExplanations": {
+    "1": "番号 i の要素を置き換えるのは a[i] = x の代入で、insert は要素を減らしません。",
+    "2": "後ろに入ると考えると、insert(0, x) で先頭に入る動きと合いません。",
+    "3": "1つ目の引数が位置、2つ目が入れる値で、引数の役割が逆です。"
+   },
+   "domain": "data",
+   "service": "要素の追加",
+   "difficulty": 1,
+   "tags": [
+    "リスト",
+    "メソッド",
+    "insert"
+   ],
+   "beginnerNote": "1つ目の引数が位置、2つ目が入れる値です。"
+  },
+  {
+   "id": "b-dt1-04",
+   "question": "リストの remove メソッドの説明として正しいものはどれか。",
+   "choices": [
+    "指定した番号の要素を取り除き、その要素を返す",
+    "指定した値と等しい要素をすべて取り除く",
+    "指定した値と等しい最後の要素を1つ取り除く",
+    "指定した値と等しい最初の要素を1つ取り除く"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "remove(x) は値が x と等しい要素を先頭から探し、最初に見つかった1つだけを取り除きます。見つからなければ ValueError です。",
+   "wrongChoiceExplanations": {
+    "0": "番号で指定して取り除いた要素を返すのは、別のメソッドの動きです。",
+    "1": "同じ値が複数あっても、1回の呼び出しで消えるのは1つだけです。",
+    "2": "取り除くのはリストの後ろ側から探して見つかった要素ではありません。"
+   },
+   "domain": "data",
+   "service": "要素の削除",
+   "difficulty": 1,
+   "tags": [
+    "リスト",
+    "メソッド",
+    "remove"
+   ],
+   "beginnerNote": "remove は番号ではなく値で指定します。"
+  },
+  {
+   "id": "b-dt1-05",
+   "question": "リストの pop メソッドを引数なしで呼び出したときの動きとして正しいものはどれか。",
+   "choices": [
+    "先頭の要素を取り除き、その要素を返す",
+    "最後の要素を取り除き、その要素を返す",
+    "最後の要素を取り除き、None を返す",
+    "最後の要素を返すが、リストからは取り除かない"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "pop() は引数を省略すると最後の要素を取り除き、その要素を返します。pop(i) なら番号 i の要素です。",
+   "wrongChoiceExplanations": {
+    "0": "先頭から取り除くには pop(0) のように番号0を指定します。",
+    "2": "None を返すのは append や sort などで、pop の戻り値はそれらと異なります。",
+    "3": "取り除かずに読むのは a[-1] のようなインデックスの動きです。"
+   },
+   "domain": "data",
+   "service": "要素の削除",
+   "difficulty": 1,
+   "tags": [
+    "リスト",
+    "メソッド",
+    "pop"
+   ],
+   "beginnerNote": "pop は取り出した値を返すのが特徴です。"
+  },
+  {
+   "id": "b-dt1-06",
+   "question": "リストに含まれない値を remove メソッドに渡したときに発生する例外はどれか。",
+   "choices": [
+    "IndexError",
+    "KeyError",
+    "ValueError",
+    "TypeError"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "remove(x) は、値が x の要素が見つからないと ValueError を発生させます。index に含まれない値を渡したときも同じ ValueError です。",
+   "wrongChoiceExplanations": {
+    "0": "IndexError は、空のリストへの pop など番号が範囲外のときの例外です。",
+    "1": "KeyError は辞書で存在しないキーを指定したときの例外で、リストの remove では起きません。",
+    "3": "TypeError は型が合わないときの例外で、値が見つからないことによるものではありません。"
+   },
+   "domain": "data",
+   "service": "要素の削除",
+   "difficulty": 2,
+   "tags": [
+    "リスト",
+    "remove",
+    "例外"
+   ],
+   "beginnerNote": "値で探すメソッドは、見つからないと ValueError です。"
+  },
+  {
+   "id": "b-dt1-07",
+   "question": "count メソッドに、リストに含まれない値を渡したときの動きとして正しいものはどれか。",
+   "choices": [
+    "0 を返す",
+    "ValueError が発生する",
+    "None を返す",
+    "-1 を返す"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "count(x) は値が x と等しい要素の個数を返すので、1つもなければ個数として0を返します。例外は発生しません。",
+   "wrongChoiceExplanations": {
+    "1": "見つからないと例外になるのは、番号を調べる index の動きです。",
+    "2": "None を返すのはリストをその場で書き換えるメソッドで、count は個数を返します。",
+    "3": "見つからないときに -1 を返す決まりは、リストのメソッドにはありません。"
+   },
+   "domain": "data",
+   "service": "探す・数える",
+   "difficulty": 1,
+   "tags": [
+    "リスト",
+    "メソッド",
+    "count"
+   ],
+   "beginnerNote": "個数を数えるだけなので、無くてもエラーにはなりません。"
+  },
+  {
+   "id": "b-dt1-08",
+   "question": "リストの index メソッドの説明として正しいものはどれか。",
+   "choices": [
+    "指定した番号にある要素の値を返す",
+    "指定した値と等しい要素の個数を返す",
+    "指定した値と等しい最後の要素の番号を返す",
+    "指定した値と等しい最初の要素の番号を返す"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "index(x) は値が x と等しい要素を先頭から探し、最初に見つかった要素の番号を返します。見つからなければ ValueError です。",
+   "wrongChoiceExplanations": {
+    "0": "番号から値を取り出すのは a[i] のインデックスで、index は値から番号を調べます。",
+    "1": "個数を返すのは count の動きです。",
+    "2": "同じ値が複数あるとき、返るのは後ろ側の要素の番号ではありません。"
+   },
+   "domain": "data",
+   "service": "探す・数える",
+   "difficulty": 1,
+   "tags": [
+    "リスト",
+    "メソッド",
+    "index"
+   ],
+   "beginnerNote": "値から番号を調べるメソッドです。"
+  },
+  {
+   "id": "b-dt1-09",
+   "question": "a.copy() の説明として正しいものはどれか。",
+   "choices": [
+    "a と同じリストを指す別の名前を返す",
+    "中のリストまで新しく作り直したリストを返す",
+    "a と同じ要素を並べた新しいリストを返す",
+    "a を空にし、取り出した要素を並べたリストを返す"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "copy() は a と同じ要素を並べた新しいリストを返し、a[:] と同じ浅いコピーです。中の要素は元と同じものを指します。",
+   "wrongChoiceExplanations": {
+    "0": "同じリストに別の名前を付けるのは b = a の代入の動きで、新しいリストは作られません。",
+    "1": "copy は外側だけを新しくする浅いコピーで、中のリストは元と同じものを指します。",
+    "3": "copy は元のリストを変えません。空にするのは clear の動きです。"
+   },
+   "domain": "data",
+   "service": "コピー",
+   "difficulty": 2,
+   "tags": [
+    "リスト",
+    "メソッド",
+    "copy"
+   ],
+   "beginnerNote": "copy と代入 b = a は別物です。"
+  },
+  {
+   "id": "b-dt1-10",
+   "question": "リストの sort メソッドと組み込み関数 sorted の違いとして正しいものはどれか。",
+   "choices": [
+    "sort は元のリストを書き換え、sorted は新しいリストを返す",
+    "sort は新しいリストを返し、sorted は元のリストを書き換える",
+    "どちらも元のリストを書き換え、並べ替えたリストを返す",
+    "どちらも新しいリストを返し、元のリストは変えない"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "a.sort() は a そのものを並べ替えて None を返します。sorted(a) は並べた新しいリストを返し、a は変えません。",
+   "wrongChoiceExplanations": {
+    "1": "2つの役割が逆になっています。リストのメソッドの側が、その場で書き換えます。",
+    "2": "片方は元を変えずに新しいリストを返し、もう片方は書き換えたあと None を返します。",
+    "3": "リストのメソッドの側はその場で並べ替えるので、元のリストが変わります。"
+   },
+   "domain": "data",
+   "service": "sortとsorted",
+   "difficulty": 2,
+   "tags": [
+    "リスト",
+    "sort",
+    "sorted"
+   ],
+   "beginnerNote": "メソッドはその場で、関数は新しく作る、と覚えます。"
+  },
+  {
+   "id": "b-dt1-11",
+   "question": "リストの reverse メソッドの説明として正しいものはどれか。",
+   "choices": [
+    "要素を大きい順に並べ替える",
+    "大小を比べずに、今の並びを逆の順にする",
+    "逆順に並べた新しいリストを返し、元は変えない",
+    "先頭と最後の要素だけを入れ替える"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "reverse() は大小を比べず、今の並びを逆の順にします。[3, 1, 2] なら [2, 1, 3] で、大きい順になるとは限りません。",
+   "wrongChoiceExplanations": {
+    "0": "大きい順に並べ替えるのは sort(reverse=True) の動きで、reverse は大小を比べません。",
+    "2": "reverse はリストのメソッドで、元のリストそのものを書き換えて None を返します。",
+    "3": "入れ替わるのは両端の2つだけではなく、並び全体です。"
+   },
+   "domain": "data",
+   "service": "並べ替え",
+   "difficulty": 1,
+   "tags": [
+    "リスト",
+    "reverse"
+   ],
+   "beginnerNote": "reverse は並べ替えではなく、逆向きにするだけです。"
+  },
+  {
+   "id": "b-dt1-12",
+   "question": "次のうち、呼び出したときの戻り値が None になるリストのメソッドはどれか。",
+   "choices": [
+    "pop",
+    "index",
+    "copy",
+    "sort"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "sort はリストそのものを並べ替え、None を返します。append・extend・insert・remove・clear・reverse も同じく None を返します。",
+   "wrongChoiceExplanations": {
+    "0": "pop はリストを書き換えますが、取り除いた要素を返します。",
+    "1": "index は見つかった要素の番号を返します。",
+    "2": "copy は新しく作ったリストを返します。"
+   },
+   "domain": "data",
+   "service": "戻り値",
+   "difficulty": 2,
+   "tags": [
+    "リスト",
+    "戻り値",
+    "None"
+   ],
+   "beginnerNote": "その場で書き換えるメソッドの多くは None を返します。"
+  },
+  {
+   "id": "b-dt1-13",
+   "question": "最後に入れたものを最初に取り出すスタックをリストで作るとき、使うメソッドの組み合わせとして正しいものはどれか。",
+   "choices": [
+    "append と、引数なしの pop",
+    "append と、番号0を指定した pop",
+    "append と、値を指定した remove",
+    "extend と、番号0を指定した pop"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "スタックは後入れ先出しです。append で末尾に加え、引数なしの pop() で末尾から取り出すと、最後に入れたものが最初に出てきます。",
+   "wrongChoiceExplanations": {
+    "1": "末尾に加えて先頭から取り出すと、最初に入れたものから出てくるキューの動きになります。",
+    "2": "remove は値を指定して取り除くだけで、取り出した値を返しません。",
+    "3": "extend で末尾に加えて先頭から取り出すと、入れた順に出てきます。"
+   },
+   "domain": "data",
+   "service": "スタック",
+   "difficulty": 1,
+   "tags": [
+    "スタック",
+    "append",
+    "pop"
+   ],
+   "beginnerNote": "皿を積んで上から取る形がスタックです。"
+  },
+  {
+   "id": "b-dt1-14",
+   "question": "先に入れたものから順に取り出すキューを collections.deque で作るとき、先頭の要素を取り除いて返すメソッドはどれか。",
+   "choices": [
+    "pop",
+    "appendleft",
+    "popleft",
+    "clear"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "deque は両端での追加と取り出しが速い型で、popleft() は先頭の要素を取り除いて返します。append と組み合わせてキューにします。",
+   "wrongChoiceExplanations": {
+    "0": "deque の pop は、末尾の要素を取り除いて返します。",
+    "1": "appendleft は先頭に要素を加えるメソッドで、取り出しはしません。",
+    "3": "clear はすべての要素を取り除くだけで、要素を返しません。"
+   },
+   "domain": "data",
+   "service": "キューとdeque",
+   "difficulty": 1,
+   "tags": [
+    "キュー",
+    "deque",
+    "collections"
+   ],
+   "beginnerNote": "deque の left は先頭側を表します。"
+  },
+  {
+   "id": "b-dt1-15",
+   "question": "リストの pop(0) をキューの取り出しに使うと、要素が多いときに遅くなる理由として正しいものはどれか。",
+   "choices": [
+    "先頭の要素を探すため、全要素の値を比べるため",
+    "先頭を取り除くと、残りの要素をすべて前へずらすため",
+    "取り出すたびに、リスト全体のコピーを作るため",
+    "空のリストかどうかを、全要素で確かめるため"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "リストの先頭から取り除くと、残りの要素を1つずつ前へずらす処理が起こります。末尾の append と pop() ではずらしが起きません。",
+   "wrongChoiceExplanations": {
+    "0": "番号0は直接分かるので、値を比べて探す処理は起きません。",
+    "2": "pop はコピーを作らず、元のリストそのものを書き換えます。",
+    "3": "空かどうかは要素数で分かり、全要素を確かめる処理はありません。"
+   },
+   "domain": "data",
+   "service": "キューとdeque",
+   "difficulty": 2,
+   "tags": [
+    "キュー",
+    "pop",
+    "deque"
+   ],
+   "beginnerNote": "先頭から取り出すときは deque を使います。"
+  },
+  {
+   "id": "q-dt1-01",
+   "question": "次のコードの出力はどれか。\n```python\na = ['会議']\na.append(['電話', 'メール'])\nprint(len(a), a[-1])\n```",
+   "choices": [
+    "3 メール",
+    "2 メール",
+    "1 ['会議', ['電話', 'メール']]",
+    "2 ['電話', 'メール']"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "append は引数のリストを丸ごと1つの要素として加えるので、a は ['会議', ['電話', 'メール']] です。要素数は2で、a[-1] は加えたリストそのものです。",
+   "wrongChoiceExplanations": {
+    "0": "引数の中身を1つずつ加える extend の動きと考えたときの結果です。",
+    "1": "要素数は合っていますが、最後の要素を加えたリストの中の最後の値と考えています。",
+    "2": "append が元のリストごと新しい1つのリストにまとめると考えています。"
+   },
+   "domain": "data",
+   "service": "appendとextend",
+   "difficulty": 2,
+   "tags": [
+    "append",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2 ['電話', 'メール']"
+   }
+  },
+  {
+   "id": "q-dt1-02",
+   "question": "次のコードの出力はどれか。\n```python\ntags = ['急ぎ']\ntags.extend('OK')\ntags.extend(['確認'])\nprint(tags)\n```",
+   "choices": [
+    "['急ぎ', 'O', 'K', '確認']",
+    "['急ぎ', 'OK', '確認']",
+    "['急ぎ', 'OK', ['確認']]",
+    "['急ぎ', 'O', 'K', ['確認']]"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "extend は引数の中身を1つずつ加えます。文字列 'OK' は1文字ずつの 'O' と 'K' に分かれ、['確認'] からは '確認' が1つ加わります。",
+   "wrongChoiceExplanations": {
+    "1": "文字列を1つの要素として加えると考えたときの結果で、文字列も1文字ずつ取り出されます。",
+    "2": "1回目と2回目の両方を、引数を丸ごと加える動きと考えています。",
+    "3": "文字列は分解できていますが、リストの引数はそのまま入ると考えています。"
+   },
+   "domain": "data",
+   "service": "appendとextend",
+   "difficulty": 2,
+   "tags": [
+    "extend",
+    "文字列",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['急ぎ', 'O', 'K', '確認']"
+   }
+  },
+  {
+   "id": "q-dt1-03",
+   "question": "次のコードの出力はどれか。\n```python\nq = [10, 20, 30]\nq.insert(-1, 25)\nq.insert(10, 40)\nprint(q)\n```",
+   "choices": [
+    "[10, 20, 30, 25, 40]",
+    "[10, 25, 20, 30, 40]",
+    "[10, 20, 25, 30, 40]",
+    "[10, 20, 25, 30]"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "insert(-1, 25) は最後の要素30の前に25を入れます。insert(10, 40) は番号が要素数より大きいのでエラーにならず、末尾に40が入ります。",
+   "wrongChoiceExplanations": {
+    "0": "insert(-1, x) で末尾に入ると考えたときの結果です。",
+    "1": "-1 を、最後の要素の後ろからさらに1つ前の位置と数えたときの結果です。",
+    "3": "要素数より大きな番号を指定すると、何も加わらないと考えています。"
+   },
+   "domain": "data",
+   "service": "insertの位置",
+   "difficulty": 3,
+   "tags": [
+    "insert",
+    "負の番号",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[10, 20, 25, 30, 40]"
+   }
+  },
+  {
+   "id": "q-dt1-04",
+   "question": "次のコードの出力はどれか。\n```python\ncalls = ['A社', 'B社', 'A社', 'C社']\ncalls.remove('A社')\nx = calls.pop(1)\nprint(x, calls)\n```",
+   "choices": [
+    "B社 ['A社', 'C社']",
+    "A社 ['B社', 'C社']",
+    "C社 ['B社']",
+    "None ['B社', 'C社']"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "remove('A社') は先頭の A社だけを取り除き、['B社', 'A社', 'C社'] になります。pop(1) は番号1の A社を取り除いて返すので、残りは B社と C社です。",
+   "wrongChoiceExplanations": {
+    "0": "remove が後ろ側の A社を取り除くと考えたときの結果です。",
+    "2": "remove が同じ値をまとめて取り除くと考えたときの結果です。",
+    "3": "pop も、その場で書き換えるほかのメソッドと同じく何も返さないと考えています。"
+   },
+   "domain": "data",
+   "service": "removeとpop",
+   "difficulty": 2,
+   "tags": [
+    "remove",
+    "pop",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "A社 ['B社', 'C社']"
+   }
+  },
+  {
+   "id": "q-dt1-05",
+   "question": "次のコードの出力はどれか。\n```python\nmarks = ['○', '×', '○', '×', '○']\nprint(marks.index('×', 2), marks.count('○'))\n```",
+   "choices": [
+    "1 3",
+    "4 3",
+    "3 2",
+    "3 3"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "index('×', 2) は番号2から探し、最初の × は番号3です。返る番号はリストの先頭から数えます。count('○') はリスト全体で3つです。",
+   "wrongChoiceExplanations": {
+    "0": "探し始める番号を無視したか、番号2から数え直した位置を答えた結果です。",
+    "1": "見つかった要素の番号を、1から数えたときの結果です。",
+    "2": "count にも番号2から数える指定が効くと考え、後ろ側だけ数えた結果です。"
+   },
+   "domain": "data",
+   "service": "探す・数える",
+   "difficulty": 2,
+   "tags": [
+    "index",
+    "count",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "3 3"
+   }
+  },
+  {
+   "id": "q-dt1-06",
+   "question": "次のコードの出力はどれか。\n```python\nprices = [300, 120, 250]\nresult = prices.sort()\nprint(result, prices)\n```",
+   "choices": [
+    "None [120, 250, 300]",
+    "[120, 250, 300] [120, 250, 300]",
+    "[120, 250, 300] [300, 120, 250]",
+    "None [300, 120, 250]"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "sort() は prices そのものを小さい順に並べ替え、戻り値は None です。そのため result は None、prices は [120, 250, 300] になります。",
+   "wrongChoiceExplanations": {
+    "1": "sort が並べ替えたリストを返すと考えたときの結果です。",
+    "2": "sort を、元を変えずに新しいリストを返す関数と同じ動きと考えています。",
+    "3": "戻り値は読めていますが、元のリストが並べ替えられないと考えています。"
+   },
+   "domain": "data",
+   "service": "戻り値",
+   "difficulty": 2,
+   "tags": [
+    "sort",
+    "None",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "None [120, 250, 300]"
+   }
+  },
+  {
+   "id": "q-dt1-07",
+   "question": "次のコードの出力はどれか。\n```python\nnums = [4, 1, 3]\nnew = sorted(nums, reverse=True)\nnums.reverse()\nprint(new, nums)\n```",
+   "choices": [
+    "[4, 3, 1] [4, 3, 1]",
+    "[4, 3, 1] [1, 3, 4]",
+    "[4, 3, 1] [3, 1, 4]",
+    "[1, 3, 4] [3, 1, 4]"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "sorted(nums, reverse=True) は大きい順の新しいリスト [4, 3, 1] を返し、nums は変えません。続く reverse() は [4, 1, 3] の並びを逆にするだけなので [3, 1, 4] です。",
+   "wrongChoiceExplanations": {
+    "0": "reverse メソッドが大きい順に並べ替えると考えたときの結果です。",
+    "1": "reverse メソッドが小さい順に並べ替えると考えたときの結果です。",
+    "3": "reverse=True を付けても小さい順のままと考えたときの結果です。"
+   },
+   "domain": "data",
+   "service": "並べ替え",
+   "difficulty": 2,
+   "tags": [
+    "sorted",
+    "reverse",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[4, 3, 1] [3, 1, 4]"
+   }
+  },
+  {
+   "id": "q-dt1-08",
+   "question": "次のコードの出力はどれか。\n```python\na = [1, 2]\nb = a\nc = a.copy()\nb.append(3)\nprint(a, c)\n```",
+   "choices": [
+    "[1, 2] [1, 2]",
+    "[1, 2, 3] [1, 2]",
+    "[1, 2, 3] [1, 2, 3]",
+    "[1, 2] [1, 2, 3]"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "b = a は同じリストに別の名前を付けるだけなので、b.append(3) は a にも表れます。c は copy() で作った新しいリストなので [1, 2] のままです。",
+   "wrongChoiceExplanations": {
+    "0": "b = a で別のリストが作られると考え、b への追加が a に表れないとした結果です。",
+    "2": "copy で作ったリストも a と同じリストを指すと考えたときの結果です。",
+    "3": "b と c の役割を取り違え、copy の側が a と結びついていると考えています。"
+   },
+   "domain": "data",
+   "service": "コピー",
+   "difficulty": 2,
+   "tags": [
+    "copy",
+    "代入",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[1, 2, 3] [1, 2]"
+   }
+  },
+  {
+   "id": "q-dt1-09",
+   "question": "次のコードの出力はどれか。\n```python\nrooms = [['佐藤'], ['伊藤']]\nsaved = rooms.copy()\nrooms[1].append('加藤')\nrooms.append(['工藤'])\nprint(len(saved), saved[1])\n```",
+   "choices": [
+    "2 ['伊藤']",
+    "3 ['伊藤', '加藤']",
+    "3 ['伊藤']",
+    "2 ['伊藤', '加藤']"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "copy() は外側だけを新しくする浅いコピーです。中のリスト ['伊藤'] は共有されるので加藤が表れますが、外側に加えた ['工藤'] は saved に入らず、要素数は2のままです。",
+   "wrongChoiceExplanations": {
+    "0": "copy が中のリストまで新しく作ると考え、中への追加が表れないとした結果です。",
+    "1": "外側のリストへの追加も、コピーした側に表れると考えた結果です。",
+    "2": "外側への追加だけが表れ、中への追加は表れないと、浅いコピーの動きを逆に考えています。"
+   },
+   "domain": "data",
+   "service": "浅いコピー",
+   "difficulty": 3,
+   "tags": [
+    "copy",
+    "浅いコピー",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2 ['伊藤', '加藤']"
+   }
+  },
+  {
+   "id": "q-dt1-10",
+   "question": "次のコードを実行したときの結果として正しいものはどれか。\n```python\nbox = ['A']\nbox.pop()\nbox.pop()\nprint(box)\n```",
+   "choices": [
+    "IndexError が発生する",
+    "ValueError が発生する",
+    "エラーにならず [] と表示される",
+    "エラーにならず None と表示される"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "1回目の pop() で 'A' が取り除かれ、リストは空になります。空のリストに2回目の pop() を使うと IndexError が発生し、print には進みません。",
+   "wrongChoiceExplanations": {
+    "1": "ValueError は、remove や index に含まれない値を渡したときの例外です。",
+    "2": "空のリストからは取り出せる要素がなく、何もせずに続くわけではありません。",
+    "3": "取り出す要素がないときに None を返す決まりはありません。"
+   },
+   "domain": "data",
+   "service": "要素の削除",
+   "difficulty": 2,
+   "tags": [
+    "pop",
+    "例外",
+    "IndexError"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "例外: IndexError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-dt1-11",
+   "question": "次のコードを実行したときの結果として正しいものはどれか。\n```python\nids = [101, 102]\nids.remove(1)\nprint(ids)\n```",
+   "choices": [
+    "[101] と表示される",
+    "[102] と表示される",
+    "ValueError が発生する",
+    "IndexError が発生する"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "remove の引数は値です。ids に値が1の要素はないので ValueError が発生します。番号1の要素を取り除くなら pop(1) を使います。",
+   "wrongChoiceExplanations": {
+    "0": "remove の引数を番号と考え、番号1の要素を取り除いたときの結果です。",
+    "1": "remove の引数を、1から数えた番号と考えたときの結果です。",
+    "3": "番号の範囲外と考えていますが、remove の引数は番号ではありません。"
+   },
+   "domain": "data",
+   "service": "removeとpop",
+   "difficulty": 2,
+   "tags": [
+    "remove",
+    "例外",
+    "ValueError"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "例外: ValueError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-dt1-12",
+   "question": "次のリスト data を変えずに、小さい順に並べた新しいリスト result を作るコードとして正しいものはどれか。\n```python\ndata = [5, 2, 8]\n```",
+   "choices": [
+    "result = data.sort() と書く",
+    "result = sorted(data) と書く",
+    "result = data; result.sort() と書く",
+    "result = data.copy().sort() と書く"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "sorted(data) は並べた新しいリスト [2, 5, 8] を返し、data は [5, 2, 8] のままです。sort を使う書き方は、None が入るか data が変わります。",
+   "wrongChoiceExplanations": {
+    "0": "sort はその場で並べ替えて None を返すので、result は None になり、data も変わります。",
+    "2": "代入では同じリストに別名が付くだけなので、data も並べ替えられてしまいます。",
+    "3": "写したリストは並べ替えられますが、sort の戻り値の None が result に入ります。"
+   },
+   "domain": "data",
+   "service": "sortとsorted",
+   "difficulty": 3,
+   "tags": [
+    "sorted",
+    "sort",
+    "コードの選択"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-dt1-13",
+   "question": "次のリスト tasks の末尾に 'X' と 'Y' を別々の要素として加え、要素数を2つ増やすコードとして正しいものはどれか。\n```python\ntasks = ['A']\n```",
+   "choices": [
+    "tasks.append(['X', 'Y']) と書く",
+    "tasks.insert(len(tasks), ['X', 'Y']) と書く",
+    "tasks.extend('X', 'Y') と書く",
+    "tasks.extend(['X', 'Y']) と書く"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "extend(['X', 'Y']) はリストの中身を1つずつ取り出して加えるので、'X' と 'Y' が別々の要素になり、要素数が2つ増えます。",
+   "wrongChoiceExplanations": {
+    "0": "リストが丸ごと1つの要素として入るので、要素数は1つしか増えません。",
+    "1": "末尾に入りますが、リストのまま1つの要素として入ります。",
+    "2": "extend が受け取る引数は1つだけなので、2つ並べると TypeError になります。"
+   },
+   "domain": "data",
+   "service": "appendとextend",
+   "difficulty": 3,
+   "tags": [
+    "extend",
+    "append",
+    "コードの選択"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-dt1-14",
+   "question": "次のコードの出力はどれか。\n```python\ndef add_item(items, x):\n    items.append(x)\n    return len(items)\n\ncart = ['ペン']\nn = add_item(cart, 'ノート')\nprint(n, cart)\n```",
+   "choices": [
+    "2 ['ペン', 'ノート']",
+    "2 ['ペン']",
+    "None ['ペン', 'ノート']",
+    "2 ['ノート', 'ペン']"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "関数には cart と同じリストへの参照が渡るので、items.append で cart にもノートが加わります。関数は append のあとの要素数2を返します。",
+   "wrongChoiceExplanations": {
+    "1": "関数にはリストのコピーが渡ると考え、cart は変わらないとした結果です。",
+    "2": "関数の戻り値を、中で呼んだ append の戻り値と取り違えています。",
+    "3": "append が先頭に要素を加えると考えたときの結果です。"
+   },
+   "domain": "data",
+   "service": "関数とリスト",
+   "difficulty": 2,
+   "tags": [
+    "関数",
+    "append",
+    "参照",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2 ['ペン', 'ノート']"
+   }
+  },
+  {
+   "id": "q-dt1-15",
+   "question": "次のコードの出力はどれか。\n```python\nstack = [1, 2, 3]\ntotal = 0\nwhile len(stack) > 0:\n    total = total * 10 + stack.pop()\nprint(total)\n```",
+   "choices": [
+    "123",
+    "6",
+    "321",
+    "3"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "pop() は末尾から取り出すので、3、2、1 の順に出てきます。total は 3、32、321 と変わり、リストが空になったところで while を抜けます。",
+   "wrongChoiceExplanations": {
+    "0": "pop() が先頭から要素を取り出すと考えたときの結果です。",
+    "1": "取り出した値をそのまま足し合わせ、10倍する部分を見落としています。",
+    "3": "pop() が要素を取り除かず、1回で while を抜けると考えています。"
+   },
+   "domain": "data",
+   "service": "スタック",
+   "difficulty": 2,
+   "tags": [
+    "pop",
+    "while",
+    "スタック",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "321"
+   }
+  },
+  {
+   "id": "d-dt1-01",
+   "question": "リストのメソッドについての説明として誤っているものはどれか。",
+   "choices": [
+    "pop は、取り除いた要素を戻り値として返す",
+    "count は、値が見つからないと0を返す",
+    "index は、値が見つからないと -1 を返す",
+    "clear は、すべての要素を取り除いて None を返す"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "index は値が見つからないと ValueError を発生させ、-1 のような特別な値は返しません。見つからないとき0を返すのは count です。",
+   "wrongChoiceExplanations": {
+    "0": "pop は、その場で書き換えるメソッドの中では例外的に、取り除いた要素を返します。",
+    "1": "count は個数を数えるので、1つもなければ0が返ります。",
+    "3": "clear はリストそのものを空にし、ほかの書き換えるメソッドと同じく None を返します。"
+   },
+   "domain": "data",
+   "service": "探す・数える",
+   "difficulty": 3,
+   "tags": [
+    "index",
+    "count",
+    "誤っているもの"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-dt1-02",
+   "question": "次のコードの出力はどれか。\n```python\nlog = [3, 1, 2]\nordered = sorted(log)\nlog = log.sort()\nprint(ordered, log)\n```",
+   "choices": [
+    "[1, 2, 3] [1, 2, 3]",
+    "[3, 1, 2] None",
+    "None [1, 2, 3]",
+    "[1, 2, 3] None"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "sorted(log) は並べた新しいリスト [1, 2, 3] を返します。log.sort() は log を並べ替えたあと None を返し、その None が log に代入されるので、log は None になります。",
+   "wrongChoiceExplanations": {
+    "0": "log.sort() が並べ替えたリストを返すと考えたときの結果です。",
+    "1": "sorted が元の並びのまま新しいリストを返すと考えています。",
+    "2": "sorted と sort の戻り値を逆に考えたときの結果です。"
+   },
+   "domain": "data",
+   "service": "戻り値",
+   "difficulty": 3,
+   "tags": [
+    "sort",
+    "sorted",
+    "None",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[1, 2, 3] None"
+   }
+  },
+  {
+   "id": "d-dt1-03",
+   "question": "次のコードの出力はどれか。\n```python\nfrom collections import deque\nq = deque()\nq.append('A')\nq.append('B')\nq.appendleft('C')\nfirst = q.popleft()\nlast = q.pop()\nprint(first, last, len(q))\n```",
+   "choices": [
+    "A B 1",
+    "C B 1",
+    "A C 1",
+    "C B 3"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "deque は C、A、B の並びになります。popleft() は先頭の C、pop() は末尾の B を取り除いて返すので、残りは A の1つです。",
+   "wrongChoiceExplanations": {
+    "0": "appendleft で加えた要素の位置を見落とし、A を先頭と考えた結果です。",
+    "2": "appendleft が末尾に加えると考え、並びを A、B、C としたときの結果です。",
+    "3": "popleft と pop が要素を取り除かず、読むだけと考えたときの結果です。"
+   },
+   "domain": "data",
+   "service": "キューとdeque",
+   "difficulty": 3,
+   "tags": [
+    "deque",
+    "popleft",
+    "appendleft",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "C B 1"
+   }
+  },
+  {
+   "id": "d-dt1-04",
+   "question": "次のコードの出力はどれか。\n```python\nnames = ['Kudo', 'Ito', 'Mori', 'Abe']\nnames.sort(key=len)\nprint(names)\n```",
+   "choices": [
+    "['Ito', 'Abe', 'Kudo', 'Mori']",
+    "['Abe', 'Ito', 'Kudo', 'Mori']",
+    "['Kudo', 'Mori', 'Ito', 'Abe']",
+    "[3, 3, 4, 4]"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "key=len なので文字数で比べます。3文字の Ito と Abe、4文字の Kudo と Mori の順になり、文字数が同じ要素は元の順番のまま並びます。結果に入るのは元の文字列です。",
+   "wrongChoiceExplanations": {
+    "1": "文字数が同じ要素どうしを、アルファベット順に並べ直すと考えています。",
+    "2": "key=len で文字数の多い順に並ぶと考えたときの結果です。",
+    "3": "key に渡した関数の戻り値が、そのままリストの要素になると考えています。"
+   },
+   "domain": "data",
+   "service": "並べ替え",
+   "difficulty": 3,
+   "tags": [
+    "sort",
+    "key",
+    "安定な並べ替え",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['Ito', 'Abe', 'Kudo', 'Mori']"
+   }
+  },
+  {
+   "id": "d-dt1-05",
+   "question": "次のリスト names から '山田' を1つ取り除き、取り除いた値 '山田' を変数 x に入れるコードとして正しいものはどれか。\n```python\nnames = ['佐藤', '山田', '鈴木']\n```",
+   "choices": [
+    "x = names.remove('山田') と書く",
+    "x = names.pop(names.index('山田')) と書く",
+    "x = names.pop('山田') と書く",
+    "x = names.index('山田'); names.pop() と書く"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "names.index('山田') で番号1を調べ、pop(1) に渡すと山田を取り除いて返します。値で探して取り除き、その値も受け取りたいときの書き方です。",
+   "wrongChoiceExplanations": {
+    "0": "山田は取り除かれますが、remove は何も返さないので x は None です。",
+    "2": "pop の引数は番号なので、文字列を渡すと TypeError になります。",
+    "3": "x には番号の1が入り、続く pop() は山田ではなく最後の鈴木を取り除きます。"
+   },
+   "domain": "data",
+   "service": "removeとpop",
+   "difficulty": 3,
+   "tags": [
+    "pop",
+    "index",
+    "remove",
+    "コードの選択"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-dt1-06",
+   "question": "次のリスト a に対して、エラーにならずに実行できるものはどれか。\n```python\na = [1, 2, 3]\n```",
+   "choices": [
+    "a.remove(4) を呼ぶ",
+    "a.pop(3) を呼ぶ",
+    "a.index(4) を呼ぶ",
+    "a.insert(5, 4) を呼ぶ"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "insert は要素数より大きな番号を指定してもエラーにならず、末尾に入ります。a は [1, 2, 3, 4] になります。",
+   "wrongChoiceExplanations": {
+    "0": "値が4の要素はないので、ValueError になります。",
+    "1": "要素は番号0〜2の3つなので、番号3は範囲外で IndexError になります。",
+    "2": "値が4の要素はなく、見つからないと ValueError になります。"
+   },
+   "domain": "data",
+   "service": "メソッドと例外",
+   "difficulty": 3,
+   "tags": [
+    "insert",
+    "remove",
+    "pop",
+    "例外"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-dt1-07",
+   "question": "次のコードの出力はどれか。\n```python\norders = [5, 12, 7, 12, 3]\nbig = []\nfor n in orders:\n    if n >= 7:\n        big.append(n)\nbig.sort()\nprint(big.count(12), big.index(12), big)\n```",
+   "choices": [
+    "2 1 [7, 12, 12]",
+    "2 2 [7, 12, 12]",
+    "2 0 [12, 12]",
+    "2 0 [12, 7, 12]"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "7以上の 12、7、12 が順に加わり、sort() で [7, 12, 12] になります。12 は2個で、最初の 12 の番号は1です。",
+   "wrongChoiceExplanations": {
+    "1": "index が、同じ値の最後の要素の番号を返すと考えたときの結果です。",
+    "2": "n >= 7 を 7 より大きいと読み、7 を外したときの結果です。",
+    "3": "big.sort() で big が並べ替えられないと考えたときの結果です。"
+   },
+   "domain": "data",
+   "service": "探す・数える",
+   "difficulty": 3,
+   "tags": [
+    "for",
+    "if",
+    "sort",
+    "index",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2 1 [7, 12, 12]"
+   }
+  },
+  {
+   "id": "d-dt1-08",
+   "question": "次のコードの出力はどれか。\n```python\nnums = [1, 2, 2, 3]\nfor n in nums:\n    if n == 2:\n        nums.remove(n)\nprint(nums)\n```",
+   "choices": [
+    "[1, 3]",
+    "[1, 2, 3]",
+    "[1, 2, 2, 3]",
+    "IndexError が発生する"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "番号1の 2 で remove すると、リストが [1, 2, 3] に詰まります。for は次に番号2の 3 を読むので、残った 2 は調べられません。ループ中にリストを変えると要素を読み飛ばします。",
+   "wrongChoiceExplanations": {
+    "0": "2 が2回とも for で取り出され、2回 remove されると考えた結果です。",
+    "2": "ループの途中の remove はリストに反映されないと考えています。",
+    "3": "要素が減ると、for が範囲外の番号を読もうとして止まると考えています。"
+   },
+   "domain": "data",
+   "service": "ループと変更",
+   "difficulty": 3,
+   "tags": [
+    "for",
+    "remove",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[1, 2, 3]"
+   }
+  },
+  {
+   "id": "d-dt1-09",
+   "question": "次のコードの出力はどれか。\n```python\na = [1, 2]\nb = a\na.clear()\nc = [1, 2]\nd = c\nc = []\nprint(b, d)\n```",
+   "choices": [
+    "[1, 2] [1, 2]",
+    "[] []",
+    "[] [1, 2]",
+    "[1, 2] []"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "a.clear() は a と b が指す同じリストを空にするので、b は [] です。c = [] は c に新しい空のリストを結びつけ直すだけで、d が指すリストは [1, 2] のままです。",
+   "wrongChoiceExplanations": {
+    "0": "clear が新しい空のリストを a に結びつけ直すだけと考えたときの結果です。",
+    "1": "c = [] も、c が指していたリストそのものを空にすると考えた結果です。",
+    "3": "clear と空のリストの代入の働きを、逆に考えたときの結果です。"
+   },
+   "domain": "data",
+   "service": "clearと代入",
+   "difficulty": 3,
+   "tags": [
+    "clear",
+    "代入",
+    "参照",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[] [1, 2]"
+   }
+  },
+  {
+   "id": "d-dt1-10",
+   "question": "リストの並べ替えについての説明として誤っているものはどれか。",
+   "choices": [
+    "sorted は文字列やタプルも受け取り、並べたリストを返す",
+    "sort に reverse=True を指定すると、大きい順に並べ替える",
+    "sort の key に関数を渡すと、その戻り値で大小を比べる",
+    "数値と文字列が混ざったリストに sort を使うと、数値が先に並ぶ"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "数値と文字列は大小を比べられないので、混ざったリストに sort や sorted を使うと TypeError になります。数値が先に並ぶ決まりはありません。",
+   "wrongChoiceExplanations": {
+    "0": "sorted はリスト以外の文字列やタプルも受け取れ、結果は並べたリストで返ります。",
+    "1": "reverse=True を付けると降順、つまり大きい順に並びます。",
+    "2": "key の関数は各要素に使われ、その戻り値どうしを比べて並べます。"
+   },
+   "domain": "data",
+   "service": "並べ替え",
+   "difficulty": 3,
+   "tags": [
+    "sort",
+    "sorted",
+    "TypeError",
+    "誤っているもの"
+   ],
+   "beginnerNote": null
+  }
+ ],
+ "cards": {
+  "id": "l-dt1",
+  "units": [
+   {
+    "title": "要素を加える",
+    "goal": "append・extend・insert の違いが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "メソッドとは",
+      "body": "リストに備わった専用の関数をメソッドと呼び、リスト.名前(引数) の形で呼びます。このレッスンのメソッドの多くは、新しいリストを作らず、そのリスト自体を書き換えます。"
+     },
+     {
+      "t": "point",
+      "head": "append と extend",
+      "body": "・append(x)：x を丸ごと1つの要素として末尾に加える\n・extend(x)：x の中身を1つずつ取り出して末尾に加える\nextend は元のリストを書き換えます。新しいリストを作って元を変えないのは + の連結です。",
+      "ex": "[1].append([2, 3]) は [1, [2, 3]]、[1].extend([2, 3]) は [1, 2, 3]"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt1-01"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt1-02"
+     },
+     {
+      "t": "point",
+      "head": "extend の注意",
+      "body": "文字列を extend に渡すと1文字ずつ別の要素として加わります。整数を渡すと TypeError です。append も extend も引数は1つだけで、2つ並べて渡すと TypeError になります。",
+      "ex": "['済'].extend('NG') で ['済', 'N', 'G']"
+     },
+     {
+      "t": "point",
+      "head": "insert(i, x)",
+      "body": "1つ目の引数が位置、2つ目が入れる値です。番号 i の要素の前に x を差し込み、i 以降は後ろへずれます。置き換えではありません。insert(0, x) は先頭に入ります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt1-03"
+     },
+     {
+      "t": "point",
+      "head": "insert の番号の範囲",
+      "body": "・要素数より大きな番号：エラーにならず末尾に入る\n・insert(-1, x)：最後の要素の前に入る（末尾ではない）\n・insert(len(a), x)：末尾に入り、append(x) と同じ",
+      "ex": "[1, 2, 3] に insert(-1, 9) で [1, 2, 9, 3]"
+     }
+    ]
+   },
+   {
+    "title": "要素を取り除く",
+    "goal": "remove・pop・clear の指定方法と例外が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "remove(x)",
+      "body": "値が x と等しい要素を先頭から探し、最初の1つだけ取り除きます。同じ値が複数あっても消えるのは1つです。指定するのは番号ではなく値です。",
+      "ex": "['A', 'B', 'A'].remove('A') で ['B', 'A']"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt1-04"
+     },
+     {
+      "t": "point",
+      "head": "見つからないとき",
+      "body": "remove に、リストに含まれない値を渡すと ValueError になります。[201, 202] に remove(0) とすると、値が0の要素がないので ValueError です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt1-06"
+     },
+     {
+      "t": "point",
+      "head": "pop(i)",
+      "body": "番号 i の要素を取り除き、その要素を返します。引数を省くと最後の要素です。先頭なら pop(0)。取り除かずに読むだけなら a[-1] のようなインデックスを使います。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt1-05"
+     },
+     {
+      "t": "point",
+      "head": "pop の注意",
+      "body": "・空のリストや範囲外の番号に pop を使うと IndexError\n・pop の引数は番号。a.pop('田中') のように文字列を渡すと TypeError\n・値で取り除いてその値も受け取るなら a.pop(a.index(値))"
+     },
+     {
+      "t": "point",
+      "head": "clear と a = []",
+      "body": "clear() はそのリスト自体を空にして None を返します。同じリストを指す別名からも空に見えます。a = [] は a を新しい空のリストに結びつけ直すだけで、元のリストは変わりません。"
+     },
+     {
+      "t": "point",
+      "head": "ループ中に消さない",
+      "body": "for で回しているリストから remove すると、要素が前に詰まり、次の要素を読み飛ばします。",
+      "ex": "[5, 7, 7, 9] を回して 7 を remove すると、2つ目の 7 が調べられず [5, 7, 9] が残る"
+     }
+    ]
+   },
+   {
+    "title": "探す・数える・写す",
+    "goal": "index・count・copy の結果と浅いコピーが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "index(x)",
+      "body": "値が x と等しい最初の要素の番号を返します。見つからなければ ValueError で、-1 は返りません。2つ目の引数で探し始める番号を指定でき、返る番号はそれでもリストの先頭から数えます。",
+      "ex": "['a', 'b', 'a', 'b'].index('a', 1) は 2"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt1-08"
+     },
+     {
+      "t": "point",
+      "head": "count(x)",
+      "body": "値が x と等しい要素の個数を返します。1つもなければ0を返し、例外にはなりません。index のような探す範囲の指定はなく、リスト全体を数えます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt1-07"
+     },
+     {
+      "t": "point",
+      "head": "copy と代入",
+      "body": "copy() は同じ要素を並べた新しいリストを返し、a[:] と同じです。b = a は新しいリストを作らず、同じリストに別名を付けるだけなので、b への変更は a にも表れます。"
+     },
+     {
+      "t": "point",
+      "head": "浅いコピー",
+      "body": "copy() は外側のリストだけを新しくします。中のリストは元と共有なので、中に加えた要素はコピー側にも表れます。外側に加えた要素はコピー側に入りません。",
+      "ex": "teams.copy() のあと teams[0].append(…) は両方に表れ、teams.append(…) は片方だけ"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt1-09"
+     }
+    ]
+   },
+   {
+    "title": "並べ替え",
+    "goal": "sort・sorted・reverse と key の動きが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "sort と sorted",
+      "body": "・a.sort()：a 自体を小さい順に並べ替え、None を返す\n・sorted(a)：並べた新しいリストを返し、a は変えない\nどちらも reverse=True で大きい順です。sorted は文字列やタプルも受け取り、リストを返します。",
+      "ex": "sorted('cab') は ['a', 'b', 'c']"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt1-10"
+     },
+     {
+      "t": "point",
+      "head": "reverse()",
+      "body": "大小を比べず、今の並びを逆の順にするだけです。リスト自体を書き換え、None を返します。大きい順に並べ替えるのは sort(reverse=True) です。",
+      "ex": "[5, 9, 7] に reverse() で [7, 9, 5]"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt1-11"
+     },
+     {
+      "t": "point",
+      "head": "key で比べる値を変える",
+      "body": "key に関数を渡すと、各要素をその関数に通した戻り値で大小を比べます。結果に入るのは元の要素です。比べる値が同じ要素は、元の順番のまま並びます。",
+      "ex": "['Ueda', 'Oda'] を key=len で並べると ['Oda', 'Ueda']"
+     },
+     {
+      "t": "point",
+      "head": "比べ方の注意",
+      "body": "・文字列は文字コード順で、英大文字が小文字より前\n・key=str.lower で大文字と小文字を区別せずに並ぶ\n・数値と文字列が混ざると、sort も sorted も TypeError"
+     }
+    ]
+   },
+   {
+    "title": "戻り値と関数",
+    "goal": "None を返すメソッドと、関数に渡したリストの変化が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "None を返すもの",
+      "body": "・None を返す：append・extend・insert・remove・clear・sort・reverse\n・値を返す：pop は取り除いた要素、index は番号、count は個数、copy は新しいリスト\nNone は「値がないこと」を表す値です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt1-12"
+     },
+     {
+      "t": "point",
+      "head": "a = a.sort() の罠",
+      "body": "a = a.sort() は並べ替えたあと a に None を入れ直し、リストを失います。print(a.append(1)) は None を表示し、a.copy().sort() の戻り値も None です。並べた結果を変数に入れるなら sorted を使います。"
+     },
+     {
+      "t": "point",
+      "head": "関数に渡したリスト",
+      "body": "関数の引数には同じリストへの参照が渡ります。関数の中で append すると、呼び出した側のリストも変わります。中で items = items + [x] と新しいリストを代入した場合は、呼び出した側は変わりません。"
+     }
+    ]
+   },
+   {
+    "title": "スタックとキュー",
+    "goal": "append と pop、deque の popleft の使い分けが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "スタック",
+      "body": "最後に入れたものを最初に取り出す後入れ先出しの形です。リストでは append で末尾に加え、引数なしの pop() で末尾から取り出します。",
+      "ex": "'A'、'B'、'C' の順に入れると 'C'、'B'、'A' の順に出る"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt1-13"
+     },
+     {
+      "t": "point",
+      "head": "キューと pop(0)",
+      "body": "最初に入れたものを最初に取り出す先入れ先出しの形です。リストの pop(0) でも作れますが、先頭を取り除くと残りの要素をすべて前へずらすので、要素が多いと遅くなります。末尾の append と pop() はずらしが起きません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt1-15"
+     },
+     {
+      "t": "point",
+      "head": "deque",
+      "body": "collections モジュールの deque は、両端での追加と取り出しが速い型です。\n・append：末尾に加える　・pop：末尾から取り出す\n・appendleft：先頭に加える　・popleft：先頭から取り出す\n空で取り出すと IndexError です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt1-14"
+     }
+    ]
+   }
+  ]
+ },
+ "hints": {
+  "b-dt1-01": "引数にリストを渡したとき、リストのまま1つ入るのか、中身がばらばらに入るのかで区別します。",
+  "b-dt1-02": "元のリストが書き換わるか、そして引数がまとまりのまま入るか分かれて入るか、の2点を確かめます。",
+  "b-dt1-03": "insert(0, x) を実行すると x がどこに来るかを思い浮かべると、位置の意味が分かります。",
+  "b-dt1-04": "何で指定するか（値か番号か）と、同じ値が2つあるときに何個消えるかの2点で見分けます。",
+  "b-dt1-05": "引数を省いたときにどちらの端が対象になるか、そして戻り値があるかの2点に注目します。",
+  "b-dt1-06": "remove が何を手がかりに要素を探すかを思い出し、それが見つからない状況に合う例外を考えます。",
+  "b-dt1-07": "count は数を答えるメソッドです。見つからないと処理を止める必要があるかどうかを考えます。",
+  "b-dt1-08": "値から番号を調べるのか、番号から値を調べるのか、また同じ値が複数あるときの扱いに注目します。",
+  "b-dt1-09": "b = a との違いと、中にリストが入っているときに中まで新しくなるかどうかの2点を考えます。",
+  "b-dt1-10": "リストのメソッドと組み込み関数のどちらが、元のリストそのものに手を加えるかを考えます。",
+  "b-dt1-11": "[3, 1, 2] にこのメソッドを使ったときの並びを思い浮かべ、大きい順になるかを確かめます。",
+  "b-dt1-12": "それぞれ呼んだあとに手元に何が残るか（取り出した要素・番号・新しいリストなど）を考えます。",
+  "b-dt1-13": "append で入れた最後の要素がリストのどちらの端にあるかを考え、その端から取り出す呼び方を選びます。",
+  "b-dt1-14": "キューは先に入れたものから出す形です。deque のどちらの端から取り出すことになるかを考えます。",
+  "b-dt1-15": "リストの要素は番号順に詰めて並んでいます。先頭が抜けたとき残りの番号がどうなるかを考えます。",
+  "q-dt1-01": "2行目の append に渡しているのが文字列2つではなくリスト1つである点に注目します。",
+  "q-dt1-02": "extend に渡す 'OK' は文字列です。文字列から中身を1つずつ取り出すと何が出てくるかを考えます。",
+  "q-dt1-03": "-1 は最後の要素の番号で、insert はその要素の前に入れます。10 は要素数より大きい番号です。",
+  "q-dt1-04": "remove のあとの並びを書き出してから、その並びの番号1を数えます。pop には戻り値があります。",
+  "q-dt1-05": "index の2つ目の引数は探し始める番号です。返る番号をどこから数えるかに注意します。",
+  "q-dt1-06": "result に入るのは sort の戻り値です。prices そのものがどうなるかは別に考えます。",
+  "q-dt1-07": "sorted は元を変えない点と、reverse は大小を比べず並びを逆にするだけの点を分けて追います。",
+  "q-dt1-08": "b = a と a.copy() のうち、新しいリストを作るのはどちらかを先に決めます。",
+  "q-dt1-09": "copy は外側だけ新しくします。中のリストへの追加と、外側への追加を分けて追います。",
+  "q-dt1-10": "1回目の pop のあとリストに何個残るかを数え、2回目の pop が何を取り出そうとするかを考えます。",
+  "q-dt1-11": "remove の引数 1 が番号なのか値なのかを考え、リストの中にその値があるかを確かめます。",
+  "q-dt1-12": "それぞれの書き方で、result に入る値と data が変わるかどうかの2点を確かめます。",
+  "q-dt1-13": "それぞれ実行したあと、要素数がいくつ増えるか、そもそも実行できるかを1つずつ確かめます。",
+  "q-dt1-14": "関数の中の items は cart と同じリストを指すかどうか、関数が返しているのは何かに注目します。",
+  "q-dt1-15": "pop() がどちらの端から取り出すかを決め、total の値をループ1回ごとに書き出します。",
+  "d-dt1-01": "4つの説明を、見つからないときの動き・戻り値の2点で1つずつ確かめます。",
+  "d-dt1-02": "ordered と log に入るのは、それぞれ sorted と sort のどちらの戻り値かに注目します。",
+  "d-dt1-03": "appendleft のあとの並びを左から書き出し、popleft と pop がどちらの端を取るかを当てはめます。",
+  "d-dt1-04": "比べるのは文字数です。文字数が同じ要素どうしの順番がどうなるかに注意します。",
+  "d-dt1-05": "それぞれの書き方で x に入る値と、実際に取り除かれる要素の2点を確かめます。",
+  "d-dt1-06": "a の番号は0〜2で、値は1〜3です。それぞれのメソッドが値と番号のどちらを受け取るかを考えます。",
+  "d-dt1-07": "if の条件に 7 自身が入るかを確かめ、big を並べ替えたあとの並びで count と index を数えます。",
+  "d-dt1-08": "for は番号順に読み進めます。remove で要素が前に詰まったとき、次に読むのは何番目かを追います。",
+  "d-dt1-09": "clear はリストそのものに働き、c = [] は名前の結びつけ直しです。b と d が指すリストを追います。",
+  "d-dt1-10": "4つの説明を1つずつ確かめます。特に、大小を比べられない値が混ざったときの動きに注意します。"
+ },
+ "glossary": [
+  {
+   "term": "メソッド",
+   "explanation": "リストなどのオブジェクトに備わった関数。a.append(x) のように、オブジェクト.名前(引数) で呼び出す。"
+  },
+  {
+   "term": "破壊的なメソッド",
+   "explanation": "新しいリストを作らず、そのリスト自体を書き換えるメソッド。sort・append など多くは None を返す。"
+  },
+  {
+   "term": "浅いコピー",
+   "explanation": "外側のリストだけを新しく作るコピー。中のリストなどの要素は元と共有される。copy() や a[:] で作る。"
+  },
+  {
+   "term": "スタック",
+   "explanation": "最後に入れたものを最初に取り出す（後入れ先出し）データの扱い方。リストの append と pop() で作れる。"
+  },
+  {
+   "term": "キュー",
+   "explanation": "最初に入れたものを最初に取り出す（先入れ先出し）形。deque の append と popleft() で作る。"
+  },
+  {
+   "term": "deque",
+   "explanation": "collections モジュールの型。両端での追加と取り出しが速く、キューに向く。"
+  }
+ ]
+}

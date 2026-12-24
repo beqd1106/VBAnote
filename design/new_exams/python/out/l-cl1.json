@@ -1,0 +1,1579 @@
+{
+ "lesson": {
+  "id": "l-cl1",
+  "title": "クラスの基本とスコープ",
+  "domain": "errors",
+  "estimatedMinutes": 15,
+  "summary": "名前を探す順番（ローカル→外側の関数→グローバル→組み込み）と global・nonlocal、class 文とインスタンス、__init__ と self、クラス変数とインスタンス変数の違い、メソッドオブジェクトを学びます。",
+  "sections": [
+   {
+    "heading": "名前空間とスコープ",
+    "body": "名前空間（namespace）とは、名前とオブジェクトの対応をまとめた入れ物です。Python で rate = 0.1 と書くと、rate という名前が 0.1 という値に結び付けられ、その対応がどこかの名前空間に記録されます。名前空間はいくつも同時に存在します。\n・組み込み名前空間：len や print など、最初から使える名前。インタープリタの起動時に作られる\n・グローバル名前空間：モジュール（ファイル）ごとに1つ。ファイルの一番外側で代入した名前が入る\n・ローカル名前空間：関数が呼び出されるたびに新しく作られ、関数から戻ると使われなくなる\n名前空間が分かれているので、売上集計と在庫管理のファイルの両方に total という変数があっても、互いに上書きし合いません。関数の中で作った変数も、呼び出しが終われば消えるので、次の呼び出しに前回の値は残りません。\nスコープ（scope）とは、ある名前空間の名前を、前に何も付けずにそのまま使えるプログラム上の範囲のことです。名前が使われると、Python は次の順に名前空間を探し、最初に見つかったものを使います。\n1. ローカル：今実行している関数の中\n2. 外側の関数：関数の中に関数を書いたときの、外側の関数の中\n3. グローバル：そのモジュールの一番外側\n4. 組み込み：len や print など\n頭文字を取って LEGB と呼ぶこともあります。どこにも見つからなければ NameError です。\n```python\nrate = 0.1\n\ndef outer():\n    rate = 0.08\n    def inner(price):\n        return round(price * (1 + rate))\n    return inner(1000)\n\nprint(outer())\nprint(round(1000 * (1 + rate)))\n```\n```text\n1080\n1100\n```\n実行すると 1080 と 1100 が表示されます。inner の中には rate がないので、外側の関数 outer の rate（0.08）が先に見つかります。outer の中の rate = 0.08 は outer のローカル変数を作るだけなので、一番外側の print では、グローバルの rate（0.1）がそのまま使われます。\n名前を探すのは、関数を定義したときではなく、その行を実行したときです。関数の定義より後でグローバル変数を作っても、呼び出す時点で存在していれば使えます。途中で値を変えれば、次の呼び出しでは新しい値が使われます。ただし、一度計算して変数に入れた結果は、あとで元の値を変えても変わりません。\n間違えやすいのは、組み込みの名前を自分の変数名に使ってしまうことです。sum は予約語ではない普通の名前なので代入できてしまいます。sum = 0 のようにグローバルで代入すると、組み込みの sum より先にグローバルの sum が見つかるため、そのあと sum([1, 2]) と書くと、整数を呼び出そうとして TypeError になります。組み込みの sum 自体が消えたわけではなく、別のモジュールでは今までどおり使えます。list・sum・max・id などは変数名に使わないようにしましょう。"
+   },
+   {
+    "heading": "関数の中での代入と global・nonlocal",
+    "body": "関数の中で名前に代入すると、その名前は関数のローカル変数になります。同じ名前のグローバル変数や外側の関数の変数があっても、それとは別の変数として扱われ、外の値は変わりません。\nこの判断は、関数の中のどこかに代入があるかどうかで、関数全体について決まります。そのため、代入より前の行でその名前を読もうとすると、まだ値のないローカル変数を読むことになり、UnboundLocalError が発生します。これは NameError の一種（NameError を元にした例外）なので、except NameError でも受け止められます。文法の誤りではないので、その行より手前の文は実行されます。\n```python\ncount = 0\n\ndef add():\n    count = count + 1\n\ntry:\n    add()\nexcept NameError as e:\n    print(type(e).__name__)\n```\n```text\nUnboundLocalError\n```\n実行すると UnboundLocalError と表示されます。右辺の count を読む時点で、count はすでにローカル変数と決まっているからです。count += 1 と書いても同じです。\nグローバル変数を関数の中で書き換えたいときは、global 文で「この名前はグローバル変数のことだ」と宣言します。宣言した名前に代入すると、モジュールの一番外側の変数が変わります。モジュールにまだその名前がなくても、代入した時点でグローバル変数として作られます。ただし、モジュールにない名前を代入より先に読むと NameError です。\n関数の中に関数を書いたとき、内側の関数から外側の関数の変数に代入したい場合は、nonlocal 文を使います。nonlocal は「一番近い外側の関数の変数を使う」という宣言で、グローバル変数は対象になりません。\n```python\ndef make_counter():\n    n = 0\n    def up():\n        nonlocal n\n        n += 1\n        return n\n    return up\n\nc = make_counter()\nc()\nc()\nprint(c())\n```\n```text\n3\n```\n実行すると 3 が表示されます。up が呼ばれるたびに、外側の make_counter の n が1ずつ増えます。make_counter を呼ぶたびに n は新しく作られるので、別に作ったカウンターは 1 から数え直します。\nnonlocal で指定する名前は、外側の関数ですでに作られている必要があります。外側の関数にない名前や、モジュールの一番外側で nonlocal を書くと、実行前の段階で SyntaxError になります。逆に、外側の関数の変数のつもりで global を付けても、その関数の変数は指しません。global が指すのはモジュールの変数だけです。\n一方、読むだけなら宣言は要りません。また、names.append('田中') のようにリストの中身を変える操作は名前への代入ではないので、global がなくてもグローバルのリストが変わります。\n実務では、global を多用すると値の変わる場所を追いにくくなるため、集計の途中の値は引数で渡して return で返す形を基本にします。"
+   },
+   {
+    "heading": "class 文とクラスオブジェクト",
+    "body": "クラス（class）は、データと、そのデータを扱う処理をひとまとめにする仕組みです。社員や商品のように、値と計算をまとめて扱いたいものを表します。\nクラスは class 文で定義します。class の後ろにクラス名を書き、行末にコロンを付け、字下げした本体に変数の代入や関数の定義（def）を書きます。クラス名は、PEP 8 の慣習では単語の頭を大文字にする形（Shop、OrderItem など）にします。\nclass 文が実行されると、本体の文が上から順に実行され、その結果からクラスオブジェクトが作られて、クラス名に結び付けられます。本体の文が実行されるのは、class 文そのものを実行したとき（クラスを定義したとき）の1回です。インスタンスを作るたびに本体が実行し直されるわけではありません。\n```python\nclass Shop:\n    \"\"\"店舗の情報\"\"\"\n    tax = 0.1\n    print('定義中')\n\nprint(Shop.tax)\nprint(Shop.__doc__)\n```\n```text\n定義中\n0.1\n店舗の情報\n```\n実行すると 定義中、0.1、店舗の情報 の順に表示されます。定義中 は class 文を実行した時点で出ます。本体の最初に書いた文字列はドキュメンテーション文字列になり、__doc__ で取り出せます。\nクラスオブジェクトに対してできる操作は、主に次の2つです。\n・属性参照：Shop.tax のように、クラス名の後ろにドットと名前を付けて、本体で定義した名前を取り出す\n・インスタンス化：Shop() のように、関数のように呼び出して、そのクラスの新しいインスタンス（実体）を作る\nインスタンス化は、呼び出すたびに別のインスタンスを作ります。a = Shop() と b = Shop() は別のオブジェクトなので、a is b は False です。\nインスタンスには、あとから属性を付け足せます。a.name = '本店' と代入すれば、その時点で a に name という属性ができます。事前に宣言しておく必要はありません。ただし、付け足したのは a だけなので、b.name と書くと AttributeError になります。本体が pass だけの空のクラスでも、インスタンスを作って属性を付けられます。\n間違えやすいのは、class 文を実行しただけでインスタンスができると考えることです。インスタンスは Shop() と呼び出したときに初めて作られます。"
+   },
+   {
+    "heading": "__init__ と self",
+    "body": "インスタンスに最初から属性を持たせるために使うのが __init__ という特別なメソッドです。クラスに __init__ を定義しておくと、インスタンスが作られた直後に自動で呼び出されます。クラス名(…) の括弧に書いた引数は、__init__ に渡されます。自分で __init__ を呼ぶ必要はありません。\nクラスの本体で def を使って定義した関数は、インスタンスから呼び出すとメソッドとして働きます。メソッドの1つ目の引数には、呼び出したインスタンスそのものが自動で渡されます。この1つ目の引数を、慣習として self と名付けます。self はキーワードではないので別の名前でも動きますが、読む人のために self を使うのが一般的です。\n```python\nclass Item:\n    def __init__(self, name, price, qty=0):\n        self.name = name\n        self.price = price\n        self.qty = qty\n\n    def total(self):\n        return self.price * self.qty\n\npen = Item('ペン', 120, 3)\nnote = Item('ノート', 200)\nprint(pen.total(), note.total())\nprint(Item.total(pen))\n```\n```text\n360 0\n360\n```\n実行すると 360 0 と 360 が表示されます。Item('ペン', 120, 3) では、新しいインスタンスが self に、'ペン'・120・3 が name・price・qty に渡されます。note は qty を省略したので、デフォルト引数の 0 が使われます。\npen.total() は、Item.total(pen) と同じ意味です。インスタンスからメソッドを呼ぶと、そのインスタンスが1つ目の引数として先頭に差し込まれます。呼び出し側で self を書く必要はありません。\nself.name = name の左辺の self.name はインスタンスの属性、右辺の name は __init__ の引数（ローカル変数）です。self. を付け忘れて name = name と書くと、ローカル変数に代入するだけで、インスタンスには何も残りません。__init__ で付けたインスタンスの属性は、インスタンスがある限り残るので、メソッドを何度呼んでも続きの値を使えます。\n間違えやすい点がいくつかあります。\n・メソッドの定義で self を書き忘れると（def total(): など）、インスタンスから呼んだときに引数が1つ余り、TypeError になる。逆に def total(self, x): のように余分な引数を書くと、pen.total() では足りずに TypeError\n・def の後ろには名前だけを書く。def self.total(): のようにドットを含めると文法エラー\n・__init__ は値を返すためのものではない。None 以外を return すると TypeError になる\n・クラス本体の変数（tax など）は、メソッドの中から名前だけでは見えない。self.tax や Shop.tax のように書く。名前だけで書くと、ローカル→外側の関数→グローバル→組み込みの順に探して見つからず、NameError になる\nこれはクラスの本体が、メソッドにとって「外側の関数」にならないためです。"
+   },
+   {
+    "heading": "クラス変数とインスタンス変数",
+    "body": "クラスの本体で代入した変数をクラス変数、self.qty = qty のようにインスタンスに付けた変数をインスタンス変数といいます。\n・クラス変数：クラスに1つだけあり、インスタンスどうしで共有される。Shop.tax のようにクラスの外からも読める\n・インスタンス変数：インスタンスごとに別々に持つ\nインスタンスの属性を読むときは、まずそのインスタンス自身の変数を探し、なければクラス変数を探します。そのため、インスタンスからもクラス変数を読めます。\nところが、インスタンスを通して代入すると、クラス変数は変わらず、そのインスタンスに同じ名前のインスタンス変数が新しく作られます。以後、そのインスタンスからはインスタンス変数が先に見つかり、クラス変数は隠れます。\n```python\nclass Branch:\n    region = '関西'\n\nx = Branch()\ny = Branch()\nx.region = '関東'\nprint(x.region, y.region, Branch.region)\nBranch.region = '九州'\nprint(x.region, y.region)\n```\n```text\n関東 関西 関西\n関東 九州\n```\n実行すると 関東 関西 関西 と 関東 九州 が表示されます。x には自分の region ができたので、クラス変数を変えても x は 関東 のままです。y は自分の region を持たないので、読むたびにクラス変数を見に行き、変更後の 九州 が見えます。\nself.count += 1 も同じ理由で注意が必要です。これは self.count = self.count + 1 なので、右辺でクラス変数を読み、左辺でインスタンス変数を作ります。クラス変数は増えません。インスタンスの数を数えたいなら、クラス名を付けて Ticket.count += 1 のように書きます。このとき self.no = Ticket.count と代入すれば、その時点の整数が self.no に入り、あとでクラス変数が増えても self.no は変わりません。\nもう1つの落とし穴が、リストや辞書のような変更できるオブジェクトをクラス変数にすることです。\n```python\nclass Team:\n    members = []\n    def __init__(self, name):\n        self.name = name\n    def join(self, person):\n        self.members.append(person)\n\na = Team('営業')\nb = Team('経理')\na.join('田中')\nb.join('佐藤')\nprint(a.members)\nprint(a.members is b.members)\n```\n```text\n['田中', '佐藤']\nTrue\n```\n実行すると ['田中', '佐藤'] と True が表示されます。append は代入ではないので、インスタンス変数は作られず、クラスに1つしかないリストを2つの部署で共有してしまいます。本体で list() と書いても、作られるリストが1つなのは同じです。部署ごとに別のリストを持たせるには、__init__ の中で self.members = [] と書き、インスタンスを作るたびに新しいリストを用意します。Team.members = [] や self.members.clear() では、共有のリストを作り直したり空にしたりするだけです。\n実務では、税率や会社名のように全体で共通の設定値はクラス変数、名前・数量・所属メンバーのように1件ずつ違うものはインスタンス変数、と分けます。"
+   },
+   {
+    "heading": "メソッドオブジェクト",
+    "body": "インスタンスの後ろにメソッド名を書き、括弧を付けずに参照すると、メソッドオブジェクトが得られます。メソッドオブジェクトは、元の関数と、どのインスタンスから取り出したかをセットで覚えています。変数やリストに入れておき、あとで括弧を付けて呼び出せます。\n```python\nclass Meter:\n    def __init__(self):\n        self.value = 0\n    def add(self, n):\n        self.value += n\n        return self.value\n\nm = Meter()\nf = m.add\nf(5)\nprint(f(3))\nprint(Meter.add(m, 2))\n```\n```text\n8\n10\n```\n実行すると 8 と 10 が表示されます。f は m と結び付いたメソッドオブジェクトなので、f(5) は m.add(5) と同じで、m の value が 5 になり、続く f(3) で 8 になります。Meter.add はクラスから取り出したただの関数なので、インスタンスを自分で1つ目の引数に渡します。\n・m.add：インスタンスと結び付いたメソッドオブジェクト。呼ぶときに self を渡さない\n・Meter.add：ただの関数。呼ぶときにインスタンスを先頭に渡す。Meter.add(5) のように渡し忘れると、5 が self に入って n が足りず TypeError\nメソッドオブジェクトは、取り出した時点の属性の値をコピーして持つわけではありません。覚えているのはインスタンスそのものなので、呼び出すまでの間にインスタンスの属性を変えれば、呼び出したときには新しい値が使われます。\n実務では、あとでまとめて実行したい処理をメソッドオブジェクトのままリストに入れておけます。インスタンスを並べ替えるときは、staff.sort(key=lambda e: e.age) のように、key の lambda で属性を取り出して基準にできます。\n間違えやすい点が2つあります。\n・括弧を付け忘れて print(m.add) と書くと、計算結果ではなく <bound method ...> のような表示になる\n・インスタンス変数とメソッドに同じ名前を付けると、インスタンス変数が先に見つかり、メソッドが隠れる。t.done = False のあとで t.done() と呼ぶと、False を呼び出そうとして TypeError になる"
+   },
+   {
+    "heading": "間違えやすい点のまとめ",
+    "body": "・名前は ローカル → 外側の関数 → グローバル → 組み込み の順に探す。どこにもなければ NameError\n・名前を探すのは実行したとき。関数の定義後に作ったグローバル変数も、呼ぶ時点であれば使える\n・sum や list に代入すると、組み込みの関数が隠れる。組み込み自体は消えない\n・関数の中のどこかで代入した名前は、関数全体でローカル変数。代入前に読むと UnboundLocalError（NameError の一種）\n・global はモジュールの変数、nonlocal は外側の関数の変数を指す。nonlocal の名前が外側の関数にない、またはモジュールの一番外側で使うと SyntaxError\n・リストの append など中身を変えるだけなら global は要らない\n・class 文の本体は、クラスを定義したときに1回だけ実行される。インスタンスは クラス名() で作る\n・クラスオブジェクトの主な操作は、属性参照とインスタンス化\n・__init__ はインスタンスを作った直後に自動で呼ばれる。None 以外を返すと TypeError\n・self は呼び出したインスタンス。名前は慣習。def で書き忘れると、呼んだときに TypeError\n・メソッドの中からクラス変数を使うときは self.名前 か クラス名.名前。名前だけでは NameError\n・インスタンス経由の代入はインスタンス変数を作り、クラス変数は変わらない。self.count += 1 も同じ\n・可変のクラス変数（リストなど）はインスタンスどうしで共有される。インスタンスごとに持たせるなら __init__ で作る\n・obj.method は インスタンスと結び付いたメソッドオブジェクト。obj.method() と Class.method(obj) は同じ\n・インスタンス変数とメソッドが同じ名前だと、インスタンス変数が先に見つかる"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "b-cl1-01",
+   "question": "名前空間（namespace）の説明として正しいものはどれか。",
+   "choices": [
+    "名前とオブジェクトの対応をまとめた入れ物",
+    "変数ごとに使える型を決めておく一覧表",
+    "関数を呼び出した順番を記録した履歴",
+    "モジュールを探しに行くフォルダの一覧"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "名前空間は、名前とそれが指すオブジェクトの対応を記録した入れ物です。組み込み、モジュールごとのグローバル、関数の呼び出しごとのローカルといくつもあり、分かれているので別の場所で同じ名前を使っても衝突しません。",
+   "wrongChoiceExplanations": {
+    "1": "Python の変数には型を決めておく仕組みがなく、同じ名前に別の型の値を入れ直せます。",
+    "2": "呼び出しの順番はトレースバックなどで見るもので、名前と値の対応を持つ入れ物の話ではありません。",
+    "3": "フォルダの一覧はモジュールの検索パス（sys.path）で、名前と値の対応ではありません。"
+   },
+   "domain": "errors",
+   "service": "名前空間とスコープ",
+   "difficulty": 1,
+   "tags": [
+    "名前空間",
+    "基本"
+   ],
+   "beginnerNote": "名前と値の対応表が、場所ごとにいくつもあります。"
+  },
+  {
+   "id": "b-cl1-02",
+   "question": "関数の中で名前が使われたとき、Python が名前空間を探す順番として正しいものはどれか。",
+   "choices": [
+    "組み込み → グローバル → 外側の関数 → ローカル",
+    "ローカル → グローバル → 外側の関数 → 組み込み",
+    "ローカル → 外側の関数 → グローバル → 組み込み",
+    "グローバル → ローカル → 外側の関数 → 組み込み"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "今実行している関数の中から始めて、外へ向かって探します。関数の中の関数なら外側の関数、その次がモジュールの一番外側、最後に len などの組み込みです。最初に見つかった名前が使われ、どこにもなければ NameError です。",
+   "wrongChoiceExplanations": {
+    "0": "組み込みから探し始めると、sum = 0 のように自分で付けた名前が組み込みを隠す動きを説明できません。",
+    "1": "モジュールの変数を外側の関数の変数より先に探す並びで、入れ子の関数が外側の関数の変数を使える動きと合いません。",
+    "3": "モジュールの変数を最初に探すと、関数の中で付けた同じ名前の変数が使われないことになります。"
+   },
+   "domain": "errors",
+   "service": "名前空間とスコープ",
+   "difficulty": 1,
+   "tags": [
+    "スコープ",
+    "LEGB"
+   ],
+   "beginnerNote": "内側から外側へ、の順で探します。"
+  },
+  {
+   "id": "b-cl1-03",
+   "question": "関数の中で、global や nonlocal の宣言をせずに名前に代入したとき、その名前の扱いとして正しいものはどれか。",
+   "choices": [
+    "同じ名前のグローバル変数があれば、その値が書き換わる",
+    "その関数のローカル変数として扱われる",
+    "外側の関数に同じ名前があれば、その値が書き換わる",
+    "組み込みの名前と同じなら、組み込みのほうが書き換わる"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "関数の中で代入した名前は、宣言がなければその関数のローカル変数になります。同じ名前のグローバル変数や外側の関数の変数があっても別物として扱われ、それらの値は変わりません。外の変数を書き換えたいときに global や nonlocal を使います。",
+   "wrongChoiceExplanations": {
+    "0": "モジュールの変数を関数の中から書き換えるには、代入の前に名前を宣言しておく必要があります。",
+    "2": "外側の関数の変数に内側から代入するには、そのための宣言が別に要ります。",
+    "3": "組み込みの len や sum は、関数の中で同じ名前に代入しても元の関数のまま残ります。"
+   },
+   "domain": "errors",
+   "service": "スコープの宣言",
+   "difficulty": 1,
+   "tags": [
+    "ローカル変数",
+    "代入"
+   ],
+   "beginnerNote": "代入した場所の名前空間に名前ができます。"
+  },
+  {
+   "id": "b-cl1-04",
+   "question": "global 文の説明として正しいものはどれか。",
+   "choices": [
+    "外側の関数の変数に、内側の関数から代入できるようにする",
+    "関数の中で作った変数を、ほかのモジュールから読めるようにする",
+    "変数を読み取り専用にして、どこからも代入できないようにする",
+    "関数の中で、その名前をモジュールのグローバル変数として扱う"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "global 文で宣言した名前は、関数の中で代入するとモジュールの一番外側の変数が変わります。モジュールにまだその名前がなくても、代入した時点でグローバル変数として作られます。読むだけなら宣言は要りません。",
+   "wrongChoiceExplanations": {
+    "0": "外側の関数の変数への代入には nonlocal 文を使い、こちらとは宣言の対象が違います。",
+    "1": "ほかのモジュールの名前は import で使うもので、宣言で公開範囲を広げる仕組みではありません。",
+    "2": "Python には変数を読み取り専用にする宣言はなく、この文は代入を禁止しません。"
+   },
+   "domain": "errors",
+   "service": "スコープの宣言",
+   "difficulty": 1,
+   "tags": [
+    "global",
+    "宣言"
+   ],
+   "beginnerNote": "関数の外の変数を書き換えるための宣言です。"
+  },
+  {
+   "id": "b-cl1-05",
+   "question": "nonlocal 文の説明として正しいものはどれか。",
+   "choices": [
+    "入れ子の関数で、外側の関数の変数に代入できるようにする",
+    "モジュールの一番外側の変数に、関数の中から代入できるようにする",
+    "組み込みの名前を、自分で定義した値で上書きできるようにする",
+    "その関数の中だけで使う、新しいローカル変数を宣言する"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "nonlocal は、関数の中に関数を書いたとき、内側から一番近い外側の関数の変数を指す宣言です。代入するとその外側の関数の変数が変わります。指定する名前は外側の関数ですでに作られている必要があり、グローバル変数は対象になりません。",
+   "wrongChoiceExplanations": {
+    "1": "モジュールの変数を関数の中から書き換えるのは global 文の役割です。",
+    "2": "組み込みの名前は、同じ名前に代入すれば宣言なしでも隠れてしまい、上書きのための宣言はありません。",
+    "3": "ローカル変数は代入するだけで作られ、作るための宣言は要りません。"
+   },
+   "domain": "errors",
+   "service": "スコープの宣言",
+   "difficulty": 1,
+   "tags": [
+    "nonlocal",
+    "入れ子の関数"
+   ],
+   "beginnerNote": "関数の中に関数を書いたときに使います。"
+  },
+  {
+   "id": "b-cl1-06",
+   "question": "class 文を実行したときに起きることとして正しいものはどれか。",
+   "choices": [
+    "そのクラスのインスタンスが1つ作られ、クラス名に結び付けられる",
+    "本体は実行されず、インスタンスを作るときに初めて実行される",
+    "本体の文が実行され、クラスオブジェクトがクラス名に結び付けられる",
+    "__init__ メソッドが呼び出され、属性の初期値が設定される"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "class 文を実行すると、本体の代入や def が上から順に実行され、できたクラスオブジェクトがクラス名に結び付けられます。本体が実行されるのは定義したときの1回で、インスタンスは クラス名() と呼び出したときに作られます。",
+   "wrongChoiceExplanations": {
+    "0": "定義しただけではインスタンスはできず、クラス名を呼び出したときに作られます。",
+    "1": "本体の print などは定義した時点で動き、インスタンスを作るたびに実行し直されることはありません。",
+    "3": "初期化のための特別なメソッドが呼ばれるのはインスタンスを作った直後で、定義の時点では呼ばれません。"
+   },
+   "domain": "errors",
+   "service": "クラスオブジェクト",
+   "difficulty": 1,
+   "tags": [
+    "class 文",
+    "クラス定義"
+   ],
+   "beginnerNote": "クラス定義は設計図を作る段階です。"
+  },
+  {
+   "id": "b-cl1-07",
+   "question": "クラスオブジェクトに対して行える主な操作の組として正しいものはどれか。",
+   "choices": [
+    "インデックスでの指定とスライス",
+    "属性参照とインスタンス化",
+    "要素の追加と要素の削除",
+    "for 文での反復とアンパック"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "クラスオブジェクトには、Shop.tax のように本体で定義した名前を取り出す属性参照と、Shop() のように呼び出して新しいインスタンスを作るインスタンス化の2つの操作があります。",
+   "wrongChoiceExplanations": {
+    "0": "番号や範囲で取り出すのは、リストや文字列などのシーケンスに対する操作です。",
+    "2": "要素の出し入れは、リストや集合などのコレクションに対する操作です。",
+    "3": "反復やアンパックは、リストやタプルのように要素を順に持つものに使う操作です。"
+   },
+   "domain": "errors",
+   "service": "クラスオブジェクト",
+   "difficulty": 2,
+   "tags": [
+    "クラスオブジェクト",
+    "インスタンス化"
+   ],
+   "beginnerNote": "クラス名の後ろに何を付けて使うかを思い出します。"
+  },
+  {
+   "id": "b-cl1-08",
+   "question": "__init__ メソッドの説明として正しいものはどれか。",
+   "choices": [
+    "クラスを定義したときに、1回だけ自動で呼び出される",
+    "インスタンスが使われなくなったときに、自動で呼び出される",
+    "obj.__init__() と明示的に書いたときだけ呼び出される",
+    "インスタンスが作られた直後に、自動で呼び出される"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "__init__ は、クラス名(…) でインスタンスが作られた直後に自動で呼ばれ、属性の初期値を設定するのに使います。括弧に書いた引数は self の後ろの引数に渡されます。値を返すためのものではなく、None 以外を返すと TypeError です。",
+   "wrongChoiceExplanations": {
+    "0": "定義のときに1回だけ動くのはクラス本体の文で、この特別なメソッドは定義の時点では呼ばれません。",
+    "1": "使われなくなるときの後片付けを、この特別なメソッドが受け持つわけではありません。",
+    "2": "自分で呼ぶ必要はなく、クラスを呼び出すだけで動きます。"
+   },
+   "domain": "errors",
+   "service": "__init__とself",
+   "difficulty": 1,
+   "tags": [
+    "__init__",
+    "初期化"
+   ],
+   "beginnerNote": "インスタンスの最初の準備をする場所です。"
+  },
+  {
+   "id": "b-cl1-09",
+   "question": "メソッドの1つ目の引数 self の説明として正しいものはどれか。",
+   "choices": [
+    "メソッドを呼び出したインスタンスが渡される。名前は慣習",
+    "Python のキーワードで、ほかの名前に変えると文法エラーになる",
+    "クラスオブジェクトそのものが渡される。名前は慣習",
+    "呼び出す側が、毎回 self=インスタンス と書いて渡す"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "インスタンスからメソッドを呼ぶと、そのインスタンスが1つ目の引数に自動で渡されます。self という名前は慣習で、キーワードではないので別の名前でも動きますが、読みやすさのため self を使います。",
+   "wrongChoiceExplanations": {
+    "1": "キーワードではないため、別の名前にしても文法上は問題なく動きます。",
+    "2": "インスタンスから呼んだときに先頭に入るのは、クラスそのものではありません。",
+    "3": "pen.total() のように、呼び出し側では1つ目の引数を書きません。"
+   },
+   "domain": "errors",
+   "service": "__init__とself",
+   "difficulty": 1,
+   "tags": [
+    "self",
+    "メソッド"
+   ],
+   "beginnerNote": "self は呼び出し側では書きません。"
+  },
+  {
+   "id": "b-cl1-10",
+   "question": "クラス変数とインスタンス変数の説明として正しいものはどれか。",
+   "choices": [
+    "クラス変数はインスタンスごとに別々で、インスタンス変数は共有される",
+    "クラス変数はクラスの外から読めず、インスタンス変数だけ読める",
+    "クラス変数はインスタンスどうしで共有され、インスタンス変数は別々",
+    "どちらも同じもので、書く場所が違うだけで動きに差はない"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "クラスの本体で代入したクラス変数はクラスに1つで、インスタンスどうしで共有されます。self.名前 に代入したインスタンス変数はインスタンスごとに別々です。インスタンスから読むときは、自分の変数を先に探し、なければクラス変数を探します。",
+   "wrongChoiceExplanations": {
+    "0": "持ち方を逆にした説明で、本体で代入した変数はクラスに1つだけです。",
+    "1": "Shop.tax のように、クラス名を付ければクラスの外からも読めます。",
+    "3": "同じ名前でも、本体で代入したものと self に付けたものは別の変数として扱われます。"
+   },
+   "domain": "errors",
+   "service": "クラス変数とインスタンス変数",
+   "difficulty": 1,
+   "tags": [
+    "クラス変数",
+    "インスタンス変数"
+   ],
+   "beginnerNote": "どこに1つあるか、いくつできるかの違いです。"
+  },
+  {
+   "id": "b-cl1-11",
+   "question": "次のコードについて、正しい説明はどれか。\n```python\nclass Memo:\n    pass\n\na = Memo()\nb = Memo()\na.text = '至急'\n```",
+   "choices": [
+    "a と b の両方に text 属性ができる",
+    "a には text 属性ができるが、b には text 属性はない",
+    "クラスに定義していない属性なので AttributeError になる",
+    "pass だけのクラスからはインスタンスを作れない"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "インスタンスには、代入するだけであとから属性を付け足せます。事前の宣言は要りません。ただし付け足したのは a だけなので、b は text を持たず、b.text と書くと AttributeError です。本体が pass だけのクラスでもインスタンスは作れます。",
+   "wrongChoiceExplanations": {
+    "0": "代入の左辺に書いたインスタンスにしか属性は付かず、クラスには何も加わっていません。",
+    "2": "インスタンスの属性は、クラスに書いていなくても代入した時点で作られます。",
+    "3": "本体が空でもクラスオブジェクトはでき、呼び出せばインスタンスが作られます。"
+   },
+   "domain": "errors",
+   "service": "クラスオブジェクト",
+   "difficulty": 2,
+   "tags": [
+    "インスタンス",
+    "属性"
+   ],
+   "beginnerNote": "インスタンスの属性は宣言なしで増やせます。"
+  },
+  {
+   "id": "b-cl1-12",
+   "question": "次のクラスについて、pen.total() と同じ意味になる呼び出しはどれか。\n```python\nclass Item:\n    def __init__(self, price, qty):\n        self.price = price\n        self.qty = qty\n    def total(self):\n        return self.price * self.qty\n\npen = Item(120, 3)\n```",
+   "choices": [
+    "pen.total(Item) と書く",
+    "Item.total() と書く",
+    "total(pen) と書く",
+    "Item.total(pen) と書く"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "インスタンスからメソッドを呼ぶと、そのインスタンスが1つ目の引数 self として先頭に差し込まれます。そのため pen.total() は、クラスから取り出した関数にインスタンスを渡す Item.total(pen) と同じ意味になります。",
+   "wrongChoiceExplanations": {
+    "0": "インスタンスから呼ぶと self が自動で入るので、さらにクラスを渡すと引数が1つ多くなります。",
+    "1": "クラスから取り出した関数には self が自動で入らず、引数が足りずに TypeError になります。",
+    "2": "total はクラスの本体で定義した名前なので、名前だけではグローバルにも見つからず NameError になります。"
+   },
+   "domain": "errors",
+   "service": "__init__とself",
+   "difficulty": 2,
+   "tags": [
+    "self",
+    "メソッド呼び出し"
+   ],
+   "beginnerNote": "インスタンスは自動で先頭の引数に入ります。"
+  },
+  {
+   "id": "b-cl1-13",
+   "question": "インスタンス m とそのメソッド add について、括弧を付けずに f = m.add と書いたときの f の説明として正しいものはどれか。",
+   "choices": [
+    "m と結び付いたメソッドオブジェクトで、あとで f(5) と呼べる",
+    "add を1回呼び出した結果の値が入っている",
+    "クラスから取り出した関数で、呼ぶときに m を渡す必要がある",
+    "括弧がないので、その行で文法エラーになる"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "括弧を付けずに m.add と書くと、関数と取り出し元のインスタンス m をセットで覚えたメソッドオブジェクトが得られます。あとで f(5) と呼べば m.add(5) と同じ動きになり、self を渡す必要はありません。",
+   "wrongChoiceExplanations": {
+    "1": "括弧を付けていないので、この行ではメソッドは呼び出されていません。",
+    "2": "インスタンスを渡す必要があるのはクラス名から取り出したときで、インスタンスから取り出した場合とは違います。",
+    "3": "括弧なしで名前を参照するのは正しい書き方で、エラーにはなりません。"
+   },
+   "domain": "errors",
+   "service": "メソッドオブジェクト",
+   "difficulty": 2,
+   "tags": [
+    "メソッドオブジェクト",
+    "括弧"
+   ],
+   "beginnerNote": "括弧がなければ、まだ呼び出していません。"
+  },
+  {
+   "id": "b-cl1-14",
+   "question": "クラス変数にリストを置くと、インスタンスどうしで同じリストを共有してしまう。インスタンスごとに別のリストを持たせる書き方として正しいものはどれか。",
+   "choices": [
+    "クラスの本体に members = [] と書く",
+    "メソッドの中で members.append(x) と書く",
+    "__init__ の中で self.members = [] と書く",
+    "クラスの本体に members = list() と書く"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "__init__ はインスタンスを作るたびに呼ばれるので、そこで self.members = [] と代入すれば、インスタンスごとに新しいリストが作られます。クラスの本体で作ったリストは、定義のときに1つだけ作られて共有されます。",
+   "wrongChoiceExplanations": {
+    "0": "本体の代入は定義のときに1回だけ実行され、リストもクラスに1つだけできます。",
+    "1": "self. を付けない名前は LEGB の順に探され、本体のリストは見つからずに NameError になります。",
+    "3": "list() で作っても、本体で作る限りリストは1つだけで共有されます。"
+   },
+   "domain": "errors",
+   "service": "クラス変数とインスタンス変数",
+   "difficulty": 2,
+   "tags": [
+    "可変のクラス変数",
+    "リスト"
+   ],
+   "beginnerNote": "何回実行される場所で作るかがポイントです。"
+  },
+  {
+   "id": "b-cl1-15",
+   "question": "sum = 0 と代入したあとで sum([1, 2]) と書くと TypeError になる理由として正しいものはどれか。",
+   "choices": [
+    "sum は予約語なので、変数として使うと呼び出せなくなるから",
+    "名前を探すとき、組み込みより先にグローバルの sum が見つかるから",
+    "組み込みの sum が書き換わり、どのモジュールからも使えなくなるから",
+    "整数を代入すると、sum の引数の型が整数に固定されるから"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "名前は ローカル→外側の関数→グローバル→組み込み の順に探します。sum = 0 でグローバルに sum ができると、組み込みの sum より先に見つかり、整数の 0 を呼び出そうとして TypeError になります。組み込みの sum 自体は消えていません。",
+   "wrongChoiceExplanations": {
+    "0": "予約語なら代入の時点で文法エラーになり、sum は代入できる普通の名前です。",
+    "2": "組み込みの名前空間は変わらず、別のモジュールでは今までどおり使えます。",
+    "3": "Python の変数や引数に、代入で型を固定する仕組みはありません。"
+   },
+   "domain": "errors",
+   "service": "名前空間とスコープ",
+   "difficulty": 2,
+   "tags": [
+    "組み込み",
+    "名前の衝突"
+   ],
+   "beginnerNote": "list や sum を変数名にしないようにします。"
+  },
+  {
+   "id": "q-cl1-01",
+   "question": "次のコードの出力はどれか。\n```python\nlabel = 'G'\n\ndef outer():\n    label = 'E'\n    def inner():\n        return label\n    return inner()\n\nprint(outer(), label)\n```",
+   "choices": [
+    "G G",
+    "E E",
+    "G E",
+    "E G"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "inner の中に label はないので、外側の関数 outer の label（'E'）が先に見つかり、outer() は E を返します。outer の中の代入は outer のローカル変数を作るだけなので、グローバルの label は G のままです。",
+   "wrongChoiceExplanations": {
+    "0": "inner からモジュールの変数を直接見に行くと考えた並びで、外側の関数の名前空間を飛ばしています。",
+    "1": "outer の中の代入がモジュールの変数まで書き換えると考えた並びです。",
+    "2": "outer() がモジュールの値を返し、outer の中の代入が外にも残ると考えた並びです。"
+   },
+   "domain": "errors",
+   "service": "名前空間とスコープ",
+   "difficulty": 2,
+   "tags": [
+    "スコープ",
+    "入れ子の関数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "E G"
+   }
+  },
+  {
+   "id": "q-cl1-02",
+   "question": "次のコードを実行したときの動きとして正しいものはどれか。\n```python\nstock = 10\n\ndef sell(n):\n    print('販売', n)\n    stock = stock - n\n    return stock\n\nsell(3)\n```",
+   "choices": [
+    "販売 3 と表示されたあと、UnboundLocalError が発生する",
+    "何も表示されずに、UnboundLocalError が発生する",
+    "販売 3 と表示され、グローバルの stock が 7 になる",
+    "販売 3 と表示されたあと、TypeError が発生する"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "sell の中に stock への代入があるので、stock は関数全体でローカル変数になります。print は先に実行されて 販売 3 と表示されますが、次の行の右辺で、まだ値のないローカル変数 stock を読むため UnboundLocalError（NameError の一種）が起きます。",
+   "wrongChoiceExplanations": {
+    "1": "代入前の読み出しは実行中に見つかる問題で、文法の誤りではないので、手前の print は動きます。",
+    "2": "宣言なしの代入はローカル変数を作るので、モジュールの stock を引き算で書き換えることはできません。",
+    "3": "整数どうしの引き算で型は合っており、問題は値のない名前を読むところにあります。"
+   },
+   "domain": "errors",
+   "service": "スコープの宣言",
+   "difficulty": 2,
+   "tags": [
+    "UnboundLocalError",
+    "ローカル変数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "販売 3\n例外: UnboundLocalError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-cl1-03",
+   "question": "次のコードの出力はどれか。\n```python\nnames = []\ncount = 0\n\ndef add(name):\n    global count\n    names.append(name)\n    count += 1\n\nadd('田中')\nadd('佐藤')\nprint(len(names), count)\n```",
+   "choices": [
+    "0 2",
+    "2 2",
+    "2 0",
+    "0 0"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "names.append は名前 names への代入ではなくリストの中身の変更なので、宣言がなくてもグローバルのリストに2人が入ります。count は global 宣言があるので、count += 1 でモジュールの変数が2回増えます。",
+   "wrongChoiceExplanations": {
+    "0": "宣言のないリストは関数の中から変えられないと考えた値で、中身を変えるだけなら宣言は要りません。",
+    "2": "宣言をした count も関数の中だけで増えて消えると考えた値です。",
+    "3": "どちらの変数も関数の外には影響しないと考えた値です。"
+   },
+   "domain": "errors",
+   "service": "スコープの宣言",
+   "difficulty": 2,
+   "tags": [
+    "global",
+    "リスト"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2 2"
+   }
+  },
+  {
+   "id": "q-cl1-04",
+   "question": "次のコードの出力はどれか。\n```python\ndef make_counter():\n    n = 0\n    def up():\n        nonlocal n\n        n += 1\n        return n\n    return up\n\na = make_counter()\nb = make_counter()\na(); a()\nprint(a(), b())\n```",
+   "choices": [
+    "3 3",
+    "3 1",
+    "1 1",
+    "2 1"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "make_counter を呼ぶたびに n = 0 から始まる別の n が作られ、a と b はそれぞれ自分の n を数えます。a は2回呼ばれたあとの3回目で 3、b は初めての呼び出しで 1 を返します。nonlocal により外側の関数の n が増え続けます。",
+   "wrongChoiceExplanations": {
+    "0": "2つのカウンターが1つの n を共有すると考えた値で、make_counter を呼ぶたびに別の n ができます。",
+    "2": "呼ぶたびに n が 0 に戻ると考えた値で、宣言により外側の n が増えたまま残ります。",
+    "3": "a(); a() の行を1回分と数えた値で、セミコロンの左右で2回呼んでいます。"
+   },
+   "domain": "errors",
+   "service": "スコープの宣言",
+   "difficulty": 3,
+   "tags": [
+    "nonlocal",
+    "クロージャ"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "3 1"
+   }
+  },
+  {
+   "id": "q-cl1-05",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\nprint('A')\nclass Report:\n    print('B')\n    def show(self):\n        print('C')\nprint('D')\nr = Report()\n```",
+   "choices": [
+    "A D B",
+    "A B D C",
+    "A B D",
+    "A D"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "class 文を実行すると本体の文が上から実行されるので、定義の時点で B が表示されます。そのあと D が表示されます。Report() でインスタンスを作っても本体は実行し直されず、show は呼び出していないので C は表示されません。",
+   "wrongChoiceExplanations": {
+    "0": "本体の print がインスタンスを作るときに動くと考えた並びです。",
+    "1": "インスタンスを作るとメソッドも実行されると考えた並びで、show はどこからも呼ばれていません。",
+    "3": "クラス本体の print は動かないと考えた並びです。"
+   },
+   "domain": "errors",
+   "service": "クラスオブジェクト",
+   "difficulty": 2,
+   "tags": [
+    "class 文",
+    "実行の順番"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "A\nB\nD"
+   }
+  },
+  {
+   "id": "q-cl1-06",
+   "question": "次のコードの出力はどれか。\n```python\nclass Order:\n    def __init__(self, item, qty):\n        self.item = item\n        self.qty = qty\n    def label(self):\n        return f'{self.item}x{self.qty}'\n\norders = [Order('紙', 3), Order('ペン', 10)]\nprint([o.label() for o in orders])\n```",
+   "choices": [
+    "['紙x3', 'ペンx10']",
+    "紙x3 ペンx10",
+    "['紙', 'ペン']",
+    "[('紙', 3), ('ペン', 10)]"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "Order('紙', 3) では __init__ が item と qty を設定し、label は f文字列で品名と数量をつないだ 紙x3 を返します。内包表記は各注文の label() の戻り値を集めたリストを作るので、print は角かっこと引用符の付いたリストの形で表示します。",
+   "wrongChoiceExplanations": {
+    "1": "print にリストを渡すと、要素を空白で並べるのではなく、リストの形のまま表示されます。",
+    "2": "label() は品名だけでなく、self.qty の数量もつないだ文字列を返します。",
+    "3": "内包表記で集めているのはメソッドの呼び出し結果で、属性の組ではありません。"
+   },
+   "domain": "errors",
+   "service": "__init__とself",
+   "difficulty": 2,
+   "tags": [
+    "__init__",
+    "内包表記",
+    "f文字列"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['紙x3', 'ペンx10']"
+   }
+  },
+  {
+   "id": "q-cl1-07",
+   "question": "次のコードの出力はどれか。\n```python\nclass Price:\n    rate = 10\n\na = Price()\nb = Price()\na.rate = 8\nPrice.rate = 12\nprint(a.rate, b.rate, Price.rate)\n```",
+   "choices": [
+    "8 10 12",
+    "12 12 12",
+    "8 8 12",
+    "8 12 12"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "a.rate = 8 は a にインスタンス変数を作るだけで、クラス変数は 10 のままです。次の Price.rate = 12 でクラス変数が変わり、自分の rate を持たない b からは 12 が見えます。a は自分の 8 が先に見つかります。",
+   "wrongChoiceExplanations": {
+    "0": "b がインスタンスを作った時点の値を覚えていると考えた値で、b は読むたびにクラス変数を見に行きます。",
+    "1": "クラス変数を変えると、インスタンスに付けた変数も上書きされると考えた値です。",
+    "2": "a への代入がほかのインスタンスにも伝わると考えた値です。"
+   },
+   "domain": "errors",
+   "service": "クラス変数とインスタンス変数",
+   "difficulty": 2,
+   "tags": [
+    "クラス変数",
+    "インスタンス変数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "8 12 12"
+   }
+  },
+  {
+   "id": "q-cl1-08",
+   "question": "次のコードの出力はどれか。\n```python\nclass Cart:\n    items = []\n    def add(self, x):\n        self.items.append(x)\n\nc1 = Cart()\nc2 = Cart()\nc1.add('りんご')\nc2.add('みかん')\nprint(len(c1.items), len(c2.items))\n```",
+   "choices": [
+    "1 1",
+    "2 2",
+    "1 2",
+    "2 1"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "items はクラスの本体で作ったリストで、クラスに1つしかありません。self.items.append は代入ではないので、インスタンス変数は作られず、c1 も c2 も同じリストに追加します。どちらから見ても要素は2つです。",
+   "wrongChoiceExplanations": {
+    "0": "インスタンスごとに別のリストがあると考えた値で、本体で作ったリストはクラスに1つだけです。",
+    "2": "後から追加した c2 のほうだけが両方の要素を見ると考えた値です。",
+    "3": "先に追加した c1 のほうだけが両方の要素を見ると考えた値です。"
+   },
+   "domain": "errors",
+   "service": "クラス変数とインスタンス変数",
+   "difficulty": 2,
+   "tags": [
+    "可変のクラス変数",
+    "append"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2 2"
+   }
+  },
+  {
+   "id": "q-cl1-09",
+   "question": "次のコードの出力はどれか。\n```python\nclass Ticket:\n    issued = 0\n    def __init__(self):\n        self.issued += 1\n\nt1 = Ticket()\nt2 = Ticket()\nprint(t1.issued, t2.issued, Ticket.issued)\n```",
+   "choices": [
+    "1 1 0",
+    "1 2 2",
+    "2 2 2",
+    "1 1 2"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "self.issued += 1 は self.issued = self.issued + 1 と同じで、右辺ではクラス変数の 0 を読み、左辺でインスタンス変数を作ります。t1 も t2 も自分の issued が 1 になり、クラス変数は 0 のままです。数えるならクラス名を付けて増やします。",
+   "wrongChoiceExplanations": {
+    "1": "インスタンスを作るたびにクラス変数が増えると考えた値で、増えたのはそれぞれのインスタンスの変数です。",
+    "2": "インスタンス変数とクラス変数が1つの値を共有すると考えた値です。",
+    "3": "インスタンスの値は合っていますが、クラス変数も2回増えると考えた値です。"
+   },
+   "domain": "errors",
+   "service": "クラス変数とインスタンス変数",
+   "difficulty": 3,
+   "tags": [
+    "クラス変数",
+    "+="
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "1 1 0"
+   }
+  },
+  {
+   "id": "q-cl1-10",
+   "question": "次のコードの出力はどれか。\n```python\nclass Logger:\n    def __init__(self, prefix):\n        self.prefix = prefix\n    def make(self, msg):\n        return self.prefix + msg\n\ninfo = Logger('[情報]')\nf = info.make\ninfo.prefix = '[注意]'\nprint(f('保存しました'))\n```",
+   "choices": [
+    "[情報]保存しました",
+    "保存しました",
+    "[注意]保存しました",
+    "[情報][注意]保存しました"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "f = info.make で得たメソッドオブジェクトは、インスタンス info そのものを覚えています。属性の値を写し取るわけではないので、f を呼び出した時点の info.prefix が使われ、代入後の [注意] が先頭に付きます。",
+   "wrongChoiceExplanations": {
+    "0": "メソッドオブジェクトが、取り出した時点の属性の値を覚えていると考えた並びです。",
+    "1": "self.prefix が使われないと考えた並びで、make は先頭に prefix をつなげます。",
+    "3": "属性への代入が前の値に付け足されると考えた並びで、代入は値の置き換えです。"
+   },
+   "domain": "errors",
+   "service": "メソッドオブジェクト",
+   "difficulty": 3,
+   "tags": [
+    "メソッドオブジェクト",
+    "属性"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[注意]保存しました"
+   }
+  },
+  {
+   "id": "q-cl1-11",
+   "question": "次のコードを実行したときの動きとして正しいものはどれか。\n```python\nclass Unit:\n    def name():\n        return '本部'\n\nu = Unit()\nprint(u.name())\n```",
+   "choices": [
+    "本部 と表示される",
+    "NameError が発生する",
+    "SyntaxError になり何も実行されない",
+    "TypeError が発生する"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "name は引数なしで定義されていますが、u.name() とインスタンスから呼ぶと、u が1つ目の引数として自動で渡されます。受け取る引数がないのに1つ渡されるので TypeError になります。定義では self を書き忘れないようにします。",
+   "wrongChoiceExplanations": {
+    "0": "インスタンスから呼ぶと引数が1つ自動で加わるので、定義どおりには呼び出せません。",
+    "1": "name はクラスの属性として見つかっており、名前が見つからない問題ではありません。",
+    "2": "引数のない def は文法として正しく、問題は呼び出したときに起きます。"
+   },
+   "domain": "errors",
+   "service": "__init__とself",
+   "difficulty": 2,
+   "tags": [
+    "self",
+    "TypeError"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "例外: TypeError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-cl1-12",
+   "question": "次のコードを実行したときの動きとして正しいものはどれか。\n```python\nclass Shop:\n    tax = 0.1\n    def with_tax(self, price):\n        return int(price * (1 + tax))\n\ns = Shop()\nprint(s.with_tax(1000))\n```",
+   "choices": [
+    "1100 と表示される",
+    "NameError が発生する",
+    "AttributeError が発生する",
+    "UnboundLocalError が発生する"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "メソッドの中の tax は、ローカル→外側の関数→グローバル→組み込みの順に探されます。クラスの本体はメソッドにとって外側の関数にならないので見つからず、NameError です。self.tax か Shop.tax と書けば 1100 になります。",
+   "wrongChoiceExplanations": {
+    "0": "クラスの本体で定義した名前が、メソッドの中から名前だけで見えると考えた結果です。",
+    "2": "ドットを付けて属性を取り出しているのではなく名前だけで書いているので、属性がないときの例外ではありません。",
+    "3": "with_tax の中に tax への代入はないので、ローカル変数として扱われてはいません。"
+   },
+   "domain": "errors",
+   "service": "__init__とself",
+   "difficulty": 3,
+   "tags": [
+    "クラス変数",
+    "スコープ"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "例外: NameError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-cl1-13",
+   "question": "次のコードの（ア）に入る行として、pen.total() で 360 を求められるものはどれか。\n```python\nclass Item:\n    def __init__(self, price, qty):\n        self.price = price\n        self.qty = qty\n    # （ア）\n        return self.price * self.qty\n\npen = Item(120, 3)\n```",
+   "choices": [
+    "def total():",
+    "def self.total():",
+    "def total(self):",
+    "def total(self, pen):"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "インスタンスから pen.total() と呼ぶと、pen が1つ目の引数に自動で渡されます。それを受け取る引数を1つだけ用意した def total(self): なら、self.price と self.qty から 120 × 3 の 360 を求められます。",
+   "wrongChoiceExplanations": {
+    "0": "受け取る引数がないので、自動で渡されるインスタンスが余って TypeError になります。",
+    "1": "def の後ろには名前だけを書き、ドットを含む名前は文法エラーです。",
+    "3": "呼び出しで自動で渡されるのはインスタンス1つだけなので、2つ目の引数が足りず TypeError になります。"
+   },
+   "domain": "errors",
+   "service": "__init__とself",
+   "difficulty": 2,
+   "tags": [
+    "self",
+    "メソッドの定義"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-cl1-14",
+   "question": "次のコードの出力はどれか。\n```python\ndef calc(n):\n    return n * rate\n\nrate = 2\na = calc(10)\nrate = 3\nprint(a, calc(10), calc(a))\n```",
+   "choices": [
+    "20 20 40",
+    "30 30 90",
+    "20 30 60",
+    "20 30 40"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "関数の中の rate は、定義したときではなく呼び出したときにグローバルから探されます。a は rate が 2 のときに計算した 20 で、変数に入った値はあとで変わりません。その後 rate が 3 になるので calc(10) は 30、calc(a) は 60 です。",
+   "wrongChoiceExplanations": {
+    "0": "最初に呼び出したときの rate が関数に固定されると考えた値です。",
+    "1": "a に入れた値も、あとで rate を変えると計算し直されると考えた値です。",
+    "3": "calc(a) では、a を計算したときの rate が使われると考えた値です。"
+   },
+   "domain": "errors",
+   "service": "名前空間とスコープ",
+   "difficulty": 2,
+   "tags": [
+    "スコープ",
+    "グローバル変数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "20 30 60"
+   }
+  },
+  {
+   "id": "q-cl1-15",
+   "question": "次のコードの出力はどれか。\n```python\nclass Stock:\n    def __init__(self):\n        self.data = {'ペン': 5}\n    def take(self, name):\n        try:\n            self.data[name] -= 1\n        except KeyError:\n            return '未登録'\n        return self.data[name]\n\ns = Stock()\nprint(s.take('ペン'), s.take('紙'), s.take('ペン'))\n```",
+   "choices": [
+    "4 未登録 4",
+    "5 未登録 4",
+    "4 -1 3",
+    "4 未登録 3"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "data は __init__ で作ったインスタンス変数で、s が持ち続けます。1回目の take('ペン') で 5 から 4 に減り、'紙' は辞書にないので KeyError を except で受け止めて 未登録 を返します。3回目は残っている 4 から減って 3 です。",
+   "wrongChoiceExplanations": {
+    "0": "呼び出すたびに在庫が 5 に戻ると考えた値で、data はインスタンスが持ち続けます。",
+    "1": "減らす前の値が返ると考えた値で、return は引き算のあとに実行されます。",
+    "2": "辞書にないキーは 0 から引かれると考えた値で、[ ] で値を取り出す時点で例外になります。"
+   },
+   "domain": "errors",
+   "service": "__init__とself",
+   "difficulty": 3,
+   "tags": [
+    "インスタンス変数",
+    "辞書",
+    "try"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "4 未登録 3"
+   }
+  },
+  {
+   "id": "d-cl1-01",
+   "question": "スコープの宣言について、誤っているものはどれか。",
+   "choices": [
+    "nonlocal で指定する名前は、外側の関数ですでに作られている必要がある",
+    "global で宣言した名前に代入すると、モジュールの変数が変わる",
+    "リストに append するだけなら、global がなくてもグローバルのリストが変わる",
+    "モジュールの一番外側で nonlocal を使うと、グローバル変数を指す"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "nonlocal は外側の関数の変数を指す宣言で、モジュールの一番外側では使えず、書くと実行前に SyntaxError になります。グローバル変数を指すのは global です。ほかの3つは正しい説明です。",
+   "wrongChoiceExplanations": {
+    "0": "外側の関数にない名前を nonlocal に書くと実行前に SyntaxError になるので、正しい説明です。",
+    "1": "宣言した名前への代入はモジュールの一番外側の変数に反映されるので、正しい説明です。",
+    "2": "append は名前への代入ではなく中身の変更なので、宣言なしでも反映されます。"
+   },
+   "domain": "errors",
+   "service": "スコープの宣言",
+   "difficulty": 3,
+   "tags": [
+    "global",
+    "nonlocal",
+    "誤り探し"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-cl1-02",
+   "question": "次のコードで、counter() を呼ぶたびに 1、2、3 と1ずつ増えた数が返るようにしたい。（ア）に入る行はどれか。\n```python\ndef make():\n    n = 0\n    def step():\n        # （ア）\n        n += 1\n        return n\n    return step\n\ncounter = make()\n```",
+   "choices": [
+    "nonlocal n",
+    "global n",
+    "n = 0",
+    "n = n"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "step の中で n += 1 と代入するので、宣言がなければ n は step のローカル変数になり、値のないまま読んで UnboundLocalError です。外側の make の n を指すよう nonlocal n と宣言すれば、呼ぶたびに make の n が増えていきます。",
+   "wrongChoiceExplanations": {
+    "1": "モジュールの一番外側に n はないので、n += 1 で読むときに NameError になります。",
+    "2": "呼ぶたびに内側で 0 から数え直すので、毎回同じ 1 が返ります。",
+    "3": "代入があるので n は step のローカル変数になり、右辺の n をまだ値のない状態で読んで UnboundLocalError になります。"
+   },
+   "domain": "errors",
+   "service": "スコープの宣言",
+   "difficulty": 3,
+   "tags": [
+    "nonlocal",
+    "コードの穴埋め"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-cl1-03",
+   "question": "各部署が自分専用のメンバー一覧を持つようにしたい。（ア）に入る行として正しいものはどれか。\n```python\nclass Team:\n    members = []\n    def __init__(self, name):\n        self.name = name\n        # （ア）\n    def join(self, person):\n        self.members.append(person)\n```",
+   "choices": [
+    "Team.members = []",
+    "self.members = []",
+    "members = []",
+    "self.members.clear()"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "__init__ はインスタンスを作るたびに呼ばれます。そこで self.members = [] と代入すると、インスタンスごとに新しいリストのインスタンス変数ができ、join はそれぞれ自分のリストに追加します。クラス変数のリストは使われなくなります。",
+   "wrongChoiceExplanations": {
+    "0": "クラス変数のリストを作り直すだけで、部署どうしで1つのリストを共有することに変わりはありません。",
+    "2": "self. のない代入は __init__ のローカル変数になり、呼び出しが終わると消えます。",
+    "3": "共有しているリストを空にするだけで、部署を作るたびにほかの部署のメンバーまで消えます。"
+   },
+   "domain": "errors",
+   "service": "クラス変数とインスタンス変数",
+   "difficulty": 3,
+   "tags": [
+    "可変のクラス変数",
+    "コードの穴埋め"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-cl1-04",
+   "question": "次のコードの出力はどれか。\n```python\nx = 1\n\ndef f():\n    x = 2\n    def g():\n        global x\n        x = 3\n    g()\n    return x\n\nprint(f(), x)\n```",
+   "choices": [
+    "3 3",
+    "3 1",
+    "2 3",
+    "2 1"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "g の global x はモジュールの x を指すので、g() でモジュールの x が 3 になります。f の x = 2 は f のローカル変数で、g の代入の影響を受けず、f は 2 を返します。print の時点のモジュールの x は 3 です。",
+   "wrongChoiceExplanations": {
+    "0": "g の代入が f の x とモジュールの x の両方に及ぶと考えた値です。",
+    "1": "g の宣言が一番近い外側の関数の x を指すと考えた値で、f の x とモジュールの x を取り違えています。",
+    "3": "g の代入が g の中だけで終わると考えた値で、宣言があるので外の変数が変わります。"
+   },
+   "domain": "errors",
+   "service": "スコープの宣言",
+   "difficulty": 3,
+   "tags": [
+    "global",
+    "入れ子の関数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2 3"
+   }
+  },
+  {
+   "id": "d-cl1-05",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\ndef outer():\n    msg = '初期'\n    def a():\n        msg = 'A'\n    def b():\n        nonlocal msg\n        msg = 'B'\n    a()\n    print(msg)\n    b()\n    print(msg)\nouter()\n```",
+   "choices": [
+    "初期 B",
+    "A B",
+    "初期 初期",
+    "A A"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "a の msg = 'A' は宣言がないので a のローカル変数への代入で、outer の msg は 初期 のままです。b は nonlocal で outer の msg を指すので、b() のあとは B に変わります。",
+   "wrongChoiceExplanations": {
+    "1": "宣言のない a の代入も外側の変数を書き換えると考えた並びです。",
+    "2": "b の宣言も外側の変数を書き換えないと考えた並びです。",
+    "3": "a の代入が外側に残り、b の代入は残らないと考えた並びです。"
+   },
+   "domain": "errors",
+   "service": "スコープの宣言",
+   "difficulty": 3,
+   "tags": [
+    "nonlocal",
+    "ローカル変数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "初期\nB"
+   }
+  },
+  {
+   "id": "d-cl1-06",
+   "question": "クラスとインスタンスの説明として、誤っているものはどれか。",
+   "choices": [
+    "self は慣習の名前で、別の名前にしても動く",
+    "インスタンスには、あとから代入で属性を追加できる",
+    "クラス本体の print は、クラスを定義したときに実行される",
+    "インスタンス経由でクラス変数に代入すると、共有の値が変わる"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "インスタンスを通して代入すると、クラス変数は変わらず、そのインスタンスに同じ名前のインスタンス変数ができます。ほかのインスタンスからは元のクラス変数が見えたままです。共有の値を変えるにはクラス名を付けて代入します。",
+   "wrongChoiceExplanations": {
+    "0": "self はキーワードではなく、1つ目の引数の名前を変えても動くので正しい説明です。",
+    "1": "インスタンスの属性は代入した時点で作られるので、この記述は合っています。",
+    "2": "class 文を実行すると本体が上から実行されるので、この記述のとおりです。"
+   },
+   "domain": "errors",
+   "service": "クラス変数とインスタンス変数",
+   "difficulty": 3,
+   "tags": [
+    "クラス変数",
+    "誤り探し"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-cl1-07",
+   "question": "次のコードの出力はどれか。\n```python\nclass Member:\n    count = 0\n    def __init__(self, name):\n        Member.count += 1\n        self.no = Member.count\n        self.name = name\n\nstaff = [Member(n) for n in ['佐藤', '鈴木', '高橋']]\nprint([m.no for m in staff], Member.count)\n```",
+   "choices": [
+    "[1, 1, 1] 3",
+    "[1, 2, 3] 3",
+    "[3, 3, 3] 3",
+    "[1, 2, 3] 0"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "Member.count += 1 はクラス名を付けているので、クラス変数そのものが増えます。self.no にはその時点の整数が入るので、3人に 1・2・3 が順に付きます。最後のクラス変数は 3 です。",
+   "wrongChoiceExplanations": {
+    "0": "インスタンスごとに count が 0 から数え直されると考えた値で、増えているのはクラスに1つの変数です。",
+    "2": "no がクラス変数を指し続けて最後の値が見えると考えた値で、no には代入した時点の整数が入ります。",
+    "3": "クラス名を付けた加算も、インスタンスの変数を作るだけと考えた値です。"
+   },
+   "domain": "errors",
+   "service": "クラス変数とインスタンス変数",
+   "difficulty": 3,
+   "tags": [
+    "クラス変数",
+    "内包表記"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[1, 2, 3] 3"
+   }
+  },
+  {
+   "id": "d-cl1-08",
+   "question": "次のコードを実行したときの動きとして正しいものはどれか。\n```python\nclass Task:\n    def done(self):\n        return '完了'\n\nt = Task()\nprint(t.done())\nt.done = False\nprint(t.done())\n```",
+   "choices": [
+    "完了 が2回表示される",
+    "何も表示されずに、TypeError が発生する",
+    "完了 と表示されたあと、TypeError が発生する",
+    "完了 と表示されたあと、False と表示される"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "1回目の t.done() はメソッドなので 完了 と表示されます。t.done = False でインスタンス変数 done ができると、属性はインスタンスの変数が先に見つかるので、2回目は False を呼び出そうとして TypeError です。",
+   "wrongChoiceExplanations": {
+    "0": "インスタンスへの代入よりメソッドが先に見つかると考えた結果で、探す順は逆です。",
+    "1": "問題が起きるのは2回目の呼び出しなので、1回目の print は実行されています。",
+    "3": "括弧を付けているので、取り出した False を表示するのではなく呼び出そうとします。"
+   },
+   "domain": "errors",
+   "service": "メソッドオブジェクト",
+   "difficulty": 3,
+   "tags": [
+    "メソッド",
+    "インスタンス変数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "完了\n例外: TypeError",
+    "choice": false
+   }
+  },
+  {
+   "id": "d-cl1-09",
+   "question": "次のコードの出力はどれか。\n```python\nclass Emp:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\nstaff = [Emp('林', 41), Emp('森', 29), Emp('原', 35)]\nstaff.sort(key=lambda e: e.age)\nprint(' '.join([e.name for e in staff]))\n```",
+   "choices": [
+    "森 原 林",
+    "林 森 原",
+    "林 原 森",
+    "原 林 森"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "sort の key に渡した lambda は、各インスタンスの age を取り出して並べ替えの基準にします。29・35・41 の小さい順になるので 森 原 林 です。sort はリストそのものを並べ替えるので、そのあとの staff は並べ替え後の順です。",
+   "wrongChoiceExplanations": {
+    "1": "sort が元のリストを変えないと考えた並びで、作ったときの順のままです。",
+    "2": "年齢の大きい順に並ぶと考えた並びで、reverse を指定しない sort は小さい順です。",
+    "3": "名前の文字で並ぶと考えた並びで、基準は lambda が返す age です。"
+   },
+   "domain": "errors",
+   "service": "メソッドオブジェクト",
+   "difficulty": 3,
+   "tags": [
+    "lambda",
+    "sort",
+    "インスタンス"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "森 原 林"
+   }
+  },
+  {
+   "id": "d-cl1-10",
+   "question": "次のコードを実行したときの動きとして正しいものはどれか。\n```python\nclass Calc:\n    def double(self, n):\n        return n * 2\n\nc = Calc()\nfuncs = [c.double, Calc.double]\nprint(funcs[0](4))\nprint(funcs[1](c, 5))\nprint(funcs[1](6))\n```",
+   "choices": [
+    "8 と 10 と 12 が表示される",
+    "8 が表示されたあと、TypeError が発生する",
+    "何も表示されずに、TypeError が発生する",
+    "8 と 10 が表示されたあと、TypeError が発生する"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "funcs[0] は c と結び付いたメソッドオブジェクトなので、funcs[0](4) は c.double(4) と同じで 8 です。funcs[1] はクラスから取り出したただの関数で、c を渡した呼び出しは 10 になりますが、6 だけでは self に 6 が入って n が足りず TypeError です。",
+   "wrongChoiceExplanations": {
+    "0": "クラスから取り出した関数でも、self が自動で入ると考えた結果です。",
+    "1": "クラスから取り出した関数にインスタンスを渡す書き方も誤りと考えた結果で、Calc.double(c, 5) は正しく動きます。",
+    "2": "リストに入れたメソッドは呼び出せないと考えた結果で、取り出して括弧を付ければ呼べます。"
+   },
+   "domain": "errors",
+   "service": "メソッドオブジェクト",
+   "difficulty": 3,
+   "tags": [
+    "メソッドオブジェクト",
+    "関数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "8\n10\n例外: TypeError",
+    "choice": false
+   }
+  }
+ ],
+ "cards": {
+  "id": "l-cl1",
+  "units": [
+   {
+    "title": "名前空間",
+    "goal": "名前空間の種類と役割が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "名前空間とは",
+      "body": "名前空間（namespace）は、名前とオブジェクトの対応をまとめた入れ物です。rate = 0.1 と書くと、rate と 0.1 の対応が記録されます。",
+      "ex": "型の一覧や、モジュールを探すフォルダの一覧（sys.path）とは別物です。"
+     },
+     {
+      "t": "point",
+      "head": "名前空間は複数ある",
+      "body": "・組み込み：len や print。起動時に作られる\n・グローバル：モジュールごとに1つ\n・ローカル：関数を呼ぶたびに作られ、戻ると使われなくなる"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl1-01"
+     },
+     {
+      "t": "point",
+      "head": "同じ名前でも衝突しない",
+      "body": "名前空間が分かれているので、別のモジュールや関数で同じ名前を使っても上書きし合いません。関数の変数は呼び出しが終われば消え、次の呼び出しに前回の値は残りません。"
+     },
+     {
+      "t": "point",
+      "head": "組み込みの名前を隠す",
+      "body": "sum は予約語ではない普通の名前なので代入できます。sum = 0 とすると、組み込みより先にグローバルの sum が見つかり、sum([1, 2]) は整数を呼ぶことになって TypeError です。",
+      "ex": "組み込みの sum は消えておらず、別のモジュールでは使えます。list や max も変数名にしません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl1-15"
+     }
+    ]
+   },
+   {
+    "title": "名前を探す順番",
+    "goal": "LEGB の順と、名前を探す時点が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "スコープとは",
+      "body": "スコープ（scope）は、ある名前空間の名前を、前に何も付けずにそのまま使える範囲です。名前が使われると、決まった順に名前空間を探し、最初に見つかったものを使います。"
+     },
+     {
+      "t": "point",
+      "head": "探す順番 LEGB",
+      "body": "1. ローカル（今の関数の中）\n2. 外側の関数（入れ子のとき）\n3. グローバル（モジュールの一番外側）\n4. 組み込み（len など）\nどこにもなければ NameError です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl1-02"
+     },
+     {
+      "t": "point",
+      "head": "外側の関数が先",
+      "body": "内側の関数に名前がなければ、グローバルより先に外側の関数を探します。外側の関数の中の代入は、その関数のローカル変数を作るだけで、グローバルの値は変わりません。"
+     },
+     {
+      "t": "point",
+      "head": "探すのは実行したとき",
+      "body": "名前を探すのは、関数を定義したときではなく、その行を実行したときです。定義より後に作ったグローバル変数も、呼ぶ時点にあれば使え、途中で値を変えれば次の呼び出しは新しい値です。",
+      "ex": "変数に入れた計算結果は、あとで元の値を変えても変わりません。"
+     }
+    ]
+   },
+   {
+    "title": "関数の中の代入",
+    "goal": "代入でローカルになる規則と global が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "代入するとローカル",
+      "body": "関数の中で名前に代入すると、宣言がなければその関数のローカル変数になります。同じ名前のグローバル変数や外側の関数の変数があっても別物で、それらの値は変わりません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl1-03"
+     },
+     {
+      "t": "point",
+      "head": "判断は関数全体で",
+      "body": "関数のどこかに代入があれば、その名前は関数全体でローカルです。代入より前に読むと UnboundLocalError（NameError の一種）です。文法の誤りではないので、手前の行は実行されます。",
+      "ex": "count = count + 1 も count += 1 も同じ結果です。"
+     },
+     {
+      "t": "point",
+      "head": "global 文",
+      "body": "global 名前 と宣言すると、関数の中の代入がモジュールの一番外側の変数を変えます。まだなければ代入時に作られます。外側の関数の変数は指しません。",
+      "ex": "モジュールに n がないまま global n のあと n += 1 と読むと NameError です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl1-04"
+     },
+     {
+      "t": "point",
+      "head": "中身を変えるだけなら",
+      "body": "読むだけなら宣言は要りません。names.append(x) のようにリストの中身を変える操作は名前への代入ではないので、宣言なしでもグローバルのリストが変わります。"
+     }
+    ]
+   },
+   {
+    "title": "外側の関数と宣言",
+    "goal": "nonlocal の働きと使えない場面が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "nonlocal 文",
+      "body": "nonlocal 名前 は、入れ子の内側の関数から、一番近い外側の関数の変数に代入するための宣言です。グローバル変数は対象になりません。ローカル変数を作るための宣言ではありません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl1-05"
+     },
+     {
+      "t": "point",
+      "head": "カウンターの例",
+      "body": "up を呼ぶたびに make の n が1ずつ増えます。make を呼ぶたびに新しい n ができるので、別に作ったカウンターは 1 から数えます。\n```python\ndef make():\n    n = 0\n    def up():\n        nonlocal n\n        n += 1\n        return n\n    return up\n```"
+     },
+     {
+      "t": "point",
+      "head": "宣言がないと",
+      "body": "宣言なしで n += 1 と書くと、n は内側の関数のローカル変数になり UnboundLocalError です。内側に n = 0 と書くと、呼ぶたびに 0 から数え直します。"
+     },
+     {
+      "t": "point",
+      "head": "使えない場面",
+      "body": "nonlocal の名前は、外側の関数ですでに作られている必要があります。外側の関数にない名前や、モジュールの一番外側で nonlocal を書くと、実行前に SyntaxError です。"
+     }
+    ]
+   },
+   {
+    "title": "クラスを定義する",
+    "goal": "class 文の動きとクラスの2つの操作が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "クラスとは",
+      "body": "クラス（class）は、データとそれを扱う処理をまとめる仕組みです。class 名前: の下に、字下げして変数の代入や def を書きます。名前は Shop のように単語の頭を大文字にします。"
+     },
+     {
+      "t": "point",
+      "head": "本体は定義時に1回",
+      "body": "class 文を実行すると、本体の文が上から実行され、クラスオブジェクトがクラス名に結び付けられます。本体の print は定義した時点で1回動き、インスタンスを作っても実行し直されません。",
+      "ex": "本体の def で作ったメソッドは、呼び出すまで中身は動きません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl1-06"
+     },
+     {
+      "t": "point",
+      "head": "2つの操作",
+      "body": "クラスオブジェクトの主な操作は2つです。\n・属性参照：Shop.tax で本体の名前を取り出す\n・インスタンス化：Shop() で新しいインスタンスを作る\n本体の先頭の文字列は Shop.__doc__ で読めます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl1-07"
+     },
+     {
+      "t": "point",
+      "head": "インスタンスは毎回別",
+      "body": "Shop() は呼ぶたびに別のインスタンスを作ります。a = Shop()、b = Shop() なら a is b は False です。クラスを定義しただけでは、インスタンスはできません。"
+     },
+     {
+      "t": "point",
+      "head": "属性はあとから追加",
+      "body": "a.name = '本店' のように代入するだけで、インスタンスに属性を追加できます。宣言は要りません。付くのは a だけで、b.name は AttributeError です。本体が pass だけのクラスでもインスタンスは作れます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl1-11"
+     }
+    ]
+   },
+   {
+    "title": "__init__とself",
+    "goal": "初期化とメソッドの呼ばれ方が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "__init__",
+      "body": "__init__ は、インスタンスが作られた直後に自動で呼ばれる特別なメソッドです。Item('ペン', 120) の括弧の値は、self の後ろの引数に渡されます。自分で呼ぶ必要はありません。"
+     },
+     {
+      "t": "point",
+      "head": "__init__ は返さない",
+      "body": "__init__ は初期化のためのもので、None 以外を return すると TypeError です。定義したときには呼ばれず、インスタンスを作るたびに呼ばれます。後片付けの役目もありません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl1-08"
+     },
+     {
+      "t": "point",
+      "head": "self",
+      "body": "メソッドの1つ目の引数には、呼び出したインスタンスが自動で入ります。これを慣習で self と呼びます。キーワードではないので別の名前でも動きます。呼ぶ側では書きません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl1-09"
+     },
+     {
+      "t": "point",
+      "head": "2つの呼び方",
+      "body": "pen.total() は Item.total(pen) と同じ意味です。インスタンスから呼ぶと、そのインスタンスが先頭の引数に差し込まれます。クラスから呼ぶときは自分で渡し、渡さないと TypeError です。",
+      "ex": "total(pen) と名前だけで書くと、本体の名前は見えず NameError です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl1-12"
+     },
+     {
+      "t": "point",
+      "head": "self の書き忘れ",
+      "body": "def total(): と self を書き忘れると、自動で渡されるインスタンスが余って TypeError です。def total(self, x): なら pen.total() では x が足りず TypeError。def self.total(): は文法エラーです。"
+     },
+     {
+      "t": "point",
+      "head": "属性は残り続ける",
+      "body": "self.name = name の左辺はインスタンスの属性、右辺は引数です。self. のない name = name はローカル変数で消えます。__init__ で付けた属性は残り、メソッドを呼ぶたびに続きの値を使います。"
+     },
+     {
+      "t": "point",
+      "head": "本体の変数は見えない",
+      "body": "メソッドの中で本体の tax を名前だけで書くと、LEGB の順に探して見つからず NameError です。クラスの本体は外側の関数になりません。self.tax か Shop.tax と書きます。",
+      "ex": "属性を取り出したわけではないので AttributeError ではありません。"
+     }
+    ]
+   },
+   {
+    "title": "クラス変数とインスタンス変数",
+    "goal": "共有される変数と別々の変数の違いが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "2種類の変数",
+      "body": "・クラス変数：本体で代入。クラスに1つで、インスタンスどうしで共有。Shop.tax と外からも読める\n・インスタンス変数：self.名前 に代入。インスタンスごとに別々\n読むときは自分の変数が先、なければクラス変数です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl1-10"
+     },
+     {
+      "t": "point",
+      "head": "インスタンス経由の代入",
+      "body": "x.region = '関東' のようにインスタンスを通して代入すると、クラス変数は変わらず、x にインスタンス変数ができます。以後 x からはそちらが先に見つかります。",
+      "ex": "そのあとクラス変数を変えても x は 関東 のまま。自分の変数がない y には新しい値が見えます。"
+     },
+     {
+      "t": "point",
+      "head": "+= も同じ",
+      "body": "self.count += 1 は self.count = self.count + 1 です。右辺でクラス変数を読み、左辺でインスタンス変数を作るので、クラス変数は増えません。数えるなら Ticket.count += 1 と書きます。",
+      "ex": "self.no = Ticket.count とすると、その時点の整数が入り、あとで増えても変わりません。"
+     },
+     {
+      "t": "point",
+      "head": "可変のクラス変数の罠",
+      "body": "本体に members = [] と書くと、リストは定義のときに1つだけ作られ、インスタンスどうしで共有されます。append は代入ではないので、どこから追加しても同じリストに入ります。list() で作っても同じです。"
+     },
+     {
+      "t": "point",
+      "head": "回避は __init__ で",
+      "body": "インスタンスごとに別のリストを持たせるには、__init__ の中で self.members = [] と書きます。Team.members = [] や clear() では共有のままです。self. のない members = [] は消えます。",
+      "ex": "メソッドの中で self. を付けずに members と書くと、本体のリストは見えず NameError です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl1-14"
+     },
+     {
+      "t": "point",
+      "head": "使い分け",
+      "body": "全体で共通の設定値（税率など）はクラス変数、1件ずつ違う値（名前・数量・メンバー）はインスタンス変数にします。"
+     }
+    ]
+   },
+   {
+    "title": "メソッドオブジェクト",
+    "goal": "括弧なしのメソッドの正体と注意点が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "メソッドオブジェクト",
+      "body": "m.add のように括弧を付けずに書くと、メソッドオブジェクトが得られます。関数と取り出し元のインスタンスをセットで覚えていて、f = m.add のあと f(5) と呼べます。self は渡しません。",
+      "ex": "括弧がないこの行では、まだ呼び出していません。文法エラーでもありません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl1-13"
+     },
+     {
+      "t": "point",
+      "head": "クラスから取り出すと",
+      "body": "Meter.add はただの関数で、呼ぶときにインスタンスを先頭に渡します。Meter.add(m, 2) は動き、Meter.add(5) は 5 が self に入って引数が足りず TypeError です。リストに入れてから呼んでも同じです。"
+     },
+     {
+      "t": "point",
+      "head": "属性は呼んだ時点の値",
+      "body": "メソッドオブジェクトが覚えているのはインスタンスそのものです。属性の値を写し取らないので、呼ぶまでに属性を変えれば、呼んだときは新しい値が使われます。"
+     },
+     {
+      "t": "point",
+      "head": "名前がぶつかると",
+      "body": "インスタンス変数とメソッドが同じ名前だと、インスタンス変数が先に見つかります。t.done = False のあと t.done() は False を呼ぼうとして TypeError です。",
+      "ex": "print(m.add) と括弧を忘れると、結果ではなく <bound method ...> と出ます。"
+     },
+     {
+      "t": "point",
+      "head": "インスタンスを並べる",
+      "body": "staff.sort(key=lambda e: e.age) は、各インスタンスの age を基準に小さい順に並べ替えます。sort はリストそのものを並べ替えます。"
+     }
+    ]
+   }
+  ]
+ },
+ "hints": {
+  "b-cl1-01": "rate = 0.1 と書いたとき、Python の中で何と何が結び付けられて記録されるかを思い浮かべます。",
+  "b-cl1-02": "最初に探すのは、今まさに実行している場所です。そこから外へ外へと広げていく順を考えます。",
+  "b-cl1-03": "宣言なしの代入で外の変数が変わるとしたら、関数の中の名前が外に漏れて困ります。代入はどこの名前空間に名前を作るかに注目します。",
+  "b-cl1-04": "この宣言は関数の中に書きます。宣言のあとで代入したとき、値が変わる変数がどの名前空間にあるかを考えます。",
+  "b-cl1-05": "入れ子の関数で、内側から代入したい変数がどこにあるかを考えます。宣言がないと、その代入はどこの変数になるでしょうか。",
+  "b-cl1-06": "class 文の本体に print を書いたら、いつ表示されるかを考えます。インスタンスはどの書き方をしたときに作られるかも思い出します。",
+  "b-cl1-07": "クラス名の後ろに付けられるのは、ドットと名前、または丸括弧です。それぞれ何をする操作かを考えます。",
+  "b-cl1-08": "Item('ペン', 120) と書いた瞬間に、括弧の中の値がどこへ渡るかを考えます。",
+  "b-cl1-09": "pen.total() と括弧の中を空で呼んでも、定義の def total(self): には引数が1つあります。その1つに何が入るかを考えます。",
+  "b-cl1-10": "クラスに1つだけあるものと、インスタンスを作るたびにできるもの、という数の違いに注目します。",
+  "b-cl1-11": "インスタンスの属性がいつ作られるかに注目します。クラスの本体に書いた名前しか使えないのかどうかを考えます。",
+  "b-cl1-12": "インスタンスから呼ぶと、そのインスタンスが自動で先頭の引数に入ります。クラスから呼ぶ場合に、その分を誰が渡すかを考えます。",
+  "b-cl1-13": "括弧のない m.add では、まだ何も実行されていません。取り出したものが m のことを覚えているかを考えます。",
+  "b-cl1-14": "クラスの本体の文と __init__ が、それぞれいつ何回実行されるかを比べます。",
+  "b-cl1-15": "名前を探す順番で、自分で代入したグローバルの名前と、最初からある名前のどちらが先に見つかるかを考えます。",
+  "q-cl1-01": "inner の中に label の代入はありません。inner から見て一番近い label がどこにあるかを探します。",
+  "q-cl1-02": "sell の中に stock への代入が1つあります。その代入が、関数の中の stock 全体の扱いにどう影響するかを考えます。",
+  "q-cl1-03": "names と count のそれぞれについて、関数の中に名前への代入や宣言があるかを確かめ、どちらが関数の外の変数に届くかを見分けます。",
+  "q-cl1-04": "make_counter を呼ぶたびに n = 0 が実行されます。a と b が同じ n を数えているかに注目します。",
+  "q-cl1-05": "class 文の本体がいつ実行されるか、show がどこかで呼ばれているかを順に確かめます。",
+  "q-cl1-06": "label() が返す文字列の形と、内包表記が作るものの型を順に確かめます。print にそれを渡すとどう出るかも考えます。",
+  "q-cl1-07": "a.rate = 8 の代入で何が作られるかを考え、その後クラス変数を変えたとき、a と b がそれぞれどの変数を見るかを追います。",
+  "q-cl1-08": "items がいつ何個作られたかに注目します。append が名前への代入かどうかも考えます。",
+  "q-cl1-09": "self.issued += 1 を self.issued = self.issued + 1 に書き直し、右辺と左辺がそれぞれどの変数を指すかを分けて考えます。",
+  "q-cl1-10": "f は info と結び付いたものです。prefix を読むのが、f を作ったときか呼んだときかに注目します。",
+  "q-cl1-11": "def name(): には引数がありません。u.name() と呼ぶと、自動で何が渡されるかを思い出します。",
+  "q-cl1-12": "with_tax の中で tax を名前だけで書いています。メソッドの中で名前を探す順番に、クラスの本体が入るかを考えます。",
+  "q-cl1-13": "pen.total() で自動で渡されるものを受け取る引数が、ちょうどいくつ必要かを数えます。def の後ろに書ける形も確かめます。",
+  "q-cl1-14": "rate を探すのが calc を定義したときか呼んだときかに注目します。a に入った値があとで変わるかも考えます。",
+  "q-cl1-15": "data がどこで作られ、呼び出しの間ずっと残るかに注目します。'紙' の回は、例外が起きた時点で処理がどこへ移るかを追います。",
+  "d-cl1-01": "global と nonlocal がそれぞれどこの変数を指すかを整理し、4つを1つずつ照らします。使える場所の制限にも気を付けます。",
+  "d-cl1-02": "step の中に n への代入があります。宣言がなければ n はどこの変数になり、外側の make の n とどう関係するかを考えます。",
+  "d-cl1-03": "__init__ はインスタンスを作るたびに呼ばれます。そこで新しいリストを、どの名前に結び付ければ部署ごとに残るかを考えます。",
+  "d-cl1-04": "g の宣言がどの名前空間の x を指すかを決め、f の x とモジュールの x を別々に追います。",
+  "d-cl1-05": "a と b のどちらに宣言があるかを見て、それぞれの代入がどの msg に入るかを追います。",
+  "d-cl1-06": "self の名前、属性の追加、本体が実行される時期、代入の行き先を、それぞれ本文の規則と1つずつ照らします。",
+  "d-cl1-07": "Member.count += 1 はクラス名を付けた加算です。self.no に入るのは、その時点の何かを考えます。",
+  "d-cl1-08": "t.done = False のあと、t.done と書いたときにインスタンスの変数とメソッドのどちらが先に見つかるかを考えます。",
+  "d-cl1-09": "key の lambda が返すのはどの属性か、sort が元のリストを変えるかどうかに注目します。",
+  "d-cl1-10": "funcs[0] はインスタンスから、funcs[1] はクラスから取り出したものです。それぞれ self が自動で入るかを考えます。"
+ },
+ "glossary": [
+  {
+   "term": "名前空間（namespace）",
+   "explanation": "名前とオブジェクトの対応をまとめた入れ物。組み込み・グローバル・ローカルなどがある。"
+  },
+  {
+   "term": "スコープ（scope）",
+   "explanation": "名前空間の名前をそのまま使える範囲。ローカル→外側の関数→グローバル→組み込みの順に探す。"
+  },
+  {
+   "term": "nonlocal 文",
+   "explanation": "入れ子の内側の関数から、外側の関数の変数に代入するための宣言。"
+  },
+  {
+   "term": "インスタンス",
+   "explanation": "クラスを呼び出して作る実体。作った直後に __init__ が自動で呼ばれる。"
+  },
+  {
+   "term": "クラス変数",
+   "explanation": "クラスの本体で代入した変数。インスタンスどうしで共有される。"
+  },
+  {
+   "term": "メソッドオブジェクト",
+   "explanation": "括弧なしの obj.method で得られるもの。関数とインスタンスをセットで覚えている。"
+  }
+ ]
+}

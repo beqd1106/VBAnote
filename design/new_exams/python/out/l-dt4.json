@@ -1,0 +1,1609 @@
+{
+ "lesson": {
+  "id": "l-dt4",
+  "title": "辞書とループのテクニック",
+  "domain": "data",
+  "estimatedMinutes": 20,
+  "summary": "キーで値を引く辞書の作り方と、キーにできる型、dict() と辞書の内包表記を学びます。あわせて items・enumerate・zip・reversed・sorted を使ったループ、比較の連鎖や and・or の短絡評価、シーケンスの比べ方を押さえます。",
+  "sections": [
+   {
+    "heading": "辞書の作り方と基本の操作",
+    "body": "辞書（dictionary）は、キーと値を組にして集めるデータ型です。リストが 0 から始まる番号で要素を取り出すのに対し、辞書は商品名や社員番号のような「キー」を指定して、対応する「値」を取り出します。波かっこ {} の中に「キー: 値」をカンマで区切って並べると辞書ができます。中身が何もない {} は空の辞書で、空の集合ではありません。\n値を取り出すには d[キー] と書きます。辞書にないキーを指定すると、KeyError という例外が発生して処理が止まります。None が返るような働きはありません。新しいキーに d[キー] = 値 と代入すると組が末尾に追加され、すでにあるキーに代入すると値が上書きされます。組を取り除くには del d[キー] と書き、len(d) は組の数を返します。\n```python\nstock = {'pen': 12, 'note': 5}\nstock['clip'] = 30\nstock['pen'] = 10\ndel stock['note']\nprint(stock)\nprint(len(stock), stock['clip'])\n```\n```text\n{'pen': 10, 'clip': 30}\n2 30\n```\n実行すると {'pen': 10, 'clip': 30} と 2 30 が表示されます。'clip' は新しいキーなので末尾に追加され、'pen' はすでにあるキーなので値が 12 から 10 に上書きされます。上書きしたキーの位置は、最初に追加したときの位置のままで、末尾へは移りません。del で 'note' の組が消えたので、len は組の数 2 を返します。\n実務では、商品コードから単価を引く、社員番号から氏名を引くといった「対応表」として辞書を使います。\n間違えやすいのは、辞書にないキーの扱いです。stock['eraser'] のように存在しないキーを読み出すと KeyError になりますが、stock['eraser'] = 1 のように代入するのはエラーにならず、新しい組が追加されます。del で存在しないキーを指定したときも KeyError です。また、同じキーに2回代入しても組が増えるわけではなく、後から代入した値だけが残ります。古い値と新しい値が自動でリストにまとめられることもありません。"
+   },
+   {
+    "heading": "キーにできるもの・キーの一覧と in",
+    "body": "辞書のキーには、ハッシュ可能（hashable）なもの、つまり中身が後から変わらないものを使います。数値と文字列はキーにできます。タプルもキーにできますが、要素が数値・文字列・タプルなど変更できないものだけでできている場合に限ります。リストは append などで中身が変わるため、キーにできません。リストを要素に含むタプルも、タプル自体は変更できなくても中のリストが変わりうるので、キーにできません。キーにできないものを使うと TypeError が発生します。\n```python\nseat = {}\nseat[(3, 'B')] = '田中'\nseat[10] = '空席'\nprint(seat)\nprint(seat[(3, 'B')])\n```\n```text\n{(3, 'B'): '田中', 10: '空席'}\n田中\n```\n実行すると {(3, 'B'): '田中', 10: '空席'} と 田中 が表示されます。一方、中にリストを含むタプルをキーにすると、対話モードでは次のようになります。\n```text\n>>> seat[(4, ['C', 'D'])] = '山本'\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nTypeError: unhashable type: 'list'\n```\n辞書は、組を追加した順番を覚えています。list(d) は辞書のキーを追加した順に並べたリストを返し、sorted(d) はキーを小さい順（文字列なら辞書順）に並べ替えた新しいリストを返します。どちらも値ではなくキーを並べます。値の一覧は d.values()、キーの一覧は d.keys()、(キー, 値) の組は d.items() で取り出せます。\nキーがあるかどうかは in で調べます。'pen' in d はキー 'pen' があれば True、なければ False で、not in はその逆です。in が調べるのはキーだけで、値に同じものがあっても True にはなりません。\n```python\nprice = {'pear': 300, 'apple': 120, 'fig': 250}\nprint(list(price))\nprint(sorted(price))\nprint('fig' in price, 120 in price)\nprint(sorted(price.values()))\n```\n```text\n['pear', 'apple', 'fig']\n['apple', 'fig', 'pear']\nTrue False\n[120, 250, 300]\n```\n実行すると4行が表示されます。list(price) は追加した順、sorted(price) はアルファベット順のキーです。120 は値としては入っていますがキーではないので、120 in price は False です。\n実務では、受け取ったデータに必要な項目があるかを in で確かめてから値を読む、といった使い方をします。値が 0 や空文字でも、キーがあれば in は True を返します。\n間違えやすいのは、for 文で辞書をそのまま回すと、キーが追加した順に1つずつ取り出される点です。for k in price: の k には 'pear'、'apple'、'fig' が順に入り、値は入りません。値が必要なら price[k] と書くか、次の節以降の items() を使います。"
+   },
+   {
+    "heading": "dict() と辞書の内包表記",
+    "body": "dict() は辞書を作る組み込み関数（コンストラクタ）です。主な使い方は2つあります。1つ目は、(キー, 値) の2つ組を並べたリストなどを1つ渡す方法です。各要素がちょうど2つ組になっていないと辞書は作れません。['pen', 120, 'note', 200] のようにキーと値を平らに並べただけの並びは組として読めず、ValueError などの例外になります。また、dict() に位置引数として渡せる並びは1つだけで、dict(['A', 1], ['B', 2]) や dict('pen', 120) のように複数渡すと TypeError です。\n2つ目は、キーワード引数で書く方法です。dict(pen=120, note=200) は {'pen': 120, 'note': 200} と同じ辞書になります。キーが変数名のように書ける文字列のときだけ使える書き方で、dict('pen'=120) のように引用符を付けると、実行する前に文法エラー（SyntaxError）になります。\n同じキーが2回出てきたときは、直接代入したときと同じく後の値で上書きされ、位置は最初に出てきたところのままです。\n```python\na = dict([('pen', 120), ('note', 200), ('pen', 150)])\nb = dict(pen=120, note=200)\nprint(a)\nprint(b)\n```\n```text\n{'pen': 150, 'note': 200}\n{'pen': 120, 'note': 200}\n```\n実行すると、a は 'pen' が後の 150 で上書きされた辞書として表示されます。\n辞書の内包表記（dict comprehension）は、{キーの式: 値の式 for 変数 in 並び} の形で辞書を作る書き方です。コロンの左がキー、右が値になります。リストの内包表記と同じく後ろに if を付けると、条件に合うものだけが辞書に入ります。\n```python\nsales = {'east': 130, 'west': 90, 'south': 210}\nunits = {k: v // 10 for k, v in sales.items() if v >= 100}\ncodes = {name: len(name) for name in ['ito', 'sato']}\nprint(units)\nprint(codes)\n```\n```text\n{'east': 13, 'south': 21}\n{'ito': 3, 'sato': 4}\n```\n実行すると {'east': 13, 'south': 21} と {'ito': 3, 'sato': 4} が表示されます。west は 90 で条件 v >= 100 を満たさないので入りません。残った組だけが値の式 v // 10 で計算されます。\n実務では、既存の辞書から条件に合う項目だけを抜き出す、逆引き表を作る、といった場面で使います。\n間違えやすいのは、逆引き表を作るときに値が重複している場合です。{v: k for k, v in d.items()} で値をキーにすると、同じ値が2回出てきた時点で後の組が上書きし、先に入れたキーは残りません。値をリストにまとめるような働きはありません。また、波かっこの中にコロンが無い {式 for …} や {'A', 1} は、辞書ではなく集合になります。"
+   },
+   {
+    "heading": "items・enumerate・zip を使ったループ",
+    "body": "辞書のキーと値を同時に取り出しながらループするには、items() メソッドを使います。items() は (キー, 値) の組を順に返すので、for k, v in d.items(): のように2つの変数で受け取ります。keys() はキーだけ、values() は値だけを返します。\n```python\nstock = {'pen': 4, 'note': 0, 'clip': 9}\nfor name, qty in stock.items():\n    if qty == 0:\n        print(name, '在庫切れ')\n    else:\n        print(name, qty)\n```\n```text\npen 4\nnote 在庫切れ\nclip 9\n```\n実行すると pen 4、note 在庫切れ、clip 9 の3行が表示されます。ループの中では continue や break もこれまでどおり使えます。\nリストなどを回しながら何番目かも知りたいときは enumerate() を使います。enumerate(並び) は (番号, 要素) の組を順に返します。番号が先、要素が後で、番号は 0 から始まります。enumerate(並び, start=1) のように start を指定すると、その値から数え始めます。\n2つ以上の並びを同時に回すには zip() を使います。zip(a, b) は、a と b の同じ位置の要素を1つずつ取り出してタプルの組にします。長さが違うときは、短い方が尽きた時点で終わり、長い方の余った要素は使われません。None で埋めることはしません。\n```python\nnames = ['ito', 'abe', 'oda']\npoints = [70, 90]\nfor no, name in enumerate(names, start=1):\n    print(no, name)\nprint(list(zip(names, points)))\nprint(dict(zip(names, points)))\n```\n```text\n1 ito\n2 abe\n3 oda\n[('ito', 70), ('abe', 90)]\n{'ito': 70, 'abe': 90}\n```\n実行すると、1 から番号を振った3行と、組のリスト、辞書が表示されます。zip は短い points に合わせて2組で止まり、'oda' は使われません。dict(zip(キーのリスト, 値のリスト)) は、2つのリストから対応表を作る定番の書き方です。\n実務では、CSV の見出しとデータを zip で組にして辞書にする、明細に行番号を振る、といった場面で使います。\n間違えやすいのは、items() を付けずに for k, v in d: と書くことです。辞書をそのまま回すとキーだけが出てくるので、キーの文字列を2つの変数に分けようとして、多くの場合 ValueError になります。"
+   },
+   {
+    "heading": "逆順・並べ替え・重複を除いたループ",
+    "body": "並びを逆順に回すには reversed()、並べ替えた順に回すには sorted() を使います。reversed(並び) は、並びを後ろから順に取り出すためのものを返します。並べ替えはせず、元の並びも変えません。リストそのものではないので、中身をリストで見たいときは list(reversed(並び)) とします。\nsorted(並び) は、小さい順に並べ替えた新しいリストを返し、元の並びは変えません。reverse=True を付けると大きい順になります。辞書を sorted に渡すと、キーが並べ替えられます。重複を除いてから順に回したいときは、集合にしてから sorted に渡します。集合には順序がありませんが、sorted を通すと順番が決まります。\n```python\ncodes = ['B2', 'A1', 'C3', 'A1']\nprint(list(reversed(codes)))\nprint(sorted(codes, reverse=True))\nprint(sorted(set(codes)))\nprint(codes)\n```\n```text\n['A1', 'C3', 'A1', 'B2']\n['C3', 'B2', 'A1', 'A1']\n['A1', 'B2', 'C3']\n['B2', 'A1', 'C3', 'A1']\n```\n実行すると4行が表示されます。reversed は並びを後ろから読んだだけなので 'A1' が先頭に来ますが、大きい順ではありません。sorted(set(codes)) は重複する 'A1' を1つにしてから並べます。最後の行のとおり、元の codes は変わっていません。range(1, 4) のような範囲も reversed で 3、2、1 の順に回せます。\nループの途中で、回している辞書に組を追加したり削除したりしてはいけません。for k in d: の中で del d[k] をすると、辞書の大きさが変わった時点で RuntimeError が発生します。消したいときは list(d) でキーの一覧をコピーし、そのコピーを回します。\n```python\nscore = {'ito': 40, 'abe': 75, 'oda': 30}\nfor k in list(score):\n    if score[k] < 50:\n        del score[k]\nprint(score)\n```\n```text\n{'abe': 75}\n```\n実行すると {'abe': 75} が表示されます。回しているのはコピーしたリストなので、辞書から削除しても止まりません。なお、d.items() を回すと変数には (キー, 値) のタプルが、d.values() を回すと値が入るので、それを d[k] のようにキーとして使うと KeyError になります。\n実務では、取引先名を重複なしで並べる、条件に合わない項目を辞書から取り除く、といった場面で使います。\n間違えやすいのは、reversed を大きい順の並べ替えと思い込むことです。大きい順が欲しいときは sorted(並び, reverse=True) を使います。"
+   },
+   {
+    "heading": "条件の連鎖・短絡評価・シーケンスの比較",
+    "body": "比較演算子はすべて同じ優先順位で、算術演算子より後に計算されます。また、比較は連鎖できます。a < b == c は「a < b かつ b == c」という意味で、(a < b) == c ではありません。隣り合う2つずつを比べ、すべて成り立つときだけ True です。a と c を直接比べることはせず、真ん中の b は1回だけ評価されます。< や > は等しい値どうしでは成り立たないので、2 < 2 は False です。\nブール演算子の優先順位は not が最も高く、次に and、最も低いのが or です。どれも比較より低いので、not a == b は not (a == b)、A and not B or C は (A and (not B)) or C と読みます。\nand と or は短絡評価（short-circuit）をします。左から評価し、結果が決まった時点で残りを評価しません。x and y は、x が偽なら y を評価せずに x を返し、x が真なら y を返します。x or y は、x が真なら y を評価せずに x を返し、x が偽なら y を返します。戻り値は True や False に変換されず、最後に評価した値そのものです。偽として扱われるのは False・None・0・空文字・空のリストや辞書などです。\n```python\ndef has_stock(n):\n    print('確認', n)\n    return n > 0\n\nprint(0 and has_stock(5))\nprint(has_stock(3) or has_stock(8))\nname = ''\nprint(name or '名無し', 3 and 'OK')\n```\n```text\n0\n確認 3\nTrue\n名無し OK\n```\n実行すると4行が表示されます。0 は偽なので has_stock(5) は呼ばれず、0 がそのまま表示されます。has_stock(3) は True を返すので、or の右の has_stock(8) は呼ばれません。空文字 name は偽なので、or は右の '名無し' を返します。入力が空のときの既定値に or を使うのは、実務でもよく見る書き方です。\n同じ種類のシーケンス（リスト同士、タプル同士、文字列同士）は、< や == で比べられます。比べ方は辞書順（lexicographical）で、先頭の要素から順に比べ、最初に違った要素どうしの大小で全体が決まります。要素の数の多さで先に決まるわけではありません。途中まで全部同じで片方が先に終わった場合は、短い方が小さくなります。文字列は文字ごとに Unicode の番号（コードポイント）で比べるので、大文字の 'Z' は小文字の 'a' より小さくなります。要素どうしは通常の比較と同じく比べるので、1 と 1.0 のように値が等しい数は等しいとみなされます。\n```python\nprint((1, 2, 3) < (1, 2, 4), [1, 2] < [1, 2, 0])\nprint('abc' < 'abd', 'Z' < 'a', 'item' < 'it')\nprint((2, 9) < (3,), [1, 2.0] == [1, 2])\nprint(sorted([('b', 2), ('a', 5), ('b', 1)]))\n```\n```text\nTrue True\nTrue True False\nTrue True\n[('a', 5), ('b', 1), ('b', 2)]\n```\n実行すると4行が表示されます。sorted でタプルのリストを並べ替えるときもこの比べ方が使われ、先頭が同じ 'b' どうしは2つ目の要素で順番が決まります。\n間違えやすいのは、比べ方の決まっていない型どうしの比較です。文字列と整数を < で比べると TypeError が発生します。タプルのリストを並べ替えるとき、先頭が同じで2つ目が文字列と整数になっている組があると、その比較で TypeError になります。"
+   },
+   {
+    "heading": "間違えやすい点のまとめ",
+    "body": "・辞書にないキーを d[キー] で読むと KeyError。代入なら新しい組が末尾に追加される\n・既にあるキーへの代入は上書き。組の数もキーの位置も変わらない\n・キーにできるのは中身が変わらないもの。リストやリストを含むタプルは TypeError\n・list(d) は追加した順のキー、sorted(d) は並べ替えたキー。どちらも値は入らない\n・in はキーを調べる。値に同じものがあっても True にならない。値が 0 でもキーがあれば True\n・{k: v for …} は辞書、コロンの無い {x for …} や {'A', 1} は集合。逆引きで値が重複すると後の組が残る\n・reversed は後ろから読むだけで並べ替えない。sorted は新しいリストを返し、元は変えない\n・辞書を回しながら del すると RuntimeError。list(d) のコピーを回す\n・a < b == c は a < b and b == c。2 < 2 は False\n・not は比較より弱い。not a == b は not (a == b)。強さは not、and、or の順\n・and と or は最後に評価した値を返す。0 and 5 は 0、4 or 7 は 4。右側が評価されないこともある\n・シーケンスは先頭から比べ、最初の違いで決まる。片方が先に終われば短い方が小さい。'Z' < 'a'"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "b-dt4-01",
+   "question": "Python の辞書（dict）の説明として正しいものはどれか。",
+   "choices": [
+    "キーと値を組にして持ち、キーを指定して値を取り出す型",
+    "値を順番に並べて持ち、0から始まる番号で値を取り出す型",
+    "重複しない要素だけを持ち、キーも番号も使わない型",
+    "作った後で中身を変えられず、番号で値を取り出す型"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "辞書は「キー: 値」の組を集めたデータ型で、d['pen'] のようにキーを指定して対応する値を取り出します。後から組を追加したり値を書き換えたりもできます。番号で取り出すリストやタプル、組を持たない集合とは、持ち方と取り出し方が違います。",
+   "wrongChoiceExplanations": {
+    "1": "番号の位置で値を取り出すのはリストのようなシーケンスの性質で、辞書の引き方とは違います。",
+    "2": "重複のない要素を集め、位置も名前も持たないのは集合の説明です。",
+    "3": "作成後に変更できず番号で取り出すのはタプルの性質で、辞書は後から組を追加・変更できます。"
+   },
+   "domain": "data",
+   "service": "辞書の性質",
+   "difficulty": 1,
+   "tags": [
+    "辞書",
+    "データ型"
+   ],
+   "beginnerNote": "辞書は「名前で引く対応表」と覚えます。"
+  },
+  {
+   "id": "b-dt4-02",
+   "question": "辞書のキーとして使えないものはどれか。",
+   "choices": [
+    "2026 という整数",
+    "'A01' という文字列",
+    "[2026, 4] というリスト",
+    "(2026, 4) というタプル"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "キーにはハッシュ可能なもの、つまり中身が後から変わらないものを使います。リストは append などで中身が変わるのでキーにできず、使おうとすると TypeError が発生します。同じ数を並べたものでも、タプルならキーにできます。",
+   "wrongChoiceExplanations": {
+    "0": "整数は中身が変わらない値なので、そのままキーにできます。",
+    "1": "文字列も変更できない値で、商品コードのようなキーによく使われます。",
+    "3": "数値だけを要素に持つタプルは全体として変わらないので、キーにできます。"
+   },
+   "domain": "data",
+   "service": "キーにできる型",
+   "difficulty": 1,
+   "tags": [
+    "辞書",
+    "キー",
+    "ハッシュ可能"
+   ],
+   "beginnerNote": "後から中身を変えられるものはキーにできません。"
+  },
+  {
+   "id": "b-dt4-03",
+   "question": "次のコードを実行したときに発生する例外はどれか。\n```python\nstock = {'pen': 12, 'note': 5}\nprint(stock['clip'])\n```",
+   "choices": [
+    "IndexError",
+    "KeyError",
+    "NameError",
+    "例外は発生せず None が表示される"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "辞書にないキーを d[キー] で読み出すと KeyError が発生します。stock には 'pen' と 'note' しかないので、'clip' を指定した時点で処理が止まります。読み出しではなく代入なら、新しい組の追加になりエラーにはなりません。",
+   "wrongChoiceExplanations": {
+    "0": "IndexError はリストなどで範囲外の番号を指定したときの例外で、辞書のキー指定では起きません。",
+    "2": "NameError は定義していない変数名を使ったときの例外で、stock 自体は定義済みです。",
+    "3": "角かっこでの読み出しには、キーが無いときに None を返すような働きはありません。"
+   },
+   "domain": "data",
+   "service": "キーの読み出し",
+   "difficulty": 1,
+   "tags": [
+    "辞書",
+    "例外"
+   ],
+   "beginnerNote": "無いキーを読むと KeyError です。",
+   "run": {
+    "stdout": "例外: KeyError",
+    "choice": false
+   }
+  },
+  {
+   "id": "b-dt4-04",
+   "question": "辞書にすでにあるキーに、d[キー] = 値 で別の値を代入したときの動きとして正しいものはどれか。",
+   "choices": [
+    "同じキーの組がもう1つ増え、組の数が1つ増える",
+    "KeyError が発生し、辞書は元のまま残る",
+    "古い値と新しい値がリストにまとめて保存される",
+    "前の値が新しい値に置き換わり、組の数は変わらない"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "すでにあるキーへの代入は上書きです。前の値は失われ、後から代入した値だけが残ります。組の数は変わらず、キーの位置も最初に追加したときのままです。無いキーへの代入なら、新しい組が末尾に追加されます。",
+   "wrongChoiceExplanations": {
+    "0": "1つの辞書の中に同じキーは1つしか存在できないので、組が増えることはありません。",
+    "1": "KeyError は無いキーを読み出したときの例外で、代入では発生しません。",
+    "2": "辞書は複数の値を自動でまとめることはせず、1つのキーには1つの値だけが対応します。"
+   },
+   "domain": "data",
+   "service": "代入と上書き",
+   "difficulty": 1,
+   "tags": [
+    "辞書",
+    "代入"
+   ],
+   "beginnerNote": "同じキーへの代入は「上書き」です。"
+  },
+  {
+   "id": "b-dt4-05",
+   "question": "辞書 d に対して list(d) を実行したときに返るものの説明として正しいものはどれか。",
+   "choices": [
+    "値を、組を追加した順に並べたリスト",
+    "(キー, 値) のタプルを並べたリスト",
+    "キーを、組を追加した順に並べたリスト",
+    "キーを、小さい順に並べ替えたリスト"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "辞書は組を追加した順番を覚えていて、list(d) はキーをその順に並べたリストを返します。値は入りません。キーを並べ替えたリストが欲しいときは sorted(d) を使います。",
+   "wrongChoiceExplanations": {
+    "0": "値の一覧は values() で取り出すもので、辞書をそのまま list に渡したときに並ぶものとは違います。",
+    "1": "キーと値の組が並ぶのは、items() を list に渡したときです。",
+    "3": "並べ替えるのは sorted に渡したときの働きで、list は順番を変えません。"
+   },
+   "domain": "data",
+   "service": "キーの一覧",
+   "difficulty": 1,
+   "tags": [
+    "辞書",
+    "list"
+   ],
+   "beginnerNote": "辞書を list にすると、キーが並びます。"
+  },
+  {
+   "id": "b-dt4-06",
+   "question": "次のコードの出力はどれか。\n```python\nfruit = {'lemon': 180, 'kiwi': 90, 'banana': 150}\nprint(sorted(fruit))\n```",
+   "choices": [
+    "['banana', 'kiwi', 'lemon']",
+    "[90, 150, 180]",
+    "['lemon', 'kiwi', 'banana']",
+    "['kiwi', 'banana', 'lemon']"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "sorted(辞書) は、キーを小さい順に並べ替えた新しいリストを返します。文字列は辞書順なので banana、kiwi、lemon の順です。値は比べる対象にも結果にも入りません。元の辞書の順番も変わりません。",
+   "wrongChoiceExplanations": {
+    "1": "値を並べ替えた結果で、辞書を sorted に渡したときに並べ替えられるのは値ではありません。",
+    "2": "追加した順のままのキーで、sorted が並べ替えをしなかったと考えた結果です。",
+    "3": "値の小さい順にキーを並べた結果で、sorted は値を見て並べ替えるわけではありません。"
+   },
+   "domain": "data",
+   "service": "キーの並べ替え",
+   "difficulty": 1,
+   "tags": [
+    "辞書",
+    "sorted"
+   ],
+   "beginnerNote": "sorted(辞書) はキーを並べ替えます。",
+   "run": {
+    "stdout": "['banana', 'kiwi', 'lemon']"
+   }
+  },
+  {
+   "id": "b-dt4-07",
+   "question": "次のコードの出力はどれか。\n```python\nstock = {'pen': 12, 'note': 0}\nprint('note' in stock, 12 in stock)\n```",
+   "choices": [
+    "False True",
+    "True True",
+    "False False",
+    "True False"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "辞書に対する in は、キーがあるかどうかを調べます。'note' はキーにあるので True、12 は値としては入っていますがキーではないので False です。値が 0 でもキーがあれば True になります。",
+   "wrongChoiceExplanations": {
+    "0": "キーと値を逆にとらえた結果で、'note' はキーとして存在しています。",
+    "1": "12 が値として入っていることから真と考えた結果で、in は値の中までは探しません。",
+    "2": "'note' の値が 0 なので偽になると考えた結果ですが、in は値の大きさを見ていません。"
+   },
+   "domain": "data",
+   "service": "in による判定",
+   "difficulty": 1,
+   "tags": [
+    "辞書",
+    "in"
+   ],
+   "beginnerNote": "辞書の in はキーを調べます。",
+   "run": {
+    "stdout": "True False"
+   }
+  },
+  {
+   "id": "b-dt4-08",
+   "question": "キーと値の組から辞書 {'pen': 120, 'note': 200} を作る書き方として、正しく動くものはどれか。",
+   "choices": [
+    "dict(['pen', 120, 'note', 200]) と書く",
+    "dict([('pen', 120), ('note', 200)]) と書く",
+    "dict('pen', 120, 'note', 200) と書く",
+    "dict(('pen', 120, 'note', 200)) と書く"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "dict() に、(キー, 値) の2つ組を要素とするリストを1つ渡すと、各組がキーと値になった辞書ができます。要素が2つ組になっていない並びや、引数を複数渡す書き方では辞書は作れません。",
+   "wrongChoiceExplanations": {
+    "0": "キーと値を平らに並べたリストは、各要素が2つ組になっていないので ValueError が発生します。",
+    "2": "dict() に位置引数として渡せるのは1つだけなので、4つ渡すと TypeError が発生します。",
+    "3": "かっこがタプルになっただけで中身は平らな並びのままなので、組として読めず ValueError が発生します。"
+   },
+   "domain": "data",
+   "service": "dict() コンストラクタ",
+   "difficulty": 2,
+   "tags": [
+    "辞書",
+    "dict()"
+   ],
+   "beginnerNote": "dict() には「2つ組の並び」を1つ渡します。"
+  },
+  {
+   "id": "b-dt4-09",
+   "question": "次のコードの出力はどれか。\n```python\nsizes = [3, 5]\nprint({n: n * 10 for n in sizes})\n```",
+   "choices": [
+    "{3: 30, 5: 50}",
+    "{30, 50}",
+    "[(3, 30), (5, 50)]",
+    "{30: 3, 50: 5}"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "{キーの式: 値の式 for 変数 in 並び} は辞書の内包表記です。n が 3 のときキー 3 と値 30、5 のときキー 5 と値 50 の組ができます。コロンがない {式 for …} なら集合になる点と区別します。",
+   "wrongChoiceExplanations": {
+    "1": "値だけが入った集合の形で、コロンの左に書いた式が反映されていません。",
+    "2": "角かっこで囲む内包表記ならリストになりますが、ここは波かっこでキーと値を : でつないでいます。",
+    "3": "コロンの左右を逆に読んだ結果で、左側の式がキー、右側の式が値になります。"
+   },
+   "domain": "data",
+   "service": "辞書の内包表記",
+   "difficulty": 2,
+   "tags": [
+    "辞書",
+    "内包表記"
+   ],
+   "beginnerNote": "波かっこ＋コロンの内包表記は辞書になります。",
+   "run": {
+    "stdout": "{3: 30, 5: 50}"
+   }
+  },
+  {
+   "id": "b-dt4-10",
+   "question": "辞書のキーと値を、for 文で同時に2つの変数に受け取りながら回すときに使うメソッドはどれか。",
+   "choices": [
+    "keys()",
+    "values()",
+    "items()",
+    "copy()"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "items() は (キー, 値) の組を順に返します。for k, v in d.items(): と書くと、k にキー、v に値が入った状態でループの中身が実行されます。辞書をそのまま回したときは、キーだけが出てきます。",
+   "wrongChoiceExplanations": {
+    "0": "キーだけを順に返すので、値も使うには別に d[k] と書く必要があります。",
+    "1": "値だけを順に返すので、どのキーの値なのかは分かりません。",
+    "3": "辞書の浅いコピーを作るメソッドで、組を1つずつ取り出す働きはありません。"
+   },
+   "domain": "data",
+   "service": "キーと値のループ",
+   "difficulty": 1,
+   "tags": [
+    "辞書",
+    "ループ"
+   ],
+   "beginnerNote": "キーと値をいっしょに回すときの定番です。"
+  },
+  {
+   "id": "b-dt4-11",
+   "question": "次のコードの出力はどれか。（改行は空白で示す）\n```python\nfor i, name in enumerate(['佐藤', '鈴木']):\n    print(i, name)\n```",
+   "choices": [
+    "1 佐藤 2 鈴木",
+    "佐藤 0 鈴木 1",
+    "佐藤 鈴木",
+    "0 佐藤 1 鈴木"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "enumerate(並び) は (番号, 要素) の組を順に返し、番号は 0 から始まります。i に番号、name に要素が入るので、0 佐藤、1 鈴木 の2行が表示されます。1 から数えたいときは start=1 を指定します。",
+   "wrongChoiceExplanations": {
+    "0": "番号を1から数えた結果で、start を指定しない enumerate の番号はそこからは始まりません。",
+    "1": "組の並びを逆に考えた結果で、enumerate が返す組は番号が先、要素が後です。",
+    "2": "番号が表示されないと考えた結果ですが、print には i と name の両方を渡しています。"
+   },
+   "domain": "data",
+   "service": "enumerate",
+   "difficulty": 1,
+   "tags": [
+    "ループ",
+    "enumerate"
+   ],
+   "beginnerNote": "enumerate の番号は指定しなければ 0 から。",
+   "run": {
+    "stdout": "0 佐藤\n1 鈴木"
+   }
+  },
+  {
+   "id": "b-dt4-12",
+   "question": "2つのリストの要素を先頭から1つずつ組にして、同時にループするときに使う組み込み関数はどれか。",
+   "choices": [
+    "enumerate()",
+    "zip()",
+    "reversed()",
+    "sorted()"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "zip(a, b) は a と b の同じ位置の要素を1つずつ取り出して組にします。for x, y in zip(a, b): と書けば2つを同時に回せます。長さが違うときは短い方に合わせて終わります。",
+   "wrongChoiceExplanations": {
+    "0": "1つの並びに番号を付けて回す関数で、2つのリストを組にする働きはありません。",
+    "2": "1つの並びを後ろから順に取り出す関数です。",
+    "3": "並びを並べ替えた新しいリストを返す関数で、2つを組み合わせることはしません。"
+   },
+   "domain": "data",
+   "service": "zip",
+   "difficulty": 1,
+   "tags": [
+    "ループ",
+    "zip"
+   ],
+   "beginnerNote": "2つの並びを横に並べて回す関数です。"
+  },
+  {
+   "id": "b-dt4-13",
+   "question": "次のコードの出力はどれか。\n```python\nfor n in reversed(range(1, 4)):\n    print(n, end=' ')\n```",
+   "choices": [
+    "4 3 2",
+    "3 2 1 0",
+    "3 2 1",
+    "1 2 3"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "range(1, 4) は 1、2、3 で、reversed はそれを後ろから順に取り出します。end=' ' なので改行せず空白でつなぎ、1行に並んで表示されます。reversed は元の並びを変えずに、取り出す順を逆にするだけです。",
+   "wrongChoiceExplanations": {
+    "0": "range(1, 4) に 4 が含まれると考えた結果で、終わりの値は範囲に入りません。",
+    "1": "逆順にしたときに 0 まで下がると考えた結果で、range(1, 4) の始まりは 1 です。",
+    "3": "元の順のままで、並びを後ろから取り出す働きを見落としています。"
+   },
+   "domain": "data",
+   "service": "reversed",
+   "difficulty": 1,
+   "tags": [
+    "ループ",
+    "reversed",
+    "range"
+   ],
+   "beginnerNote": "reversed は後ろから順に取り出します。",
+   "run": {
+    "stdout": "3 2 1 "
+   }
+  },
+  {
+   "id": "b-dt4-14",
+   "question": "比較の連鎖 a < b == c と同じ意味になる式はどれか。",
+   "choices": [
+    "a < b and b == c",
+    "(a < b) == c",
+    "a < b or b == c",
+    "a < c and b == c"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "比較演算子は連鎖でき、a < b == c は「a < b かつ b == c」を意味します。隣り合う2つずつを比べ、すべてが真のときだけ真になります。真ん中の b は1回だけ評価されます。",
+   "wrongChoiceExplanations": {
+    "1": "a < b の結果の真偽値を c と比べる式で、連鎖した比較の読み方とは違います。",
+    "2": "連鎖した比較は、隣り合う比較のどれか1つが成り立てばよいわけではありません。",
+    "3": "連鎖で比べるのは隣り合う2つずつで、a と c を直接比べることはしません。"
+   },
+   "domain": "data",
+   "service": "比較の連鎖",
+   "difficulty": 2,
+   "tags": [
+    "条件",
+    "比較"
+   ],
+   "beginnerNote": "連鎖は隣どうしの比較をつないだものです。"
+  },
+  {
+   "id": "b-dt4-15",
+   "question": "次のコードの出力はどれか。\n```python\nname = ''\nprint(name or '未入力')\n```",
+   "choices": [
+    "True",
+    "False",
+    "None",
+    "未入力"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "x or y は、x が真なら x を、偽なら y を返します。空文字 '' は偽として扱われるので、右側の '未入力' が返り、そのまま表示されます。or の戻り値は True や False に変換されません。",
+   "wrongChoiceExplanations": {
+    "0": "or の結果が真偽値に変換されると考えた値で、or は評価した値そのものを返します。",
+    "1": "空文字が偽なのでその判定結果が表示されると考えた値ですが、左が偽のときは右側に進みます。",
+    "2": "空文字を None と同じものと考えた結果で、print には or の式が返した値が渡されています。"
+   },
+   "domain": "data",
+   "service": "or の戻り値",
+   "difficulty": 2,
+   "tags": [
+    "条件",
+    "短絡評価"
+   ],
+   "beginnerNote": "or は「左が空なら右」の既定値に使えます。",
+   "run": {
+    "stdout": "未入力"
+   }
+  },
+  {
+   "id": "q-dt4-01",
+   "question": "次のコードの出力はどれか。\n```python\nstock = {'pen': 10, 'note': 4}\nstock['clip'] = 7\nstock['pen'] = 8\ndel stock['note']\nprint(stock)\n```",
+   "choices": [
+    "{'clip': 7, 'pen': 8}",
+    "{'pen': 8, 'clip': 7}",
+    "{'pen': 10, 'clip': 7}",
+    "{'pen': 8, 'note': 4, 'clip': 7}"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "'clip' は新しいキーなので末尾に追加され、'pen' は既存のキーなので値が 8 に上書きされます。上書きしても位置は最初のままです。最後に del で 'note' の組が消えるので、'pen' と 'clip' の2組が残ります。",
+   "wrongChoiceExplanations": {
+    "0": "上書きしたキーが末尾へ移ると考えた並びですが、上書きではキーの位置は変わりません。",
+    "2": "既にあるキーへの代入が無視されると考えた値で、後から代入した値が残ります。",
+    "3": "del で取り除いた組が残っていて、削除の行を見落としています。"
+   },
+   "domain": "data",
+   "service": "追加・上書き・削除",
+   "difficulty": 2,
+   "tags": [
+    "辞書",
+    "代入",
+    "del"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "{'pen': 8, 'clip': 7}"
+   }
+  },
+  {
+   "id": "q-dt4-02",
+   "question": "次のコードを実行したときの結果として正しいものはどれか。\n```python\nseats = {}\nseats[(1, 'A')] = '田中'\nseats[(2, ['B', 'C'])] = '山本'\nprint(len(seats))\n```",
+   "choices": [
+    "KeyError が発生する",
+    "2 が表示される",
+    "1 が表示される",
+    "TypeError が発生する"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "タプルはキーにできますが、要素がすべて変更できないものである場合に限ります。(2, ['B', 'C']) は中にリストを含むのでハッシュ可能ではなく、3行目の代入で TypeError が発生し、print は実行されません。",
+   "wrongChoiceExplanations": {
+    "0": "KeyError は無いキーを読み出したときの例外で、ここは代入なのでそれには当たりません。",
+    "1": "タプルならどれでもキーにできると考えた結果で、中にリストを含むタプルは対象外です。",
+    "2": "2つ目の代入だけ無視されると考えた結果ですが、キーにできないものを使うと処理は止まります。"
+   },
+   "domain": "data",
+   "service": "キーにできる型",
+   "difficulty": 2,
+   "tags": [
+    "辞書",
+    "キー",
+    "タプル"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "例外: TypeError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-dt4-03",
+   "question": "次のコードの出力はどれか。\n```python\nscore = {'naka': 72, 'ishi': 88, 'ueno': 65}\nprint(list(score)[0], sorted(score)[0])\n```",
+   "choices": [
+    "naka ishi",
+    "ishi ishi",
+    "naka 65",
+    "ueno 65"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "list(score) はキーを追加した順に並べるので先頭は 'naka'、sorted(score) はキーを辞書順に並べるので先頭は 'ishi' です。どちらも値ではなくキーを並べたリストで、[0] でその先頭を取り出しています。",
+   "wrongChoiceExplanations": {
+    "1": "list(score) も並べ替えると考えた結果で、list は追加した順のままキーを並べます。",
+    "2": "sorted が値を並べ替えると考えた結果で、辞書を渡したとき並べ替えるのはキーです。",
+    "3": "値の最も小さい組を探したと考えた結果で、どちらの式も値は見ていません。"
+   },
+   "domain": "data",
+   "service": "キーの一覧",
+   "difficulty": 2,
+   "tags": [
+    "辞書",
+    "list",
+    "sorted"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "naka ishi"
+   }
+  },
+  {
+   "id": "q-dt4-04",
+   "question": "次のコードの出力はどれか。\n```python\nstock = {'pen': 0, 'note': 3}\nfor item in ['pen', 'clip', 3]:\n    if item in stock:\n        print(item, end=' ')\n```",
+   "choices": [
+    "pen 3",
+    "3",
+    "pen",
+    "何も表示されない"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "item in stock は、item が stock のキーにあるかを調べます。'pen' はキーにあるので値が 0 でも True、'clip' はキーになく、3 は値にはあってもキーではないので False です。表示されるのは pen だけです。",
+   "wrongChoiceExplanations": {
+    "0": "3 は 'note' の値として入っていますが、辞書の in は値を探さないので当てはまりません。",
+    "1": "値が 0 の組を除き、値の 3 だけが当てはまると考えた結果です。",
+    "3": "値が 0 の組は偽になると考えた結果ですが、in はキーがあるかどうかだけを返します。"
+   },
+   "domain": "data",
+   "service": "in による判定",
+   "difficulty": 2,
+   "tags": [
+    "辞書",
+    "in",
+    "for"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "pen "
+   }
+  },
+  {
+   "id": "q-dt4-05",
+   "question": "次のコードの出力はどれか。\n```python\nd = dict([('a', 1), ('b', 2), ('a', 3)])\nprint(d)\n```",
+   "choices": [
+    "{'b': 2, 'a': 3}",
+    "{'a': 3, 'b': 2}",
+    "{'a': 1, 'b': 2}",
+    "{'a': [1, 3], 'b': 2}"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "dict() は組を先頭から順に辞書へ入れます。'a' が2回出てくるので、2回目の 3 で上書きされます。上書きではキーの位置は変わらないので、'a' が先、'b' が後のままです。",
+   "wrongChoiceExplanations": {
+    "0": "後から出てきた 'a' が末尾に移ると考えた並びですが、位置は最初に出てきたところのままです。",
+    "2": "最初の値が優先されると考えた結果で、同じキーは後から来た組の値で上書きされます。",
+    "3": "同じキーの値をリストにまとめると考えた結果で、dict() にはそのような働きはありません。"
+   },
+   "domain": "data",
+   "service": "dict() コンストラクタ",
+   "difficulty": 2,
+   "tags": [
+    "辞書",
+    "dict()"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "{'a': 3, 'b': 2}"
+   }
+  },
+  {
+   "id": "q-dt4-06",
+   "question": "次のコードの出力はどれか。\n```python\nsales = {'east': 120, 'west': 80, 'north': 150}\nbig = {k: v // 10 for k, v in sales.items() if v >= 100}\nprint(big)\n```",
+   "choices": [
+    "{'east': 120, 'north': 150}",
+    "{'east': 12, 'west': 8, 'north': 15}",
+    "{'west': 8}",
+    "{'east': 12, 'north': 15}"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "items() で (キー, 値) を順に取り出し、if v >= 100 を満たす east と north だけを残します。値は v // 10 で 10 で切り捨て割りした数になります。west の 80 は条件を満たさないので入りません。",
+   "wrongChoiceExplanations": {
+    "0": "値の式 v // 10 を見落とし、元の値をそのまま入れた結果です。",
+    "1": "末尾の if による絞り込みを見落とし、全部の組を入れた結果です。",
+    "2": "条件を『100 未満を残す』と逆に読んだ結果です。"
+   },
+   "domain": "data",
+   "service": "辞書の内包表記",
+   "difficulty": 2,
+   "tags": [
+    "辞書",
+    "内包表記",
+    "items"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "{'east': 12, 'north': 15}"
+   }
+  },
+  {
+   "id": "q-dt4-07",
+   "question": "次のコードの出力はどれか。\n```python\nstock = {'pen': 3, 'note': 0, 'clip': 5}\nfor name, qty in stock.items():\n    if qty == 0:\n        continue\n    print(name, end=',')\n```",
+   "choices": [
+    "pen,clip,",
+    "pen,",
+    "note,",
+    "pen,note,clip,"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "items() で名前と数量を同時に受け取ります。数量が 0 の 'note' では continue で print を飛ばして次の組へ進みます。'pen' と 'clip' は表示され、end=',' なので後ろにカンマが付いて1行に並びます。",
+   "wrongChoiceExplanations": {
+    "1": "continue でループ全体が終わると考えた結果で、continue は次の組へ進むだけです。",
+    "2": "条件に合った組だけを表示すると考えた結果で、表示を飛ばすのは値が 0 の組のほうです。",
+    "3": "continue の働きを見落とした結果で、値が 0 の組では print の行が飛ばされます。"
+   },
+   "domain": "data",
+   "service": "キーと値のループ",
+   "difficulty": 2,
+   "tags": [
+    "辞書",
+    "items",
+    "continue"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "pen,clip,"
+   }
+  },
+  {
+   "id": "q-dt4-08",
+   "question": "次のコードの出力はどれか。\n```python\nprice = {'pen': 120, 'note': 200}\nfor x in price:\n    print(x, end=' ')\n```",
+   "choices": [
+    "120 200",
+    "pen 120 note 200",
+    "pen note",
+    "['pen', 'note']"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "for 文で辞書をそのまま回すと、キーが追加した順に1つずつ取り出されます。x には 'pen'、'note' が順に入り、値は入りません。値も必要なら price[x] と書くか items() を使います。",
+   "wrongChoiceExplanations": {
+    "0": "辞書を回すと値が出てくると考えた結果で、値を回したいときは values() を使います。",
+    "1": "1回のループで2つずつ表示されると考えた結果ですが、x には1つのものしか入りません。",
+    "3": "キーの一覧をリストとして1度に表示すると考えた結果で、print はループのたびに1つずつ呼ばれます。"
+   },
+   "domain": "data",
+   "service": "辞書のループ",
+   "difficulty": 2,
+   "tags": [
+    "辞書",
+    "for"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "pen note "
+   }
+  },
+  {
+   "id": "q-dt4-09",
+   "question": "次のコードの出力はどれか。\n```python\nnames = ['A', 'B', 'C']\nscores = [70, 85]\nprint(list(zip(names, scores)))\n```",
+   "choices": [
+    "[('A', 70), ('B', 85), ('C', None)]",
+    "[('A', 'B', 'C'), (70, 85)]",
+    "[['A', 70], ['B', 85]]",
+    "[('A', 70), ('B', 85)]"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "zip は2つの並びの同じ位置の要素を組にしたタプルを順に作ります。scores は2つしかないので、2組作った時点で終わり、'C' は使われません。list で囲むと組を並べたリストになります。",
+   "wrongChoiceExplanations": {
+    "0": "足りない分を None で埋めると考えた結果ですが、zip は短い方が尽きた時点で終わります。",
+    "1": "リストごとにまとめた形で、zip は同じ位置の要素どうしを組にします。",
+    "2": "組がリストで作られると考えた結果で、zip が作る組はタプルです。"
+   },
+   "domain": "data",
+   "service": "zip",
+   "difficulty": 2,
+   "tags": [
+    "ループ",
+    "zip"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[('A', 70), ('B', 85)]"
+   }
+  },
+  {
+   "id": "q-dt4-10",
+   "question": "次のコードの出力はどれか。\n```python\ntasks = ['集計', '送信', '保存']\nfor no, t in enumerate(tasks, start=1):\n    if t == '送信':\n        print(no)\n```",
+   "choices": [
+    "1",
+    "2",
+    "3",
+    "送信"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "enumerate(tasks, start=1) は番号を 1 から数えるので、'集計'、'送信'、'保存' に 1 から順に番号が付きます。条件に合う '送信' のときの番号 no を表示します。start を書かなければ 0 から数えます。",
+   "wrongChoiceExplanations": {
+    "0": "番号が 0 から始まると考えた値で、start=1 で数え始めが変わっています。",
+    "2": "'保存' の番号を表示したと考えた値で、条件に合うのは '送信' の行です。",
+    "3": "print しているのは番号の no のほうで、要素の t ではありません。"
+   },
+   "domain": "data",
+   "service": "enumerate",
+   "difficulty": 2,
+   "tags": [
+    "ループ",
+    "enumerate",
+    "if"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2"
+   }
+  },
+  {
+   "id": "q-dt4-11",
+   "question": "次のコードの出力はどれか。\n```python\norders = ['pear', 'apple', 'pear', 'fig']\nfor f in sorted(set(orders)):\n    print(f, end=' ')\n```",
+   "choices": [
+    "apple fig pear",
+    "apple fig pear pear",
+    "pear apple fig",
+    "pear fig apple"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "set(orders) で重複する 'pear' が1つになり、sorted でアルファベット順の新しいリストにしてから回します。集合には順序がありませんが、sorted を通すので順番は決まります。",
+   "wrongChoiceExplanations": {
+    "1": "重複が残ると考えた結果で、set にした時点で同じ要素は1つにまとまります。",
+    "2": "最初に出てきた順のまま表示されると考えた結果で、ここでは並べ替えをしています。",
+    "3": "大きい順に並べた結果で、reverse=True を付けていないので向きが逆です。"
+   },
+   "domain": "data",
+   "service": "重複を除くループ",
+   "difficulty": 2,
+   "tags": [
+    "ループ",
+    "sorted",
+    "集合"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "apple fig pear "
+   }
+  },
+  {
+   "id": "q-dt4-12",
+   "question": "次のコードの出力はどれか。\n```python\nnums = [3, 1, 2]\nr = list(reversed(nums))\ns = sorted(nums)\nprint(nums, r, s)\n```",
+   "choices": [
+    "[2, 1, 3] [2, 1, 3] [1, 2, 3]",
+    "[3, 1, 2] [3, 2, 1] [1, 2, 3]",
+    "[3, 1, 2] [2, 1, 3] [1, 2, 3]",
+    "[1, 2, 3] [2, 1, 3] [1, 2, 3]"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "reversed は元の並びを後ろから順に取り出すので [2, 1, 3]、sorted は小さい順の新しいリスト [1, 2, 3] を返します。どちらも元の nums を変えないので、nums は最初の並びのままです。",
+   "wrongChoiceExplanations": {
+    "0": "reversed が元のリストの順を変えると考えた結果で、reversed は取り出す順を逆にするだけです。",
+    "1": "reversed が大きい順に並べ替えると考えた結果で、並びを後ろから読むだけで並べ替えはしません。",
+    "3": "sorted が元のリストを並べ替えると考えた結果で、sorted は新しいリストを返します。"
+   },
+   "domain": "data",
+   "service": "reversed と sorted",
+   "difficulty": 2,
+   "tags": [
+    "ループ",
+    "reversed",
+    "sorted",
+    "リスト"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[3, 1, 2] [2, 1, 3] [1, 2, 3]"
+   }
+  },
+  {
+   "id": "q-dt4-13",
+   "question": "次のコードの出力はどれか。\n```python\na, b, c = 3, 5, 5\nprint(a < b == c, a < b > c, 1 < 2 < 2)\n```",
+   "choices": [
+    "False False False",
+    "True False False",
+    "True True False",
+    "True False True"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "a < b == c は 3 < 5 かつ 5 == 5 で True、a < b > c は 3 < 5 かつ 5 > 5 で後半が偽なので False、1 < 2 < 2 は 2 < 2 が偽なので False です。連鎖は隣り合う比較をすべて満たすときだけ真です。",
+   "wrongChoiceExplanations": {
+    "0": "a < b の結果を c と比べると考えた結果で、連鎖は隣り合う2つずつを比べます。",
+    "2": "b > c を 5 が 5 以上かどうかと読んだ結果ですが、> は等しいときは成り立ちません。",
+    "3": "2 < 2 を真と考えた結果で、< は等しい値どうしでは成り立ちません。"
+   },
+   "domain": "data",
+   "service": "比較の連鎖",
+   "difficulty": 3,
+   "tags": [
+    "条件",
+    "比較"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "True False False"
+   }
+  },
+  {
+   "id": "q-dt4-14",
+   "question": "次のコードの出力はどれか。\n```python\nprint(0 and 5, 3 and 5, 0 or 7, 4 or 7)\n```",
+   "choices": [
+    "False True True True",
+    "0 5 7 7",
+    "False 5 7 4",
+    "0 5 7 4"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "x and y は x が偽なら x、真なら y を返し、x or y は x が真なら x、偽なら y を返します。0 and 5 は 0、3 and 5 は 5、0 or 7 は 7、4 or 7 は 4 です。値は True や False に変換されません。",
+   "wrongChoiceExplanations": {
+    "0": "and と or の結果が真偽値になると考えた結果で、実際は評価した値そのものが返ります。",
+    "1": "or が常に右側を返すと考えた結果で、左が真なら右は評価されません。",
+    "2": "偽になったときだけ真偽値に変換されると考えた結果で、and は偽の値も変換せずに返します。"
+   },
+   "domain": "data",
+   "service": "and・or の戻り値",
+   "difficulty": 3,
+   "tags": [
+    "条件",
+    "短絡評価"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "0 5 7 4"
+   }
+  },
+  {
+   "id": "q-dt4-15",
+   "question": "次のコードの出力はどれか。\n```python\nprint((1, 2, 3) < (1, 3), 'abc' < 'ab', [1, 2] < [1, 2, 0])\n```",
+   "choices": [
+    "True False True",
+    "False False True",
+    "False True False",
+    "True True True"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "シーケンスは先頭から順に比べ、最初に違う要素で決まります。(1, 2, 3) と (1, 3) は2つ目の 2 < 3 で True。'abc' と 'ab' は途中まで同じで 'ab' が先に終わるので 'ab' の方が小さく False。[1, 2] は [1, 2, 0] より短いので True です。",
+   "wrongChoiceExplanations": {
+    "1": "要素の数を先に比べると考えた結果で、比べるのは先頭から最初に違う要素です。",
+    "2": "要素の多い方を小さいとみなした結果で、片方が先に終わったときは短い方が小さくなります。",
+    "3": "'abc' < 'ab' も真と考えた結果で、'ab' で始まり後ろに文字が続く 'abc' の方が大きくなります。"
+   },
+   "domain": "data",
+   "service": "シーケンスの比較",
+   "difficulty": 3,
+   "tags": [
+    "比較",
+    "シーケンス"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "True False True"
+   }
+  },
+  {
+   "id": "d-dt4-01",
+   "question": "辞書のキーについての説明として誤っているものはどれか。",
+   "choices": [
+    "整数と文字列は、どちらもキーにできる",
+    "数値と文字列だけを要素に持つタプルはキーにできる",
+    "リストを含むタプルも、タプルなのでキーにできる",
+    "既にあるキーに代入すると、後の値だけが残る"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "タプル自体は変更できませんが、中にリストを含むと、そのリストの中身が変わりうるためハッシュ可能になりません。キーに使うと TypeError が発生します。タプルがキーになれるのは、要素がすべて変更できないものの場合だけです。",
+   "wrongChoiceExplanations": {
+    "0": "整数も文字列も変更できない値なので、そのままキーに使えます。",
+    "1": "要素がすべて変更できない値のタプルは全体として変わらないので、キーに使えます。",
+    "3": "同じキーは1つしか存在できないので、代入は前の値を置き換えます。"
+   },
+   "domain": "data",
+   "service": "キーにできる型",
+   "difficulty": 3,
+   "tags": [
+    "辞書",
+    "キー",
+    "ハッシュ可能"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-dt4-02",
+   "question": "実行したとき {'A': 1, 'B': 2} と表示されるコードはどれか。",
+   "choices": [
+    "print(dict('A'=1, 'B'=2)) を実行する",
+    "print(dict(A=1, B=2)) を実行する",
+    "print(dict(['A', 1], ['B', 2])) を実行する",
+    "print({'A', 1, 'B', 2}) を実行する"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "dict(A=1, B=2) は、キーワード引数の名前を文字列のキー、渡した値を値にした辞書を作ります。キーが変数名のように書ける文字列のときにだけ使える書き方です。",
+   "wrongChoiceExplanations": {
+    "0": "キーワード引数の名前に引用符は付けられないので、実行する前に SyntaxError になります。",
+    "2": "dict() に位置引数として渡せるのは1つだけなので、リストを2つ渡すと TypeError が発生します。",
+    "3": "コロンを使わずに並べたので集合ができ、4つの値がばらばらの要素として表示されます。"
+   },
+   "domain": "data",
+   "service": "dict() コンストラクタ",
+   "difficulty": 3,
+   "tags": [
+    "辞書",
+    "dict()",
+    "集合"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-dt4-03",
+   "question": "次のコードの出力はどれか。\n```python\nwords = ['ok', 'ng', 'ok', 'ok', 'ng', 'na']\ncount = {}\nfor w in words:\n    if w in count:\n        count[w] += 1\n    else:\n        count[w] = 1\nprint(count)\n```",
+   "choices": [
+    "{'ok': 1, 'ng': 1, 'na': 1}",
+    "{'na': 1, 'ng': 2, 'ok': 3}",
+    "{'ok': 2, 'ng': 1, 'na': 0}",
+    "{'ok': 3, 'ng': 2, 'na': 1}"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "初めて出た語は else 側で 1 が入り、2回目以降は if 側で 1 ずつ増えます。'ok' は3回、'ng' は2回、'na' は1回出てくるので、それぞれその回数になり、最初に出てきた順 ok、ng、na で並びます。",
+   "wrongChoiceExplanations": {
+    "0": "2回目以降も else 側で代入し直すと考えた結果で、既にあるキーでは if 側で 1 ずつ増えます。",
+    "1": "キーが辞書順に並ぶと考えた結果で、辞書は最初に追加した順を保ちます。",
+    "2": "最初に出てきたときを数えていない結果で、初回は else 側で 1 が入ります。"
+   },
+   "domain": "data",
+   "service": "辞書で数える",
+   "difficulty": 3,
+   "tags": [
+    "辞書",
+    "in",
+    "for",
+    "if"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "{'ok': 3, 'ng': 2, 'na': 1}"
+   }
+  },
+  {
+   "id": "d-dt4-04",
+   "question": "次のコードの出力はどれか。\n```python\nteam = {'森': 'A', '林': 'B', '原': 'A'}\ninv = {v: k for k, v in team.items()}\nprint(inv)\n```",
+   "choices": [
+    "{'A': '原', 'B': '林'}",
+    "{'A': '森', 'B': '林'}",
+    "{'A': ['森', '原'], 'B': '林'}",
+    "{'B': '林', 'A': '原'}"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "値をキーに、キーを値にした逆引きの辞書を作っています。'A' は '森' と '原' の2回出てくるので、後の '原' で上書きされます。上書きでは位置が変わらないので、'A' が先、'B' が後です。",
+   "wrongChoiceExplanations": {
+    "1": "最初に入った値が残ると考えた結果で、同じキーへの2回目の代入で上書きされます。",
+    "2": "同じキーの値をまとめてリストにすると考えた結果で、内包表記はそうした集約をしません。",
+    "3": "上書きされたキーが末尾に移ると考えた並びで、キーの位置は最初に追加したときのままです。"
+   },
+   "domain": "data",
+   "service": "逆引きの辞書",
+   "difficulty": 3,
+   "tags": [
+    "辞書",
+    "内包表記",
+    "items"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "{'A': '原', 'B': '林'}"
+   }
+  },
+  {
+   "id": "d-dt4-05",
+   "question": "次のコードの出力はどれか。（改行は空白で示す）\n```python\ndef check(x):\n    print('check', x)\n    return x > 0\n\nif check(0) and check(5):\n    print('ok')\nprint(check(-1) or check(2))\n```",
+   "choices": [
+    "check 0 check 5 check -1 check 2 True",
+    "check 0 check -1 False",
+    "check 0 check -1 check 2 True",
+    "check 0 check -1 check 2 2"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "check(0) は偽を返すので、and の右の check(5) は呼ばれず ok も表示されません。次に check(-1) が偽なので、or は右の check(2) を評価し、その戻り値 True を返します。表示は4行です。",
+   "wrongChoiceExplanations": {
+    "0": "and の右側も必ず呼ばれると考えた結果で、左が偽なら右は評価されません。",
+    "1": "or の左が偽の時点で終わると考えた結果で、左が偽なら右側に進みます。",
+    "3": "or が引数の数をそのまま返すと考えた結果で、返るのは check の戻り値の比較結果です。"
+   },
+   "domain": "data",
+   "service": "短絡評価",
+   "difficulty": 3,
+   "tags": [
+    "条件",
+    "短絡評価",
+    "関数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "check 0\ncheck -1\ncheck 2\nTrue"
+   }
+  },
+  {
+   "id": "d-dt4-06",
+   "question": "次のコードの出力はどれか。\n```python\nqty, name = 0, 'pen'\nprint(not qty == 5, not qty and name, qty or not name)\n```",
+   "choices": [
+    "False pen False",
+    "True pen False",
+    "True True False",
+    "True pen 0"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "not は比較より優先順位が低いので、not qty == 5 は not (qty == 5) で True です。not qty and name は not qty が真なので右の 'pen' を返します。qty or not name は左の 0 が偽なので、右の not name の値 False を返します。",
+   "wrongChoiceExplanations": {
+    "0": "not を先に qty へ結び付けて (not qty) == 5 と読んだ結果で、比較のほうが not より先に計算されます。",
+    "2": "and の結果が真偽値に変換されると考えた結果で、and は右側の値を変換せずに返します。",
+    "3": "両方とも偽のときに左側を返すと考えた結果で、or は左が偽なら右側の値を返します。"
+   },
+   "domain": "data",
+   "service": "not と優先順位",
+   "difficulty": 3,
+   "tags": [
+    "条件",
+    "優先順位",
+    "短絡評価"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "True pen False"
+   }
+  },
+  {
+   "id": "d-dt4-07",
+   "question": "比較の結果が True になる式はどれか。",
+   "choices": [
+    "[2, 'b'] < [2, 'a', 9]",
+    "'Z' > 'a'",
+    "[1, 2] > [1, 2, 0]",
+    "[1, 2, 3] == [1, 2, 3.0]"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "リストどうしは先頭から要素を比べ、要素の比べ方は通常の == と同じです。3 と 3.0 は値が等しいので、全体も等しいと判定されます。型が違っても、数値どうしなら値で比べられます。",
+   "wrongChoiceExplanations": {
+    "0": "先頭が同じ 2 なので次の 'b' と 'a' で決まり、'b' の方が大きいため、この式は成り立ちません。",
+    "1": "文字は Unicode の番号で比べられ、大文字の 'Z' は小文字の 'a' より小さい番号です。",
+    "2": "途中まで同じで左が先に終わるので、短い左側の方が小さくなります。"
+   },
+   "domain": "data",
+   "service": "シーケンスの比較",
+   "difficulty": 3,
+   "tags": [
+    "比較",
+    "シーケンス"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-dt4-08",
+   "question": "次のコードを実行したときの結果として正しいものはどれか。\n```python\ndata = [(2, 'b'), (1, 'z'), (2, 5)]\nprint(sorted(data))\n```",
+   "choices": [
+    "[(1, 'z'), (2, 5), (2, 'b')] が表示される",
+    "[(1, 'z'), (2, 'b'), (2, 5)] が表示される",
+    "TypeError が発生する",
+    "ValueError が発生する"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "タプルの並べ替えでは先頭の要素から比べ、同じなら次の要素を比べます。(2, 'b') と (2, 5) は先頭が同じ 2 なので 'b' と 5 を比べることになり、文字列と整数は大小を比べられないので TypeError が発生します。",
+   "wrongChoiceExplanations": {
+    "0": "数値が文字列より先に並ぶと考えた結果ですが、整数と文字列には大小の決まりがありません。",
+    "1": "先頭の要素だけで並べて同じ 2 は元の順のままと考えた結果で、先頭が同じなら次の要素も比べます。",
+    "3": "ValueError は値の中身が不適切なときの例外で、比べられない型どうしの比較では別の例外になります。"
+   },
+   "domain": "data",
+   "service": "比べられない型",
+   "difficulty": 3,
+   "tags": [
+    "比較",
+    "sorted",
+    "例外"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "例外: TypeError",
+    "choice": false
+   }
+  },
+  {
+   "id": "d-dt4-09",
+   "question": "在庫が 0 の商品を辞書から取り除きたい。____ に入れたとき、途中で止まらずに最後まで動き、{'note': 3} が残るものはどれか。\n```python\nstock = {'pen': 0, 'note': 3, 'clip': 0}\nfor k in ____:\n    if stock[k] == 0:\n        del stock[k]\nprint(stock)\n```",
+   "choices": [
+    "list(stock) を入れる",
+    "stock を入れる",
+    "stock.items() を入れる",
+    "stock.values() を入れる"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "ループの途中で、回している辞書の組を削除すると RuntimeError になります。list(stock) で先にキーの一覧をコピーしておけば、回すのはそのリストなので、辞書から削除しても最後まで動きます。",
+   "wrongChoiceExplanations": {
+    "1": "辞書そのものを回しながら組を削除すると、大きさが変わった時点で RuntimeError が発生します。",
+    "2": "k に (キー, 値) のタプルが入り、stock[k] でそのタプルをキーとして探すことになり KeyError が発生します。",
+    "3": "k に 0 や 3 のような値が入り、それをキーとして探すので KeyError が発生します。"
+   },
+   "domain": "data",
+   "service": "ループ中の削除",
+   "difficulty": 3,
+   "tags": [
+    "辞書",
+    "for",
+    "del"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-dt4-10",
+   "question": "次のコードの出力はどれか。\n```python\nnames = ['ito', 'abe', 'oda']\npts = [70, 90, 80]\nboard = dict(zip(names, pts))\nfor name in sorted(board, reverse=True):\n    print(name, board[name], end=' ')\n```",
+   "choices": [
+    "abe 90 oda 80 ito 70",
+    "oda 80 ito 70 abe 90",
+    "oda 90 ito 80 abe 70",
+    "abe 90 ito 70 oda 80"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "dict(zip(names, pts)) で {'ito': 70, 'abe': 90, 'oda': 80} ができます。sorted(board, reverse=True) はキーを大きい順に並べるので oda、ito、abe の順になり、それぞれ board[name] で対応する値を引いて表示します。",
+   "wrongChoiceExplanations": {
+    "0": "値の大きい順に並べた結果で、sorted に辞書を渡すと並べ替えの対象はキーです。",
+    "2": "キーだけ並べ替えて値を元の順のまま割り当てた結果で、board[name] はそのキーに対応する値を引きます。",
+    "3": "reverse=True を見落とし、小さい順に並べた結果です。"
+   },
+   "domain": "data",
+   "service": "zip と sorted",
+   "difficulty": 3,
+   "tags": [
+    "辞書",
+    "zip",
+    "sorted"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "oda 80 ito 70 abe 90 "
+   }
+  }
+ ],
+ "cards": {
+  "id": "l-dt4",
+  "units": [
+   {
+    "title": "辞書の基本",
+    "goal": "辞書の作り方と、読み出し・追加・上書き・削除が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "辞書はキーで引く",
+      "body": "辞書（dict）は「キー: 値」の組を集めた型です。{'pen': 120} のように波かっこで書き、d['pen'] とキーを指定して値を取り出します。{} は空の辞書です。",
+      "ex": "商品名から単価を引く対応表"
+     },
+     {
+      "t": "point",
+      "head": "ほかの型との違い",
+      "body": "・リスト：0 から始まる番号で取り出す\n・タプル：番号で取り出し、作成後は変えられない\n・集合：重複なしの要素だけ。キーも番号もない\n・辞書：キーで取り出し、後から変えられる"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt4-01"
+     },
+     {
+      "t": "point",
+      "head": "無いキーは KeyError",
+      "body": "辞書に無いキーを d[キー] で読み出すと KeyError が発生して止まります。None が返るわけではありません。del で無いキーを指定したときも KeyError です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt4-03"
+     },
+     {
+      "t": "point",
+      "head": "代入は追加か上書き",
+      "body": "無いキーへの代入 d[キー] = 値 は新しい組の追加で、末尾に入ります。既にあるキーへの代入は上書きで、前の値は消え、組の数は変わりません。値がリストにまとめられることもありません。"
+     },
+     {
+      "t": "point",
+      "head": "上書きしても位置は同じ",
+      "body": "上書きしたキーは末尾へ移らず、最初に追加したときの位置のままです。del d[キー] で組を取り除けます。len(d) は組の数です。",
+      "ex": "{'pen': 10} に d['clip'] = 7、d['pen'] = 8 で {'pen': 8, 'clip': 7}"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt4-04"
+     }
+    ]
+   },
+   {
+    "title": "キーと一覧と in",
+    "goal": "キーにできる型と、list・sorted・in の働きが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "キーは変わらないもの",
+      "body": "キーには中身が後から変わらないもの（ハッシュ可能なもの）を使います。数値・文字列はキーにできます。リストは append などで中身が変わるのでキーにできず、使うと TypeError です。"
+     },
+     {
+      "t": "point",
+      "head": "タプルは中身しだい",
+      "body": "タプルは、要素がすべて変更できないものならキーにできます。(3, 'B') は使えますが、(4, ['C', 'D']) のようにリストを含むタプルは使えず、TypeError になります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt4-02"
+     },
+     {
+      "t": "point",
+      "head": "list と sorted",
+      "body": "辞書は追加した順を覚えています。list(d) はキーを追加した順のリスト、sorted(d) はキーを小さい順に並べた新しいリストです。どちらも値は入りません。値の一覧は d.values() です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt4-05"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt4-06"
+     },
+     {
+      "t": "point",
+      "head": "in はキーを調べる",
+      "body": "'pen' in d はキー 'pen' があれば True です。値に同じものがあっても True にはなりません。値が 0 でも、キーがあれば True です。not in はその逆です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt4-07"
+     },
+     {
+      "t": "point",
+      "head": "辞書をそのまま回す",
+      "body": "for k in d: と辞書をそのまま回すと、キーが追加した順に1つずつ出てきます。値は出てきません。値は d[k] で引きます。"
+     }
+    ]
+   },
+   {
+    "title": "dict() と内包表記",
+    "goal": "dict() の2つの書き方と、辞書の内包表記が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "dict() に組の並び",
+      "body": "dict() に (キー, 値) の2つ組を並べたリストを1つ渡すと辞書ができます。['pen', 120, 'note', 200] のように平らに並べた並びは組にならず、ValueError です。"
+     },
+     {
+      "t": "point",
+      "head": "並びは1つだけ渡す",
+      "body": "dict() に位置引数で渡せる並びは1つだけです。dict('pen', 120) や dict(['A', 1], ['B', 2]) のように複数渡すと TypeError になります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt4-08"
+     },
+     {
+      "t": "point",
+      "head": "キーワード引数で作る",
+      "body": "dict(pen=120, note=200) は {'pen': 120, 'note': 200} になります。キーが変数名のように書ける文字列のときだけの書き方で、dict('pen'=120) は SyntaxError です。"
+     },
+     {
+      "t": "point",
+      "head": "同じキーは後が残る",
+      "body": "dict() に同じキーの組が2つあると、後の値で上書きされます。位置は最初に出てきた所のままです。",
+      "ex": "dict([('a', 1), ('b', 2), ('a', 3)]) で {'a': 3, 'b': 2}"
+     },
+     {
+      "t": "point",
+      "head": "辞書の内包表記",
+      "body": "{キーの式: 値の式 for 変数 in 並び} で辞書を作れます。コロンの左がキー、右が値です。後ろに if を付けると、条件に合う組だけが入ります。"
+     },
+     {
+      "t": "point",
+      "head": "コロンが無ければ集合",
+      "body": "コロンの無い {式 for …} や {'A', 1, 'B', 2} は辞書ではなく集合です。集合は値がばらばらの要素として入り、順序もありません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt4-09"
+     },
+     {
+      "t": "point",
+      "head": "逆引きは重複に注意",
+      "body": "{v: k for k, v in d.items()} でキーと値を入れ替えられます。同じ値が2回あると後の組で上書きされ、先のキーは残りません。値をリストにまとめる働きはありません。"
+     }
+    ]
+   },
+   {
+    "title": "ループの道具",
+    "goal": "items・enumerate・zip で回す方法が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "items() で両方",
+      "body": "d.items() は (キー, 値) の組を順に返します。for k, v in d.items(): でキーと値を同時に受け取れます。keys() はキーだけ、values() は値だけを返します。"
+     },
+     {
+      "t": "point",
+      "head": "continue と break",
+      "body": "ループの中の continue は残りを飛ばして次の要素へ進み、break はループ自体を終えます。items() のループでも同じです。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt4-10"
+     },
+     {
+      "t": "point",
+      "head": "enumerate で番号",
+      "body": "enumerate(並び) は (番号, 要素) の組を返します。番号が先、要素が後で、0 から数えます。start=1 を指定すると 1 から数えます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt4-11"
+     },
+     {
+      "t": "point",
+      "head": "zip で同時に回す",
+      "body": "zip(a, b) は a と b の同じ位置の要素をタプルの組にします。長さが違うときは短い方が尽きた時点で終わり、None で埋めることはしません。"
+     },
+     {
+      "t": "point",
+      "head": "dict(zip()) で対応表",
+      "body": "dict(zip(キーのリスト, 値のリスト)) で、2つのリストから辞書を作れます。",
+      "ex": "dict(zip(['ito', 'abe'], [70, 90])) で {'ito': 70, 'abe': 90}"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt4-12"
+     }
+    ]
+   },
+   {
+    "title": "逆順と並べ替え",
+    "goal": "reversed・sorted・set の使い分けとループ中の削除の注意が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "reversed は逆から",
+      "body": "reversed(並び) は後ろから順に取り出します。並べ替えはせず、元の並びも変えません。中身を見るには list(reversed(x)) とします。",
+      "ex": "list(reversed([3, 1, 2])) は [2, 1, 3]"
+     },
+     {
+      "t": "point",
+      "head": "range の終わり",
+      "body": "range(1, 4) は 1、2、3 で、終わりの 4 は入りません。reversed(range(1, 4)) なら 3、2、1 の順に取り出します。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt4-13"
+     },
+     {
+      "t": "point",
+      "head": "sorted は新しいリスト",
+      "body": "sorted(並び) は小さい順の新しいリストを返し、元は変えません。reverse=True で大きい順です。辞書を渡すとキーを並べ替えます。"
+     },
+     {
+      "t": "point",
+      "head": "重複を除いて順に",
+      "body": "sorted(set(並び)) で、重複を除いてから小さい順に回せます。集合には順序がありませんが、sorted を通すと順番が決まります。"
+     },
+     {
+      "t": "point",
+      "head": "回しながら消さない",
+      "body": "for k in d: の中で del d[k] をすると、辞書の大きさが変わった時点で RuntimeError です。list(d) でキーをコピーし、そのコピーを回します。"
+     },
+     {
+      "t": "point",
+      "head": "items・values を回す",
+      "body": "d.items() を回すと k に (キー, 値) のタプルが、d.values() なら値が入ります。それを d[k] でキーとして探すと KeyError になります。"
+     }
+    ]
+   },
+   {
+    "title": "条件の書き方",
+    "goal": "比較の連鎖と、not・and・or の働きが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "比較を連鎖する",
+      "body": "a < b == c は「a < b かつ b == c」の意味です。隣り合う2つずつを比べ、すべて成り立つときだけ True です。(a < b) == c とは違い、a と c を直接比べることもしません。"
+     },
+     {
+      "t": "point",
+      "head": "等しいと < は偽",
+      "body": "< や > は等しい値どうしでは成り立ちません。2 < 2 も 5 > 5 も False です。等しくてもよいなら <= や >= を使います。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt4-14"
+     },
+     {
+      "t": "point",
+      "head": "優先順位",
+      "body": "比較は算術演算より後に計算されます。ブール演算子は not が最も強く、次に and、最後に or です。not は比較より弱いので、not a == b は not (a == b) です。"
+     },
+     {
+      "t": "point",
+      "head": "and の戻り値",
+      "body": "x and y は、x が偽なら y を評価せずに x を返し、x が真なら y を返します。True や False に変換しません。",
+      "ex": "0 and 5 は 0、3 and 5 は 5"
+     },
+     {
+      "t": "point",
+      "head": "or の戻り値",
+      "body": "x or y は、x が真なら y を評価せずに x を返し、x が偽なら y を返します。両方偽なら右の y です。",
+      "ex": "0 or 7 は 7、4 or 7 は 4"
+     },
+     {
+      "t": "point",
+      "head": "偽になる値",
+      "body": "False・None・0・空文字 ''・空のリストや辞書は偽として扱われます。評価されなかった右側の関数は呼ばれず、中の print も実行されません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-dt4-15"
+     }
+    ]
+   },
+   {
+    "title": "シーケンスの比較",
+    "goal": "リスト・タプル・文字列の大小の決まり方が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "先頭から比べる",
+      "body": "同じ種類のシーケンスは先頭から1要素ずつ比べ、最初に違った要素の大小で全体が決まります（辞書順）。要素の数の多さで先に決まるわけではありません。",
+      "ex": "(1, 2, 3) < (1, 3) は True"
+     },
+     {
+      "t": "point",
+      "head": "先に終われば小さい",
+      "body": "途中まで全部同じで片方が先に終わったら、短い方が小さくなります。",
+      "ex": "'ab' < 'abc' も [1, 2] < [1, 2, 0] も True"
+     },
+     {
+      "t": "point",
+      "head": "文字は番号で比べる",
+      "body": "文字列は文字ごとに Unicode の番号で比べます。大文字は小文字より番号が小さく、'Z' < 'a' は True です。"
+     },
+     {
+      "t": "point",
+      "head": "数値は値で比べる",
+      "body": "要素の比べ方は通常の比較と同じで、1 と 1.0 は等しいとみなされます。[1, 2] == [1, 2.0] は True です。"
+     },
+     {
+      "t": "point",
+      "head": "比べられない型",
+      "body": "文字列と整数のように大小の決まりがない型どうしを比べると TypeError です。タプルのリストを sorted するとき、先頭が同じだと2つ目の要素を比べます。"
+     }
+    ]
+   }
+  ]
+ },
+ "hints": {
+  "b-dt4-01": "商品名から単価を引く対応表を思い浮かべ、角かっこの中に何を書いて値を取り出すかを考えます。",
+  "b-dt4-02": "キーに求められる性質は『中身が後から変わらないこと』です。4つを1つずつその性質に照らします。",
+  "b-dt4-03": "stock に入っているキーを確かめ、'clip' があるかを見ます。読み出しと代入で扱いが違う点がカギです。",
+  "b-dt4-04": "1つの辞書の中に、同じキーがいくつまで存在できるかを考えます。",
+  "b-dt4-05": "list に辞書を渡したとき、リストに入るのがキーと値のどちら側かと、順番を変える処理が含まれるかの2点を確かめます。",
+  "b-dt4-06": "sorted に辞書を渡したとき、並べ替えの材料になるのがキーと値のどちら側かを思い出し、そのうえで並ぶ向きを確かめます。",
+  "b-dt4-07": "stock のキーを書き出してから、'note' と 12 がそれぞれその中にあるかを照らします。",
+  "b-dt4-08": "dict() が受け取る1つの並びの中で、各要素が『キーと値の2つ組』になっているかを1つずつ確かめます。",
+  "b-dt4-09": "波かっこの中にコロンがあるかと、コロンの左右のどちらがキーになるかに注目します。",
+  "b-dt4-10": "for のあとに変数を2つ並べるので、1回ごとに『2つ組』を返すメソッドを探します。",
+  "b-dt4-11": "enumerate が返す組の『どちらが先か』と、番号がいくつから始まるかの2点を確かめます。",
+  "b-dt4-12": "1回のループで受け取りたいのは『1つ目のリストの要素と2つ目のリストの要素』の組です。番号は要りません。",
+  "b-dt4-13": "まず range(1, 4) に入る数を書き出し、それを後ろから読む順に並べ直します。",
+  "b-dt4-14": "連鎖した比較は、隣り合う2つずつの比較に分けて読みます。分けた比較どうしのつなぎ方を考えます。",
+  "b-dt4-15": "空文字は真と偽のどちらとして扱われるかを確かめ、or が左右どちらの値を返すかを考えます。",
+  "q-dt4-01": "1行ずつ辞書の中身を書き換えて追います。既存のキーへの代入で、そのキーの位置が動くかどうかも確かめます。",
+  "q-dt4-02": "2つ目のキーのタプルの中身を見て、すべて変更できない値でできているかを確かめます。",
+  "q-dt4-03": "どちらの式も辞書から何を取り出して並べるかを確かめ、そのうえで順番を変えるのはどちらかを考えます。",
+  "q-dt4-04": "リストの3つを1つずつ取り出し、それぞれが stock の『キー』の中にあるかを照らします。値の大きさが関係するかも考えます。",
+  "q-dt4-05": "組を1つずつ辞書に代入していく様子を順に追い、同じキーが2回目に来たときに何が起きるかを考えます。",
+  "q-dt4-06": "まず if の条件で残る組を選び、残った組についてだけ値の式を計算します。",
+  "q-dt4-07": "値が 0 の組でだけ continue が実行されます。continue のあとに残りの組を回すかどうかを考えます。",
+  "q-dt4-08": "in のあとに書いてあるのは辞書そのものです。辞書をそのまま回すと何が1つずつ出てくるかを思い出します。",
+  "q-dt4-09": "2つのリストの長さの違いに注目し、どちらかが尽きたときに zip がどうするかを考えます。",
+  "q-dt4-10": "start=1 で番号の数え始めがどう変わるかを確かめ、'送信' がリストのどこにあるかと合わせて考えます。",
+  "q-dt4-11": "set を通したあとに残る要素と、sorted で並ぶ向きの2つを順に考えます。",
+  "q-dt4-12": "nums そのものが書き換えられる行があるかを確かめ、reversed は『逆に読む』か『並べ替える』かを区別します。",
+  "q-dt4-13": "それぞれの連鎖を、隣り合う2つずつの比較に分けて書き直し、1つずつ真偽を決めます。",
+  "q-dt4-14": "4つの式それぞれで、左側の値が真か偽かを先に判定し、右側まで評価が進むかを考えます。",
+  "q-dt4-15": "どの比較も先頭から1要素ずつ並べて比べ、最初に違う所か、片方が先に終わる所を探します。",
+  "d-dt4-01": "4つの記述を、キーには『中身が後から変わらないもの』しか使えないという性質に1つずつ照らします。",
+  "d-dt4-02": "4つのうち、文法として成り立つか、例外にならないか、できあがるのが辞書か、を1つずつ確かめます。",
+  "d-dt4-03": "words の6語を1つずつ追い、そのときに count のキーにあるかどうかで、どちらの枝に進むかを書き出します。",
+  "d-dt4-04": "内包表記を1組ずつの代入として追い、同じキー 'A' が2回目に来たときの値と、そのキーの位置を考えます。",
+  "d-dt4-05": "and と or のそれぞれで、左の関数の戻り値が真か偽かを確かめ、右の関数まで呼ばれるかを判断します。",
+  "d-dt4-06": "not・比較・and・or のどれが先に結び付くかで式にかっこを補い、左から順に値を決めます。",
+  "d-dt4-07": "4つとも先頭から1要素ずつ比べ、最初に違いが出る所、または片方が先に終わる所で判定します。",
+  "d-dt4-08": "先頭の要素が同じになる組を探し、そのときに比べることになる2つ目の要素の型を確かめます。",
+  "d-dt4-09": "for で回している相手と del で書き換えている相手が同じものかと、k にキーが入るかどうかに注目します。",
+  "d-dt4-10": "まず zip と dict でできる対応表を書き出し、次に sorted が何を、どちら向きに並べるかを決めます。"
+ },
+ "glossary": [
+  {
+   "term": "辞書（dict）",
+   "explanation": "キーと値の組を集めたデータ型。キーを指定して値を取り出し、後から組を追加・変更できる。"
+  },
+  {
+   "term": "ハッシュ可能",
+   "explanation": "中身が後から変わらず、辞書のキーや集合の要素に使える性質。数値・文字列など。"
+  },
+  {
+   "term": "辞書の内包表記",
+   "explanation": "{キーの式: 値の式 for 変数 in 並び} の形で辞書を作る書き方。"
+  },
+  {
+   "term": "短絡評価",
+   "explanation": "and・or で、結果が決まった時点で残りの式を評価しないこと。"
+  },
+  {
+   "term": "比較の連鎖",
+   "explanation": "a < b == c のように比較を続けて書く形。隣り合う比較がすべて成り立つと真。"
+  },
+  {
+   "term": "辞書順の比較",
+   "explanation": "シーケンスを先頭から比べ、最初に違う要素で大小を決める比べ方。"
+  }
+ ]
+}

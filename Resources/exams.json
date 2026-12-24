@@ -1057,6 +1057,183 @@
   "applyLabel": "AWS 認定の公式ページで試験を予約する"
  },
  {
+  "key": "python",
+  "brandPrefix": "Python",
+  "examShortName": "Python 3 エンジニア認定基礎試験",
+  "examFullName": "Python 3 エンジニア認定基礎試験（Pythonエンジニア育成推進協会）",
+  "group": "IT・クラウド",
+  "blurb": "コードを読んで動きが分かる、Pythonの基礎文法",
+  "icon": "terminal",
+  "officialSite": "Pythonエンジニア育成推進協会（pythonic-exam.com）",
+  "organizerNotice": "Python は Python Software Foundation の登録商標です。本アプリは非公式の学習支援アプリで、一般社団法人Pythonエンジニア育成推進協会および主教材の出版社とは関係ありません。問題は公式に公開されている出題範囲（主教材の章ごとの出題数）をもとにしたオリジナルで、教材の文章・例題は含みません。",
+  "mockCount": 40,
+  "mockMinutes": 60,
+  "passScore": 750,
+  "mockNote": "本番は40問・60分のすべて選択問題で、正答率70％で合格です（CBT方式・通年）。このアプリの模試は余裕を持って75％を目標にしています。問題のコードは Python 3.9 で実際に実行して結果を確かめています。受験料・申込方法は公式ページで最新をご確認ください。",
+  "servicesTitle": "組み込み関数とライブラリ",
+  "servicesSubtitle": "よく使う関数・メソッド・標準ライブラリを分野別に確認",
+  "servicesSearchPlaceholder": "関数・ライブラリを検索",
+  "nextCerts": [
+   {
+    "title": "Python 3 エンジニア認定データ分析試験",
+    "subtitle": "NumPy・pandas・Matplotlib の基礎",
+    "examKey": null
+   },
+   {
+    "title": "Python 3 エンジニア認定実践試験",
+    "subtitle": "現場で使うPythonの書き方",
+    "examKey": null
+   },
+   {
+    "title": "G検定",
+    "subtitle": "AI・ディープラーニングの基礎知識",
+    "examKey": "g"
+   }
+  ],
+  "finalChecklist": [
+   "/ と // と % と ** の結果を、負の数も含めて言える",
+   "文字列とリストのインデックス・スライス（負の数・省略・範囲外）の結果を言える",
+   "range の終わりが含まれないこと、ループの else 節が動く条件を言える",
+   "デフォルト引数が定義時に1回だけ評価されること（可変オブジェクトの罠）を説明できる",
+   "*args と **kwargs、位置専用 / とキーワード専用 * の引数の受け取り方を言える",
+   "sort と sorted、append と extend、pop の戻り値の違いを言える",
+   "リスト内包表記で for と if を組み合わせた結果を追える",
+   "タプル・集合・辞書の作り方（要素1つのタプル、空の集合）と、辞書のキーにできるものを言える",
+   "import の書き方と __name__ == \"__main__\" の意味、venv と pip の役割を言える",
+   "f文字列と format の書式指定、with でファイルを開く理由を言える",
+   "try/except/else/finally が実行される順番と、主な例外の名前を言える",
+   "クラス変数とインスタンス変数、継承とオーバーライド、ジェネレータの動きを説明できる",
+   "標準ライブラリ（math・random・statistics・datetime・re・collections・decimal など）の役割を言える"
+  ],
+  "keyTermIds": [
+   "t-key1",
+   "t-key2",
+   "t-key3",
+   "t-key4",
+   "t-key5",
+   "t-key6"
+  ],
+  "domains": [
+   {
+    "id": "basics",
+    "title": "Pythonの基本と入門（1〜3章・14章）",
+    "shortTitle": "基本",
+    "weight": 0.225,
+    "color": "blue",
+    "icon": "play.circle.fill"
+   },
+   {
+    "id": "control",
+    "title": "制御構造と関数（4章）",
+    "shortTitle": "制御・関数",
+    "weight": 0.225,
+    "color": "green",
+    "icon": "arrow.triangle.branch"
+   },
+   {
+    "id": "data",
+    "title": "データ構造（5章）",
+    "shortTitle": "データ構造",
+    "weight": 0.175,
+    "color": "purple",
+    "icon": "square.stack.3d.up.fill"
+   },
+   {
+    "id": "modules",
+    "title": "モジュール・入出力・仮想環境（6・7・12章）",
+    "shortTitle": "モジュール",
+    "weight": 0.1,
+    "color": "teal",
+    "icon": "shippingbox.fill"
+   },
+   {
+    "id": "errors",
+    "title": "例外とクラス（8・9章）",
+    "shortTitle": "例外・クラス",
+    "weight": 0.15,
+    "color": "rose",
+    "icon": "exclamationmark.triangle.fill"
+   },
+   {
+    "id": "stdlib",
+    "title": "標準ライブラリ（10・11章）",
+    "shortTitle": "標準ライブラリ",
+    "weight": 0.125,
+    "color": "orange",
+    "icon": "books.vertical.fill"
+   }
+  ],
+  "roadmap": [
+   {
+    "week": 1,
+    "title": "Pythonに慣れる",
+    "detail": "特徴と動かし方／数値と演算／文字列／リスト入門",
+    "domains": [
+     "basics"
+    ]
+   },
+   {
+    "week": 2,
+    "title": "流れを作る",
+    "detail": "if・for・range／break・continue・else・pass／関数の定義",
+    "domains": [
+     "control"
+    ]
+   },
+   {
+    "week": 3,
+    "title": "関数を使いこなす",
+    "detail": "引数のいろいろ／lambda・アノテーション・コーディングスタイル",
+    "domains": [
+     "control"
+    ]
+   },
+   {
+    "week": 4,
+    "title": "データ構造",
+    "detail": "リストのメソッド／内包表記と del／タプルと集合／辞書とループのテクニック",
+    "domains": [
+     "data"
+    ]
+   },
+   {
+    "week": 5,
+    "title": "モジュールと入出力・例外",
+    "detail": "モジュールとパッケージ・仮想環境／入出力／例外の処理と後片付け",
+    "domains": [
+     "modules",
+     "errors"
+    ]
+   },
+   {
+    "week": 6,
+    "title": "クラスと標準ライブラリ",
+    "detail": "クラスの基本とスコープ／継承・イテレータ・ジェネレータ／標準ライブラリめぐり1〜PartII",
+    "domains": [
+     "errors",
+     "stdlib"
+    ]
+   },
+   {
+    "week": 7,
+    "title": "総まとめと模試",
+    "detail": "コードを読む総合問題／模試→間違えた問題の復習",
+    "domains": [
+     "basics",
+     "control",
+     "data",
+     "modules",
+     "errors",
+     "stdlib"
+    ]
+   }
+  ],
+  "questionCount": 920,
+  "lessonCount": 23,
+  "applyUrl": "https://www.pythonic-exam.com/exam/basic",
+  "applyLabel": "公式ページで試験の内容と申込方法を確認する"
+ },
+ {
   "key": "itil",
   "brandPrefix": "ITIL",
   "examShortName": "ITIL ファンデーション（Version 5）",

@@ -1,0 +1,1535 @@
+{
+ "lesson": {
+  "id": "l-sl3",
+  "title": "標準ライブラリめぐりPartII",
+  "domain": "stdlib",
+  "estimatedMinutes": 20,
+  "summary": "表示を整える reprlib・pprint・textwrap、Template、struct、threading、logging、弱参照、array・deque・bisect・heapq、小数の decimal を業務の例で学びます。",
+  "sections": [
+   {
+    "heading": "表示を整える reprlib・pprint・textwrap",
+    "body": "標準ライブラリめぐりの続き（PartII）です。最初は、データや文章を見やすく表示する3つのモジュールです。\nreprlib.repr() は、組み込みの repr() と同じようにオブジェクトを文字列にしますが、長いものは途中を ... で省きます。何百件もの注文番号を print() すると全部が画面に流れますが、reprlib.repr() なら様子だけを短く見られます。\n```python\nimport reprlib\norder_ids = list(range(1001, 1201))\nprint(len(order_ids))\nprint(reprlib.repr(order_ids))\nprint(reprlib.repr('abcdefghijklmnopqrstuvwxyz0123456789'))\n```\n```text\n200\n[1001, 1002, 1003, 1004, 1005, 1006, ...]\n'abcdefghijkl...xyz0123456789'\n```\n実行すると、リストは先頭の6個のあとに ... が付いて表示されます。リストは既定で先頭6個まで、長い文字列は前と後ろを残して真ん中を省きます。返るのは表示用の文字列で、order_ids は200個のままです。\npprint.pprint() は、入れ子の辞書やリストを読みやすく整えて表示します。1行が幅（width。既定は80字）に収まらないときは要素の区切りで改行し、字下げをそろえます。収まるときは1行です。要素を省いたり型を変えたりはしません。また Python 3.9 の pprint は、辞書をキーの順に並べ替えて表示します。\n```python\nimport pprint\nmembers = {'営業部': ['佐藤', '鈴木', '高橋'],\n           '総務部': ['田中', '伊藤'],\n           '開発部': ['渡辺', '山本', '中村', '小林']}\npprint.pprint(members, width=40)\npprint.pprint({'pen': 120, 'clip': 300})\n```\n```text\n{'営業部': ['佐藤', '鈴木', '高橋'],\n '総務部': ['田中', '伊藤'],\n '開発部': ['渡辺', '山本', '中村', '小林']}\n{'clip': 300, 'pen': 120}\n```\n実行すると、1つ目は幅40字に収まらないので部ごとに改行され、2つ目は1行でキーの順（clip、pen）に表示されます。print() なら作ったときの順のままです。pprint.pprint() は表示して None を返します。整えた文字列が欲しいときは pprint.pformat() を使います。\ntextwrap は、長い文章を決めた幅で、空白など単語の区切りの位置を選んで折り返します。既定では well-known のようなハイフンの後ろでも切れます。ハイフンの無い英単語の途中では、幅より長い場合を除いて切りません。\n・textwrap.wrap(文章, width=幅) は、各行を要素にしたリストを返します。\n・textwrap.fill(文章, width=幅) は、各行を改行でつないだ1つの文字列を返します。\n```python\nimport textwrap\nnote = 'The weekly meeting is moved to room 3B on the second floor.'\nprint(textwrap.wrap(note, width=24))\nprint(textwrap.fill(note, width=24))\n```\n```text\n['The weekly meeting is', 'moved to room 3B on the', 'second floor.']\nThe weekly meeting is\nmoved to room 3B on the\nsecond floor.\n```\n実行すると、wrap はリスト、fill は3行の文章として表示されます。どちらも自分では表示せず、結果を返すだけです。wrap の結果の len() は行の数、fill の結果の len() は文字の数です。"
+   },
+   {
+    "heading": "地域の書式 locale と string.Template",
+    "body": "数の3桁区切りや通貨記号は、国や地域によって違います。この地域ごとの書式の決まりをロケール（locale）と呼び、locale モジュールで扱います。locale.setlocale(locale.LC_ALL, '') で OS の地域設定を使うようにし、format_string に grouping=True を付けると区切り記号が入ります。\n```text\n>>> import locale\n>>> locale.setlocale(locale.LC_ALL, '')\n'Japanese_Japan.932'\n>>> locale.format_string('%d', 1234567, grouping=True)\n'1,234,567'\n```\nこれは日本の地域設定の Windows での例で、結果は環境の設定によって変わります。locale は数や通貨の書き方を地域に合わせる仕組みで、翻訳や、ソースの文字コードを決める機能ではありません。\nstring モジュールの Template は、文字列の決まった場所に、あとから値を差し込むためのクラスです。\n・$name のように、$ に続く名前が置き換える場所です。名前は英字・数字・_ でできたものです。\n・名前のすぐ後ろに英数字が続くときは、${name} と波かっこで囲みます。\n・$ という記号そのものは $$ と書きます。バックスラッシュ（\\）は特別な意味を持たず、そのまま残ります。\n・値は substitute(name='…') のようにキーワード引数で渡すか、辞書をそのまま渡します。\n```python\nfrom string import Template\nlabel = Template('${code}A 単価 $$$usd 担当 $staff')\nprint(label.substitute(code='P15', usd=12, staff='森'))\nprint(label.safe_substitute({'code': 'P16', 'usd': 8}))\n```\n```text\nP15A 単価 $12 担当 森\nP16A 単価 $8 担当 $staff\n```\n実行すると、$$$usd は $$ が $ 1文字に、続く $usd が値に置きかわります。2行目は staff を渡していないので $staff が残ります。\n・substitute() は、値の見つからない名前があると KeyError を出します。名前は全体が一致したものだけ使われ、$order_no に order というキーの値は入りません。\n・safe_substitute() は、値の無い場所を $name や ${name} と書いたとおりに残し、例外を出しません。\nf文字列はコードの中でその場で値を埋めますが、Template は文字列のデータとして保存しておき、あとで埋められます。書き方が簡単なので、プログラムを書かない人に案内メールのひな形などを直してもらう場面に向きます。:.2f のような書式指定はできません。"
+   },
+   {
+    "heading": "バイト列の struct と並行処理の threading",
+    "body": "struct は、バイト列（bytes）と数値を、決まった形式にしたがって相互に変換するモジュールです。機器のデータや、画像・圧縮ファイルの先頭部分（ヘッダ）のような2進数のデータに使います。\n・struct.pack(書式, 値, …) は数値からバイト列を作り、struct.unpack(書式, バイト列) は数値のタプルを返します。値が1つでもタプルです。\n・書式の < は、小さい桁のバイトを先に置き（リトルエンディアン）、詰め物を入れない指定です。H は2バイト、I は4バイトの符号なし整数です。\n```python\nimport struct\ndata = struct.pack('<HI', 7, 2500)\nprint(len(data))\nprint(struct.unpack('<HI', data))\nprint(struct.calcsize('<HHI'))\n```\n```text\n6\n(7, 2500)\n8\n```\n実行すると、2 + 4 で6バイトのバイト列ができ、unpack で元の値がタプルで戻ります。calcsize は書式全体のバイト数で、'<HHI' は8です。len() が返すのもバイト数で、値の個数ではありません。\nthreading は、1つのプログラムの中で複数の処理の流れ（スレッド）を同時に進めるモジュールです。大きなファイルの保存のような待ち時間の長い処理を裏で進め、その間に別の処理を続けたいときに使います。\n・threading.Thread(target=関数, args=(引数,)) で作ります。args はタプルなので、引数1つでもカンマが要ります。\n・start() で動き始め、呼んだ側は終わりを待たずに次へ進みます。join() は、そのスレッドが終わるまで待ちます。\n```python\nimport threading\ndone = []\ndef backup(name):\n    done.append(name + 'を保存')\nworker = threading.Thread(target=backup, args=('売上表',))\nworker.start()\nworker.join()\nprint(done)\n```\n```text\n['売上表を保存']\n```\n実行すると、join() で待ってから表示するので、保存後のリストが出ます。join() が無いと、表示の時点で終わっているとは限りません。複数のスレッドが同じデータを書きかえると結果が狂うことがあるので、データの受け渡しには queue モジュールを使う方法が勧められています。なお Thread には、外から途中で止めさせるメソッドはありません。"
+   },
+   {
+    "heading": "記録を残す logging と弱参照 weakref",
+    "body": "logging は、プログラムの動きの記録（ログ）を出すモジュールです。print() と違い、メッセージに重さ（レベル）を付け、どこから出すか、どこへ出すかを切り替えられます。レベルは軽い順に、DEBUG（調べるための細かい情報）、INFO（ふつうの経過）、WARNING（注意）、ERROR（一部の失敗）、CRITICAL（続けられない重大な失敗）です。logging.debug() から logging.critical() までの関数で出します。\n何も設定しないときは、WARNING 以上だけが、標準エラー出力（sys.stderr。ふつうは画面）に「レベル名:root:メッセージ」の形で出ます。DEBUG と INFO は出ません。\n```text\n>>> import logging\n>>> logging.info('3件読み込みました')\n>>> logging.warning('空の行があります')\nWARNING:root:空の行があります\n>>> logging.error('ファイルが開けません')\nERROR:root:ファイルが開けません\n```\n出す範囲や出力先は logging.basicConfig() で変えます。level に下限のレベルを渡すとそれ以上が出て、filename='app.log' ならファイルへ、stream=sys.stdout なら標準出力へ出ます。basicConfig() は最初のログを出す前に1回呼びます。\n```python\nimport logging, sys\nlogging.basicConfig(stream=sys.stdout, level=logging.INFO)\nlogging.debug('接続を確認')\nlogging.info('売上を集計しました')\nlogging.error('在庫が負の数です')\n```\n```text\nINFO:root:売上を集計しました\nERROR:root:在庫が負の数です\n```\n実行すると、下限が INFO なので DEBUG だけが出ません。\nweakref は弱参照を扱うモジュールです。Python は、どこからも使われなくなったオブジェクトを自動で片付けます（ガベージコレクション）。変数や辞書に入れるふつうの参照があるうちは、オブジェクトは残ります。弱参照（weak reference）は、相手を指しても、それだけでは相手を残し続けない参照で、ほかの参照が無くなれば相手は片付けられます。キャッシュに使う WeakValueDictionary は値を弱参照で持つ辞書で、値がほかで使われなくなると項目が消えます。\n```python\nimport weakref\nclass Report:\n    pass\ncache = weakref.WeakValueDictionary()\nr = Report()\ncache['apr'] = r\nprint('apr' in cache)\ndel r\nprint('apr' in cache)\n```\n```text\nTrue\nFalse\n```\n実行すると、del r でふつうの参照が無くなり、項目も消えます。標準の Python（CPython）では参照が無くなった時点ですぐ片付けられます。弱参照を作れるのは、自分で定義したクラスのインスタンスなどです。リスト・辞書・文字列・整数などは、そのままでは作れず TypeError になります。弱参照はコピーではなく、相手を読み取り専用にするものでもありません。"
+   },
+   {
+    "heading": "リストの代わりに使う array・deque・bisect・heapq",
+    "body": "array.array は、決めた型の数値だけを詰めて持つ配列です。数値そのものを並べて持つので、大量の数値でメモリを節約できます。型コードは 'H'（2バイトの符号なし整数）、'i'（符号付き整数）、'd'（浮動小数点数）などです。型に合わない値（整数の配列への小数や文字列）は TypeError、範囲外の整数は OverflowError です。append・スライス・sum() などリストに似た操作ができ、並べ替えは自動では起きません。\n```python\nfrom array import array\ncounts = array('H', [120, 45, 300])\ncounts.append(80)\nprint(counts)\nprint(sum(counts), counts[1:3])\n```\n```text\narray('H', [120, 45, 300, 80])\n545 array('H', [45, 300])\n```\ncollections.deque は、両端での追加と取り出しが速い入れ物です。左端は appendleft() と popleft()、右端は append() と pop() です。リストの insert(0, x) や pop(0) は後ろの要素を全部ずらすので、要素が多いと遅くなります。真ん中を番号で読むのはリストが得意です。deque(maxlen=件数) と上限を決めると、満杯で足したぶん反対側の端から捨てられ、直近の数件が残ります。\n```python\nfrom collections import deque\nhistory = deque(maxlen=3)\nfor word in ['請求', '見積', '納品', '検収']:\n    history.append(word)\nprint(history.popleft(), list(history))\n```\n```text\n見積 ['納品', '検収']\n```\n実行すると、4つ目を右に足したとき左端の '請求' が捨てられ、popleft() は左端の '見積' を取り出します。\nbisect は、小さい順に並べ替え済みのリストで、値が入る位置を二分探索で求めます。\n・bisect.bisect(リスト, 値) は入る位置を返し、同じ値があればその右側です。bisect_left() は左側です。\n・bisect.insort(リスト, 値) は順番を崩さない位置に挿入し、リストをその場で変えて None を返します。\n```python\nimport bisect\nlimits = [1000, 5000, 10000]\nprint(bisect.bisect(limits, 5000), bisect.bisect_left(limits, 5000))\nsizes = [10, 30, 50]\nbisect.insort(sizes, 40)\nprint(sizes)\n```\n```text\n2 1\n[10, 30, 40, 50]\n```\n位置を番号にして別のリストから値を選べば、金額の境目で送料の段を決められます。\nheapq は、リストを「ヒープ」として扱い、いちばん小さい要素をいつも先頭 [0] に置きます。heapify() で今のリストをその場でヒープにし、heappush() で追加、heappop() で最小を取り出します。先頭以外は小さい順とは限りません。タプルは先頭の要素から比べ、大きいほうから欲しいときは nlargest() を使います。\n```python\nimport heapq\nqueue = [(2, '在庫確認'), (3, '日報'), (1, '請求書')]\nheapq.heapify(queue)\nheapq.heappush(queue, (0, 'システム障害'))\nprint(heapq.heappop(queue))\nprint(queue[0])\n```\n```text\n(0, 'システム障害')\n(1, '請求書')\n```\n実行すると、数字の小さい（優先度の高い）仕事から取り出されます。"
+   },
+   {
+    "heading": "10進数で正確に計算する decimal",
+    "body": "float は小数を2進数の近い値で持つので、0.1 のような値にわずかな誤差が出ます。decimal の Decimal は10進数のまま計算し、0.1 をちょうど 0.1 として扱えます。金額のように誤差が困る計算や、小数点以下の桁（末尾の0）を保ちたいときに使います。値は Decimal('0.1') のように文字列で作ります。Decimal(0.1) と float を渡すと、float の誤差まで写し取ります。\n```python\nfrom decimal import Decimal\nitems = ['0.10', '0.20', '0.30']\nprint(sum(float(p) for p in items))\nprint(sum(Decimal(p) for p in items))\nprint(Decimal('19.90') * 3)\nprint(Decimal(0.1))\n```\n```text\n0.6000000000000001\n0.60\n59.70\n0.1000000000000000055511151231257827021181583404541015625\n```\n実行すると、float の合計には誤差が出ますが、Decimal の合計はちょうど 0.60 です。Decimal は桁数も覚えているので、'19.90' の3倍は 59.70 です。0.60 と 0.6 は、== で比べると等しい（True）と判定されます。\n・Decimal と整数は混ぜて計算できますが、float と混ぜると TypeError です。率も Decimal('0.1') のように用意します。\n・有効桁数は decimal.getcontext().prec で決まり、既定は28桁です。\n・正確さと引きかえに float より計算に手間がかかります。"
+   },
+   {
+    "heading": "間違えやすい点のまとめ",
+    "body": "・reprlib.repr() は ... で省いた表示用の文字列を返す。リストは先頭6個まで。元のデータは変わらない。\n・pprint.pprint() は幅に収まらないと要素ごとに改行し、辞書はキーの順に並べる。戻り値は None。\n・textwrap.wrap() は行のリスト、fill() は改行入りの1つの文字列。\n・Template は $name で置換、後ろに英数字なら ${name}、$ そのものは $$。\n・substitute() は値が足りないと KeyError、safe_substitute() は書いたとおりに残す。\n・struct の unpack は値が1つでもタプル。H は2バイト、I は4バイト。\n・threading の start() は開始、join() は終わるまで待つ。\n・logging の既定は WARNING 以上を標準エラー出力へ。DEBUG < INFO < WARNING < ERROR < CRITICAL。\n・リスト・辞書・文字列・整数は、そのままでは弱参照を作れない。\n・deque は maxlen を超えると反対側から捨てる。bisect は同じ値の右側、insort は None を返す。\n・heapify のあとも全体が並べ替え済みとは限らない。\n・Decimal は文字列から作り、float と混ぜない。"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "b-sl3-01",
+   "question": "reprlib.repr() の働きとして正しいものはどれか。",
+   "choices": [
+    "オブジェクトを、評価し直せる完全な文字列にすべて書き出す",
+    "入れ子のデータを、字下げと改行を付けて画面に表示する",
+    "長いリストや文字列を、途中を省いた短い表示用の文字列にする",
+    "長い文章を、指定した幅で折り返した文字列にする"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "reprlib.repr() は、要素の多いリストや長い文字列を ... で省いた短い文字列にして返します。大量のデータを画面やログに流さずに、中身の様子だけ確かめたいときに使います。返るのは表示用の文字列で、元のデータは変わりません。",
+   "wrongChoiceExplanations": {
+    "0": "長いデータも省かずに書き出すのは、組み込みの repr() の動きです。",
+    "1": "字下げと改行で見やすく表示するのは pprint の役割です。",
+    "3": "幅を決めて文章を折り返すのは textwrap の役割です。"
+   },
+   "domain": "stdlib",
+   "service": "reprlib の役割",
+   "difficulty": 1,
+   "tags": [
+    "reprlib"
+   ],
+   "beginnerNote": "大きなデータの中身を手早く確かめる道具です。"
+  },
+  {
+   "id": "b-sl3-02",
+   "question": "pprint.pprint() で入れ子の辞書を表示したとき、1行が幅に収まらない場合の動きとして正しいものはどれか。",
+   "choices": [
+    "要素の区切りで改行し、字下げをそろえて表示する",
+    "収まらない部分の要素を ... で省いて表示する",
+    "画面には何も出さず、整えた文字列を返す",
+    "辞書をリストに変えてから1行で表示する"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "pprint.pprint() は、幅（width、既定80字）に収まらないとき、要素の区切りで改行し、字下げをそろえて表示します。収まるときは1行のままです。表示するのが仕事なので戻り値は None で、文字列で受け取りたいときは pformat() を使います。",
+   "wrongChoiceExplanations": {
+    "1": "要素を省いて短くするのは reprlib.repr() の動きで、pprint は要素を省きません。",
+    "2": "整えた文字列を返すのは pformat() で、pprint() 自身は画面に表示します。",
+    "3": "型を変えることはなく、辞書は辞書の形のまま表示されます。"
+   },
+   "domain": "stdlib",
+   "service": "pprint の表示",
+   "difficulty": 1,
+   "tags": [
+    "pprint"
+   ],
+   "beginnerNote": "入れ子のデータを人が読みやすい形で表示します。"
+  },
+  {
+   "id": "b-sl3-03",
+   "question": "textwrap.wrap() と textwrap.fill() の違いとして正しいものはどれか。",
+   "choices": [
+    "wrap は改行入りの1つの文字列、fill は行ごとのリストを返す",
+    "wrap は単語の途中で切り、fill は単語の区切りで折り返す",
+    "wrap は画面に表示し、fill は結果を文字列で返す",
+    "wrap は行ごとのリスト、fill は改行入りの1つの文字列を返す"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "どちらも指定した幅（width）で、空白など単語の区切りの位置を選んで折り返します。wrap は折り返した各行を要素にしたリストを、fill はそれらを改行でつないだ1つの文字列を返します。fill の結果を print すると複数行の文章として表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "2つの関数が返す形を入れ替えて覚えています。",
+    "1": "どちらも同じ規則で折り返し、ハイフンの無い英単語の途中では切りません。",
+    "2": "どちらも画面には表示せず、結果を返すだけです。表示には print を使います。"
+   },
+   "domain": "stdlib",
+   "service": "textwrap の関数",
+   "difficulty": 2,
+   "tags": [
+    "textwrap"
+   ],
+   "beginnerNote": "長い文章を決まった幅で折り返す道具です。"
+  },
+  {
+   "id": "b-sl3-04",
+   "question": "locale モジュールの役割として正しいものはどれか。",
+   "choices": [
+    "ソースファイルの文字コードを UTF-8 に固定する",
+    "数の区切り記号や通貨記号など、地域ごとの書式を扱う",
+    "時差を計算して、各地の現在の時刻を求める",
+    "画面に出す文章を、各国の言語に翻訳して表示する"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "locale は、3桁ごとの区切り記号や通貨記号など、国や地域で違う書式（ロケール）を扱います。locale.setlocale(locale.LC_ALL, '') で OS の地域設定を使い、format_string に grouping=True を付けると区切り記号が入ります。結果は実行する環境の設定で変わります。",
+   "wrongChoiceExplanations": {
+    "0": "ソースの文字コードは coding 宣言などで決めるもので、地域の書式とは別の話です。",
+    "2": "日付や時刻の計算は datetime などのモジュールが受け持ちます。",
+    "3": "文章の中身を別の言語に置きかえる働きは持っていません。"
+   },
+   "domain": "stdlib",
+   "service": "locale の役割",
+   "difficulty": 1,
+   "tags": [
+    "locale"
+   ],
+   "beginnerNote": "国や地域で違う、数や通貨の書き方を扱います。"
+  },
+  {
+   "id": "b-sl3-05",
+   "question": "string.Template で、あとから値を入れる場所の書き方として正しいものはどれか。",
+   "choices": [
+    "{name}",
+    "%(name)s",
+    "$name",
+    "<name>"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "Template では、$ に続く名前（$name）が置き換える場所です。名前のすぐ後ろに英数字が続くときは ${name} のように波かっこで囲みます。$ という記号そのものを出したいときは $$ と書きます。",
+   "wrongChoiceExplanations": {
+    "0": "波かっこだけで囲む形は、str.format や f文字列で使う書き方です。",
+    "1": "% 書式で、辞書の値を名前で入れるときの古い書き方です。",
+    "3": "山かっこで囲む形は、Python の書式の仕組みにはありません。"
+   },
+   "domain": "stdlib",
+   "service": "Template の書き方",
+   "difficulty": 1,
+   "tags": [
+    "string.Template"
+   ],
+   "beginnerNote": "文面のひな形に値を差し込む道具です。"
+  },
+  {
+   "id": "b-sl3-06",
+   "question": "Template の safe_substitute() で、値を渡していない名前があったときの動きとして正しいものはどれか。",
+   "choices": [
+    "その場所は $ の付いた元の書き方のまま残る",
+    "KeyError が発生して置き換えが止まる",
+    "その場所は空の文字列に置きかわる",
+    "その場所に None という文字が入る"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "safe_substitute() は、値の無い場所を $name や ${name} と書いたとおりに残し、例外を出さずに文字列を返します。substitute() では同じ場面で KeyError になります。足りない値をあとで埋める下書きのような使い方ができます。",
+   "wrongChoiceExplanations": {
+    "1": "例外で止まるのは substitute() を使ったときの動きです。",
+    "2": "置き換えた結果の文字列から、名前の部分が消えてしまう動きはしません。",
+    "3": "None は Python の値で、文字列の中に自動で入るものではありません。"
+   },
+   "domain": "stdlib",
+   "service": "値が無いときの置換",
+   "difficulty": 2,
+   "tags": [
+    "string.Template"
+   ],
+   "beginnerNote": "値が足りないときの扱いの違いを押さえます。"
+  },
+  {
+   "id": "b-sl3-07",
+   "question": "struct モジュールの役割として正しいものはどれか。",
+   "choices": [
+    "クラスの属性を、C言語の構造体のような一覧にして調べる",
+    "バイト列と数値を、決まった形式にしたがって相互に変換する",
+    "辞書を、キーの順に並べた読みやすい文字列にする",
+    "テキストファイルを、行ごとのリストに分けて読み込む"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "struct は、pack で数値を決まった形式のバイト列（bytes）にし、unpack でバイト列を数値に読み解きます。形式は '<HI' のような書式文字列で指定します。機器のデータや、画像・圧縮ファイルの先頭部分など、2進数のデータを扱うときに使います。",
+   "wrongChoiceExplanations": {
+    "0": "クラスの中身を調べる道具ではなく、扱う相手はクラスの属性ではありません。",
+    "2": "辞書を見やすく整えるのは pprint の仕事です。",
+    "3": "行ごとのリストは、ファイルオブジェクトの readlines() などで得られます。"
+   },
+   "domain": "stdlib",
+   "service": "struct の役割",
+   "difficulty": 1,
+   "tags": [
+    "struct"
+   ],
+   "beginnerNote": "2進数のデータを読み書きするときの道具です。"
+  },
+  {
+   "id": "b-sl3-08",
+   "question": "threading.Thread で作ったスレッドの join() の働きとして正しいものはどれか。",
+   "choices": [
+    "スレッドを作り、すぐに処理を始めさせる",
+    "2つのスレッドを1つにまとめて実行する",
+    "スレッドの処理を途中で止めて終わらせる",
+    "そのスレッドの処理が終わるまで、呼んだ側が待つ"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "スレッドは start() で動き始め、呼んだ側はその間も先へ進みます。join() を呼ぶと、そのスレッドが終わるまで待ちます。スレッドの結果を使う前に join() で待てば、処理が終わったあとの値を使えます。",
+   "wrongChoiceExplanations": {
+    "0": "処理を始めさせるのは start() の役割です。",
+    "1": "名前から「つなぐ」と考えると出る誤解で、スレッドを合体させる働きはありません。",
+    "2": "Thread には、外から処理を途中で止めさせるメソッドは用意されていません。"
+   },
+   "domain": "stdlib",
+   "service": "スレッドの join",
+   "difficulty": 2,
+   "tags": [
+    "threading"
+   ],
+   "beginnerNote": "複数の処理を同時に進める仕組みの基本です。"
+  },
+  {
+   "id": "b-sl3-09",
+   "question": "logging モジュールを何も設定せずに使ったときの動きとして正しいものはどれか。",
+   "choices": [
+    "DEBUG 以上のすべてのメッセージが標準出力に出る",
+    "INFO 以上のメッセージがファイル app.log に書かれる",
+    "WARNING 以上のメッセージが標準エラー出力に出る",
+    "ERROR 以上のメッセージだけが標準出力に出る"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "設定しない場合に出るのは WARNING・ERROR・CRITICAL のメッセージで、出力先は標準エラー出力（sys.stderr）です。debug() と info() のメッセージは出ません。basicConfig() の level で、出す下限を変えられます。",
+   "wrongChoiceExplanations": {
+    "0": "DEBUG まで出すには、basicConfig(level=logging.DEBUG) のように設定を変えます。",
+    "1": "ファイルに書くには、basicConfig の filename でファイル名を指定する必要があります。",
+    "3": "既定の下限を一段重いレベルで覚えていて、出力先も取り違えています。"
+   },
+   "domain": "stdlib",
+   "service": "logging の既定",
+   "difficulty": 2,
+   "tags": [
+    "logging"
+   ],
+   "beginnerNote": "設定しないとき何が出るかが出題の中心です。"
+  },
+  {
+   "id": "b-sl3-10",
+   "question": "logging のレベルを、軽いもの（低いもの）から順に並べたものとして正しいものはどれか。",
+   "choices": [
+    "DEBUG → INFO → WARNING → ERROR → CRITICAL",
+    "INFO → DEBUG → WARNING → ERROR → CRITICAL",
+    "DEBUG → INFO → ERROR → WARNING → CRITICAL",
+    "DEBUG → WARNING → INFO → ERROR → CRITICAL"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "レベルは、DEBUG（調べるための細かい情報）、INFO（ふつうの経過）、WARNING（注意）、ERROR（失敗）、CRITICAL（続けられない重大な失敗）の順に重くなります。設定した下限と同じか、それより重いものだけが出力されます。",
+   "wrongChoiceExplanations": {
+    "1": "DEBUG は開発中に中身を調べるための、いちばん細かい情報です。",
+    "2": "失敗を知らせる ERROR は、注意を促す WARNING より重いレベルです。",
+    "3": "WARNING は注意を促すもので、ふつうの経過を知らせる INFO より重いレベルです。"
+   },
+   "domain": "stdlib",
+   "service": "logging のレベル",
+   "difficulty": 1,
+   "tags": [
+    "logging"
+   ],
+   "beginnerNote": "5つのレベルの順番は丸ごと覚えます。"
+  },
+  {
+   "id": "b-sl3-11",
+   "question": "弱参照（weakref）の説明として正しいものはどれか。",
+   "choices": [
+    "指したオブジェクトをコピーして、別に保存しておく参照",
+    "指したオブジェクトを読み取り専用にして、変更を防ぐ参照",
+    "指したオブジェクトを、プログラムの終了まで残し続ける参照",
+    "指したオブジェクトを、それだけでは残し続けない参照"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "変数や辞書に入れるふつうの参照があると、オブジェクトは使用中として残ります。弱参照は相手を残し続ける力を持たないため、ほかの参照が無くなれば相手は片付けられます。必要な間だけ持っておきたいキャッシュなどに使います。",
+   "wrongChoiceExplanations": {
+    "0": "コピーを作るのは copy モジュールなどで、弱参照は同じオブジェクトを指すだけです。",
+    "1": "変更を防ぐ仕組みではなく、指した相手の中身はそのまま変えられます。",
+    "2": "相手を残し続けるのは、ふつうの参照の性質です。"
+   },
+   "domain": "stdlib",
+   "service": "弱参照の考え方",
+   "difficulty": 2,
+   "tags": [
+    "weakref"
+   ],
+   "beginnerNote": "メモリの片付けと関係する考え方です。"
+  },
+  {
+   "id": "b-sl3-12",
+   "question": "array.array の特徴として正しいものはどれか。",
+   "choices": [
+    "数値・文字列・リストなど、どんな型の値も混ぜて入れられる",
+    "決めた型の数値だけを入れ、リストより少ないメモリで持てる",
+    "作ったあとは、要素の追加も書きかえもできない",
+    "要素を入れると、自動で小さい順に並べ替わる"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "array('H', [120, 45]) のように型コードを決めて作り、その型の数値だけを詰めて保存します。リストのように1つずつ別のオブジェクトを指す形ではないので、数が多いときにメモリを節約できます。append やスライスなど、リストに似た操作ができます。",
+   "wrongChoiceExplanations": {
+    "0": "いろいろな型を混ぜられるのはリストの性質で、合わない値を入れると TypeError になります。",
+    "2": "append で追加したり、インデックスを使って書きかえたりできます。",
+    "3": "入れた順に保存され、並べ替えは自動では行われません。"
+   },
+   "domain": "stdlib",
+   "service": "array の特徴",
+   "difficulty": 1,
+   "tags": [
+    "array"
+   ],
+   "beginnerNote": "数値をたくさん持つときの入れ物です。"
+  },
+  {
+   "id": "b-sl3-13",
+   "question": "collections.deque がリストより得意な操作として正しいものはどれか。",
+   "choices": [
+    "インデックスを使って、真ん中の要素をすばやく読む",
+    "要素を小さい順に並べ替えて、最小の値を取り出す",
+    "左端に要素を追加したり、左端から取り出したりする",
+    "キーを使って、対応する値をすばやく探し出す"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "deque は両端での追加と取り出しが速い入れ物で、appendleft で左端に足し、popleft で左端から取り出せます。リストの insert(0, x) や pop(0) は、後ろの要素を全部ずらすので、要素が多いと遅くなります。",
+   "wrongChoiceExplanations": {
+    "0": "位置を指定して真ん中を読む操作は、リストのほうが得意です。",
+    "1": "最小の値から取り出す使い方は heapq が受け持ちます。",
+    "3": "キーで値を探すのは辞書の役割です。"
+   },
+   "domain": "stdlib",
+   "service": "deque の得意",
+   "difficulty": 1,
+   "tags": [
+    "collections.deque"
+   ],
+   "beginnerNote": "両端から出し入れする列に向く入れ物です。"
+  },
+  {
+   "id": "b-sl3-14",
+   "question": "heapq.heappop() で取り出される要素として正しいものはどれか。",
+   "choices": [
+    "ヒープの中でいちばん小さい要素",
+    "ヒープの中でいちばん大きい要素",
+    "最後に heappush で入れた要素",
+    "最初に heappush で入れた要素"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "heapq はリストを「ヒープ」として扱い、いちばん小さい要素がいつも先頭の [0] にくるように保ちます。heappop() はその要素を取り出して返し、残りを並べ直します。数字の小さいものを優先度が高いとみなす順番待ちなどに使います。",
+   "wrongChoiceExplanations": {
+    "1": "大きいほうから欲しいときは、nlargest() のような別の関数を使います。",
+    "2": "後から入れたものを先に出すのは、リストの append と pop で作るスタックの動きです。",
+    "3": "入れた順に出すのは、deque の popleft で作るキューの動きです。"
+   },
+   "domain": "stdlib",
+   "service": "heappop の動き",
+   "difficulty": 1,
+   "tags": [
+    "heapq"
+   ],
+   "beginnerNote": "ヒープは「先頭にだれがいるか」で覚えます。"
+  },
+  {
+   "id": "b-sl3-15",
+   "question": "decimal.Decimal を使う理由として正しいものはどれか。",
+   "choices": [
+    "float より計算が速く、大量のデータを短い時間で処理できる",
+    "float の値をそのまま渡せば、誤差の無い値に直してくれる",
+    "数値を、3桁ごとにカンマで区切った文字列に変えられる",
+    "0.1 のような小数を10進数のまま正確に表し、金額の計算に使える"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "float は2進数で小数を近い値として持つため、0.1 + 0.2 が 0.30000000000000004 になります。Decimal は10進数のまま計算するので、Decimal('0.1') + Decimal('0.2') はちょうど 0.3 です。値は文字列で渡して作ります。",
+   "wrongChoiceExplanations": {
+    "0": "正確さと引きかえに、Decimal の計算は float より手間がかかります。",
+    "1": "Decimal(0.1) のように float を渡すと、2進数の近い値が持つ誤差まで写し取ります。",
+    "2": "区切り記号を付けた表示は、書式指定や locale の仕事です。"
+   },
+   "domain": "stdlib",
+   "service": "Decimal の目的",
+   "difficulty": 2,
+   "tags": [
+    "decimal"
+   ],
+   "beginnerNote": "お金の計算で float を避ける理由を押さえます。"
+  },
+  {
+   "id": "q-sl3-01",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nimport reprlib\nids = list(range(50, 150))\nprint(reprlib.repr(ids))\n```",
+   "choices": [
+    "[50, 51, 52, 53, 54, 55, 56, 57, 58, 59, ...]",
+    "[50, 51, 52, 53, 54, 55, ...]",
+    "[50, 51, 52, ..., 147, 148, 149]",
+    "[50, 51, 52, 53, 54, ...]"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "reprlib.repr() は、リストの要素が多いとき、既定では先頭の6個だけを書き、あとを ... で省きます。100個あるリストでも、表示は先頭の 50 から 55 までです。省いた表示は見るためのもので、ids そのものは100個のままです。",
+   "wrongChoiceExplanations": {
+    "0": "残す個数を10個と覚えていると出る形です。",
+    "2": "前後の両方を残すのは長い文字列の省き方で、リストでは末尾を残しません。",
+    "3": "残す個数を5個と数えています。"
+   },
+   "domain": "stdlib",
+   "service": "reprlib の省略",
+   "difficulty": 2,
+   "tags": [
+    "reprlib",
+    "range"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[50, 51, 52, 53, 54, 55, ...]"
+   }
+  },
+  {
+   "id": "q-sl3-02",
+   "question": "次のコードを実行したときの出力はどれか。改行は空白で示す。\n```python\nimport textwrap\nmsg = 'Your order has been shipped and will arrive on Monday.'\nlines = textwrap.wrap(msg, width=20)\nprint(len(lines))\nprint(lines[1])\n```",
+   "choices": [
+    "3 Your order has been",
+    "3 shipped and will arr",
+    "54 o",
+    "3 shipped and will"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "wrap は幅20字以内になるよう単語の区切りの位置で折り返し、'Your order has been'、'shipped and will'、'arrive on Monday.' の3行のリストを返します。len() は行の数の 3、lines[1] は0から数えて2番目の行です。",
+   "wrongChoiceExplanations": {
+    "0": "インデックスを1から数えて、先頭の行を選んでいます。",
+    "1": "ちょうど20字で単語の途中を切ると考えた形で、wrap は単語の区切りの位置で折り返します。",
+    "2": "結果を改行入りの1つの文字列と考えて、文字数と2文字目を数えています。"
+   },
+   "domain": "stdlib",
+   "service": "wrap の結果",
+   "difficulty": 2,
+   "tags": [
+    "textwrap",
+    "リスト"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "3\nshipped and will"
+   }
+  },
+  {
+   "id": "q-sl3-03",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nfrom string import Template\nt = Template('${item}x$qty 合計 $$$total')\nprint(t.substitute(item='USB', qty=2, total=40))\n```",
+   "choices": [
+    "USBx2 合計 $40",
+    "USBx2 合計 $$40",
+    "USBx2 合計 40",
+    "${item}x2 合計 $40"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "${item} は波かっこで名前の終わりを示しているので、すぐ後ろの x と続いても USB に置きかわります。$qty は 2 に、$$$total は $$ が $ 1文字に、続く $total が 40 になり、$40 と表示されます。",
+   "wrongChoiceExplanations": {
+    "1": "$$ を2文字のまま残すと考えています。重ねた $$ は1文字になります。",
+    "2": "3つ並んだ $ をすべて置き換えの記号と考え、記号が消えた形です。",
+    "3": "波かっこで囲んだ名前を置き換えないと考えています。"
+   },
+   "domain": "stdlib",
+   "service": "Template の置換",
+   "difficulty": 2,
+   "tags": [
+    "string.Template"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "USBx2 合計 $40"
+   }
+  },
+  {
+   "id": "q-sl3-04",
+   "question": "次のコードを実行したときの結果として正しいものはどれか。\n```python\nfrom string import Template\nmail = Template('${name}様 ご注文番号: $order_no')\ndata = {'name': '小川', 'order': 'A-15'}\nprint(mail.substitute(data))\n```",
+   "choices": [
+    "小川様 ご注文番号: A-15 と表示される",
+    "小川様 ご注文番号: $order_no と表示される",
+    "KeyError が発生する",
+    "小川様 ご注文番号: と表示される"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "置き換える名前は order_no ですが、辞書のキーは order です。substitute() は値の見つからない名前があると KeyError を出します。名前は全体が一致したものだけが使われ、order_no が order で始まっていても値は入りません。",
+   "wrongChoiceExplanations": {
+    "0": "名前の前半が一致すれば使われると考えています。",
+    "1": "値の無い場所を書いたとおりに残すのは safe_substitute() の動きです。",
+    "3": "値の無い場所を空にすると考えた形で、Template にはその動きはありません。"
+   },
+   "domain": "stdlib",
+   "service": "substitute の失敗",
+   "difficulty": 2,
+   "tags": [
+    "string.Template",
+    "辞書"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "例外: KeyError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-sl3-05",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nimport pprint\nstock = {'pen': 120, 'note': 45, 'clip': 300}\npprint.pprint(stock)\n```",
+   "choices": [
+    "{'pen': 120, 'note': 45, 'clip': 300}",
+    "{'clip': 300, 'note': 45, 'pen': 120}",
+    "{'note': 45, 'pen': 120, 'clip': 300}",
+    "{'clip': 300, 'pen': 120, 'note': 45}"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "Python 3.9 の pprint.pprint() は、辞書をキーの順（文字列なら辞書順）に並べ替えて表示します。この辞書は1行に収まるので改行は入りません。print(stock) なら、作ったときの順のまま表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "作ったときの順のままなのは、print() で表示したときです。",
+    "2": "値の小さい順に並べた形で、辞書の値を見て並べると考えています。",
+    "3": "値の大きい順に並べた形で、数の大きい在庫から先に出ると考えています。"
+   },
+   "domain": "stdlib",
+   "service": "pprint の辞書",
+   "difficulty": 2,
+   "tags": [
+    "pprint",
+    "辞書"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "{'clip': 300, 'note': 45, 'pen': 120}"
+   }
+  },
+  {
+   "id": "q-sl3-06",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nimport struct\ndata = struct.pack('<HHI', 1, 2, 3)\nprint(len(data))\n```",
+   "choices": [
+    "3",
+    "6",
+    "8",
+    "12"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "'<HHI' の H は2バイト、I は4バイトの整数で、2 + 2 + 4 で8バイトのバイト列になります。len() はバイト数を返すので 8 です。struct.calcsize('<HHI') でも同じ数を調べられます。",
+   "wrongChoiceExplanations": {
+    "0": "入れた値の個数を数えています。len() が返すのはバイト列の長さです。",
+    "1": "I も H と同じ2バイトとして数えています。",
+    "3": "どの記号も4バイトとして数えています。"
+   },
+   "domain": "stdlib",
+   "service": "pack の長さ",
+   "difficulty": 2,
+   "tags": [
+    "struct"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "8"
+   }
+  },
+  {
+   "id": "q-sl3-07",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nimport struct\nraw = struct.pack('<H', 500)\nprint(struct.unpack('<H', raw), len(raw))\n```",
+   "choices": [
+    "(500,) 2",
+    "500 2",
+    "[500] 2",
+    "(500,) 1"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "unpack() は、書式の中の値が1つだけでも、結果をタプルで返します。要素1つのタプルなので (500,) と表示されます。値だけを使いたいときは [0] で取り出します。len(raw) は H の2バイトなので 2 です。",
+   "wrongChoiceExplanations": {
+    "1": "値が1つなら数値がそのまま返ると考えています。",
+    "2": "返る入れ物の種類を取り違えています。",
+    "3": "len(raw) を値の個数と考えています。H は2バイトの整数です。"
+   },
+   "domain": "stdlib",
+   "service": "unpack の戻り値",
+   "difficulty": 2,
+   "tags": [
+    "struct",
+    "タプル"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "(500,) 2"
+   }
+  },
+  {
+   "id": "q-sl3-08",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nimport threading\nlog = []\ndef save(name):\n    log.append(name)\nt = threading.Thread(target=save, args=('日報',))\nt.start()\nt.join()\nlog.append('完了')\nprint(log)\n```",
+   "choices": [
+    "['完了', '日報']",
+    "['完了']",
+    "[('日報',), '完了']",
+    "['日報', '完了']"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "t.start() で save('日報') が別のスレッドで動き始め、t.join() でその終わりを待ちます。そのため '完了' を足す前に '日報' が入っています。join() が無いと、終わる前に次の行へ進むこともあり、順番は決まりません。",
+   "wrongChoiceExplanations": {
+    "0": "join() で待っていないときに起こりうる順番で、このコードでは先に終わりを待っています。",
+    "1": "スレッドで動く関数も同じリストに追加するので、log に入ります。",
+    "2": "args のタプルが丸ごと1つの引数として渡ると考えています。関数には、タプルの中身が引数として渡されます。"
+   },
+   "domain": "stdlib",
+   "service": "join と順番",
+   "difficulty": 2,
+   "tags": [
+    "threading",
+    "関数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['日報', '完了']"
+   }
+  },
+  {
+   "id": "q-sl3-09",
+   "question": "次のコードを実行したときの出力はどれか。改行は空白で示す。\n```python\nimport logging, sys\nlogging.basicConfig(stream=sys.stdout, level=logging.INFO)\nlogging.debug('読み込み開始')\nlogging.info('12件読み込み')\nlogging.warning('重複が1件')\n```",
+   "choices": [
+    "INFO:root:12件読み込み WARNING:root:重複が1件",
+    "WARNING:root:重複が1件",
+    "DEBUG:root:読み込み開始 INFO:root:12件読み込み WARNING:root:重複が1件",
+    "12件読み込み 重複が1件"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "level=logging.INFO にしたので、INFO と同じかそれより重いメッセージが出て、DEBUG だけが出ません。stream=sys.stdout で標準出力に出ます。形式は既定の「レベル名:root:メッセージ」です。",
+   "wrongChoiceExplanations": {
+    "1": "設定しなかったときの下限で考えていて、level を変えた効果を見落としています。",
+    "2": "下限を INFO にしたので、DEBUG のメッセージは出ません。",
+    "3": "既定の形式では、メッセージの前にレベル名と root が付きます。"
+   },
+   "domain": "stdlib",
+   "service": "basicConfig",
+   "difficulty": 2,
+   "tags": [
+    "logging"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "INFO:root:12件読み込み\nWARNING:root:重複が1件"
+   }
+  },
+  {
+   "id": "q-sl3-10",
+   "question": "次のコードを、ほかに logging の設定をしていない状態で動かす。画面に現れるメッセージの組み合わせとして正しいものはどれか。\n```python\nimport logging\nlogging.info('集計を開始')\nlogging.warning('未入力の欄が2つ')\nlogging.error('合計が合わない')\n```",
+   "choices": [
+    "INFO・WARNING・ERROR の3行",
+    "ERROR の1行だけ",
+    "WARNING と ERROR の2行",
+    "何も現れない"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "何も設定していないときは、WARNING 以上のメッセージだけが標準エラー出力（ふつうは画面）に出ます。info() は WARNING より軽いので出ず、warning() と error() の2行が現れます。",
+   "wrongChoiceExplanations": {
+    "0": "INFO は既定の下限より軽いレベルで、設定しなければ出ません。",
+    "1": "WARNING も既定で出る範囲に入っています。",
+    "3": "標準エラー出力も、ふつうは画面に表示されます。"
+   },
+   "domain": "stdlib",
+   "service": "既定で出るログ",
+   "difficulty": 2,
+   "tags": [
+    "logging"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-sl3-11",
+   "question": "次のコードを実行したときの出力はどれか。改行は空白で示す。\n```python\nimport weakref\nclass Sheet:\n    pass\ncache = weakref.WeakValueDictionary()\ns = Sheet()\ncache['jan'] = s\nprint('jan' in cache)\ndel s\nprint('jan' in cache)\n```",
+   "choices": [
+    "True True",
+    "True False",
+    "False False",
+    "True 例外: KeyError"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "WeakValueDictionary は値を弱参照で持ちます。del s でふつうの参照が無くなると、Sheet のオブジェクトは片付けられ、その項目も自動で消えます。in で調べるだけなら例外は起きず、2回目は False です。",
+   "wrongChoiceExplanations": {
+    "0": "辞書に入れたことで相手が残ると考えています。この辞書の値は弱参照です。",
+    "2": "入れた直後はふつうの参照 s が残っているので、項目はまだあります。",
+    "3": "in は項目があるかを調べるだけで、無くても例外は出しません。"
+   },
+   "domain": "stdlib",
+   "service": "WeakValueDict",
+   "difficulty": 3,
+   "tags": [
+    "weakref",
+    "クラス"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "True\nFalse"
+   }
+  },
+  {
+   "id": "q-sl3-12",
+   "question": "次のクラスが定義されているとき、TypeError にならずに弱参照を作れるものはどれか。\n```python\nimport weakref\nclass Customer:\n    pass\n```",
+   "choices": [
+    "weakref.ref(['佐藤', '鈴木']) と書く",
+    "weakref.ref({'id': 1}) と書く",
+    "weakref.ref('佐藤') と書く",
+    "weakref.ref(Customer()) と書く"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "自分で定義したクラスのインスタンスは、弱参照を作れます。リスト・辞書・文字列・整数などは、そのままでは弱参照を作れず TypeError になります。キャッシュに弱参照で持ちたいデータは、クラスのインスタンスにしておきます。",
+   "wrongChoiceExplanations": {
+    "0": "リストは、そのままでは弱参照の相手にできない型です。",
+    "1": "辞書も、そのままでは弱参照を作れない組み込みの型です。",
+    "2": "文字列のような組み込みの基本的な値も、弱参照を作れない側です。"
+   },
+   "domain": "stdlib",
+   "service": "弱参照の相手",
+   "difficulty": 3,
+   "tags": [
+    "weakref",
+    "クラス"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-sl3-13",
+   "question": "次のコードを実行したときの結果として正しいものはどれか。\n```python\nfrom array import array\nqty = array('i', [3, 5])\nqty.append(4)\nprint(qty)\nqty.append(2.5)\nprint(qty)\n```",
+   "choices": [
+    "1回目の表示のあと、2.5 を追加する行で TypeError になる",
+    "2.5 は 2 に切り捨てられ、2回目は [3, 5, 4, 2] の配列が表示される",
+    "2.5 はそのまま入り、2回目は [3, 5, 4, 2.5] の配列が表示される",
+    "4 を追加する行で TypeError になり、何も表示されない"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "'i' は整数の型コードなので、整数の 4 は追加でき、1回目は array('i', [3, 5, 4]) と表示されます。小数の 2.5 は型に合わないため、その append の行で TypeError が発生し、2回目の表示は行われません。",
+   "wrongChoiceExplanations": {
+    "1": "int() のように小数を切り捨てて入れると考えています。",
+    "2": "リストのように、どんな値も入ると考えています。",
+    "3": "4 は 'i' の型に合う整数なので、問題なく追加できます。"
+   },
+   "domain": "stdlib",
+   "service": "array の型",
+   "difficulty": 3,
+   "tags": [
+    "array"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "array('i', [3, 5, 4])\n例外: TypeError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-sl3-14",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nfrom collections import deque\nrecent = deque(maxlen=3)\nfor page in ['top', 'list', 'item', 'cart', 'pay']:\n    recent.append(page)\nprint(list(recent))\n```",
+   "choices": [
+    "['top', 'list', 'item']",
+    "['item', 'cart', 'pay']",
+    "['pay', 'cart', 'item']",
+    "['top', 'list', 'item', 'cart', 'pay']"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "maxlen=3 の deque は、満杯のときに右へ追加すると、左端の最も古い要素を捨てます。'cart' を足すと 'top' が、'pay' を足すと 'list' が捨てられ、直近の3件が入った順に残ります。",
+   "wrongChoiceExplanations": {
+    "0": "満杯になったら、それ以上は追加されないと考えています。",
+    "2": "新しいものから順に並ぶと考えていて、append は右端に足します。",
+    "3": "maxlen の上限を無視して、すべて残ると考えています。"
+   },
+   "domain": "stdlib",
+   "service": "deque の maxlen",
+   "difficulty": 2,
+   "tags": [
+    "collections.deque",
+    "for"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['item', 'cart', 'pay']"
+   }
+  },
+  {
+   "id": "q-sl3-15",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nfrom collections import deque\ntasks = deque(['集計', '送信'])\ntasks.appendleft('確認')\ntasks.append('保存')\nfirst = tasks.popleft()\nprint(first, list(tasks))\n```",
+   "choices": [
+    "集計 ['確認', '送信', '保存']",
+    "保存 ['確認', '集計', '送信']",
+    "確認 ['確認', '集計', '送信', '保存']",
+    "確認 ['集計', '送信', '保存']"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "appendleft で左端に '確認'、append で右端に '保存' が入り、['確認', '集計', '送信', '保存'] になります。popleft は左端の '確認' を取り出して返し、取り出した要素は deque から無くなります。",
+   "wrongChoiceExplanations": {
+    "0": "appendleft で左端に足したことを見落とし、元の先頭を取り出しています。",
+    "1": "右端から取り出す pop() と取り違えています。",
+    "2": "取り出した要素が deque に残ると考えています。"
+   },
+   "domain": "stdlib",
+   "service": "deque の両端",
+   "difficulty": 2,
+   "tags": [
+    "collections.deque"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "確認 ['集計', '送信', '保存']"
+   }
+  },
+  {
+   "id": "d-sl3-01",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nimport bisect\nlimits = [1000, 5000, 10000]\nfees = [800, 500, 300, 0]\ndef fee(price):\n    return fees[bisect.bisect(limits, price)]\nprint([fee(p) for p in [999, 1000, 7000, 10000]])\n```",
+   "choices": [
+    "[800, 800, 300, 300]",
+    "[800, 500, 300, 300]",
+    "[800, 500, 300, 0]",
+    "[500, 300, 0, 0]"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "bisect.bisect() は、同じ値があるときその右側の位置を返します。999 は 0、1000 は 1、7000 は 2、10000 は 3 になり、fees のその位置の値が選ばれます。境目ちょうどの金額は上の段に入ります。",
+   "wrongChoiceExplanations": {
+    "0": "同じ値の左側の位置を返す bisect_left で数えた結果です。",
+    "1": "10000 だけ境目の扱いを変えています。1000 と同じ規則で位置が決まります。",
+    "3": "返った位置に1を足して数えています。"
+   },
+   "domain": "stdlib",
+   "service": "bisect で段分け",
+   "difficulty": 3,
+   "tags": [
+    "bisect",
+    "関数",
+    "内包表記"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[800, 500, 300, 0]"
+   }
+  },
+  {
+   "id": "d-sl3-02",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nimport bisect\nslots = [9, 13, 17]\nresult = bisect.insort(slots, 15)\nprint(result, slots)\n```",
+   "choices": [
+    "None [9, 13, 15, 17]",
+    "[9, 13, 15, 17] [9, 13, 15, 17]",
+    "2 [9, 13, 15, 17]",
+    "None [9, 13, 17, 15]"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "insort() は、並べ替え済みのリストの順番を崩さない位置に値を挿入します。リストをその場で変える関数なので、戻り値は None です。slots は 13 と 17 の間に 15 が入った形になります。",
+   "wrongChoiceExplanations": {
+    "1": "変えたあとのリストが戻り値になると考えています。",
+    "2": "入る位置の番号を返すのは bisect() のほうです。",
+    "3": "append のように末尾へ足すと考えています。"
+   },
+   "domain": "stdlib",
+   "service": "insort の戻り値",
+   "difficulty": 3,
+   "tags": [
+    "bisect",
+    "破壊的な操作"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "None [9, 13, 15, 17]"
+   }
+  },
+  {
+   "id": "d-sl3-03",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nimport heapq\njobs = [(3, '発送'), (1, '請求'), (2, '在庫')]\nheapq.heapify(jobs)\nheapq.heappush(jobs, (0, '障害'))\nprint(heapq.heappop(jobs)[1], heapq.heappop(jobs)[1])\n```",
+   "choices": [
+    "発送 請求",
+    "障害 請求",
+    "発送 在庫",
+    "請求 在庫"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "タプルは先頭の数字から比べられます。heapify と heappush のあと、いちばん小さいのは (0, '障害')、次は (1, '請求') です。heappop は呼ぶたびに最小の要素を取り出すので、[1] の名前は 障害、請求 の順になります。",
+   "wrongChoiceExplanations": {
+    "0": "元のリストの並び順のまま取り出すと考えています。",
+    "2": "数字の大きいほうから取り出すと考えています。",
+    "3": "heappush で足した要素を候補から外しています。"
+   },
+   "domain": "stdlib",
+   "service": "優先度つきの列",
+   "difficulty": 3,
+   "tags": [
+    "heapq",
+    "タプル"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "障害 請求"
+   }
+  },
+  {
+   "id": "d-sl3-04",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nimport heapq\nwaits = [7, 2, 9, 4]\nheapq.heapify(waits)\nprint(waits[0], waits == sorted(waits))\n```",
+   "choices": [
+    "2 True",
+    "2 False",
+    "7 False",
+    "9 False"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "heapify はリストをその場でヒープの並びにし、先頭には最小の 2 がきます。ただし先頭以外が小さい順になるとは限らず、このリストは [2, 4, 9, 7] になるので、sorted() の結果 [2, 4, 7, 9] とは一致しません。",
+   "wrongChoiceExplanations": {
+    "0": "heapify でリスト全体が小さい順に並べ替わると考えています。",
+    "2": "heapify がリストを変えないと考え、元の先頭を読んでいます。",
+    "3": "先頭に最大の要素がくると考えています。"
+   },
+   "domain": "stdlib",
+   "service": "ヒープの並び",
+   "difficulty": 3,
+   "tags": [
+    "heapq",
+    "sorted"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2 False"
+   }
+  },
+  {
+   "id": "d-sl3-05",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nfrom decimal import Decimal\nprices = ['0.10', '0.20', '0.30']\nf = sum([float(p) for p in prices])\nd = sum([Decimal(p) for p in prices])\nprint(f == 0.6, d == Decimal('0.6'))\n```",
+   "choices": [
+    "True True",
+    "True False",
+    "False False",
+    "False True"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "float の合計は 0.6000000000000001 になり、0.6 と等しくないので False です。Decimal の合計はちょうど 0.60 で、表示の桁は違っても 0.6 と同じ値なので True です。",
+   "wrongChoiceExplanations": {
+    "0": "float の足し算でも誤差が出ないと考えています。",
+    "1": "float と Decimal の結果を逆に考えています。",
+    "2": "0.60 と 0.6 を、末尾の0の違いで別の値と考えています。"
+   },
+   "domain": "stdlib",
+   "service": "Decimal の合計",
+   "difficulty": 3,
+   "tags": [
+    "decimal",
+    "内包表記"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "False True"
+   }
+  },
+  {
+   "id": "d-sl3-06",
+   "question": "from decimal import Decimal を実行したあとの式のうち、エラーにならず、比べた結果が True になるものはどれか。",
+   "choices": [
+    "0.1 + 0.2 == 0.3 の式",
+    "Decimal(0.1) + Decimal(0.2) == Decimal('0.3') の式",
+    "Decimal('0.1') + Decimal('0.2') == Decimal('0.3') の式",
+    "Decimal('0.1') + 0.2 == Decimal('0.3') の式"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "文字列から作った Decimal('0.1') と Decimal('0.2') は10進数のまま正確に足され、ちょうど 0.3 になります。Decimal は値を文字列で渡して作るのが基本です。",
+   "wrongChoiceExplanations": {
+    "0": "float の足し算は 0.30000000000000004 になり、0.3 と等しくありません。",
+    "1": "float から作ると2進数の誤差まで写し取るので、合計はちょうど 0.3 になりません。",
+    "3": "Decimal と float を混ぜた足し算は TypeError になります。"
+   },
+   "domain": "stdlib",
+   "service": "正確な小数の式",
+   "difficulty": 3,
+   "tags": [
+    "decimal"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-sl3-07",
+   "question": "次のコードで、画面に「単価$500 の ペン」と出るようにしたい。変数 pattern に入れる文字列として正しいものはどれか。\n```python\nfrom string import Template\nt = Template(pattern)\nprint(t.substitute(price=500, item='ペン'))\n```",
+   "choices": [
+    "'単価$$price の $item'",
+    "'単価$$$price の $item'",
+    "'単価$price の $item'",
+    "'単価\\$price の $item'"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "$$ は $ 1文字になり、そのすぐ後ろの $price が 500 に置きかわるので、$$$price で「$500」になります。$ を1つ出すための $$ と、置き換えの $price を続けて書いた形です。",
+   "wrongChoiceExplanations": {
+    "0": "$$ が $ 1文字になったあと、price はただの文字として残り「単価$price」と出ます。",
+    "2": "$price 全体が置きかわるので $ の記号が残らず、「単価500」と出ます。",
+    "3": "Template ではバックスラッシュは特別な意味を持たず、そのまま残って「単価\\500」と出ます。"
+   },
+   "domain": "stdlib",
+   "service": "$ を出す書き方",
+   "difficulty": 3,
+   "tags": [
+    "string.Template"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-sl3-08",
+   "question": "次の説明のうち、誤っているものはどれか。",
+   "choices": [
+    "logging は、何も設定しなければ WARNING 以上のメッセージを出す",
+    "logging.basicConfig() の level で、出力するレベルの下限を変えられる",
+    "threading のスレッドは、start() を呼ぶと動き始める",
+    "logging.debug() のメッセージは、何も設定しなくても標準出力に出る"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "何も設定しないときに出るのは WARNING 以上で、出力先も標準エラー出力です。debug() のメッセージを出すには basicConfig(level=logging.DEBUG) のように下限を下げ、標準出力に出したいなら stream=sys.stdout も指定します。",
+   "wrongChoiceExplanations": {
+    "0": "設定しないときの下限は WARNING で、この説明のとおりです。",
+    "1": "level に渡したレベル以上が出るようになるので、正しい説明です。",
+    "2": "Thread を作っただけでは動かず、start() で動き始めるので正しい説明です。"
+   },
+   "domain": "stdlib",
+   "service": "logging の説明",
+   "difficulty": 3,
+   "tags": [
+    "logging",
+    "threading"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-sl3-09",
+   "question": "次のコードを実行したときの結果として正しいものはどれか。\n```python\nfrom decimal import Decimal\ntotal = Decimal('1200')\nprint(total * Decimal('0.1'))\nrate = 0.1\nprint(total * rate)\n```",
+   "choices": [
+    "120.0 と表示されたあと、次の掛け算で TypeError になる",
+    "120.0 と 120.0 が順に表示される",
+    "120 と 120.0 が順に表示される",
+    "1つ目の掛け算で TypeError になり、何も表示されない"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "Decimal どうしの掛け算は 120.0 になり、小数点以下1桁の桁数も保たれます。Decimal と float は混ぜて計算できないので、2つ目の print の行で TypeError が発生します。率は Decimal('0.1') のように文字列から作ります。",
+   "wrongChoiceExplanations": {
+    "1": "float と混ぜても計算できると考えています。",
+    "2": "Decimal の結果で小数点以下の桁が落ちると考えていて、2つ目の計算の扱いも違います。",
+    "3": "Decimal どうしの掛け算は問題なく計算できます。"
+   },
+   "domain": "stdlib",
+   "service": "Decimal と型",
+   "difficulty": 3,
+   "tags": [
+    "decimal"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "120.0\n例外: TypeError",
+    "choice": false
+   }
+  },
+  {
+   "id": "d-sl3-10",
+   "question": "次のコードを実行したときの出力はどれか。改行は空白で示す。\n```python\nfrom string import Template\nline = Template('$name: ${count}件')\nrows = [{'name': '東', 'count': 3}, {'name': '西'}]\nfor r in rows:\n    print(line.safe_substitute(r))\n```",
+   "choices": [
+    "東: 3件 西: $count件",
+    "東: 3件 西: 件",
+    "東: 3件 西: ${count}件",
+    "東: 3件 例外: KeyError"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "safe_substitute() は辞書を受け取って置き換え、値の無い名前は書いたとおりに残します。2行目の辞書には count が無いので、テンプレートに書いた ${count} が波かっこごと残ります。",
+   "wrongChoiceExplanations": {
+    "0": "残る部分は、テンプレートに書いた形そのもので、波かっこも含みます。",
+    "1": "値の無い場所を空にすると考えています。",
+    "3": "例外になるのは substitute() を使ったときです。"
+   },
+   "domain": "stdlib",
+   "service": "辞書で差し込み",
+   "difficulty": 3,
+   "tags": [
+    "string.Template",
+    "for",
+    "辞書"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "東: 3件\n西: ${count}件"
+   }
+  }
+ ],
+ "cards": {
+  "id": "l-sl3",
+  "units": [
+   {
+    "title": "表示を整える3つ",
+    "goal": "reprlib・pprint・textwrap の役割と戻り値の違いが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "reprlib.repr",
+      "body": "長いリストや文字列を、途中を ... で省いた表示用の文字列にします。リストは既定で先頭6個まで、長い文字列は前後を残して真ん中を省きます。組み込みの repr() は全部書き出します。元のデータは変わりません。",
+      "ex": "100個のリストなら [50, 51, 52, 53, 54, 55, ...] のように表示"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl3-01"
+     },
+     {
+      "t": "point",
+      "head": "pprint.pprint",
+      "body": "入れ子の辞書やリストを見やすく表示します。幅（既定80字）に収まらないと要素の区切りで改行し、字下げをそろえます。収まれば1行です。要素を省いたり、型を変えたりはしません。"
+     },
+     {
+      "t": "point",
+      "head": "pprint の辞書と戻り値",
+      "body": "Python 3.9 の pprint は、辞書をキーの順に並べて表示します。print() は作ったときの順のままです。pprint() 自身は表示して None を返し、文字列が欲しいときは pformat() を使います。",
+      "ex": "{'pen': 120, 'clip': 300} は {'clip': 300, 'pen': 120} と表示"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl3-02"
+     },
+     {
+      "t": "point",
+      "head": "textwrap の2つ",
+      "body": "長い文章を決めた幅（width）で、空白など単語の区切りで折り返します（既定ではハイフンの後ろも区切り）。ハイフンの無い英単語の途中では切りません。\n・wrap() 各行を要素にしたリストを返す\n・fill() 行を改行でつないだ1つの文字列を返す\nどちらも表示はせず、結果を返すだけです。"
+     },
+     {
+      "t": "point",
+      "head": "wrap の結果を数える",
+      "body": "wrap() の結果に len() を使うと行の数、[1] は0から数えて2番目の行です。fill() の結果は文字列なので、len() は文字の数になります。",
+      "ex": "3行に折り返せば len(wrap(...)) は 3"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl3-03"
+     }
+    ]
+   },
+   {
+    "title": "地域の書式と差し込み",
+    "goal": "locale の役割と string.Template の書き方・失敗時の動きが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "locale",
+      "body": "数の3桁区切り・通貨記号など、国や地域で違う書式（ロケール）を扱います。setlocale(LC_ALL, '') で OS の設定を使い、format_string の grouping=True で区切りを付けます。結果は環境で変わります。翻訳や文字コードの機能ではありません。",
+      "ex": "日本の設定で 1234567 は '1,234,567'"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl3-04"
+     },
+     {
+      "t": "point",
+      "head": "Template の目印",
+      "body": "string.Template は、文字列の決まった場所にあとから値を差し込みます。\n・$name 名前の場所を置き換える\n・${name} 後ろに英数字が続くとき\n・$$ $ という記号1文字になる\n{name} は format、%(name)s は % 書式の形です。"
+     },
+     {
+      "t": "point",
+      "head": "$ を出したいとき",
+      "body": "$$$price は、$$ が $ になり、続く $price が値に置きかわって「$500」です。$$price だと「$price」という文字が残り、$price だけだと $ は残りません。バックスラッシュは特別な意味を持たず、そのまま残ります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl3-05"
+     },
+     {
+      "t": "point",
+      "head": "値の渡し方",
+      "body": "substitute(name='森') のようにキーワード引数で渡すか、辞書をそのまま渡します。名前は全体が一致したものだけが使われ、$order_no に order というキーの値は入りません。"
+     },
+     {
+      "t": "point",
+      "head": "値が足りないとき",
+      "body": "・substitute() 値の無い名前があると KeyError\n・safe_substitute() 例外を出さず、$name や ${name} と書いたとおりに残す\n空の文字列や None が入るわけではありません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl3-06"
+     },
+     {
+      "t": "point",
+      "head": "f文字列との違い",
+      "body": "Template は文字列のデータとして保存し、あとで値を埋められます。書き方が簡単なので、プログラムを書かない人にひな形を直してもらう場面に向きます。:.2f のような書式指定はできません。"
+     }
+    ]
+   },
+   {
+    "title": "バイト列とスレッド",
+    "goal": "struct と threading の役割と基本の動きが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "struct の役割",
+      "body": "バイト列（bytes）と数値を、書式にしたがって相互に変換します。機器のデータや、画像・圧縮ファイルの先頭部分（ヘッダ）など、2進数のデータに使います。\n・pack 数値からバイト列を作る\n・unpack バイト列を数値に読み解く"
+     },
+     {
+      "t": "point",
+      "head": "書式の記号",
+      "body": "・< 小さい桁のバイトを先に、詰め物なしで並べる\n・H 2バイトの符号なし整数\n・I 4バイトの符号なし整数\ncalcsize() で全体のバイト数が分かります。pack の結果の len() もバイト数で、値の個数ではありません。",
+      "ex": "'<HHI' は 2+2+4 で8バイト"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl3-07"
+     },
+     {
+      "t": "point",
+      "head": "unpack はタプル",
+      "body": "unpack() は、値が1つでも結果をタプルで返します。数値だけ欲しいときは [0] で取り出します。",
+      "ex": "unpack('<H', raw) の結果は (500,)"
+     },
+     {
+      "t": "point",
+      "head": "threading の役割",
+      "body": "1つのプログラムの中で、複数の処理の流れ（スレッド）を同時に進めます。保存など待ち時間の長い処理を裏で進め、その間に別の処理を続けたいときに使います。"
+     },
+     {
+      "t": "point",
+      "head": "start と join",
+      "body": "Thread(target=関数, args=(値,)) で作ります。args はタプルなので値1つでもカンマが要ります。\n・start() 動き始めさせる。呼んだ側は待たずに進む\n・join() そのスレッドが終わるまで待つ\n外から途中で止めるメソッドはありません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl3-08"
+     },
+     {
+      "t": "point",
+      "head": "join が無いと",
+      "body": "join() で待つ前に結果を使うと、スレッドがまだ終わっていないことがあり、順番が決まりません。同じデータを複数のスレッドで書きかえるときは、queue モジュールで受け渡す方法が勧められます。"
+     }
+    ]
+   },
+   {
+    "title": "ログの出し方",
+    "goal": "logging のレベルの順番、既定の出力、設定の変え方が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "5つのレベル",
+      "body": "logging はメッセージに重さ（レベル）を付けて記録します。軽い順に\n・DEBUG 調べるための細かい情報\n・INFO ふつうの経過\n・WARNING 注意、ERROR 一部の失敗\n・CRITICAL 続けられない重大な失敗"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl3-10"
+     },
+     {
+      "t": "point",
+      "head": "何も設定しないとき",
+      "body": "WARNING 以上（WARNING・ERROR・CRITICAL）だけが、標準エラー出力（sys.stderr。ふつうは画面）に出ます。debug() と info() は出ません。形は「レベル名:root:メッセージ」です。",
+      "ex": "WARNING:root:空の行があります"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl3-09"
+     },
+     {
+      "t": "point",
+      "head": "basicConfig で変える",
+      "body": "basicConfig(level=logging.INFO) のように下限を渡すと、そのレベル以上が出ます。filename='app.log' でファイルへ、stream=sys.stdout で標準出力へ出せます。最初のログを出す前に1回呼びます。",
+      "ex": "level=INFO なら debug() だけが出ない"
+     }
+    ]
+   },
+   {
+    "title": "弱参照と配列",
+    "goal": "weakref の考え方と array の特徴が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "ふつうの参照",
+      "body": "変数やリスト・辞書に入れたオブジェクトは、使用中として残ります。どこからも使われなくなると、Python が自動で片付けます（ガベージコレクション）。"
+     },
+     {
+      "t": "point",
+      "head": "弱参照",
+      "body": "弱参照（weakref）は、相手を指しても、それだけでは相手を残し続けない参照です。コピーを作るのでも、読み取り専用にするのでもありません。必要な間だけ持つキャッシュに使います。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl3-11"
+     },
+     {
+      "t": "point",
+      "head": "値を弱参照で持つ辞書",
+      "body": "値を弱参照で持つ辞書です。値のオブジェクトがほかで使われなくなると、項目が自動で消えます。CPython では del で参照が無くなるとすぐ消え、in で調べると False です。in は例外を出しません。"
+     },
+     {
+      "t": "point",
+      "head": "作れる相手",
+      "body": "自分で定義したクラスのインスタンスは、弱参照を作れます。リスト・辞書・文字列・整数などは、そのままでは作れず TypeError になります。"
+     },
+     {
+      "t": "point",
+      "head": "array の特徴",
+      "body": "array.array は、決めた型の数値だけを詰めて持つ配列で、リストよりメモリを節約できます。型コードは 'H' が2バイトの符号なし整数、'i' が符号付き整数、'd' が浮動小数点数です。"
+     },
+     {
+      "t": "point",
+      "head": "array の操作",
+      "body": "append・インデックス・スライス・sum() など、リストに似た操作ができます。並べ替えは自動では起きません。型に合わない値（'i' に小数や文字列）は TypeError、範囲外の整数は OverflowError です。",
+      "ex": "array('i', [3, 5]) に 2.5 を append すると TypeError"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl3-12"
+     }
+    ]
+   },
+   {
+    "title": "両端の列と順位の列",
+    "goal": "deque・bisect・heapq の動きと使い分けが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "deque の得意",
+      "body": "deque は両端での追加と取り出しが速い入れ物です。\n・左端 appendleft() と popleft()\n・右端 append() と pop()\nリストの insert(0, x) や pop(0) は残りを全部ずらすので遅くなります。真ん中を番号で読むのはリストが得意です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl3-13"
+     },
+     {
+      "t": "point",
+      "head": "maxlen で上限",
+      "body": "deque(maxlen=3) のように上限を決めると、満杯で追加したぶん反対側の端から捨てます。右に足せば左端の最も古い要素が消え、直近の3件が入った順に残ります。",
+      "ex": "a から e を順に append すると ['c', 'd', 'e']"
+     },
+     {
+      "t": "point",
+      "head": "bisect",
+      "body": "小さい順に並べ替え済みのリストで、値が入る位置を二分探索で求めます。\n・bisect() 同じ値の右側の位置\n・bisect_left() 同じ値の左側の位置\n・insort() その位置に挿入。戻り値は None",
+      "ex": "[1000, 5000, 10000] で 5000 は bisect が 2、bisect_left が 1"
+     },
+     {
+      "t": "point",
+      "head": "境目で段を決める",
+      "body": "bisect の位置を番号にして別のリストから値を選ぶと、金額の境目で送料などの段を決められます。境目ちょうどの値は、bisect では上の段に入ります。insort は append と違い、順番を崩さない位置に入れます。"
+     },
+     {
+      "t": "point",
+      "head": "heapq",
+      "body": "リストを「ヒープ」として扱います。いちばん小さい要素がいつも先頭 [0] にあります。\n・heapify() 今のリストをその場でヒープにする\n・heappush() 追加、heappop() 最小を取り出す\n大きいほうから欲しいときは nlargest() を使います。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl3-14"
+     },
+     {
+      "t": "point",
+      "head": "ヒープの注意",
+      "body": "heapify のあとも、先頭以外が小さい順とは限らず、sorted() の結果と一致しないことがあります。(優先度, 名前) のタプルは先頭の数字から比べます。後入れ先出しはスタック、先入れ先出しはキューの動きです。"
+     }
+    ]
+   },
+   {
+    "title": "10進数で正確に",
+    "goal": "Decimal を使う理由と、作り方・型の混ぜ方の決まりが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "float の誤差",
+      "body": "float は小数を2進数の近い値で持つので、0.1 + 0.2 は 0.30000000000000004 になり、0.3 と == で比べると False です。"
+     },
+     {
+      "t": "point",
+      "head": "Decimal",
+      "body": "decimal.Decimal は10進数のまま計算し、0.1 をちょうど 0.1 として扱えます。金額の計算や、小数点以下の桁を保ちたいときに使います。正確さと引きかえに、float より計算に手間がかかります。区切り記号の表示は locale などの仕事です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-sl3-15"
+     },
+     {
+      "t": "point",
+      "head": "文字列から作る",
+      "body": "Decimal('0.1') のように文字列で作ります。Decimal(0.1) と float を渡すと、float の誤差まで写し取ります。そのため Decimal(0.1) + Decimal(0.2) は Decimal('0.3') と等しくなりません。"
+     },
+     {
+      "t": "point",
+      "head": "桁と比べ方",
+      "body": "Decimal は末尾の0も覚えています。'0.10'・'0.20'・'0.30' の合計は 0.60、'19.90' の3倍は 59.70 です。0.60 と 0.6 は == で比べると True です。",
+      "ex": "Decimal('1200') * Decimal('0.1') は 120.0"
+     },
+     {
+      "t": "point",
+      "head": "混ぜられる型",
+      "body": "Decimal と整数は混ぜて計算できます。Decimal と float を混ぜると TypeError です。率も Decimal('0.1') のように用意します。有効桁数は getcontext().prec で決まり、既定は28桁です。",
+      "ex": "Decimal('1200') * 0.1 は TypeError"
+     }
+    ]
+   }
+  ]
+ },
+ "hints": {
+  "b-sl3-01": "組み込みの repr() と比べて、長いデータを渡したときに何が違うのかを考えます。",
+  "b-sl3-02": "pprint は「見やすく」するための道具です。データの中身を減らさずに見やすくする方法を考えます。",
+  "b-sl3-03": "それぞれの戻り値に len() を使ったら、行の数と文字の数のどちらになるかを考えます。",
+  "b-sl3-04": "国や地域で違うもののうち、プログラムが数や金額を文字にするときに関わるものを考えます。",
+  "b-sl3-05": "置き換える場所は、記号1つと名前の組み合わせで書きます。ほかの書式の仕組みの形と取り違えないようにします。",
+  "b-sl3-06": "substitute() と比べて、足りない名前に出会ったときの扱いがどう違うか、結果の文字列のどこを見ればよいかを考えます。",
+  "b-sl3-07": "struct の書式 '<HI' の H や I が、何を表す記号だったかを思い出します。",
+  "b-sl3-08": "start() と join() を呼んだとき、呼んだ側がその場でどうなるかを比べます。",
+  "b-sl3-09": "出る範囲は5つのレベルのどこから上かで決まります。既定の下限と、出力先の名前の2点を思い出します。",
+  "b-sl3-10": "各レベルの意味（失敗・注意・調べもの・報告など）を思い出し、深刻さが増す順に並べます。",
+  "b-sl3-11": "ふつうの参照があると、オブジェクトは片付けられずに残ります。弱い参照はその点で何が違うかを考えます。",
+  "b-sl3-12": "array を作るときに最初に渡す 'H' や 'i' のような文字が、何を決めているかに注目します。",
+  "b-sl3-13": "リストで insert(0, x) や pop(0) をすると、残りの要素に何が起きるかを考えます。",
+  "b-sl3-14": "ヒープでは、先頭の [0] にどんな要素がいつも置かれているかを思い出します。",
+  "b-sl3-15": "0.1 + 0.2 を float で計算したときの結果を思い出し、それが困る場面を考えます。",
+  "q-sl3-01": "リストを渡したとき既定で残る要素の数を思い出し、range(50, 150) の先頭から数えます。",
+  "q-sl3-02": "wrap の戻り値の形を先に決め、len() が何を数えるか、[1] が何番目かを確かめます。",
+  "q-sl3-03": "$$ が何に変わるか、${item} の波かっこが何のためにあるかを、左から順に当てはめます。",
+  "q-sl3-04": "テンプレートの $ の後ろの名前と、辞書のキーを1文字ずつ見比べます。",
+  "q-sl3-05": "この辞書は1行に収まる長さです。そのうえで、pprint が辞書のキーをどう扱うかを思い出します。",
+  "q-sl3-06": "書式 '<HHI' の記号1つずつが何バイトかを足し合わせます。len は値の個数を数えるものではありません。",
+  "q-sl3-07": "unpack が返す入れ物の型が、値の数によって変わるかどうかを考えます。",
+  "q-sl3-08": "t.join() の行が、'完了' を足す行より前にある点に注目します。",
+  "q-sl3-09": "basicConfig の level に渡した値が下限です。3つの呼び出しのレベルを、その下限と比べます。",
+  "q-sl3-10": "設定をしていないときの下限のレベルと、3つの呼び出しのレベルを1つずつ比べます。",
+  "q-sl3-11": "del s のあと、Sheet のオブジェクトを指すふつうの参照が残っているかを数えます。in が何を返す式かも確かめます。",
+  "q-sl3-12": "弱参照を作れる相手には型の制限があります。4つの引数がそれぞれ何の型かを確かめます。",
+  "q-sl3-13": "整数用の型コード 'i' の配列に、2回の append でそれぞれ何の型の値を入れているかを確かめます。",
+  "q-sl3-14": "maxlen=3 の deque が満杯のとき、右に足すとどちら側の要素が押し出されるかを考えます。",
+  "q-sl3-15": "4行の操作を順に追い、左端と右端のどちらに足し、どちらから取り出したかを書き出します。",
+  "d-sl3-01": "bisect が境目ちょうどの値で左右どちらの位置を返すかを思い出し、4つの金額を1つずつ当てはめます。",
+  "d-sl3-02": "insort がリストをその場で変える関数かどうかと、その種類の関数が何を返すかを思い出します。",
+  "d-sl3-03": "タプルどうしは先頭の要素から比べます。heapify と heappush のあと、heappop がどの要素を選ぶかを2回追います。",
+  "d-sl3-04": "heapify のあと決まっているのは先頭の要素だけか、全体の並びもかを考えます。",
+  "d-sl3-05": "float の小数の足し算で何が起きるかを思い出し、Decimal の 0.60 と 0.6 の比べ方も確かめます。",
+  "d-sl3-06": "それぞれの式で、Decimal を何から作ったか（文字列か float か）と、型を混ぜた計算ができるかを確かめます。",
+  "d-sl3-07": "Template で $ という記号そのものを出す決まりと、置き換える場所の決まりは別のものです。それぞれを思い出して当てはめます。",
+  "d-sl3-08": "4つの説明を1つずつ、既定で出るレベル・出力先・設定の変え方・スレッドの開始の決まりと照らします。",
+  "d-sl3-09": "2回の掛け算で、Decimal の相手がそれぞれ何の型かを確かめます。",
+  "d-sl3-10": "2行目の辞書にはテンプレートのどの名前が欠けているかと、safe_substitute が欠けた場所をどう書き残すかを考えます。"
+ },
+ "glossary": [
+  {
+   "term": "ロケール（locale）",
+   "explanation": "数の区切り記号や通貨記号など、国や地域ごとに違う書式の決まり。"
+  },
+  {
+   "term": "テンプレート文字列",
+   "explanation": "string.Template。$name の場所にあとから値を差し込む文字列のひな形。"
+  },
+  {
+   "term": "ログレベル",
+   "explanation": "ログの重さ。軽い順に DEBUG・INFO・WARNING・ERROR・CRITICAL。"
+  },
+  {
+   "term": "弱参照（weak reference）",
+   "explanation": "相手を指しても、それだけでは相手を残し続けない参照。weakref で作る。"
+  },
+  {
+   "term": "ヒープ",
+   "explanation": "最小の要素がいつも先頭にあるように保つ並び。heapq でリストを扱う。"
+  },
+  {
+   "term": "Decimal",
+   "explanation": "10進数のまま正確に計算する数の型。文字列から作り、float とは混ぜない。"
+  }
+ ]
+}

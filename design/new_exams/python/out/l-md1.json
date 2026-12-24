@@ -1,0 +1,1506 @@
+{
+ "lesson": {
+  "id": "l-md1",
+  "title": "モジュールとパッケージ・仮想環境",
+  "domain": "modules",
+  "estimatedMinutes": 20,
+  "summary": "import・from・as の違い、__name__ による実行の判定、sys.path と __pycache__、dir()、パッケージと相対インポート・__all__、venv と pip による環境づくりを学びます。",
+  "sections": [
+   {
+    "heading": "モジュールとは・import の基本",
+    "body": "モジュール（module）とは、Python の関数や変数の定義、文を書いたファイルのことです。ファイル名から拡張子 .py を除いた部分が、そのままモジュール名になります。たとえば billing.py というファイルなら、モジュール名は billing です。\n消費税の計算のように何本ものスクリプトで使う関数を1つのモジュールにまとめておけば、同じコードを書き写さずに済みます。\n次のファイルを billing.py という名前で保存し、同じフォルダで対話モードから読み込んだとします。\n```python\nTAX_RATE = 0.1\n\ndef with_tax(price):\n    return int(price * (1 + TAX_RATE))\n\nprint('billing を読み込みました')\n```\n```text\n>>> import billing\nbilling を読み込みました\n>>> billing.with_tax(1000)\n1100\n>>> billing.TAX_RATE\n0.1\n>>> import billing\n>>>\n```\nimport billing は、今の名前空間（名前と中身の対応表）に billing という名前を1つ加えるだけです。中の関数や変数は billing.with_tax のように「モジュール名.名前」の形で使います。with_tax(1000) とだけ書くと、その名前は定義されていないので NameError になります。\nimport の後に書くのはモジュール名そのものです。import billing.py のように拡張子まで書くと、billing の中の py というモジュールを探すことになり、ModuleNotFoundError になります。import 'billing.py' のような文字列や、フォルダの区切りを含むパスは書けず、文法エラーになります。\nモジュールの最上位（関数の外）に書いた文は、モジュールを初期化するためのもので、最初に import したときに1回だけ実行されます。上の例で2回目の import billing のあと何も表示されないのは、Python が読み込み済みのモジュールを覚えていて、それをそのまま使うからです。from billing import TAX_RATE のような形で読み込んでも、最上位の文がもう一度動くことはありません。各モジュールは自分専用の名前空間を持ち、モジュールの TAX_RATE と使う側の TAX_RATE は別の名前です。モジュールの関数が名前を探すのも、その関数を定義したモジュールの名前空間です。標準ライブラリの math で確かめます。\n```python\nimport math\npi = 3\nprint(pi, math.pi)\n```\n```text\n3 3.141592653589793\n```\n実行すると、手元の pi は 3、math.pi は元の値のまま表示されます。"
+   },
+   {
+    "heading": "from import・as・import *",
+    "body": "モジュールの中の名前を、モジュール名を付けずに使いたいときは from を使います。from math import floor, sqrt と書くと、floor と sqrt という名前が今の名前空間に直接加わります。このとき math という名前は加わらないので、続けて math.floor と書くと NameError になります。\nas を使うと、別の名前で取り込めます。import math as m なら m という名前で math モジュールを使い、from math import sqrt as root なら sqrt を root という名前で使います。as を付けたとき、元の名前（math や sqrt）は定義されません。\n```python\nfrom math import floor, sqrt\nimport math as m\nprint(floor(2.7), sqrt(9))\nprint(m.ceil(2.1))\n```\n```text\n2 3.0\n3\n```\n実行すると、floor(2.7) は小数点以下を切り捨てた 2、sqrt(9) は 3.0、m.ceil(2.1) は切り上げた 3 と表示されます。\nfrom で取り込んだ名前は、その時点のオブジェクトを手元の名前に結びつけたものです。そのあと手元の名前に代入しても、モジュールの中は変わりません。逆に、モジュールの中の変数があとで書き換わっても、手元の名前は元のオブジェクトを指したままです。次の ledger.py で確かめます。\n```python\ntotal = 0\n\ndef add(n):\n    global total\n    total += n\n```\n```text\n>>> import ledger\n>>> from ledger import total\n>>> ledger.add(5)\n>>> total\n0\n>>> ledger.total\n5\n```\nadd が書き換えるのは ledger の total で、手元の total は取り込んだ時点の 0 のままです。\n取り込みに失敗したときの例外は次のとおりです。\n・モジュールそのものが見つからない（import nosuch など）：ModuleNotFoundError（ImportError の一種）\n・モジュールはあるが、その中に指定した名前が無い（from math import square など）：ImportError\nfrom モジュール import * と書くと、モジュールの中の名前をまとめて取り込みます。モジュールに __all__ が無いときは、アンダースコア _ で始まる名前以外がすべて取り込まれます。関数・定数・そのモジュールが import したモジュール名も対象です。_ で始まる名前は「内部用」の印として扱われ、取り込まれません。\nモジュールに __all__ = ['add'] のような名前のリストがあると、import * で取り込まれるのはそのリストの名前だけになります。\nimport * はどの名前が入ったか分かりにくく、手元の名前を上書きすることもあるので、普通のプログラムでは避けます。"
+   },
+   {
+    "heading": "スクリプトとして実行する（__name__）",
+    "body": "モジュールには __name__ という変数が自動で用意され、中身は読み込まれ方で変わります。\n・ほかのファイルから import されたとき：モジュール名の文字列（billing.py なら 'billing'）\n・python billing.py のようにコマンドラインから直接実行したとき：文字列 '__main__'\n拡張子付きのファイル名 'billing.py' が入ることはありません。\nこれを使うと、「直接実行したときだけ動かす処理」を書けます。次のコードを monthly.py として保存し、直接実行したとします。\n```python\ndef main():\n    print('月次レポートを作ります')\n\nif __name__ == '__main__':\n    main()\nprint('定義を読み終えました')\n```\n```text\n月次レポートを作ります\n定義を読み終えました\n```\n実行すると、直接実行なので __name__ が '__main__' になり、if の中の main() が動いて先に1行目が表示されます。最後の print は if の外にあるので、続けて2行目が表示されます。\n同じ monthly.py を、ほかのファイルから import monthly で読み込んだときは、__name__ が 'monthly' なので if の条件は偽です。表示されるのは「定義を読み終えました」だけで、main() は呼ばれません。必要なら、読み込んだ側で monthly.main() と書いて呼び出します。\n実務では、モジュールの末尾に簡単な動作確認を書き、直接実行したときだけ試す、といった使い方をします。\n直接実行するときに渡した引数は、sys.argv に文字列のリストとして入ります。\n間違えやすいのは比べる相手です。if __name__ == 'monthly': と書くと、import されたときに真になり、直接実行では偽になるので、望む動きと逆になります。if __main__ == '__name__': のように左右を入れ替えると、__main__ という変数は無いので NameError になります。"
+   },
+   {
+    "heading": "モジュールの探し方・__pycache__・dir()",
+    "body": "import billing を実行すると、Python はまず組み込みモジュール（sys のように、インタープリタに組み込まれたもの）から billing を探します。無ければ、sys.path に並んだディレクトリを先頭から順に調べ、最初に見つかった billing.py を読み込みます。\nsys.path の初期値は次の順に並びます。\n1. 実行したスクリプトのあるディレクトリ（対話モードでは今のディレクトリ）\n2. 環境変数 PYTHONPATH に書いたディレクトリ\n3. インストールごとの既定の場所（標準ライブラリやパッケージの置き場所）\nsys.path はディレクトリの文字列を並べた普通のリストなので、プログラムの中から append などで探す場所を増やせます。\n```python\nimport sys\nprint(type(sys.path))\nsys.path.append('C:/work/mylib')\nprint(sys.path[-1])\n```\n```text\n<class 'list'>\nC:/work/mylib\n```\n実行すると、型 list と末尾に加えたディレクトリが表示されます。\nスクリプトのディレクトリが標準ライブラリの場所より前に来るので、標準ライブラリと同じ名前のファイルを置くと、そちらが先に見つかって読み込まれます。たとえば自作の random.py をスクリプトと同じフォルダに置くと、import random で標準の random（組み込みモジュールではありません）の代わりに自作のファイルが読み込まれます。エラーにならないので気づきにくく、標準と同じ名前のファイルは避けます。\nモジュールを読み込むとき、Python はコンパイルした結果を __pycache__ ディレクトリに billing.cpython-39.pyc のような名前で保存します。次の読み込みではソースの更新日時と比べ、ソースのほうが新しければコンパイルし直します。\n・.pyc の中身はバイトコード（Python 用の中間の形）で、機械語ではありません\n・速くなるのは読み込みで、プログラムの実行そのものの速さは .py から読んだときと変わりません\n・コマンドラインで直接実行したスクリプトは毎回コンパイルされ、その結果は保存されません\ndir() は名前の一覧を、並べ替えた文字列のリストで返します。dir(math) なら math モジュールが定義している名前です。引数なしの dir() は、今定義されている変数・モジュール・関数の名前を返します。print や len など組み込みの名前は含まれず、それらは builtins モジュールにあり、import builtins のあと dir(builtins) で見られます。\n```python\nimport math\nrate = 0.08\ndef total(x):\n    return x\nnames = dir()\nprint([n for n in names if not n.startswith('_')])\nprint('sqrt' in dir(math), 'print' in names)\n```\n```text\n['math', 'rate', 'total']\nTrue False\n```\n実行すると、定義した順ではなくアルファベット順に並びます（内包表記の中で dir() を呼ぶと内包表記の中の名前が返るので、先に names に入れています）。"
+   },
+   {
+    "heading": "パッケージ・相対インポート・__all__",
+    "body": "パッケージ（package）は、モジュールをディレクトリでまとめ、「パッケージ名.モジュール名」のようにドットでつないだ名前で呼ぶ仕組みです。\n```text\noffice/\n    __init__.py\n    report/\n        __init__.py\n        daily.py\n        monthly.py\n    mail/\n        __init__.py\n        notify.py\n```\n__init__.py があるディレクトリは、通常のパッケージとして扱われます（__init__.py の無い「名前空間パッケージ」という仕組みもありますが、ここでは扱いません）。__init__.py は空のファイルでもよく、パッケージを import したときに実行される初期化のコードや、後で述べる __all__ を書くこともできます。\ndaily.py に関数 make がある場合、読み込み方と呼び方は次の3通りです。\n・import office.report.daily のあと office.report.daily.make('12/24')\n・from office.report import daily のあと daily.make('12/24')\n・from office.report.daily import make のあと make('12/24')\nimport a.b.c の形では、最後以外の名前はパッケージ、最後の名前はモジュールかパッケージでなければなりません。関数やクラスや変数は書けず、import office.report.daily.make は ModuleNotFoundError になります。一方、from パッケージ import 項目 の項目には、サブモジュールやサブパッケージのほか、パッケージの __init__.py で定義された関数などの名前も書けます。どれにも見つからなければ ImportError です。\nパッケージの中のモジュールどうしは、相対インポートで指定できます。monthly.py の中に、次のように書けます。\n```python\nfrom . import daily\nfrom .. import mail\nfrom ..mail import notify\n```\n点1つの . は今のモジュールが属するパッケージ（ここでは office.report）、点2つの .. はその親（office）です。相対インポートの位置は、作業ディレクトリではなく今のモジュールの名前を基準に決まります。直接実行したファイルの名前は常に '__main__' で、属するパッケージが無いので、python main.py のように直接実行するファイルに from . import helper と書くと ImportError になります。メインとして実行するファイルでは、office.report のように先頭から書く絶対インポートを使います。\nfrom office.report import * の動きは __init__.py の __all__ で決まります。office/report/__init__.py に __all__ = ['daily'] と書くと、import * で daily が読み込まれて取り込まれ、書かれていない monthly は取り込まれません。__all__ が無いときは、サブモジュールをすべて読み込むわけではありません。パッケージを import して __init__.py を実行し、そこで定義された名前（とそれまでに読み込まれていたサブモジュール）を取り込むだけです。実務では必要なサブモジュールを名指しで読み込みます。"
+   },
+   {
+    "heading": "仮想環境（venv）と pip",
+    "body": "スクリプトAは外部パッケージの版1、スクリプトBは版2が必要、ということがあります。1つの Python に入る同じパッケージの版は1つなので、両方は満たせません。そこで、アプリごとに仮想環境（virtual environment）を作ります。仮想環境は、使う Python と、追加パッケージを入れる場所を持った独立したディレクトリで、環境ごとに別々のパッケージと版を入れられます。\n仮想環境は標準ライブラリの venv モジュールで作ります。\n```text\npython -m venv office-env\n```\noffice-env ディレクトリが無ければ作られ、中に Python への参照と、パッケージを入れる場所などが用意されます。作っただけでは有効にならないので、次のコマンドで有効にします。\n```text\noffice-env\\Scripts\\activate.bat\nsource office-env/bin/activate\n```\n1行目が Windows のコマンドプロンプト、2行目が macOS や Linux の bash の書き方です。有効にするとプロンプトの先頭に (office-env) のように環境の名前が付き、python や pip がその環境のものになります。終えるときは deactivate と入力します。\nパッケージは pip で、Python のパッケージの公開場所 PyPI（Python Package Index）から入れます。有効にした環境で実行すると、その環境の中に入ります。\n```text\npython -m pip install requests\npython -m pip install requests==2.25.1\npython -m pip install --upgrade requests\npython -m pip uninstall requests\npython -m pip show requests\npython -m pip list\npython -m pip freeze > requirements.txt\npython -m pip install -r requirements.txt\n```\n・install：入れる。名前==版 で版を指定、--upgrade で更新\n・uninstall：取り除く\n・show：Name: requests のように「項目名: 値」の形で、1つのパッケージの詳しい情報を表示\n・list：入っているパッケージを、名前と版を空白で区切った表の形で表示\n・freeze：入っているパッケージを requests==2.25.1 のような 名前==版 の形で1行ずつ出力\nfreeze の出力は pip install -r でそのまま読める形なので、> で requirements.txt に書き出して共有するのが慣習です。requirements.txt には requests>=2.25 のような「この版以上」の指定を手で書くこともできますが、freeze が出すのは入っている版そのものです。freeze は出力するだけで、何も入れたり更新したりしません。\n別のPCで同じ構成を作る手順は次のとおりです。\n1. python -m venv env で仮想環境を作る\n2. env を有効にする\n3. python -m pip install -r requirements.txt でまとめて入れる\n有効にする前に pip install を実行すると、パッケージは仮想環境の外の Python に入ってしまいます。"
+   },
+   {
+    "heading": "間違えやすい点のまとめ",
+    "body": "・import billing.py とは書かない。import の後はモジュール名だけ\n・from math import sqrt のあと、math という名前は定義されない\n・import math as m のあと使えるのは m。math は定義されない\n・from で取り込んだ名前とモジュールの変数は、代入しても互いに影響しない\n・最上位のコードは最初の import で1回だけ実行される。2回目以降の import や from 〜 import では動かない\n・モジュールの中に名前が無い from math import square は ImportError、モジュールが無いと ModuleNotFoundError\n・import * は、__all__ が無ければ _ で始まらない名前を取り込む。__all__ があればその名前だけ\n・直接実行したファイルの __name__ は '__main__'、import されたときはモジュール名（拡張子なし）\n・sys.path は文字列のリスト。スクリプトのディレクトリが標準ライブラリより先に探される\n・.pyc で速くなるのは読み込みだけ。直接実行したスクリプトの結果は保存されない\n・import a.b.c の最後に関数名は書けない。関数は from a.b import 関数名 で取り込む\n・相対インポートは直接実行するファイルでは使えない（ImportError）\n・仮想環境は 作る → 有効にする → pip install の順\n・pip freeze は 名前==版 の形、pip list は表の形、pip show は「項目名: 値」の形"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "b-md1-01",
+   "question": "次のコードを実行したあと、16 の平方根を求める書き方として正しいものはどれか。\n```python\nimport math\n```",
+   "choices": [
+    "sqrt(16) と書く",
+    "math.sqrt(16) と書く",
+    "math_sqrt(16) と書く",
+    "sqrt.math(16) と書く"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "import math は、math という名前だけを今の名前空間に加えます。中の関数は「モジュール名.関数名」の形で、math.sqrt(16) のように呼びます。",
+   "wrongChoiceExplanations": {
+    "0": "import math では関数名 sqrt は直接定義されないので、この書き方は NameError です。",
+    "2": "モジュール名と関数名をアンダースコアでつないだ名前はどこにも定義されていません。",
+    "3": "sqrt という名前がまだ無いので、その属性を探す前に名前の段階で失敗します。"
+   },
+   "domain": "modules",
+   "service": "import文の基本",
+   "difficulty": 1,
+   "tags": [
+    "import",
+    "モジュール"
+   ],
+   "beginnerNote": "モジュールの中身は、モジュール名を通して使います。"
+  },
+  {
+   "id": "b-md1-02",
+   "question": "業務用の関数をまとめたファイル sales_tool.py を、同じフォルダのスクリプトから読み込む import 文として正しいものはどれか。",
+   "choices": [
+    "import sales_tool と書く",
+    "import sales_tool.py と書く",
+    "import 'sales_tool.py' と書く",
+    "import ./sales_tool と書く"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "モジュール名は、ファイル名から拡張子 .py を除いた部分です。import の後には文字列やパスではなく、モジュール名をそのまま書きます。",
+   "wrongChoiceExplanations": {
+    "1": "拡張子まで書くと sales_tool の中の py というモジュールを探すことになり、ModuleNotFoundError です。",
+    "2": "import の後に引用符で囲んだ文字列は書けず、文法エラーになります。",
+    "3": "フォルダの区切りを含むパスは import の後に書けず、文法エラーになります。"
+   },
+   "domain": "modules",
+   "service": "モジュール名",
+   "difficulty": 1,
+   "tags": [
+    "import",
+    "モジュール名"
+   ],
+   "beginnerNote": "モジュール名はファイル名から拡張子を除いたものです。"
+  },
+  {
+   "id": "b-md1-03",
+   "question": "モジュールの最上位（関数の外）に print 文がある。1つのプログラムの中で、このモジュールを import 文で2回読み込んだときの動きとして正しいものはどれか。",
+   "choices": [
+    "import のたびに実行され、print は2回表示される",
+    "2回目の import でエラーになり、プログラムが止まる",
+    "最初の import のときだけ実行され、print は1回表示される",
+    "import では実行されず、関数を呼んだときに表示される"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "モジュールの最上位のコードは、モジュールの初期化のため、最初に import されたときに1回だけ実行されます。2回目以降は、読み込み済みのモジュールをそのまま使います。",
+   "wrongChoiceExplanations": {
+    "0": "読み込み済みのモジュールは記録されていて、2回目の import では最上位のコードは動きません。",
+    "1": "同じモジュールを何度 import してもエラーにはならず、読み込み済みのものが使われます。",
+    "3": "関数の外に書いた文は、関数を呼ぶのを待たずに読み込みの時点で実行されます。"
+   },
+   "domain": "modules",
+   "service": "importと初期化",
+   "difficulty": 2,
+   "tags": [
+    "import",
+    "初期化"
+   ],
+   "beginnerNote": "最上位のコードはモジュールの初期化に使われます。"
+  },
+  {
+   "id": "b-md1-04",
+   "question": "次のコードを実行したとき、今の名前空間に加わる名前として正しいものはどれか。\n```python\nfrom math import floor\n```",
+   "choices": [
+    "math だけ",
+    "math と floor の両方",
+    "math の中のすべての名前",
+    "floor だけ"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "from モジュール import 名前 は、指定した名前だけを今の名前空間に加えます。モジュール名 math は加わらないので、このあと math.floor と書くと NameError です。",
+   "wrongChoiceExplanations": {
+    "0": "モジュール名が名前空間に加わるのは import math と書いたときです。",
+    "1": "from の形ではモジュールそのものの名前は定義されず、math.floor は使えません。",
+    "2": "中の名前を広くまとめて取り込むのは import * を使ったときの動きです。"
+   },
+   "domain": "modules",
+   "service": "from import",
+   "difficulty": 2,
+   "tags": [
+    "from",
+    "名前空間"
+   ],
+   "beginnerNote": "from の形は、指定した名前を直接使えるようにします。"
+  },
+  {
+   "id": "b-md1-05",
+   "question": "import math as m を実行したあとの状態の説明として正しいものはどれか。",
+   "choices": [
+    "math と m の両方の名前で、同じモジュールを使える",
+    "m という名前で math モジュールを使え、math という名前は定義されない",
+    "math モジュールの関数が、m を付けずに直接使える",
+    "m という名前の新しいモジュールが作られ、math とは別物になる"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "as は、読み込んだモジュールを別の名前に結びつけます。import math as m では m.sqrt(9) のように m を通して使い、math.sqrt と書くと NameError になります。",
+   "wrongChoiceExplanations": {
+    "0": "as を付けると、元のモジュール名は今の名前空間に加わりません。",
+    "2": "関数名を直接使えるようにするのは from 〜 import の形です。",
+    "3": "m は既存の math モジュールに付けた別名で、中身は同じモジュールです。"
+   },
+   "domain": "modules",
+   "service": "importとas",
+   "difficulty": 2,
+   "tags": [
+    "as",
+    "別名"
+   ],
+   "beginnerNote": "as は長いモジュール名を短く呼ぶときに使います。"
+  },
+  {
+   "id": "b-md1-06",
+   "question": "モジュールに __all__ が定義されていないとき、from モジュール import * で取り込まれない名前はどれか。",
+   "choices": [
+    "大文字だけで書かれた定数の名前",
+    "関数として定義された名前",
+    "アンダースコア _ で始まる名前",
+    "ほかのモジュールから読み込んだ名前"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "__all__ が無いとき、import * はアンダースコアで始まる名前以外をすべて取り込みます。_ で始まる名前は内部用の印として扱われ、取り込まれません。",
+   "wrongChoiceExplanations": {
+    "0": "定数として使う名前も、取り込みの対象になります。",
+    "1": "関数の名前も、変数の名前と区別なく取り込まれます。",
+    "3": "モジュールの中で import した名前も、変数と同じく取り込みの対象です。"
+   },
+   "domain": "modules",
+   "service": "import *",
+   "difficulty": 2,
+   "tags": [
+    "import *",
+    "__all__"
+   ],
+   "beginnerNote": "import * は普通のプログラムでは避けます。"
+  },
+  {
+   "id": "b-md1-07",
+   "question": "コマンドラインで python report.py と入力して report.py を直接実行したとき、report.py の中の __name__ の値はどれか。",
+   "choices": [
+    "'__main__'",
+    "'report'",
+    "'report.py'",
+    "'__name__'"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "直接実行したファイルの __name__ には、文字列 '__main__' が入ります。ほかのファイルから import されたときは、モジュール名 'report' が入ります。",
+   "wrongChoiceExplanations": {
+    "1": "モジュール名が入るのは、ほかのファイルから import されたときです。",
+    "2": "__name__ に拡張子付きのファイル名が入ることはありません。",
+    "3": "変数の名前そのものが値として入るわけではありません。"
+   },
+   "domain": "modules",
+   "service": "__name__",
+   "difficulty": 1,
+   "tags": [
+    "__name__",
+    "スクリプト"
+   ],
+   "beginnerNote": "__name__ は読み込まれ方で中身が変わります。"
+  },
+  {
+   "id": "b-md1-08",
+   "question": "モジュールの末尾に if __name__ == '__main__': を書き、その中に動作確認の処理を書いた。この処理が実行される場合として正しいものはどれか。",
+   "choices": [
+    "ほかのファイルから import されたときだけ",
+    "import されたときも、直接実行したときも",
+    "どの場合も実行されず、呼び出しが必要",
+    "そのファイルを直接実行したときだけ"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "直接実行したときだけ __name__ が '__main__' になり、条件が真になります。import されたときの __name__ はモジュール名なので、中の処理は動きません。",
+   "wrongChoiceExplanations": {
+    "0": "import されたときの __name__ はモジュール名で、この条件は偽になります。",
+    "1": "import されたときは条件が偽になるので、両方で動くわけではありません。",
+    "2": "if 文はモジュールの最上位にあるので、条件が真なら呼び出しなしで実行されます。"
+   },
+   "domain": "modules",
+   "service": "メインの判定",
+   "difficulty": 1,
+   "tags": [
+    "__name__",
+    "__main__"
+   ],
+   "beginnerNote": "部品としてもスクリプトとしても使えるようにする書き方です。"
+  },
+  {
+   "id": "b-md1-09",
+   "question": "sys.path の説明として正しいものはどれか。",
+   "choices": [
+    "インストール済みのパッケージ名を並べた文字列のリスト",
+    "import のときにモジュールを探すディレクトリを並べたリスト",
+    "実行中のスクリプトに渡された引数を並べたリスト",
+    "読み込み済みのモジュールの名前を並べたタプル"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "sys.path は、import するモジュールを探すディレクトリの文字列を並べたリストです。先頭から順に探し、リストなのでプログラムから append などで変えられます。",
+   "wrongChoiceExplanations": {
+    "0": "入っているパッケージの一覧を見るのは pip list などの役目です。",
+    "2": "スクリプトに渡された引数が入るのは sys.argv です。",
+    "3": "sys.path はタプルではなく、読み込み済みのモジュールを記録するものでもありません。"
+   },
+   "domain": "modules",
+   "service": "検索パス",
+   "difficulty": 1,
+   "tags": [
+    "sys.path",
+    "検索パス"
+   ],
+   "beginnerNote": "sys.path は import の探し場所に関わります。"
+  },
+  {
+   "id": "b-md1-10",
+   "question": "__pycache__ ディレクトリに作られる .pyc ファイルの説明として正しいものはどれか。",
+   "choices": [
+    "プログラムの実行そのものを速くするための、機械語のファイル",
+    "import するたびに削除され、毎回作り直される一時ファイル",
+    "モジュールをコンパイルした結果で、読み込みを速くするためのもの",
+    "pip でパッケージを入れたときに作られる、インストールの記録"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "Python はモジュールのコンパイル結果を __pycache__ に保存し、次の読み込みを速くします。実行の速さは .py から読んだときと変わりません。ソースが更新されれば作り直されます。",
+   "wrongChoiceExplanations": {
+    "0": ".pyc の中身はバイトコードで機械語ではなく、実行そのものの速さは変わりません。",
+    "1": "ソースより新しければそのまま再利用され、毎回作り直すわけではありません。",
+    "3": "pip のインストール記録ではなく、import したモジュールについて作られます。"
+   },
+   "domain": "modules",
+   "service": "__pycache__",
+   "difficulty": 2,
+   "tags": [
+    "__pycache__",
+    "pyc"
+   ],
+   "beginnerNote": "__pycache__ は Python が自動で作るフォルダです。"
+  },
+  {
+   "id": "b-md1-11",
+   "question": "引数を付けずに dir() を呼んだときに返る値の説明として正しいものはどれか。",
+   "choices": [
+    "今定義されている変数・モジュール・関数の名前を、並べ替えたリスト",
+    "組み込み関数を含め、使えるすべての名前を、定義順に並べたリスト",
+    "読み込み済みのモジュールの名前だけを、並べ替えたリスト",
+    "今定義されている変数の値を、名前と組にした辞書"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "引数が無い dir() は、今の名前空間で定義されている名前を、文字列の並べ替えたリストで返します。print や len などの組み込みの名前は含まれず、それらは builtins モジュールにあります。",
+   "wrongChoiceExplanations": {
+    "1": "組み込み関数の名前は含まれず、並びも定義順ではありません。",
+    "2": "モジュール名だけでなく、変数や関数の名前も含まれます。",
+    "3": "返るのは名前の文字列だけで、値は含まれません。"
+   },
+   "domain": "modules",
+   "service": "dir関数",
+   "difficulty": 2,
+   "tags": [
+    "dir",
+    "名前空間"
+   ],
+   "beginnerNote": "dir() で今使える名前を確かめられます。"
+  },
+  {
+   "id": "b-md1-12",
+   "question": "パッケージのディレクトリに置く __init__.py の説明として正しいものはどれか。",
+   "choices": [
+    "関数を1つ以上定義しないと、パッケージとして使えない",
+    "パッケージの中のモジュールを、すべて自動で読み込む",
+    "pip でパッケージを入れるときに、版の情報を記録する",
+    "ディレクトリをパッケージとして扱わせ、初期化のコードも書ける"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "__init__.py があるディレクトリは、通常のパッケージとして扱われます。中身は空でもよく、パッケージを import したときに実行される初期化のコードや __all__ を書くこともできます。",
+   "wrongChoiceExplanations": {
+    "0": "このファイルは空でもよく、定義が無くてもパッケージとして使えます。",
+    "1": "このファイルがあっても、サブモジュールがすべて自動で読み込まれるわけではありません。",
+    "2": "版の情報を書き出すのは pip freeze で作る requirements.txt などの役目です。"
+   },
+   "domain": "modules",
+   "service": "__init__.py",
+   "difficulty": 2,
+   "tags": [
+    "パッケージ",
+    "__init__.py"
+   ],
+   "beginnerNote": "パッケージはモジュールをフォルダでまとめたものです。"
+  },
+  {
+   "id": "b-md1-13",
+   "question": "パッケージ office.report の中のモジュール monthly.py に、次の1行がある。この行の意味として正しいものはどれか。\n```python\nfrom . import daily\n```",
+   "choices": [
+    "スクリプトを実行したときの作業ディレクトリから daily を読み込む",
+    "monthly.py と同じパッケージ office.report の daily を読み込む",
+    "親のパッケージ office の daily を読み込む",
+    "sys.path の先頭のディレクトリから daily を読み込む"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "相対インポートの . は、今のモジュールが属するパッケージを表します。monthly.py は office.report の中にあるので、同じ office.report の daily を読み込みます。親のパッケージは .. で表します。",
+   "wrongChoiceExplanations": {
+    "0": "相対インポートの点は、作業ディレクトリではなくモジュールの名前を基準に決まります。",
+    "2": "1つ上の親のパッケージを指すには、点を2つ重ねて書きます。",
+    "3": "相対インポートは sys.path を先頭から探す方式とは別で、パッケージの中の位置で決まります。"
+   },
+   "domain": "modules",
+   "service": "相対インポート",
+   "difficulty": 2,
+   "tags": [
+    "相対インポート",
+    "パッケージ"
+   ],
+   "beginnerNote": "相対インポートはパッケージの中だけで使います。"
+  },
+  {
+   "id": "b-md1-14",
+   "question": "仮想環境（venv）を使う主な目的として正しいものはどれか。",
+   "choices": [
+    "Python のプログラムを、インターネットなしで実行できるようにする",
+    "Python の実行を速くするため、コンパイル済みのファイルを保存する",
+    "アプリごとに、別々のパッケージとその版を入れた環境を分ける",
+    "パソコン全体の Python に、同じパッケージの複数の版を同時に入れる"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "アプリによって必要なパッケージやその版が違うと、1つの Python に入れた状態では両立できないことがあります。venv でアプリごとに独立した環境を作り、それぞれに必要な版を入れます。",
+   "wrongChoiceExplanations": {
+    "0": "仮想環境はパッケージの置き場所を分ける仕組みで、通信の有無とは関係ありません。",
+    "1": "コンパイル済みのファイルを保存するのは __pycache__ の役目です。",
+    "3": "1つの環境に入る同じパッケージの版は1つなので、版を分けるために環境そのものを分けます。"
+   },
+   "domain": "modules",
+   "service": "仮想環境",
+   "difficulty": 1,
+   "tags": [
+    "venv",
+    "仮想環境"
+   ],
+   "beginnerNote": "仮想環境はアプリごとの道具箱のようなものです。"
+  },
+  {
+   "id": "b-md1-15",
+   "question": "python -m pip freeze > requirements.txt を実行したときの動きとして正しいものはどれか。",
+   "choices": [
+    "入っているパッケージを 名前==版 の形で1行ずつファイルに書き出す",
+    "requirements.txt に書かれたパッケージを、まとめてインストールする",
+    "入っているパッケージを、すべて最新の版に更新する",
+    "インストールできるパッケージの一覧を PyPI から取り出して保存する"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "pip freeze は、今の環境に入っているパッケージを requests==2.25.1 のような形で出力します。> でファイルに書き出したものは、別の環境で pip install -r requirements.txt に使えます。",
+   "wrongChoiceExplanations": {
+    "1": "ファイルからまとめて入れるのは pip install に -r を付けたときの動きです。",
+    "2": "更新は pip install に --upgrade を付けて行い、freeze は何も変えません。",
+    "3": "freeze は手元の環境の状態を出力するもので、PyPI の一覧は取り出しません。"
+   },
+   "domain": "modules",
+   "service": "pip freeze",
+   "difficulty": 2,
+   "tags": [
+    "pip",
+    "requirements.txt"
+   ],
+   "beginnerNote": "requirements.txt は環境を再現するためのメモです。"
+  },
+  {
+   "id": "q-md1-01",
+   "question": "次のコードを実行したときの結果として正しいものはどれか。\n```python\nimport math as m\nprint(m.floor(3.8))\nprint(math.pi)\n```",
+   "choices": [
+    "3 と 3.141592653589793 が表示される",
+    "4 を表示したあと NameError で止まる",
+    "3 を表示したあと NameError で止まる",
+    "何も表示されずに ImportError で止まる"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "import math as m では m という名前だけが定義されます。m.floor(3.8) は切り捨てた 3 を表示し、次の行では math という名前が無いので NameError で止まります。",
+   "wrongChoiceExplanations": {
+    "0": "as を付けても元の名前 math が使えると考えたときの結果です。",
+    "1": "floor を四捨五入と考えた値で、floor は小さいほうの整数を返します。",
+    "3": "import math as m 自体は正しい書き方で、1行目では止まりません。"
+   },
+   "domain": "modules",
+   "service": "importとas",
+   "difficulty": 2,
+   "tags": [
+    "as",
+    "NameError",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "3\n例外: NameError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-md1-02",
+   "question": "次のコードの出力はどれか。\n```python\nimport math\nfrom math import pi\npi = 3\nprint(pi, round(math.pi, 2))\n```",
+   "choices": [
+    "3 3",
+    "3.141592653589793 3.14",
+    "3.141592653589793 3",
+    "3 3.14"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "from math import pi は、手元の名前 pi を math.pi と同じ値に結びつけます。3行目の代入で手元の pi だけが 3 に変わり、math.pi は元の値のままなので round で 3.14 になります。",
+   "wrongChoiceExplanations": {
+    "0": "手元の pi への代入が、モジュールの中の pi まで書き換えると考えたときの結果です。",
+    "1": "from で取り込んだ名前には代入が効かないと考えていますが、手元の名前への代入はできます。",
+    "2": "代入の影響が、手元の名前とモジュールで逆に出ると考えたときの結果です。"
+   },
+   "domain": "modules",
+   "service": "from import",
+   "difficulty": 2,
+   "tags": [
+    "from",
+    "名前空間",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "3 3.14"
+   }
+  },
+  {
+   "id": "q-md1-03",
+   "question": "次のコードを report.py として保存し、python report.py で直接実行したときの出力はどれか。改行は空白で示す。\n```python\ndef main():\n    print('集計開始')\n\nif __name__ == '__main__':\n    main()\nprint('終了')\n```",
+   "choices": [
+    "集計開始 終了",
+    "終了",
+    "集計開始",
+    "終了 集計開始"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "直接実行したので __name__ は '__main__' で、if の中の main() が動いて「集計開始」と表示されます。そのあと最上位の print で「終了」が表示されます。",
+   "wrongChoiceExplanations": {
+    "1": "import されたときの動きで、直接実行では if の条件が真になります。",
+    "2": "最後の print は if の外にあるので、条件に関係なく実行されます。",
+    "3": "上から順に実行されるので、if の中の表示が先に出ます。"
+   },
+   "domain": "modules",
+   "service": "メインの判定",
+   "difficulty": 2,
+   "tags": [
+    "__name__",
+    "関数",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "集計開始\n終了"
+   }
+  },
+  {
+   "id": "q-md1-04",
+   "question": "次のコードを main.py として保存し、python main.py で直接実行したときの出力はどれか。改行は空白で示す。\n```python\nimport math\nprint(math.__name__)\nprint(__name__)\n```",
+   "choices": [
+    "__main__ __main__",
+    "math __main__",
+    "math main",
+    "math.py __main__"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "import されたモジュールの __name__ にはモジュール名が入るので、math.__name__ は 'math' です。直接実行しているこのファイル自身の __name__ は '__main__' です。",
+   "wrongChoiceExplanations": {
+    "0": "読み込まれたモジュールの中でも、直接実行したファイルと同じ値になると考えています。",
+    "2": "直接実行したファイルの __name__ に、拡張子を除いたファイル名が入ると考えています。",
+    "3": "__name__ には拡張子を含むファイル名は入りません。"
+   },
+   "domain": "modules",
+   "service": "__name__",
+   "difficulty": 3,
+   "tags": [
+    "__name__",
+    "import",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "math\n__main__"
+   }
+  },
+  {
+   "id": "q-md1-05",
+   "question": "同じフォルダに次の setting.py がある。\n```python\nprint('設定を読み込み')\nLIMIT = 3\n```\n次の main.py を python main.py で実行したとき、画面に出る内容として正しいものはどれか。改行は空白で示す。\n```python\nimport setting\nimport setting\nfrom setting import LIMIT\nprint(LIMIT * 2)\n```",
+   "choices": [
+    "設定を読み込み 設定を読み込み 設定を読み込み 6",
+    "設定を読み込み 設定を読み込み 6",
+    "設定を読み込み 6",
+    "6"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "最上位の print は、最初に import したときに1回だけ実行されます。2回目の import と from setting import LIMIT は読み込み済みのモジュールを使うので、表示は増えません。LIMIT は 3 なので最後に 6 が表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "from 〜 import も含めて、読み込むたびに最上位のコードが動くと考えています。",
+    "1": "import 文を書いた回数だけ最上位のコードが動くと考えています。",
+    "3": "import のときには最上位の print が動かないと考えています。"
+   },
+   "domain": "modules",
+   "service": "importと初期化",
+   "difficulty": 3,
+   "tags": [
+    "import",
+    "初期化",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-md1-06",
+   "question": "同じフォルダに次の calc.py がある。\n```python\n__all__ = ['add']\n\ndef add(a, b):\n    return a + b\n\ndef sub(a, b):\n    return a - b\n```\n次の main.py を python main.py で実行したときの動きとして正しいものはどれか。\n```python\nfrom calc import *\nprint(add(5, 2))\nprint(sub(5, 2))\n```",
+   "choices": [
+    "7 と 3 が表示される",
+    "何も表示されずに NameError で止まる",
+    "7 を表示したあと ImportError で止まる",
+    "7 を表示したあと NameError で止まる"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "calc.py に __all__ = ['add'] があるので、import * で取り込まれるのは add だけです。add(5, 2) は 7 を表示し、sub は取り込まれていないので最後の行で NameError になります。",
+   "wrongChoiceExplanations": {
+    "0": "__all__ を無視して、_ で始まらない名前をすべて取り込むと考えたときの結果です。",
+    "1": "最初の print で使う名前は取り込まれているので、何も表示されないことはありません。",
+    "2": "import * の行は、__all__ に書いた名前が存在するので失敗しません。"
+   },
+   "domain": "modules",
+   "service": "__all__",
+   "difficulty": 3,
+   "tags": [
+    "__all__",
+    "import *",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-md1-07",
+   "question": "次のコードの出力はどれか。\n```python\nimport math\ntotal = 0\ndef report():\n    pass\nnames = dir()\nprint([n for n in names if not n.startswith('_')])\n```",
+   "choices": [
+    "['math', 'report', 'total']",
+    "['total', 'report']",
+    "['math', 'total', 'report']",
+    "['math', 'print', 'report', 'total']"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "dir() は今の名前空間の名前を並べ替えたリストで返します。モジュール名 math、変数 total、関数名 report が含まれ、アルファベット順に並びます。_ で始まる名前は内包表記の条件で除いています。",
+   "wrongChoiceExplanations": {
+    "1": "import したモジュールの名前も今の名前空間に含まれ、並びも定義順ではありません。",
+    "2": "含まれる名前は合っていますが、定義した順に並ぶと考えています。",
+    "3": "print のような組み込み関数の名前は、引数なしの dir() には含まれません。"
+   },
+   "domain": "modules",
+   "service": "dir関数",
+   "difficulty": 2,
+   "tags": [
+    "dir",
+    "内包表記",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['math', 'report', 'total']"
+   }
+  },
+  {
+   "id": "q-md1-08",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\nimport sys\nprint(type(sys.path).__name__)\nsys.path.append('C:/work/lib')\nprint(sys.path[-1])\n```",
+   "choices": [
+    "tuple C:/work/lib",
+    "list C:/work/lib",
+    "str C:/work/lib",
+    "list None"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "sys.path はディレクトリの文字列を並べたリストなので、型名は list です。append で末尾に加えたので、sys.path[-1] は加えた 'C:/work/lib' です。",
+   "wrongChoiceExplanations": {
+    "0": "タプルには append が無いので、もしタプルなら3行目で AttributeError です。",
+    "2": "1つの文字列ではなく、複数のディレクトリを並べたものです。",
+    "3": "append の戻り値の None と、リストの最後の要素を混同しています。"
+   },
+   "domain": "modules",
+   "service": "検索パス",
+   "difficulty": 2,
+   "tags": [
+    "sys.path",
+    "リスト",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "list\nC:/work/lib"
+   }
+  },
+  {
+   "id": "q-md1-09",
+   "question": "次のコードを実行したときの結果として正しいものはどれか。\n```python\nprint('開始')\nfrom math import square\nprint('終了')\n```",
+   "choices": [
+    "開始 と 終了 が表示される",
+    "何も表示されずに SyntaxError になる",
+    "開始 を表示したあと ImportError で止まる",
+    "開始 を表示したあと NameError で止まる"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "math モジュールは見つかりますが、その中に square という名前が無いので、from 〜 import の行で ImportError が発生します。1行目の「開始」は表示済みです。",
+   "wrongChoiceExplanations": {
+    "0": "存在しない名前を取り込もうとした時点で止まるので、3行目には進みません。",
+    "1": "書き方は文法として正しいので実行は始まり、1行目は動きます。",
+    "3": "失敗しているのは名前を取り込む段階で、未定義の名前を使ったときの例外とは別です。"
+   },
+   "domain": "modules",
+   "service": "取り込みの失敗",
+   "difficulty": 2,
+   "tags": [
+    "ImportError",
+    "from",
+    "例外"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "開始\n例外: ImportError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-md1-10",
+   "question": "math モジュールの円周率を、小数第2位まで丸めて表示したい。正しく動くものはどれか。",
+   "choices": [
+    "import math のあと print(round(pi, 2)) と書く",
+    "from math import pi のあと print(round(math.pi, 2)) と書く",
+    "import math as m のあと print(round(math.pi, 2)) と書く",
+    "from math import pi as p のあと print(round(p, 2)) と書く"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "from math import pi as p は、math の pi を p という名前で取り込みます。p だけで値を使えるので、round(p, 2) で 3.14 が表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "import math では pi という名前は直接定義されず、print の行で失敗します。",
+    "1": "from の形ではモジュール名 math が定義されないので、math.pi を探せません。",
+    "2": "別名を付けると元の名前 math は使えず、m.pi と書く必要があります。"
+   },
+   "domain": "modules",
+   "service": "importの書き方",
+   "difficulty": 3,
+   "tags": [
+    "import",
+    "as",
+    "from"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-md1-11",
+   "question": "同じフォルダに次の counter.py がある。\n```python\ncount = 0\n\ndef up():\n    global count\n    count += 1\n```\n次の main.py を python main.py で実行したとき、画面に出る内容として正しいものはどれか。\n```python\nimport counter\ncount = 10\ncounter.up()\ncounter.up()\nprint(count, counter.count)\n```",
+   "choices": [
+    "10 2",
+    "12 2",
+    "10 0",
+    "12 12"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "モジュールは自分専用の名前空間を持ちます。up() の global count が指すのは counter モジュールの count で、2回呼ぶと 2 になります。main.py の count = 10 は別の名前なので 10 のままです。",
+   "wrongChoiceExplanations": {
+    "1": "モジュールの関数が、呼び出し側の同じ名前の変数も書き換えると考えています。",
+    "2": "global 文による書き換えがモジュールの変数に届かないと考えています。",
+    "3": "2つの count が同じ1つの変数だと考えたときの結果です。"
+   },
+   "domain": "modules",
+   "service": "モジュールの名前空間",
+   "difficulty": 3,
+   "tags": [
+    "名前空間",
+    "global",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-md1-12",
+   "question": "次の構成で、作業フォルダから下のコードを実行する。calc.py には関数 tax が定義されている。このあと tax を呼ぶ書き方として正しいものはどれか。\n```text\nshop/\n    __init__.py\n    calc.py\n```\n```python\nfrom shop import calc\n```",
+   "choices": [
+    "tax(1000) と書く",
+    "calc.tax(1000) と書く",
+    "shop.calc.tax(1000) と書く",
+    "shop.tax(1000) と書く"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "from shop import calc は、サブモジュール calc を calc という名前で取り込みます。中の関数は calc.tax(1000) のように呼びます。shop という名前は定義されません。",
+   "wrongChoiceExplanations": {
+    "0": "取り込んだのはモジュールで、関数 tax の名前は今の名前空間にありません。",
+    "2": "from の形ではパッケージ名 shop が定義されないので、shop から先をたどれません。",
+    "3": "パッケージ名は定義されておらず、tax もパッケージの直下ではなくモジュールの中にあります。"
+   },
+   "domain": "modules",
+   "service": "パッケージのimport",
+   "difficulty": 2,
+   "tags": [
+    "パッケージ",
+    "from"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-md1-13",
+   "question": "パッケージの外に置いた次のファイル main.py を、python main.py で直接実行したときの結果として正しいものはどれか。同じフォルダに helper.py もあるものとする。\n```python\nprint('main 開始')\nfrom . import helper\n```",
+   "choices": [
+    "main 開始 を表示し、同じフォルダの helper を読み込む",
+    "何も表示されずに SyntaxError になる",
+    "main 開始 を表示したあと ImportError で止まる",
+    "main 開始 を表示したあと NameError で止まる"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "相対インポートは、今のモジュールの名前を基準に場所を決めます。直接実行したファイルの名前は '__main__' で、属するパッケージが無いため ImportError になります。メインとして実行するファイルでは絶対インポートを使います。",
+   "wrongChoiceExplanations": {
+    "0": "点は今のフォルダではなくモジュールが属するパッケージを表すので、この場合は使えません。",
+    "1": "from . import の書き方は文法として正しく、失敗するのは実行したときです。",
+    "3": "失敗するのは名前を使う段階ではなく、読み込みの段階です。"
+   },
+   "domain": "modules",
+   "service": "相対インポート",
+   "difficulty": 3,
+   "tags": [
+    "相対インポート",
+    "__main__",
+    "例外"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "main 開始\n例外: ImportError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-md1-14",
+   "question": "Windows のコマンドプロンプトで、作業フォルダに作った仮想環境 office-env を有効にするコマンドとして正しいものはどれか。",
+   "choices": [
+    "python -m venv office-env",
+    "source office-env/bin/activate",
+    "python -m pip install office-env",
+    "office-env\\Scripts\\activate.bat"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "Windows では、仮想環境の中の Scripts フォルダにある activate.bat を実行して有効にします。有効になると、プロンプトの先頭に (office-env) のように環境の名前が付きます。",
+   "wrongChoiceExplanations": {
+    "0": "これは仮想環境を作るコマンドで、作っただけでは有効になりません。",
+    "1": "macOS や Linux の bash で有効にするときの書き方です。",
+    "2": "pip は PyPI からパッケージを入れる道具で、仮想環境を有効にはしません。"
+   },
+   "domain": "modules",
+   "service": "仮想環境の有効化",
+   "difficulty": 2,
+   "tags": [
+    "venv",
+    "activate"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-md1-15",
+   "question": "python -m pip freeze の出力に含まれる1行の形として正しいものはどれか。",
+   "choices": [
+    "requests==2.25.1",
+    "requests 2.25.1",
+    "requests>=2.25.1",
+    "requests: 2.25.1"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "pip freeze は、入っているパッケージを 名前==版 の形で1行ずつ出力します。この形は pip install -r でそのまま読めるので、requirements.txt に保存して使います。",
+   "wrongChoiceExplanations": {
+    "1": "名前と版を空白で区切って表の形で並べるのは pip list の出力です。",
+    "2": "「この版以上」の指定は requirements.txt に手で書くときの形で、freeze は入っている版そのものを出します。",
+    "3": "pip show は「項目名: 値」の形で詳しい情報を表示しますが、それとも違う並びです。"
+   },
+   "domain": "modules",
+   "service": "pip freeze",
+   "difficulty": 2,
+   "tags": [
+    "pip",
+    "freeze"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-md1-01",
+   "question": "次のコードの出力はどれか。\n```python\nimport math\nfrom math import pi\nmath.pi = 3\nprint(pi, math.pi)\n```",
+   "choices": [
+    "3 3",
+    "3.141592653589793 3",
+    "3.141592653589793 3.141592653589793",
+    "3 3.141592653589793"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "from math import pi は、その時点の値を手元の名前 pi に結びつけます。3行目で 3 に書き換わるのはモジュールの中の math.pi だけなので、手元の pi は元の値のままです。",
+   "wrongChoiceExplanations": {
+    "0": "from で取り込んだ名前が、モジュールの変数とずっと連動すると考えています。",
+    "2": "モジュールの中の名前への代入が無視されると考えています。",
+    "3": "書き換わる側を、手元の名前とモジュールで逆に考えています。"
+   },
+   "domain": "modules",
+   "service": "from import",
+   "difficulty": 3,
+   "tags": [
+    "from",
+    "global",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "3.141592653589793 3"
+   }
+  },
+  {
+   "id": "d-md1-02",
+   "question": "同じフォルダに次の fee.py がある。\n```python\n_rate = 0.1\n\ndef price(x):\n    return int(x * (1 + _rate))\n```\n次の main.py を python main.py で実行したときの動きとして正しいものはどれか。\n```python\nfrom fee import *\nprint(price(200))\nprint(_rate)\n```",
+   "choices": [
+    "220 と 0.1 が表示される",
+    "price の中で _rate が見つからず NameError で止まる",
+    "220 を表示したあと ImportError で止まる",
+    "220 を表示したあと NameError で止まる"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "__all__ が無いので、import * は _ で始まらない price だけを取り込みます。price は fee モジュールの名前空間で _rate を探すので 220 を返し、手元には _rate が無いため最後の行で NameError になります。",
+   "wrongChoiceExplanations": {
+    "0": "_ で始まる名前も import * で取り込まれると考えたときの結果です。",
+    "1": "関数は定義されたモジュールの名前空間で名前を探すので、price の中では _rate を使えます。",
+    "2": "import * の行は失敗せず、取り込まない名前があっても読み込みの例外にはなりません。"
+   },
+   "domain": "modules",
+   "service": "import *",
+   "difficulty": 3,
+   "tags": [
+    "import *",
+    "名前空間",
+    "例外"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-md1-03",
+   "question": "モジュールの検索とコンパイル済みファイルについての説明として誤っているものはどれか。",
+   "choices": [
+    "コマンドラインで直接実行したスクリプトも、.pyc が保存され次回から再利用される",
+    "sys.path の初期値には、実行したスクリプトのあるディレクトリが含まれる",
+    "ソースが .pyc より新しくなると、次の読み込みでコンパイルし直される",
+    "sys.path はプログラムの中から append などで変更できる"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "直接実行したスクリプトは毎回コンパイルされ、その結果は __pycache__ に保存されません。.pyc が保存されて再利用されるのは、import されるモジュールです。",
+   "wrongChoiceExplanations": {
+    "1": "スクリプトの実行ではそのディレクトリが、対話モードでは今のディレクトリが最初に入ります。",
+    "2": "Python はソースの更新日時と比べ、古くなったコンパイル結果を作り直します。",
+    "3": "sys.path は普通のリストなので、要素を加えて探す場所を増やせます。"
+   },
+   "domain": "modules",
+   "service": "検索パスとpyc",
+   "difficulty": 3,
+   "tags": [
+    "sys.path",
+    "__pycache__",
+    "誤っているもの"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-md1-04",
+   "question": "report.py に関数 main() がある。report.py を直接実行したときだけ main() を呼び、ほかのファイルから import したときは呼ばないようにしたい。正しく動く書き方はどれか。",
+   "choices": [
+    "if __name__ == 'report': のあとに main() を書く",
+    "if __main__ == '__name__': のあとに main() を書く",
+    "if __name__ == '__main__': のあとに main() を書く",
+    "if __name__ == 'report.py': のあとに main() を書く"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "直接実行したときだけ __name__ が '__main__' になるので、この比較が真になるのは直接実行のときだけです。import されたときは 'report' なので main() は呼ばれません。",
+   "wrongChoiceExplanations": {
+    "0": "モジュール名と等しくなるのは import されたときで、望む動きと逆になります。",
+    "1": "__main__ という変数は定義されておらず、この行で NameError になります。",
+    "3": "拡張子付きのファイル名と等しくなることはなく、どちらの場合も main() は呼ばれません。"
+   },
+   "domain": "modules",
+   "service": "メインの判定",
+   "difficulty": 3,
+   "tags": [
+    "__name__",
+    "__main__"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-md1-05",
+   "question": "shop パッケージの中の calc.py に、関数 tax が定義されている。エラーになる import 文はどれか。",
+   "choices": [
+    "import shop.calc と書く",
+    "from shop.calc import tax と書く",
+    "from shop import calc と書く",
+    "import shop.calc.tax と書く"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "import a.b.c の形では、最後の名前はモジュールかパッケージでなければならず、関数は書けません。tax は関数なので ModuleNotFoundError になります。",
+   "wrongChoiceExplanations": {
+    "0": "パッケージの中のモジュールまでをドットでつなぐ正しい書き方で、shop.calc.tax のように呼べます。",
+    "1": "from の後にモジュールまでを書けば、import の後に関数名を置けます。",
+    "2": "from パッケージ import の後には、サブモジュールの名前を書けます。"
+   },
+   "domain": "modules",
+   "service": "パッケージのimport",
+   "difficulty": 3,
+   "tags": [
+    "パッケージ",
+    "import",
+    "誤っているもの"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-md1-06",
+   "question": "次の構成で、作業フォルダから from report import * を実行した。report/__init__.py の内容は下のとおりである。このあと使える名前として正しいものはどれか。\n```text\nreport/\n    __init__.py\n    daily.py\n    monthly.py\n```\n```python\n__all__ = ['daily']\n```",
+   "choices": [
+    "daily だけ",
+    "daily と monthly",
+    "monthly だけ",
+    "report だけ"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "パッケージの __init__.py に __all__ があると、from パッケージ import * はそこに書かれたサブモジュールを読み込んで取り込みます。monthly は書かれていないので取り込まれません。",
+   "wrongChoiceExplanations": {
+    "1": "__all__ に書かれていないサブモジュールは、import * では取り込まれません。",
+    "2": "__all__ に書かれた名前と、取り込まれる名前を逆に考えています。",
+    "3": "from の形では、パッケージ名そのものは今の名前空間に加わりません。"
+   },
+   "domain": "modules",
+   "service": "__all__",
+   "difficulty": 3,
+   "tags": [
+    "__all__",
+    "パッケージ"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-md1-07",
+   "question": "同じフォルダに次の monthly.py がある。\n```python\ndef main():\n    print('月次処理')\n\nif __name__ == '__main__':\n    main()\nprint('準備完了')\n```\n次の main.py を python main.py で実行したとき、画面に出る内容として正しいものはどれか。改行は空白で示す。\n```python\nimport monthly\nmonthly.main()\n```",
+   "choices": [
+    "月次処理 準備完了 月次処理",
+    "準備完了 月次処理",
+    "準備完了",
+    "月次処理 準備完了"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "import された monthly.py の中では __name__ が 'monthly' なので、if の中の main() は動かず「準備完了」だけが表示されます。そのあと monthly.main() を呼んだので「月次処理」が表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "import されたときにも if の条件が真になると考えたときの結果です。",
+    "2": "import のあとで関数を明示して呼んでいる最後の行を見落としています。",
+    "3": "import のときに if の中が動き、最後の関数の呼び出しを読み飛ばしたときの順です。"
+   },
+   "domain": "modules",
+   "service": "メインの判定",
+   "difficulty": 3,
+   "tags": [
+    "__name__",
+    "import",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-md1-08",
+   "question": "作業用のPCで pip freeze > requirements.txt を作った。別のPCで同じパッケージ構成の仮想環境を作る手順として正しいものはどれか。",
+   "choices": [
+    "pip install -r requirements.txt → python -m venv env → env を有効にする",
+    "python -m venv env → pip install -r requirements.txt → env を有効にする",
+    "env を有効にする → python -m venv env → pip install -r requirements.txt",
+    "python -m venv env → env を有効にする → pip install -r requirements.txt"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "まず venv で環境を作り、次に有効にしてから pip install -r を実行します。有効にした環境の pip を使うので、パッケージは作った仮想環境の中に入ります。",
+   "wrongChoiceExplanations": {
+    "0": "環境を作る前にインストールすると、パッケージは元の Python のほうに入ります。",
+    "1": "有効にする前の pip は仮想環境の外の Python のものなので、入る場所が違います。",
+    "2": "まだ作っていない仮想環境は有効にできません。"
+   },
+   "domain": "modules",
+   "service": "環境の再現",
+   "difficulty": 3,
+   "tags": [
+    "venv",
+    "pip",
+    "requirements.txt"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-md1-09",
+   "question": "次のコードの出力はどれか。\n```python\nimport math as m\nfrom math import sqrt\nnames = dir()\nprint('math' in names, 'm' in names, 'sqrt' in names)\n```",
+   "choices": [
+    "True True True",
+    "True False True",
+    "False True True",
+    "False True False"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "import math as m で加わる名前は m だけで、math は加わりません。from math import sqrt では sqrt が加わります。そのため False True True です。",
+   "wrongChoiceExplanations": {
+    "0": "as で別名を付けても元の名前 math が残ると考えています。",
+    "1": "別名ではなく元の名前のほうが登録されると考えています。",
+    "3": "from で取り込んだ関数名も、今の名前空間に加わります。"
+   },
+   "domain": "modules",
+   "service": "dir関数",
+   "difficulty": 3,
+   "tags": [
+    "dir",
+    "as",
+    "コードの実行結果"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "False True True"
+   }
+  },
+  {
+   "id": "d-md1-10",
+   "question": "業務スクリプト lottery.py と同じフォルダに、自作の random.py を置いた。python lottery.py で実行したとき、次のコードの import random の動きとして正しいものはどれか。\n```python\nimport random\nprint(random.choice(['A', 'B']))\n```",
+   "choices": [
+    "標準ライブラリの random が優先して読み込まれる",
+    "スクリプトのフォルダにある自作の random.py が読み込まれる",
+    "同じ名前のモジュールが2つあるので ImportError になる",
+    "両方の random が読み込まれ、名前が自動で分けられる"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "sys.path の初期値では、実行したスクリプトのあるフォルダが標準ライブラリの場所より前にあります。random は組み込みモジュールではないので、先に見つかる自作の random.py が読み込まれます。",
+   "wrongChoiceExplanations": {
+    "0": "標準ライブラリの場所は、スクリプトのフォルダより後に探されます。",
+    "2": "検索は先頭から順に行い、最初に見つかったものを使うだけで、エラーにはなりません。",
+    "3": "1つの名前で読み込まれるモジュールは1つだけで、自動で名前を分ける仕組みはありません。"
+   },
+   "domain": "modules",
+   "service": "検索パス",
+   "difficulty": 3,
+   "tags": [
+    "sys.path",
+    "標準ライブラリ"
+   ],
+   "beginnerNote": null
+  }
+ ],
+ "cards": {
+  "id": "l-md1",
+  "units": [
+   {
+    "title": "import の基本",
+    "goal": "モジュールの読み込み方と中身の使い方が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "モジュールとは",
+      "body": "モジュールは、関数や変数の定義を書いた Python のファイルです。ファイル名から .py を除いた部分がモジュール名です。import の後にはモジュール名だけを書きます。",
+      "ex": "sales_tool.py なら import sales_tool"
+     },
+     {
+      "t": "point",
+      "head": "書けない書き方",
+      "body": "・import sales_tool.py：中の py というモジュールを探し ModuleNotFoundError\n・import 'sales_tool.py'：文字列は書けず文法エラー\n・import ./sales_tool：パスは書けず文法エラー"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md1-02"
+     },
+     {
+      "t": "point",
+      "head": "モジュール名.名前",
+      "body": "import math で加わる名前は math だけです。中の関数は math.sqrt(16) のように、モジュール名とドットを付けて呼びます。sqrt(16) だけだと NameError です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md1-01"
+     },
+     {
+      "t": "point",
+      "head": "最上位は1回だけ",
+      "body": "関数の外に書いた文は、最初に import したときに1回だけ実行されます。2回目の import や from 〜 import では動きません。読み込み済みのモジュールが使われ、エラーにもなりません。",
+      "ex": "print のあるモジュールを3回読み込んでも、表示は1回"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md1-03"
+     },
+     {
+      "t": "point",
+      "head": "モジュールの名前空間",
+      "body": "各モジュールは専用の名前空間を持ちます。モジュールの count と手元の count は別物です。モジュールの関数は、定義されたモジュールの中で名前を探します。global 文が書き換えるのもそのモジュールの変数です。"
+     }
+    ]
+   },
+   {
+    "title": "from・as・*",
+    "goal": "取り込み方ごとに使える名前が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "from で取り込む",
+      "body": "from math import floor は floor という名前だけを加えます。math という名前は加わらないので、math.floor と書くと NameError です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md1-04"
+     },
+     {
+      "t": "point",
+      "head": "as で別名",
+      "body": "import math as m は m だけを加え、math は定義されません。from math import pi as p なら p だけです。as は同じモジュールに別の名前を付けるもので、新しいモジュールは作りません。",
+      "ex": "import math as m のあとは m.floor(3.8) で 3、math.pi は NameError"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md1-05"
+     },
+     {
+      "t": "point",
+      "head": "取り込んだ名前は別",
+      "body": "from で取り込んだ名前は、その時点の値を手元の名前に結びつけたものです。手元で代入してもモジュールは変わらず、モジュール側があとで変わっても手元は元の値のままです。",
+      "ex": "from ledger import total のあと ledger.add(5) しても total は 0"
+     },
+     {
+      "t": "point",
+      "head": "取り込みの失敗",
+      "body": "・モジュールが無い：ModuleNotFoundError\n・モジュールはあるが名前が無い：ImportError（from math import square など）\nどちらも、その行より前の print は実行済みです。"
+     },
+     {
+      "t": "point",
+      "head": "import * の規則",
+      "body": "from モジュール import * は、__all__ が無ければ _ で始まらない名前をすべて取り込みます。関数・定数・そのモジュールが import した名前も対象です。_ で始まる名前は内部用の印で、取り込まれません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md1-06"
+     },
+     {
+      "t": "point",
+      "head": "__all__",
+      "body": "モジュールに __all__ = ['add'] のようなリストがあると、import * で取り込まれるのはその名前だけです。書かれていない名前を使うと NameError です。import * は普通のプログラムでは避けます。"
+     }
+    ]
+   },
+   {
+    "title": "__name__ と実行",
+    "goal": "直接実行と import で動きがどう変わるか分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "__name__ の中身",
+      "body": "・python report.py で直接実行：'__main__'\n・ほかから import された：モジュール名 'report'\n拡張子付きの 'report.py' が入ることはありません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md1-07"
+     },
+     {
+      "t": "point",
+      "head": "メインの判定",
+      "body": "if __name__ == '__main__': の中は、直接実行したときだけ動きます。import されたときは条件が偽なので動かず、if の外の文だけが動きます。必要なら読み込んだ側で関数を呼びます。",
+      "ex": "import monthly のあと monthly.main() と書けば呼べる"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md1-08"
+     },
+     {
+      "t": "point",
+      "head": "比べる相手に注意",
+      "body": "・== 'report' と比べると、import のときに真になり逆の動き\n・== 'report.py' はどちらでも偽\n・__main__ == '__name__' は __main__ が無く NameError"
+     }
+    ]
+   },
+   {
+    "title": "探す場所と dir",
+    "goal": "sys.path・__pycache__・dir() の動きが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "探す順番",
+      "body": "import はまず組み込みモジュールを探し、無ければ sys.path のディレクトリを先頭から調べて、最初に見つかったものを使います。sys.path は文字列のリストで、append で変更できます。",
+      "ex": "sys.path.append('C:/work/lib') のあと sys.path[-1] は 'C:/work/lib'"
+     },
+     {
+      "t": "point",
+      "head": "sys.path の初期値",
+      "body": "1. 実行したスクリプトのディレクトリ（対話モードは今のディレクトリ）\n2. 環境変数 PYTHONPATH\n3. 標準ライブラリなどの既定の場所\n引数の一覧は別の sys.argv です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md1-09"
+     },
+     {
+      "t": "point",
+      "head": "同じ名前に注意",
+      "body": "スクリプトのフォルダは標準ライブラリより先に探されます。自作の random.py を置くと、組み込みでない標準の random の代わりにそれが読み込まれ、エラーにもなりません。"
+     },
+     {
+      "t": "point",
+      "head": "__pycache__",
+      "body": "モジュールのコンパイル結果（バイトコード、機械語ではない）は __pycache__ に .pyc として保存されます。速くなるのは読み込みだけです。ソースが新しくなれば作り直します。",
+      "ex": "billing.cpython-39.pyc のように名前に版が入る"
+     },
+     {
+      "t": "point",
+      "head": "保存されない場合",
+      "body": "コマンドラインで直接実行したスクリプトは毎回コンパイルされ、.pyc は保存されません。.pyc が使われるのは import されるモジュールです。pip の記録とも無関係です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md1-10"
+     },
+     {
+      "t": "point",
+      "head": "dir()",
+      "body": "dir() は名前を並べ替えた文字列のリストで返します。引数なしなら今定義されている変数・モジュール・関数の名前です。print など組み込みの名前は含まれず、値も含みません。",
+      "ex": "import math as m のあとの dir() には m があり math は無い"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md1-11"
+     }
+    ]
+   },
+   {
+    "title": "パッケージ",
+    "goal": "パッケージの読み込み方と相対インポートが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "__init__.py",
+      "body": "パッケージはモジュールをディレクトリでまとめたものです。__init__.py があるディレクトリが通常のパッケージになります。空でもよく、初期化のコードや __all__ も書けます。サブモジュールを自動では読み込みません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md1-12"
+     },
+     {
+      "t": "point",
+      "head": "3つの読み込み方",
+      "body": "・import shop.calc → shop.calc.tax()\n・from shop import calc → calc.tax()\n・from shop.calc import tax → tax()\nfrom の形では shop という名前は定義されません。"
+     },
+     {
+      "t": "point",
+      "head": "最後は関数にしない",
+      "body": "import a.b.c の形の最後はモジュールかパッケージです。import shop.calc.tax のように関数名を書くと ModuleNotFoundError です。関数は from shop.calc import tax で取り込みます。"
+     },
+     {
+      "t": "point",
+      "head": "相対インポート",
+      "body": "パッケージの中で from . import daily と書くと、今のモジュールと同じパッケージの daily を読み込みます。.. は1つ上の親です。基準は作業ディレクトリや sys.path ではなく、モジュールの名前です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md1-13"
+     },
+     {
+      "t": "point",
+      "head": "直接実行では不可",
+      "body": "直接実行したファイルの名前は '__main__' で、属するパッケージがありません。そのため from . import helper は ImportError です。メインのファイルでは先頭から書く絶対インポートを使います。"
+     },
+     {
+      "t": "point",
+      "head": "パッケージと *",
+      "body": "__init__.py に __all__ = ['daily'] があると、from report import * で daily だけが読み込まれて取り込まれます。__all__ が無いと、サブモジュールをすべて読み込むわけではありません。"
+     }
+    ]
+   },
+   {
+    "title": "仮想環境と pip",
+    "goal": "venv と pip で環境を作り再現する手順が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "仮想環境の目的",
+      "body": "1つの Python に入る同じパッケージの版は1つです。アプリごとに必要な版が違うときは、venv で独立した環境を作り、それぞれに入れます。通信や実行速度のための仕組みではありません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md1-14"
+     },
+     {
+      "t": "point",
+      "head": "作る・有効にする",
+      "body": "・作る：python -m venv office-env\n・Windows：office-env\\Scripts\\activate.bat\n・macOS/Linux の bash：source office-env/bin/activate\n・抜ける：deactivate"
+     },
+     {
+      "t": "point",
+      "head": "pip の主なコマンド",
+      "body": "・install 名前（==版で指定、--upgrade で更新）\n・uninstall：取り除く\n・show：「項目名: 値」で詳しく\n・list：名前と版を表の形で"
+     },
+     {
+      "t": "point",
+      "head": "freeze",
+      "body": "pip freeze は入っているパッケージを requests==2.25.1 の形で1行ずつ出力するだけで、何も変えません。> requirements.txt で保存し、pip install -r requirements.txt でまとめて入れます。",
+      "ex": ">= の形は requirements.txt に手で書くときのもの"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md1-15"
+     },
+     {
+      "t": "point",
+      "head": "再現の手順",
+      "body": "1. python -m venv env で作る\n2. env を有効にする\n3. pip install -r requirements.txt\n有効にする前の pip で入れると、環境の外の Python に入ります。"
+     }
+    ]
+   }
+  ]
+ },
+ "hints": {
+  "b-md1-01": "import math で今の名前空間に加わる名前は何か、を考えます。中の関数はその名前を通して呼びます。",
+  "b-md1-02": "ファイル名とモジュール名の関係に注目します。import の後に置けるのは名前で、文字列やパスとは違います。",
+  "b-md1-03": "Python が読み込み済みのモジュールを覚えているかどうか、が決め手です。",
+  "b-md1-04": "from の形で、モジュール名そのものも一緒に加わるかどうかを考えます。",
+  "b-md1-05": "as は何に別名を付けるのか、そして元の名前がどうなるかの2点を考えます。",
+  "b-md1-06": "__all__ が無いときに import * が何を基準に名前を選ぶかを思い出し、4つの名前に1つずつ当てはめます。",
+  "b-md1-07": "直接実行したファイルと import されたファイルで、__name__ に入る値が違う点に注目します。",
+  "b-md1-08": "import されたときの __name__ の値を if の条件に当てはめ、真になるかを確かめます。",
+  "b-md1-09": "import 文がモジュールを見つけるときに、何を手がかりに探すかを考えます。",
+  "b-md1-10": "速くなるのが「読み込み」か「実行」か、を軸に考えます。",
+  "b-md1-11": "引数なしの dir() に print や len が含まれるか、並び順はどうか、を思い出します。",
+  "b-md1-12": "このファイルが空でもよいか、自動で何かを読み込むか、の2点で考えます。",
+  "b-md1-13": "相対インポートの点の数と、monthly.py が属するパッケージ名を照らし合わせます。",
+  "b-md1-14": "アプリAとアプリBで、同じパッケージの別の版が必要な場面を思い浮かべます。",
+  "b-md1-15": "freeze は「今の状態を固める」操作です。何かを入れたり変えたりするかを考えます。",
+  "q-md1-01": "1行目で定義される名前は m か math か。3行目で使っている名前に注目します。",
+  "q-md1-02": "3行目の代入で書き換わるのは手元の名前かモジュールの中か、を区別します。",
+  "q-md1-03": "直接実行したときの __name__ の値を if に当てはめ、最後の print が if の中か外かも見ます。",
+  "q-md1-04": "math モジュールの __name__ と、このファイル自身の __name__ を別々に考えます。",
+  "q-md1-05": "2回目の import と from の行で、setting.py の最上位のコードがもう一度動くかを考えます。",
+  "q-md1-06": "calc.py の __all__ のリストに入っている名前と、main.py の最後の2行で使う名前を見比べます。",
+  "q-md1-07": "dir() に何が含まれるか（モジュール名・関数名・組み込み）と、並び順の2点を確かめます。",
+  "q-md1-08": "sys.path の型と、append で加えた要素がリストのどこに来るかを考えます。",
+  "q-md1-09": "math モジュールは存在します。その中に square という名前があるかどうかが分かれ目です。",
+  "q-md1-10": "それぞれの import の形で定義される名前を書き出し、print の中で使う名前と比べます。",
+  "q-md1-11": "up() の中の global が指すのは、どのモジュールの count かを考えます。",
+  "q-md1-12": "from shop import calc で定義される名前は1つです。その名前を起点に関数へたどります。",
+  "q-md1-13": "相対インポートは今のモジュールの名前を基準にします。直接実行したファイルの名前を思い出します。",
+  "q-md1-14": "仮想環境の中にある、有効にするためのファイルの場所は OS によって違います。Windows の場合を考えます。",
+  "q-md1-15": "freeze の出力は、pip install -r でそのまま読める形になっています。",
+  "d-md1-01": "from math import pi を実行した時点の値と、3行目で書き換わるのがどちらの pi かに注目します。",
+  "d-md1-02": "import * で手元に来る名前と、price が _rate をどこで探すかを分けて考えます。",
+  "d-md1-03": "4つの記述を、検索パスの性質と .pyc の作られ方の規則に1つずつ照らします。",
+  "d-md1-04": "直接実行のときと import のときで、__name__ がそれぞれ何になるかを各条件に当てはめます。",
+  "d-md1-05": "import a.b.c の形で、最後の名前に書けるものの種類を思い出します。",
+  "d-md1-06": "__init__.py の __all__ に書かれた名前が、import * で何を決めるかを考えます。",
+  "d-md1-07": "monthly.py の中の __name__ は import されたときの値です。main.py の2行目も忘れずに追います。",
+  "d-md1-08": "pip が入れる場所は、どの環境の pip を使ったかで決まります。",
+  "d-md1-09": "as を付けた import と from の import で、それぞれ今の名前空間に加わる名前を書き出します。",
+  "d-md1-10": "sys.path の初期値で、スクリプトのフォルダと標準ライブラリの場所のどちらが先かを考えます。"
+ },
+ "glossary": [
+  {
+   "term": "モジュール",
+   "explanation": "関数や変数の定義を書いた .py ファイル。ファイル名から .py を除いたものがモジュール名。"
+  },
+  {
+   "term": "パッケージ",
+   "explanation": "モジュールをディレクトリでまとめ、ドットでつないだ名前で呼べるようにしたもの。"
+  },
+  {
+   "term": "sys.path",
+   "explanation": "import するときにモジュールを探すディレクトリを並べた、文字列のリスト。"
+  },
+  {
+   "term": "__name__",
+   "explanation": "モジュールの名前が入る変数。直接実行したファイルでは '__main__' になる。"
+  },
+  {
+   "term": "仮想環境",
+   "explanation": "アプリごとに別のパッケージと版を入れられる、独立した Python の環境。venv で作る。"
+  },
+  {
+   "term": "requirements.txt",
+   "explanation": "必要なパッケージを 名前==版 の形で並べたファイル。pip install -r で入れる。"
+  }
+ ]
+}

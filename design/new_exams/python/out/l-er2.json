@@ -1,0 +1,1494 @@
+{
+ "lesson": {
+  "id": "l-er2",
+  "title": "例外を起こす・後片付け",
+  "domain": "errors",
+  "estimatedMinutes": 20,
+  "summary": "raise で例外を自分から起こす方法、引数なしの raise による再送出、from による例外の連鎖、Exception を継承した自作の例外、finally 節と with 文による後片付けを、return との関係も含めて学びます。",
+  "sections": [
+   {
+    "heading": "raise で例外を起こす",
+    "body": "例外は、0 で割ったときなどに Python が自動で発生させるだけでなく、自分のコードから意図して発生させることもできます。そのための文が raise 文です。raise のあとに、例外クラスか、例外クラスから作ったインスタンス（実体）を書きます。\n・raise ValueError のようにクラス名だけを書くと、引数なしで呼び出したものとして扱われ、そのクラスのインスタンスが自動で作られて送出されます。raise ValueError() と書いたのと同じです。\n・raise ValueError('数量は1以上です') のように呼び出して書くと、渡した文字列（メッセージ）を持つインスタンスが送出されます。\nなぜ自分で例外を起こすのかというと、関数に不正な値が渡されたとき、そのまま計算を続けて間違った結果を返すより、その場で止めて呼び出し元に知らせたほうが安全だからです。呼び出し元は try と except でそれを受け取り、どう対応するかを決められます。\n```python\ndef order_total(price, qty):\n    if qty < 1:\n        raise ValueError('数量は1以上です')\n    return price * qty\n\nprint(order_total(300, 2))\ntry:\n    order_total(300, 0)\nexcept ValueError as e:\n    print('入力エラー:', e)\n    print(e.args, type(e).__name__)\n```\n```text\n600\n入力エラー: 数量は1以上です\n('数量は1以上です',) ValueError\n```\n実行すると 600、入力エラー: 数量は1以上です、('数量は1以上です',) ValueError の3行が表示されます。数量が 0 のときは raise の行で処理が止まり、その下の return は実行されません。except の as e で受け取ったインスタンスを print すると、渡したメッセージだけが表示されます。型名の ValueError: は付きません。e.args は、例外を作るときに渡した引数をまとめたタプルで、要素が1つなので末尾にカンマが付きます。クラス名だけで raise したときは引数がないので、print(e) は空の行になり、e.args は空のタプル () です。type(e).__name__ と書くと、受け取った例外のクラス名を文字列で取り出せます。\nraise のあとに書けるのは例外だけです。具体的には、組み込みの例外クラスか、それを継承したクラス、またはそのインスタンスです。raise '在庫エラー' のように文字列を書いたり、例外を継承していない普通のクラスを書いたりすると、実行したときに TypeError が発生します。文法としては正しいので、SyntaxError にはなりません。\n実務では、関数の先頭で引数を確かめる入力チェックや、設定値が想定の範囲かの確認で raise を使います。\n間違えやすいのは、raise を return と混同することです。raise は値を返すのではなく、例外を送出して処理の流れを止めます。だれも except で受け取らなければプログラム全体が止まり、トレースバック（エラーの経路の表示）に例外の型名とメッセージが表示されます。"
+   },
+   {
+    "heading": "引数なしの raise で送出し直す",
+    "body": "except 節の中で、raise とだけ書くと、いま処理している例外をそのまま送出し直せます。これを再送出（re-raise）といいます。受け取った例外の型もメッセージも変わりません。\nなぜこれが要るのかというと、関数の中で例外に気づいた時点で記録だけ残し、最終的な対応は呼び出し元に任せたい場面があるからです。except で受け取って何もしないと、例外は「握りつぶされ」て、呼び出し元は失敗に気づけません。記録してから raise と書けば、記録と通知の両方ができます。\n```python\ndef load_price(table, code):\n    try:\n        return table[code]\n    except KeyError:\n        print('記録: 未登録のコード', code)\n        raise\n\nprices = {'A01': 120}\ntry:\n    load_price(prices, 'B99')\nexcept KeyError as e:\n    print('呼び出し元で受け取り:', type(e).__name__)\n```\n```text\n記録: 未登録のコード B99\n呼び出し元で受け取り: KeyError\n```\n実行すると、関数の中の except で「記録: 未登録のコード B99」が表示され、続く raise で同じ KeyError が呼び出し元へ送られます。呼び出し元の except KeyError がそれを受け取り、「呼び出し元で受け取り: KeyError」と表示されます。関数の中で記録したあとも、例外の型は KeyError のままです。\n引数なしの raise が送出し直すのは「いま処理中の例外」です。そのため、except 節の中で使うのが基本です。処理中の例外がない場所、たとえば普通の関数の中で、どの except 節にも入っていないときに引数なしの raise を実行すると、送出し直すものがないので RuntimeError が発生します。これも文法エラーではなく、実行したときに起きる例外です。\n実務では、データ変換の関数で失敗したデータを記録し、続けるか止めるかの判断は上位の関数に任せる形でよく使います。\n間違えやすい点として、引数なしの raise は新しい例外を作るわけではありません。RuntimeError など別の型に変わるのは、処理中の例外がないときだけです。また、except 節の中で raise を書いた場合、その下の行は実行されずに except 節を抜けます。"
+   },
+   {
+    "heading": "例外の連鎖と from",
+    "body": "except 節の中で、受け取った例外とは別の例外を送出したいことがあります。たとえば、int() の変換で起きた ValueError を、業務の言葉で「数量の読み取りに失敗」という例外に置き換えたい場合です。このとき raise 新しい例外 from 元の例外 と書くと、元の例外を新しい例外の直接の原因として結び付けられます。これを例外の連鎖（exception chaining）といいます。\n```python\ndef parse_qty(text):\n    try:\n        return int(text)\n    except ValueError as e:\n        raise RuntimeError('数量の読み取りに失敗') from e\n\ntry:\n    parse_qty('十')\nexcept RuntimeError as e:\n    print(e)\n    print(type(e.__cause__).__name__)\n```\n```text\n数量の読み取りに失敗\nValueError\n```\n実行すると「数量の読み取りに失敗」と ValueError が表示されます。呼び出し元が受け取るのは新しい RuntimeError のほうです。from で結んだ元の例外は、新しい例外の __cause__ という属性に入っているので、type(e.__cause__).__name__ で元の型名を確かめられます。だれも受け取らずにプログラムが止まった場合は、トレースバックに元の例外と新しい例外の両方が表示され、元の例外が直接の原因だったことが示されます。\nfrom を書かなくても、except 節の中で別の例外を送出すると、元の例外は自動で記録されます。この自動の連鎖では、元の例外は __context__ という属性に入り、__cause__ は None のままです。トレースバックには「元の例外を処理している最中に別の例外が起きた」という形で両方が表示されます。\n逆に、元の例外を連鎖として表示させたくないときは raise 新しい例外 from None と書きます。このとき __cause__ は None になり、トレースバックには新しい例外だけが表示されます。\n実務では、低い層の細かい例外（KeyError や ValueError）を、アプリとしての意味がある例外に置き換えるときに from を使います。原因を残しておけば、あとで調べるときに本当の原因までたどれます。\n間違えやすい点は次のとおりです。from のあとに書くのは「原因」となる元の例外で、送出されるのは raise の直後に書いた新しい例外です。順番を逆に書くと、元の例外が送出され、新しく作った例外が原因扱いになってしまいます。また、from を付けると例外が2つ同時に送出されるわけではありません。送出されるのは1つで、もう1つは原因として属性に記録されるだけです。raise 新しい例外, 元の例外 のようにカンマで2つ並べる書き方は、Python 3 では文法エラー（SyntaxError）になります。"
+   },
+   {
+    "heading": "ユーザー定義例外を作る",
+    "body": "組み込みの例外だけでは、アプリ固有の失敗をうまく表せないことがあります。そのときは自分で例外クラスを作れます。これをユーザー定義例外といいます。作り方は、Exception クラスを継承したクラスを定義するだけです。クラスの本格的な書き方は後のレッスンで学びますが、例外を作るだけなら class 名前(Exception): と書き、中身は pass で足ります。\nなぜ Exception を基にするのかというと、普通のエラーを表す例外はすべて Exception の子孫として作られているからです。BaseException はさらに上の親で、プログラムの終了やキーボードからの中断のような特別なものも含みます。慣習として、自作の例外は Exception か、その子孫を継承し、名前は Error で終えます。\n例外クラスは親子関係を作れます。アプリ全体の親となる例外を1つ作り、細かい種類をその子として作ると、except で親クラスを指定したとき子クラスの例外もまとめて受け取れます。\n```python\nclass ShopError(Exception):\n    pass\nclass OutOfStockError(ShopError):\n    pass\n\nstock = {'pen': 1, 'note': 0}\nfor item in ['pen', 'note']:\n    try:\n        if stock[item] == 0:\n            raise OutOfStockError(item + 'の在庫なし')\n        print(item, 'OK')\n    except ShopError as e:\n        print(type(e).__name__, e)\n```\n```text\npen OK\nOutOfStockError noteの在庫なし\n```\n実行すると「pen OK」と「OutOfStockError noteの在庫なし」が表示されます。送出したのは OutOfStockError ですが、その親の ShopError を指定した except で受け取れています。受け取ったあとも、例外の型は OutOfStockError のままです。\nexcept 節が複数あるときは、上から順に調べて、最初に当てはまった節だけが実行されます。親クラスの except を子クラスの except より上に書くと、子クラスの例外も親の節で受け取られ、子の節は実行されません。細かい種類ごとに処理を分けたいときは、子クラスの except を先に書きます。\n実務では、在庫不足や入力値の不正など業務のルール違反を表す例外を作り、種類ごとに対応を変える場面で使います。\n間違えやすいのは、Exception を継承し忘れることです。class StockError: のように何も継承しないクラスは例外ではないので、raise すると TypeError になります。また、自作の例外も組み込みの例外と同じく、except Exception で受け取れます。"
+   },
+   {
+    "heading": "finally 節による後片付け",
+    "body": "finally 節は、try 文の最後に置く節で、try 文を抜けるときに必ず実行されます。例外が起きなかったとき、例外を except で受け取ったとき、受け取れずに外へ伝わるとき、try 節の中で return や break で抜けるとき、どの場合でも実行されます。ファイルを閉じる、接続を切る、作業中の印を消すといった後片付け（クリーンアップ）を書く場所です。\ntry・except・else・finally をすべて書くと、実行の順番は次のようになります。\n1. try 節を実行する。\n2. 例外が起きたら当てはまる except 節を、起きなければ else 節を実行する。\n3. 最後に finally 節を実行する。\n```python\ndef divide(a, b):\n    try:\n        result = a / b\n    except ZeroDivisionError:\n        print('0では割れません')\n        return None\n    else:\n        print('計算成功')\n        return result\n    finally:\n        print('後片付け')\n\nprint(divide(10, 4))\nprint(divide(1, 0))\n```\n```text\n計算成功\n後片付け\n2.5\n0では割れません\n後片付け\nNone\n```\n実行すると、計算成功・後片付け・2.5・0では割れません・後片付け・None の順に表示されます。else 節や except 節で return しても、関数を抜ける前に finally 節が実行されるので、「後片付け」は戻り値より先に表示されます。\n例外を受け取る except がない場合や、except 節・else 節の中で新しい例外が起きた場合は、まず finally 節が実行され、そのあとで例外が外へ伝わります。後片付けが済んでから、呼び出し元の except で受け取られるか、プログラムが止まります。\nreturn と finally の関係には注意が要ります。try 節で return を実行すると、返す値はその時点で決まり、そのあと finally 節が実行されます。finally 節の中で変数に別の値を代入しても、すでに決まった戻り値は変わりません。一方、finally 節の中に return を書くと、その値が戻り値になり、try 節の return は上書きされます。さらに、捕まえていない例外が起きていても、finally 節の return によって例外は消え、呼び出し元には伝わりません。\n```python\ndef check():\n    try:\n        return '本体'\n    finally:\n        return '後片付け'\n\ndef silent():\n    try:\n        raise KeyError('x')\n    finally:\n        return '握りつぶし'\n\nprint(check(), silent())\n```\n```text\n後片付け 握りつぶし\n```\n実行すると「後片付け 握りつぶし」と表示されます。どちらも finally 節の return が勝ち、silent() の KeyError は呼び出し元に伝わりません。失敗に気づけなくなるので、finally 節に return は書かないのが安全です。"
+   },
+   {
+    "heading": "with 文で後片付けを任せる",
+    "body": "ファイルのように、使い終わったら閉じる必要があるものは、with 文で扱うと後片付けを書き忘れません。with 式 as 名前: と書くと、ブロックを抜けるときに、ブロックが最後まで進んだ場合も途中で例外が起きた場合も、自動で後片付けが行われます。ファイルなら自動で閉じられます。このように、決まった後片付けの手順をあらかじめ持っているオブジェクトを with 文で使えます。\n```python\nwith open('memo.txt', 'w', encoding='utf-8') as f:\n    f.write('締め日は25日\\n')\nprint(f.closed)\n\ntry:\n    with open('memo.txt', encoding='utf-8') as f:\n        print(f.readline().strip())\n        raise ValueError('途中で失敗')\nexcept ValueError:\n    print('閉じたか:', f.closed)\n```\n```text\nTrue\n締め日は25日\n閉じたか: True\n```\n実行すると True、締め日は25日、閉じたか: True が表示されます。f.closed はファイルが閉じていれば True になる属性です。1つ目の with はブロックを最後まで実行して閉じています。2つ目の with はブロックの途中で ValueError が起きましたが、それでもファイルは閉じられてから例外が外へ伝わり、外側の except で受け取られています。with のブロックを抜けたあとも変数 f は残るので、f.closed を確かめられます。\nwith 文がしていることは、try と finally で書くと次とほぼ同じです。\n```python\nwith open('memo.txt', 'w', encoding='utf-8') as f:\n    f.write('締め日は25日')\nf = open('memo.txt', encoding='utf-8')\ntry:\n    text = f.read()\nfinally:\n    f.close()\nprint(text, f.closed)\n```\n```text\n締め日は25日 True\n```\n実行すると「締め日は25日 True」が表示されます。1行目と2行目はファイルを用意する部分です。close を finally 節に置くので、読み込みの途中で例外が起きても閉じられます。with 文を使えば、この形を毎回書かずに済みます。\n実務では、CSV の読み書きやログへの追記など、ファイルを開く処理はほぼ with 文で書きます。閉じ忘れると、書いた内容が反映されないなどの問題が起きることがあります。\n間違えやすいのは、with 文が例外を捕まえてくれると考えることです。with はファイルを閉じるだけで、ブロックの中で起きた例外は閉じたあとそのまま外へ伝わります。処理を続けたいなら、try と except で受け取る必要があります。また、書き方は with open(...) as f: の順で、with f = open(...): のように = で代入する書き方はできません。"
+   },
+   {
+    "heading": "間違えやすい点のまとめ",
+    "body": "・raise ValueError と raise ValueError() は同じ。どちらも引数なしのインスタンスが送出され、print(e) は空、e.args は () になる。\n・print(e) で表示されるのはメッセージだけ。型名は付かない。型名は type(e).__name__ で取り出す。\n・raise のあとに文字列や、例外を継承していないクラスを書くと TypeError。文法エラーではない。\n・引数なしの raise は、いま処理中の例外を型もそのまま送出し直す。処理中の例外がないところで実行すると RuntimeError。\n・raise 新 from 元 で、送出されるのは新しい例外。元の例外は __cause__ に入る。\n・from を書かずに except 節の中で別の例外を送出すると、元の例外は __context__ に入り、__cause__ は None。\n・from None と書くと、連鎖は表示されない。__cause__ も None。\n・自作の例外は Exception を継承する。継承しないクラスは raise できない。\n・except で親クラスを指定すると、子クラスの例外も受け取れる。親の except を先に書くと子の except は実行されない。\n・finally 節は、例外の有無や return・break に関係なく、try 文を抜けるときに実行される。\n・捕まえられなかった例外は、finally 節を実行したあとで外へ伝わる。\n・try 節の return の値は、finally 節の前に決まる。finally で変数を変えても戻り値は変わらない。\n・finally 節の return は try 節の return を上書きし、捕まえていない例外も消してしまう。\n・with 文はブロックを抜けるときにファイルを閉じる。例外は捕まえず、閉じたあと外へ伝わる。"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "b-er2-01",
+   "question": "raise 文の働きとして正しいものはどれか。",
+   "choices": [
+    "発生した例外を受け取って処理を続ける",
+    "例外の有無にかかわらず最後に処理を行う",
+    "指定した例外を意図して発生させる",
+    "関数の計算結果を呼び出し元に返す"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "raise 文は、そのあとに書いた例外を自分のコードから送出し、処理の流れを止めます。不正な値に気づいた関数が、呼び出し元に失敗を知らせるために使います。受け取るのは except、後片付けは finally の役目です。",
+   "wrongChoiceExplanations": {
+    "0": "例外を受け取って処理を続けるのは except 節の役目で、送り出す側の文ではありません。",
+    "1": "例外の有無に関係なく最後に動くのは finally 節で、例外を起こす働きはありません。",
+    "3": "値を呼び出し元へ返すのは return 文で、処理を止めて知らせる働きとは別です。"
+   },
+   "domain": "errors",
+   "service": "raise の役割",
+   "difficulty": 1,
+   "tags": [
+    "raise",
+    "例外"
+   ],
+   "beginnerNote": "raise は例外を自分で発生させる文です。"
+  },
+  {
+   "id": "b-er2-02",
+   "question": "raise ValueError のように、raise のあとに例外クラスの名前だけを書いたときの動きとして正しいものはどれか。",
+   "choices": [
+    "引数なしのインスタンスが自動で作られて送出される",
+    "クラス名だけでは送出できず文法エラーになる",
+    "直前に処理していた例外がそのまま送出し直される",
+    "ValueError という文字が表示されて処理が続く"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "クラス名だけを書くと、引数なしで呼び出したものとして扱われ、ValueError() と同じインスタンスが送出されます。このときメッセージはないので、受け取った例外を print すると空の行になり、args は空のタプルです。",
+   "wrongChoiceExplanations": {
+    "1": "クラス名だけの書き方も正しい文法で、実行前に止められることはありません。",
+    "2": "直前の例外を送り直すのは引数を何も書かない raise の動きで、クラス名を書いた場合とは別です。",
+    "3": "raise は表示だけして先へ進む文ではなく、処理の流れを止めます。"
+   },
+   "domain": "errors",
+   "service": "クラスとインスタンス",
+   "difficulty": 1,
+   "tags": [
+    "raise",
+    "例外クラス"
+   ],
+   "beginnerNote": "クラス名だけでも、呼び出して書いても送出できます。"
+  },
+  {
+   "id": "b-er2-03",
+   "question": "except 節の中で、raise とだけ書いて実行したときの動きとして正しいものはどれか。",
+   "choices": [
+    "いま処理している例外を取り消して、try 文の次へ進む",
+    "いま処理している例外を、型もそのまま送出し直す",
+    "型に関係なく、新しい RuntimeError を送出する",
+    "同じ try 文の先頭に戻って、処理をやり直す"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "except 節の中の引数なしの raise は再送出と呼ばれ、受け取った例外を型もメッセージも変えずに呼び出し元へ送ります。記録だけ残して、対応は呼び出し元に任せたいときに使います。",
+   "wrongChoiceExplanations": {
+    "0": "例外を取り消して先へ進むのは、except 節で何もしなかったときの動きです。",
+    "2": "RuntimeError になるのは、処理中の例外がない場所で実行したときに限られます。",
+    "3": "Python の try 文には、先頭に戻って処理をやり直す仕組みはありません。"
+   },
+   "domain": "errors",
+   "service": "再送出",
+   "difficulty": 1,
+   "tags": [
+    "raise",
+    "再送出"
+   ],
+   "beginnerNote": "except の中の raise は同じ例外を送り直します。"
+  },
+  {
+   "id": "b-er2-04",
+   "question": "raise A from B と書いたときの from の役割として正しいものはどれか。",
+   "choices": [
+    "B と同じ型のときだけ、A を送出するように限定する",
+    "A と B の2つの例外を、同時に送出する",
+    "A を送出せず、代わりに B を送出し直す",
+    "B を、送出する A の直接の原因として結び付ける"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "raise 新しい例外 from 元の例外 と書くと、新しい例外が送出され、元の例外はその __cause__ 属性に原因として記録されます。トレースバックには両方が表示され、どこで本当に失敗したかたどれます。",
+   "wrongChoiceExplanations": {
+    "0": "from は送出の条件を決める書き方ではなく、条件で分けるなら if を使います。",
+    "1": "送出されるのは1つだけで、もう一方は属性に記録されるだけです。",
+    "2": "from の前後を取り違えた読み方で、送出されるのは raise の直後に書いた例外です。"
+   },
+   "domain": "errors",
+   "service": "例外の連鎖",
+   "difficulty": 1,
+   "tags": [
+    "from",
+    "例外の連鎖"
+   ],
+   "beginnerNote": "from のあとは原因になった元の例外です。"
+  },
+  {
+   "id": "b-er2-05",
+   "question": "自作の例外クラスを作るとき、慣習として継承するクラスはどれか。",
+   "choices": [
+    "BaseException",
+    "object",
+    "Exception",
+    "type"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "普通のエラーを表す例外は Exception の子孫として作られているので、自作の例外も Exception かその子孫を継承します。名前は Error で終えるのが慣習です。こうしておくと except Exception でも受け取れます。",
+   "wrongChoiceExplanations": {
+    "0": "これはプログラムの終了やキー入力での中断まで含む一番上の親で、普通のエラーの基には使いません。",
+    "1": "これを基にしただけのクラスは例外ではないので、raise すると TypeError になります。",
+    "3": "これはクラスそのものを作るための型で、例外の親子関係には入っていません。"
+   },
+   "domain": "errors",
+   "service": "ユーザー定義例外",
+   "difficulty": 1,
+   "tags": [
+    "ユーザー定義例外",
+    "継承"
+   ],
+   "beginnerNote": "自作の例外は普通のエラーの親を継承します。"
+  },
+  {
+   "id": "b-er2-06",
+   "question": "try 文の finally 節が実行されるときの説明として正しいものはどれか。",
+   "choices": [
+    "try 節で例外が起きなかったときだけ実行される",
+    "例外が起きても起きなくても、try 文を抜けるときに実行される",
+    "except 節で例外を受け取ったときだけ実行される",
+    "受け取れなかった例外があるときだけ実行される"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "finally 節は、例外がないとき・受け取ったとき・受け取れずに外へ伝わるとき、さらに return や break で抜けるときも、try 文を抜ける直前に実行されます。そのためファイルを閉じるなどの後片付けを書きます。",
+   "wrongChoiceExplanations": {
+    "0": "例外が起きなかったときだけ動くのは else 節の説明です。",
+    "2": "受け取れなかったときや例外がないときにも動くので、条件が狭すぎます。",
+    "3": "例外がないときや受け取れたときを外していて、条件が狭すぎます。"
+   },
+   "domain": "errors",
+   "service": "finally の実行",
+   "difficulty": 1,
+   "tags": [
+    "finally",
+    "後片付け"
+   ],
+   "beginnerNote": "finally は後片付けを書く節です。"
+  },
+  {
+   "id": "b-er2-07",
+   "question": "with open(...) as f: のブロックで開いたファイルについて、正しい説明はどれか。",
+   "choices": [
+    "ブロックを抜けるとき、例外が起きていても自動で閉じられる",
+    "ブロック内で例外が起きなかったときだけ自動で閉じられる",
+    "プログラムが終わるまで、ファイルは開いたままになる",
+    "ブロック内で起きた例外はすべて受け取られて消える"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "with 文は、ブロックが最後まで進んでも途中で例外が起きても、抜けるときに後片付けを行います。ファイルなら自動で閉じられます。ただし例外を捕まえはしないので、処理を続けたいときは try と except が別に必要です。",
+   "wrongChoiceExplanations": {
+    "1": "途中で例外が起きた場合も、閉じてから例外が外へ伝わります。",
+    "2": "ブロックを抜けた時点で後片付けが行われるので、終わりまで開いたままではありません。",
+    "3": "with 文は例外を受け取る仕組みではなく、閉じたあと例外はそのまま外へ伝わります。"
+   },
+   "domain": "errors",
+   "service": "with 文",
+   "difficulty": 1,
+   "tags": [
+    "with",
+    "ファイル"
+   ],
+   "beginnerNote": "with はファイルの閉じ忘れを防ぐ書き方です。"
+  },
+  {
+   "id": "b-er2-08",
+   "question": "次のコードの出力はどれか。\n```python\ntry:\n    raise ValueError('単価が不正')\nexcept ValueError as e:\n    print(e)\n```",
+   "choices": [
+    "ValueError",
+    "ValueError: 単価が不正",
+    "'単価が不正'",
+    "単価が不正"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "as e で受け取った例外のインスタンスを print すると、作るときに渡したメッセージだけが表示されます。型名を付けた形は、だれも受け取らずに止まったときのトレースバックで見る形です。",
+   "wrongChoiceExplanations": {
+    "0": "型名だけが出ると考えた結果ですが、print に渡したインスタンスは型名を出しません。",
+    "1": "トレースバックの最後の行の形と混同していて、print(e) はこの形にしません。",
+    "2": "文字列を引用符付きで表す形と混同していて、print はメッセージを引用符なしで出します。"
+   },
+   "domain": "errors",
+   "service": "メッセージの表示",
+   "difficulty": 1,
+   "tags": [
+    "raise",
+    "as"
+   ],
+   "beginnerNote": "print(e) はメッセージを表示します。",
+   "run": {
+    "stdout": "単価が不正"
+   }
+  },
+  {
+   "id": "b-er2-09",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\ntry:\n    print('A')\nexcept ValueError:\n    print('B')\nelse:\n    print('C')\nfinally:\n    print('D')\n```",
+   "choices": [
+    "A C D",
+    "A D",
+    "A C",
+    "A B C D"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "try 節で例外が起きないので except 節には入らず、else 節が実行されます。そのあと finally 節が実行されるので、A・C・D の順に表示されます。",
+   "wrongChoiceExplanations": {
+    "1": "例外がないときに動く節を見落とした並びです。",
+    "2": "最後の節が例外のあるときだけ動くと考えた並びです。",
+    "3": "except 節も毎回実行されると考えた並びですが、例外がないので入りません。"
+   },
+   "domain": "errors",
+   "service": "実行の順番",
+   "difficulty": 2,
+   "tags": [
+    "finally",
+    "else"
+   ],
+   "beginnerNote": "例外がないときは else、最後に finally です。",
+   "run": {
+    "stdout": "A\nC\nD"
+   }
+  },
+  {
+   "id": "b-er2-10",
+   "question": "次の書き方のうち、実行すると TypeError が発生するものはどれか。",
+   "choices": [
+    "raise ValueError と書く",
+    "raise ValueError('在庫エラー') と書く",
+    "raise '在庫エラー' と書く",
+    "raise LookupError('在庫エラー') と書く"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "raise のあとに書けるのは例外クラスかそのインスタンスだけです。文字列は例外ではないので、実行すると TypeError になります。文法は正しいので、SyntaxError ではありません。",
+   "wrongChoiceExplanations": {
+    "0": "クラス名だけでも引数なしのインスタンスが作られ、ValueError が送出されます。",
+    "1": "メッセージ付きのインスタンスを作って送出する書き方で、ValueError が起きます。",
+    "3": "組み込みの例外クラスなので、そのまま LookupError が送出されます。"
+   },
+   "domain": "errors",
+   "service": "送出できるもの",
+   "difficulty": 2,
+   "tags": [
+    "raise",
+    "TypeError"
+   ],
+   "beginnerNote": "raise に書けるのは例外だけです。"
+  },
+  {
+   "id": "b-er2-11",
+   "question": "自作の例外 StockError を定義する1行として、raise StockError で正しく送出できるものはどれか。",
+   "choices": [
+    "class StockError(): pass",
+    "class StockError(Exception): pass",
+    "def StockError(Exception): pass",
+    "StockError = 'Exception'"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "例外を自作するには、class 名前(Exception): のように Exception を継承したクラスを定義します。中身が要らなければ pass だけで足ります。継承を忘れると、raise したときに TypeError になります。",
+   "wrongChoiceExplanations": {
+    "0": "何も継承しない普通のクラスは例外ではないので、raise すると TypeError になります。",
+    "2": "これは関数の定義で、括弧の中は引数名として扱われるだけです。",
+    "3": "変数に文字列を入れているだけで、文字列は raise できません。"
+   },
+   "domain": "errors",
+   "service": "例外クラスの定義",
+   "difficulty": 2,
+   "tags": [
+    "ユーザー定義例外",
+    "class"
+   ],
+   "beginnerNote": "class 名前(親): で親を継承します。"
+  },
+  {
+   "id": "b-er2-12",
+   "question": "次のコードを実行したときの結果として正しいものはどれか。\n```python\ntry:\n    print('開始')\n    raise KeyError('A01')\nfinally:\n    print('終了処理')\nprint('次の処理')\n```",
+   "choices": [
+    "開始が表示されたあと KeyError で止まり、終了処理は出ない",
+    "開始・終了処理・次の処理が表示され、最後まで進む",
+    "開始と次の処理が表示され、最後まで進む",
+    "開始と終了処理が表示されたあと KeyError で止まる"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "except がないので KeyError は受け取られませんが、外へ伝わる前に finally 節が実行され「終了処理」が表示されます。そのあと例外が伝わってプログラムが止まるので、最後の print は実行されません。",
+   "wrongChoiceExplanations": {
+    "0": "受け取る except がないと最後の節も飛ばされると考えた結果です。",
+    "1": "最後の節で例外が片付くと考えた結果ですが、例外は外へ伝わります。",
+    "2": "例外が起きた行を無視して先へ進むと考えた結果です。"
+   },
+   "domain": "errors",
+   "service": "受け取れない例外",
+   "difficulty": 2,
+   "tags": [
+    "finally",
+    "KeyError"
+   ],
+   "beginnerNote": "finally は止まる前にも実行されます。",
+   "run": {
+    "stdout": "開始\n終了処理\n例外: KeyError",
+    "choice": false
+   }
+  },
+  {
+   "id": "b-er2-13",
+   "question": "次のように定義したとき、raise InputError('桁数') で送出したものを受け取れる except 節はどれか。\n```python\nclass AppError(Exception):\n    pass\nclass InputError(AppError):\n    pass\n```",
+   "choices": [
+    "except AppError:",
+    "except ValueError:",
+    "except KeyError:",
+    "except TypeError:"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "InputError は AppError を継承しているので、親クラスの AppError を指定した except で受け取れます。except は指定したクラスとその子クラスの例外を受け取ります。組み込みの例外のうち、親子関係にないものでは受け取れません。",
+   "wrongChoiceExplanations": {
+    "1": "名前の似た組み込みの例外ですが、InputError はこれを継承していません。",
+    "2": "辞書のキーがないときの組み込みの例外で、InputError の親子関係に入っていません。",
+    "3": "型が合わないときの組み込みの例外で、InputError とは親子関係がありません。"
+   },
+   "domain": "errors",
+   "service": "親クラスで受け取る",
+   "difficulty": 2,
+   "tags": [
+    "ユーザー定義例外",
+    "except"
+   ],
+   "beginnerNote": "except は子クラスの例外も受け取ります。"
+  },
+  {
+   "id": "b-er2-14",
+   "question": "with open('a.txt') as f: のブロックとほぼ同じ後片付けを try 文で書くとき、f.close() を置く節はどれか。",
+   "choices": [
+    "else 節",
+    "finally 節",
+    "except 節",
+    "try 節の最後の行"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "with 文は、成功しても失敗してもブロックを抜けるときにファイルを閉じます。try 文で同じことをするには、どんな抜け方でも必ず実行される finally 節に close を書きます。",
+   "wrongChoiceExplanations": {
+    "0": "例外がなかったときだけ動く節なので、途中で失敗すると閉じられません。",
+    "2": "例外を受け取ったときだけ動く節なので、成功したときに閉じられません。",
+    "3": "途中で例外が起きるとその行まで進まないので、閉じられないことがあります。"
+   },
+   "domain": "errors",
+   "service": "with と try の対応",
+   "difficulty": 2,
+   "tags": [
+    "with",
+    "finally"
+   ],
+   "beginnerNote": "どんな場合も動く節に後片付けを置きます。"
+  },
+  {
+   "id": "b-er2-15",
+   "question": "except 節の中で別の例外を送出するとき、元の例外を連鎖として表示させない書き方はどれか。",
+   "choices": [
+    "raise 新しい例外 from 元の例外 と書く",
+    "raise 新しい例外 とだけ書く",
+    "引数なしの raise とだけ書く",
+    "raise 新しい例外 from None と書く"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "from None を付けると、元の例外は原因として結び付けられず、トレースバックには新しい例外だけが表示されます。from を書かない場合も、except 節の中では元の例外が自動で記録されるので、表示を消すには None の指定が必要です。",
+   "wrongChoiceExplanations": {
+    "0": "元の例外を直接の原因として結び付ける書き方で、連鎖は表示されます。",
+    "1": "from がなくても、except 節の中なら元の例外は自動で記録され表示されます。",
+    "2": "これは元の例外を送り直す書き方で、別の例外は送出されません。"
+   },
+   "domain": "errors",
+   "service": "連鎖を表示しない",
+   "difficulty": 2,
+   "tags": [
+    "from",
+    "例外の連鎖"
+   ],
+   "beginnerNote": "連鎖を消すときは from のあとに特別な値を書きます。"
+  },
+  {
+   "id": "q-er2-01",
+   "question": "次のコードの出力はどれか。\n```python\ntry:\n    raise ValueError\nexcept ValueError as e:\n    print(e.args, type(e).__name__)\n```",
+   "choices": [
+    "('ValueError',) ValueError",
+    "None ValueError",
+    "() ValueError",
+    "(None,) ValueError"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "クラス名だけで raise すると、引数なしで作ったインスタンスが送出されます。args は渡した引数のタプルなので、空のタプル () になります。type(e).__name__ はクラス名の ValueError です。",
+   "wrongChoiceExplanations": {
+    "0": "クラス名が引数として渡されると考えた結果ですが、名前だけでは引数は入りません。",
+    "1": "引数がないと args が None になると考えた結果ですが、args は常にタプルです。",
+    "3": "引数の代わりに None が1つ入ると考えた結果です。"
+   },
+   "domain": "errors",
+   "service": "引数なしの送出",
+   "difficulty": 2,
+   "tags": [
+    "raise",
+    "args"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "() ValueError"
+   }
+  },
+  {
+   "id": "q-er2-02",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\ndef read_code(codes, i):\n    try:\n        return codes[i]\n    except IndexError:\n        print('範囲外:', i)\n        raise\n\ntry:\n    read_code(['A', 'B'], 2)\nexcept IndexError as e:\n    print('受取', type(e).__name__)\n```",
+   "choices": [
+    "範囲外: 2",
+    "受取 IndexError",
+    "範囲外: 2 受取 RuntimeError",
+    "範囲外: 2 受取 IndexError"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "インデックス 2 は範囲外なので IndexError が起き、関数の中の except で「範囲外: 2」が表示されます。続く raise で同じ IndexError が呼び出し元へ送り直され、外側の except で受け取られます。",
+   "wrongChoiceExplanations": {
+    "0": "関数の中で受け取った時点で例外が片付くと考えた結果です。",
+    "1": "関数の中の except が動かず、例外が素通りすると考えた結果です。",
+    "2": "送り直すと別の型に変わると考えた結果ですが、型はそのままです。"
+   },
+   "domain": "errors",
+   "service": "再送出",
+   "difficulty": 2,
+   "tags": [
+    "再送出",
+    "関数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "範囲外: 2\n受取 IndexError"
+   }
+  },
+  {
+   "id": "q-er2-03",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\ndef retry():\n    print('再試行')\n    raise\n\ntry:\n    retry()\nexcept Exception as e:\n    print(type(e).__name__)\n```",
+   "choices": [
+    "再試行 RuntimeError",
+    "再試行 Exception",
+    "再試行 SyntaxError",
+    "再試行 TypeError"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "retry() の中の raise は except 節の中ではなく、処理中の例外もありません。送り直すものがないので、実行したときに RuntimeError が発生し、外側の except Exception で受け取られます。文法としては正しいので、先に「再試行」が表示されます。",
+   "wrongChoiceExplanations": {
+    "1": "受け取る側に書いたクラス名がそのまま出ると考えた結果です。",
+    "2": "except の外の引数なしの raise を文法の誤りと考えた結果ですが、実行は始まっています。",
+    "3": "送出できないものを raise したときの例外と混同しています。"
+   },
+   "domain": "errors",
+   "service": "処理中の例外がない",
+   "difficulty": 3,
+   "tags": [
+    "再送出",
+    "RuntimeError"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "再試行\nRuntimeError"
+   }
+  },
+  {
+   "id": "q-er2-04",
+   "question": "次のコードの出力はどれか。\n```python\ntry:\n    try:\n        rate = 100 / 0\n    except ZeroDivisionError as e:\n        raise ValueError('割合が計算できない') from e\nexcept ValueError as err:\n    print(err, type(err.__cause__).__name__)\n```",
+   "choices": [
+    "割合が計算できない NoneType",
+    "割合が計算できない ZeroDivisionError",
+    "division by zero ValueError",
+    "割合が計算できない ValueError"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "内側の except で、ZeroDivisionError を原因として ValueError を送出しています。外側で受け取った err は ValueError で、そのメッセージが表示されます。from e で結んだ元の例外は __cause__ に入っているので、その型名 ZeroDivisionError が表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "from で結んでも原因が記録されないと考えた結果です。",
+    "2": "送出される例外と原因の例外を前後逆に読んだ結果です。",
+    "3": "原因の属性に、送出された例外自身が入ると考えた結果です。"
+   },
+   "domain": "errors",
+   "service": "__cause__",
+   "difficulty": 2,
+   "tags": [
+    "from",
+    "__cause__"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "割合が計算できない ZeroDivisionError"
+   }
+  },
+  {
+   "id": "q-er2-05",
+   "question": "次のコードの出力はどれか。\n```python\ntry:\n    try:\n        {}['key']\n    except KeyError:\n        raise ValueError('変換失敗')\nexcept ValueError as err:\n    print(err.__cause__, type(err.__context__).__name__)\n```",
+   "choices": [
+    "KeyError KeyError",
+    "None None",
+    "None KeyError",
+    "'key' KeyError"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "from を書かずに except 節の中で別の例外を送出すると、自動の連鎖になります。このとき元の KeyError は __context__ に入り、__cause__ は None のままです。そのため None と KeyError が表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "from を書かなくても原因の属性に元の例外が入ると考えた結果です。",
+    "1": "from がないと元の例外がどこにも記録されないと考えた結果です。",
+    "3": "原因の属性に、元の例外のメッセージが入ると考えた結果です。"
+   },
+   "domain": "errors",
+   "service": "自動の連鎖",
+   "difficulty": 3,
+   "tags": [
+    "例外の連鎖",
+    "__context__"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "None KeyError"
+   }
+  },
+  {
+   "id": "q-er2-06",
+   "question": "次のコードの出力はどれか。\n```python\ntry:\n    try:\n        int('abc')\n    except ValueError:\n        raise RuntimeError('品番が不正') from None\nexcept RuntimeError as err:\n    print(err.__cause__, err)\n```",
+   "choices": [
+    "None 品番が不正",
+    "ValueError 品番が不正",
+    "RuntimeError 品番が不正",
+    "None RuntimeError"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "from None と書くと、元の ValueError は原因として結び付けられず、__cause__ は None になります。err は送出した RuntimeError で、print するとメッセージの「品番が不正」が表示されます。",
+   "wrongChoiceExplanations": {
+    "1": "None を指定しても元の例外が原因として残ると考えた結果です。",
+    "2": "原因の属性に、送出した例外自身の型が入ると考えた結果です。",
+    "3": "print(err) で型名が表示されると考えた結果です。"
+   },
+   "domain": "errors",
+   "service": "from None",
+   "difficulty": 2,
+   "tags": [
+    "from",
+    "__cause__"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "None 品番が不正"
+   }
+  },
+  {
+   "id": "q-er2-07",
+   "question": "次のコードの出力はどれか。\n```python\nclass AppError(Exception):\n    pass\nclass InputError(AppError):\n    pass\ntry:\n    raise InputError('負の数')\nexcept AppError as e:\n    print('App', e)\nexcept InputError as e:\n    print('Input', e)\n```",
+   "choices": [
+    "Input 負の数",
+    "App 負の数 Input 負の数",
+    "AppError 負の数",
+    "App 負の数"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "except 節は上から順に調べ、最初に当てはまった節だけが実行されます。InputError は AppError の子なので、1つ目の except AppError に当てはまり「App 負の数」が表示されます。子の節を生かすには、子の except を先に書きます。",
+   "wrongChoiceExplanations": {
+    "0": "クラスが一番近い節が選ばれると考えた結果ですが、上から順に調べます。",
+    "1": "当てはまる except 節がすべて実行されると考えた結果です。",
+    "2": "print の1つ目の引数をクラス名と取り違えた結果です。"
+   },
+   "domain": "errors",
+   "service": "except の順番",
+   "difficulty": 2,
+   "tags": [
+    "ユーザー定義例外",
+    "except"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "App 負の数"
+   }
+  },
+  {
+   "id": "q-er2-08",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\ndef save(n):\n    try:\n        print('保存', n)\n        return n * 2\n    finally:\n        print('閉じる')\n\nx = save(5)\nprint(x)\n```",
+   "choices": [
+    "保存 5 閉じる 10",
+    "保存 5 10 閉じる",
+    "保存 5 10",
+    "閉じる 保存 5 10"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "try 節で「保存 5」を表示し、return n * 2 で戻り値 10 が決まります。関数を抜ける前に finally 節が実行されて「閉じる」が表示され、そのあと戻り値 10 が x に入って表示されます。",
+   "wrongChoiceExplanations": {
+    "1": "関数が値を返してから最後の節が動くと考えた並びです。",
+    "2": "return で抜けると最後の節が飛ばされると考えた結果です。",
+    "3": "最後の節が try 節より先に動くと考えた並びです。"
+   },
+   "domain": "errors",
+   "service": "return と finally",
+   "difficulty": 2,
+   "tags": [
+    "finally",
+    "return"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "保存 5\n閉じる\n10"
+   }
+  },
+  {
+   "id": "q-er2-09",
+   "question": "次のコードの出力はどれか。\n```python\ndef status():\n    try:\n        return '完了'\n    finally:\n        return '中断'\n\nprint(status())\n```",
+   "choices": [
+    "完了",
+    "中断",
+    "完了 中断",
+    "None"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "try 節の return のあとで finally 節が実行され、その中の return が戻り値を上書きします。そのため関数は「中断」を返します。finally 節に return を書くと分かりにくくなるので、ふつうは書きません。",
+   "wrongChoiceExplanations": {
+    "0": "先に実行された return の値で決まると考えた結果です。",
+    "2": "2つの return の値が両方表示されると考えた結果です。",
+    "3": "return が2つあると値が打ち消されると考えた結果です。"
+   },
+   "domain": "errors",
+   "service": "finally の return",
+   "difficulty": 2,
+   "tags": [
+    "finally",
+    "return"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "中断"
+   }
+  },
+  {
+   "id": "q-er2-10",
+   "question": "次のコードを実行したときの結果として正しいものはどれか。\n```python\ndef calc(a, b):\n    try:\n        return a / b\n    finally:\n        print('記録')\n        return 0\n\nprint(calc(6, 0))\n```",
+   "choices": [
+    "記録 と表示されたあと ZeroDivisionError で止まる",
+    "何も表示されず ZeroDivisionError で止まる",
+    "記録 と 0 が表示される",
+    "記録 と None が表示される"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "6 / 0 で ZeroDivisionError が起きますが、外へ伝わる前に finally 節が実行され「記録」が表示されます。finally 節の return 0 が実行されると、捕まえていない例外は消え、関数は 0 を返します。",
+   "wrongChoiceExplanations": {
+    "0": "捕まえていない例外が最後の節のあとも外へ伝わると考えた結果です。",
+    "1": "例外が起きると最後の節も実行されないと考えた結果です。",
+    "3": "割り算が失敗したので戻り値がないと考えた結果です。"
+   },
+   "domain": "errors",
+   "service": "例外を消す return",
+   "difficulty": 3,
+   "tags": [
+    "finally",
+    "ZeroDivisionError"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "記録\n0",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-er2-11",
+   "question": "次のコードの出力はどれか。\n```python\ntry:\n    with open('log.txt', 'w', encoding='utf-8') as f:\n        f.write('開始\\n')\n        raise RuntimeError('書き込み中断')\nexcept RuntimeError as e:\n    print(e, f.closed)\n```",
+   "choices": [
+    "書き込み中断 False",
+    "開始 True",
+    "書き込み中断 None",
+    "書き込み中断 True"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "with のブロックの途中で RuntimeError が起きても、ブロックを抜けるときにファイルは閉じられ、そのあと例外が外へ伝わります。外側の except でメッセージと f.closed を表示するので、「書き込み中断 True」になります。",
+   "wrongChoiceExplanations": {
+    "0": "例外で抜けたときはファイルが閉じられないと考えた結果です。",
+    "1": "ファイルに書いた文字が表示されると考えた結果です。",
+    "2": "ブロックを抜けると属性の値がなくなると考えた結果です。"
+   },
+   "domain": "errors",
+   "service": "例外と with",
+   "difficulty": 2,
+   "tags": [
+    "with",
+    "closed"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "書き込み中断 True"
+   }
+  },
+  {
+   "id": "q-er2-12",
+   "question": "次のコードの出力はどれか。\n```python\ndef to_int(text):\n    try:\n        return int(text)\n    except ValueError:\n        print('×', end=' ')\n    finally:\n        print('/', end=' ')\n\nnums = [to_int(t) for t in ['3', 'x']]\nprint(nums)\n```",
+   "choices": [
+    "× / [3, None]",
+    "/ × / [3, None]",
+    "/ × / [3]",
+    "/ × [3, None]"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "'3' は変換でき、return 3 の前に finally 節で「/」が表示されます。'x' は ValueError になり「×」、続いて finally 節で「/」が表示されます。except 節は値を返さないので戻り値は None で、リストは [3, None] です。",
+   "wrongChoiceExplanations": {
+    "0": "変換に成功したときは最後の節が動かないと考えた結果です。",
+    "2": "戻り値のない呼び出しはリストに入らないと考えた結果です。",
+    "3": "except 節に入ったときは最後の節が動かないと考えた結果です。"
+   },
+   "domain": "errors",
+   "service": "finally と内包表記",
+   "difficulty": 3,
+   "tags": [
+    "finally",
+    "内包表記"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "/ × / [3, None]"
+   }
+  },
+  {
+   "id": "q-er2-13",
+   "question": "次のコードの出力はどれか。\n```python\nclass Shortage:\n    pass\n\ntry:\n    raise Shortage()\nexcept Exception as e:\n    print(type(e).__name__)\n```",
+   "choices": [
+    "TypeError",
+    "Shortage",
+    "Exception",
+    "NameError"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "Shortage は Exception を継承していないので例外ではありません。例外でないものを raise すると TypeError が発生し、それが except Exception で受け取られて型名が表示されます。",
+   "wrongChoiceExplanations": {
+    "1": "どんなクラスのインスタンスでも送出できると考えた結果です。",
+    "2": "受け取る側に書いたクラス名が表示されると考えた結果です。",
+    "3": "クラス名が定義されていないと考えた結果ですが、前の行で定義済みです。"
+   },
+   "domain": "errors",
+   "service": "継承し忘れ",
+   "difficulty": 2,
+   "tags": [
+    "ユーザー定義例外",
+    "TypeError"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "TypeError"
+   }
+  },
+  {
+   "id": "q-er2-14",
+   "question": "ファイルを開いて読み、途中で例外が起きても確実に閉じる書き方として、正しく書けているものはどれか。",
+   "choices": [
+    "with f = open('a.txt'): data = f.read()",
+    "with as f open('a.txt'): data = f.read()",
+    "with open('a.txt') as f: data = f.read()",
+    "with open('a.txt') to f: data = f.read()"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "with 文は with 式 as 名前: の順に書きます。open(...) の結果に as で名前を付け、ブロックを抜けるときに自動で閉じられます。ブロックが1行なら、コロンのあとに同じ行で書けます。",
+   "wrongChoiceExplanations": {
+    "0": "with の後ろで = による代入はできず、文法エラーになります。",
+    "1": "as と名前は式のあとに書くので、この並びは文法エラーです。",
+    "3": "名前を付けるキーワードを取り違えていて、文法エラーになります。"
+   },
+   "domain": "errors",
+   "service": "with の書き方",
+   "difficulty": 2,
+   "tags": [
+    "with",
+    "書き方"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-er2-15",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\nfor name in ['a.csv', 'b.csv', 'c.csv']:\n    try:\n        if name == 'b.csv':\n            break\n        print('読込', name)\n    finally:\n        print('閉じる', name)\nprint('終了')\n```",
+   "choices": [
+    "読込 a.csv 閉じる a.csv 終了",
+    "読込 a.csv 閉じる a.csv 閉じる b.csv",
+    "読込 a.csv 閉じる a.csv 閉じる b.csv 終了",
+    "読込 a.csv 閉じる a.csv 閉じる b.csv 閉じる c.csv 終了"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "a.csv では「読込」と「閉じる」が表示されます。b.csv で break しますが、try 文を抜ける前に finally 節が実行され「閉じる b.csv」が表示されます。ループはそこで終わり、最後に「終了」が表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "break で抜けるときは最後の節が飛ばされると考えた結果です。",
+    "1": "ループのあとの print を見落とした結果です。",
+    "3": "break のあともループが続くと考えた結果です。"
+   },
+   "domain": "errors",
+   "service": "break と finally",
+   "difficulty": 3,
+   "tags": [
+    "finally",
+    "break"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "読込 a.csv\n閉じる a.csv\n閉じる b.csv\n終了"
+   }
+  },
+  {
+   "id": "d-er2-01",
+   "question": "raise と例外の連鎖についての説明として、誤っているものはどれか。",
+   "choices": [
+    "raise ValueError と raise ValueError() は、どちらも引数なしのインスタンスを送出する",
+    "raise X from e と書くと、送出される X の __cause__ に e が記録される",
+    "except 節で from を付けずに別の例外を送出すると、元の例外は __context__ に残る",
+    "引数なしの raise を except 節の外で実行すると、前に起きた例外が送り直される"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "引数なしの raise が送り直すのは、いま処理中の例外です。except 節の外で処理中の例外がないときに実行すると、送り直すものがないので RuntimeError が発生します。前に起きて処理が終わった例外が送り直されるわけではありません。",
+   "wrongChoiceExplanations": {
+    "0": "クラス名だけでも引数なしで呼び出したものとして扱われるので、正しい説明です。",
+    "1": "from のあとに書いた元の例外が原因として記録されるので、正しい説明です。",
+    "2": "自動の連鎖では元の例外がこの属性に入るので、正しい説明です。"
+   },
+   "domain": "errors",
+   "service": "raise と連鎖の整理",
+   "difficulty": 3,
+   "tags": [
+    "再送出",
+    "例外の連鎖"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-er2-02",
+   "question": "finally 節と with 文についての説明として、誤っているものはどれか。",
+   "choices": [
+    "try 節で return しても、関数を抜ける前に finally 節が実行される",
+    "with 文は、ブロック内で起きた例外を捕まえて消すわけではない",
+    "finally 節に return があっても、捕まえていない例外は呼び出し元へ伝わる",
+    "else 節で例外が起きたときも、finally 節は実行される"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "finally 節で return を実行すると、その値が戻り値になり、捕まえていない例外は消えて呼び出し元に伝わりません。失敗に気づけなくなるので、finally 節に return を書くのは避けます。",
+   "wrongChoiceExplanations": {
+    "0": "return で抜ける場合も後片付けの節は実行されるので、正しい説明です。",
+    "1": "閉じたあと例外は外へ伝わるので、正しい説明です。",
+    "3": "どの節で例外が起きても、外へ伝わる前に実行されるので正しい説明です。"
+   },
+   "domain": "errors",
+   "service": "finally と with の整理",
+   "difficulty": 3,
+   "tags": [
+    "finally",
+    "with"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-er2-03",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\nclass LimitError(Exception):\n    pass\ntotal = 0\nfor a in [1200, 8000, 300]:\n    try:\n        if a > 5000:\n            raise LimitError(a)\n        total += a\n    except LimitError as e:\n        print('上限超え', e)\nprint(total)\n```",
+   "choices": [
+    "上限超え 8000 9500",
+    "上限超え 8000 1500",
+    "上限超え 8000 1200",
+    "上限超え LimitError 1500"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "8000 のときだけ raise の行で処理が止まり、total への加算は飛ばされます。except で受け取って「上限超え 8000」と表示したあと、ループは次の 300 へ進みます。total は 1200 と 300 の合計 1500 です。",
+   "wrongChoiceExplanations": {
+    "0": "raise のあとの加算も実行されると考えた結果です。",
+    "2": "例外を受け取った時点でループが終わると考えた結果です。",
+    "3": "print(e) で型名が表示されると考えた結果です。"
+   },
+   "domain": "errors",
+   "service": "ループの中の送出",
+   "difficulty": 3,
+   "tags": [
+    "ユーザー定義例外",
+    "for"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "上限超え 8000\n1500"
+   }
+  },
+  {
+   "id": "d-er2-04",
+   "question": "次のコードを実行したとき、ValueError で止まるまでに表示される内容はどれか。改行は空白で示す。\n```python\ndef step(n):\n    try:\n        print('開始', n)\n        if n == 2:\n            raise ValueError(n)\n    finally:\n        print('終了', n)\n\nfor n in [1, 2, 3]:\n    step(n)\n```",
+   "choices": [
+    "開始 1 終了 1 開始 2 終了 2",
+    "開始 1 終了 1 開始 2",
+    "開始 1 終了 1 開始 2 終了 2 開始 3 終了 3",
+    "開始 1 開始 2 終了 2"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "n が 1 のときは「開始 1」「終了 1」が表示されます。n が 2 のとき ValueError が起き、受け取る except はありませんが、外へ伝わる前に finally 節で「終了 2」が表示されます。そのあと例外でプログラムが止まるので、n が 3 の回は実行されません。",
+   "wrongChoiceExplanations": {
+    "1": "受け取る except がないと最後の節も飛ばされると考えた結果です。",
+    "2": "最後の節で例外が片付き、ループが続くと考えた結果です。",
+    "3": "例外が起きたときだけ最後の節が動くと考えた結果です。"
+   },
+   "domain": "errors",
+   "service": "止まる前の後片付け",
+   "difficulty": 3,
+   "tags": [
+    "finally",
+    "関数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "開始 1\n終了 1\n開始 2\n終了 2\n例外: ValueError",
+    "choice": false
+   }
+  },
+  {
+   "id": "d-er2-05",
+   "question": "int(text) で起きた ValueError を、原因として残したまま自作の InputError に置き換えて送出したい。except 節の書き方として正しいものはどれか。",
+   "choices": [
+    "except ValueError: raise InputError('数字でない') from None と書く",
+    "except ValueError as e: raise e from InputError('数字でない') と書く",
+    "except ValueError as e: raise InputError('数字でない'), e と書く",
+    "except ValueError as e: raise InputError('数字でない') from e と書く"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "raise 新しい例外 from 元の例外 の順に書くと、新しい InputError が送出され、元の ValueError がその __cause__ に原因として記録されます。as e で受け取った名前を from のあとに書きます。",
+   "wrongChoiceExplanations": {
+    "0": "None を指定すると元の例外は原因として結び付けられず、連鎖も表示されません。",
+    "1": "前後が逆で、送出されるのは元の例外になり、自作の例外は原因扱いになります。",
+    "2": "カンマで2つ並べる書き方は Python 3 では文法エラーです。"
+   },
+   "domain": "errors",
+   "service": "原因を残す置き換え",
+   "difficulty": 3,
+   "tags": [
+    "from",
+    "ユーザー定義例外"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-er2-06",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\ndef count_up():\n    n = 1\n    try:\n        return n\n    finally:\n        n = 5\n        print('n =', n)\n\nprint(count_up())\n```",
+   "choices": [
+    "n = 5 5",
+    "n = 5 1",
+    "1 n = 5",
+    "n = 5 None"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "return n を実行した時点で、戻り値は 1 に決まります。そのあと finally 節で n に 5 を代入して「n = 5」と表示しますが、finally 節に return はないので、すでに決まった戻り値 1 は変わりません。",
+   "wrongChoiceExplanations": {
+    "0": "最後の節で変えた変数の値が戻り値になると考えた結果です。",
+    "2": "関数が値を返してから最後の節が動くと考えた並びです。",
+    "3": "最後の節で変数を変えると戻り値が失われると考えた結果です。"
+   },
+   "domain": "errors",
+   "service": "決まった戻り値",
+   "difficulty": 3,
+   "tags": [
+    "finally",
+    "return"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "n = 5\n1"
+   }
+  },
+  {
+   "id": "d-er2-07",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\ntry:\n    try:\n        x = int('7割')\n    except ValueError:\n        print('変換失敗')\n        y = 1 / 0\n    finally:\n        print('片付け')\nexcept ZeroDivisionError:\n    print('外で受取')\n```",
+   "choices": [
+    "変換失敗 外で受取 片付け",
+    "変換失敗 外で受取",
+    "変換失敗 片付け 外で受取",
+    "変換失敗 片付け"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "int('7割') の ValueError を受け取って「変換失敗」を表示したあと、1 / 0 で新しい ZeroDivisionError が起きます。内側の try 文を抜ける前に finally 節で「片付け」が表示され、そのあと例外が外側へ伝わって「外で受取」が表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "外側で受け取ってから内側の最後の節が動くと考えた並びです。",
+    "1": "except 節で起きた例外は内側の最後の節を飛ばすと考えた結果です。",
+    "3": "except 節で起きた新しい例外は外へ伝わらないと考えた結果です。"
+   },
+   "domain": "errors",
+   "service": "except 内の例外",
+   "difficulty": 3,
+   "tags": [
+    "finally",
+    "ZeroDivisionError"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "変換失敗\n片付け\n外で受取"
+   }
+  },
+  {
+   "id": "d-er2-08",
+   "question": "次のコードの出力はどれか。\n```python\nclass PriceError(Exception):\n    pass\ndef price(table, code):\n    try:\n        return table[code]\n    except KeyError as e:\n        raise PriceError('未登録: ' + code) from e\nprices = {'A1': 100, 'B2': 250}\ntry:\n    print(price(prices, 'A1') + price(prices, 'C3'))\nexcept PriceError as e:\n    print(e, type(e.__cause__).__name__)\n```",
+   "choices": [
+    "未登録: C3 KeyError",
+    "100 未登録: C3 KeyError",
+    "未登録: C3 PriceError",
+    "100"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "price(prices, 'C3') で KeyError が起き、関数の中でそれを原因とする PriceError に置き換えて送出しています。足し算も print も完了しないので 100 は表示されません。外側で受け取った e のメッセージと、__cause__ に入った KeyError の型名が表示されます。",
+   "wrongChoiceExplanations": {
+    "1": "足し算の前に、1つ目の値だけが先に表示されると考えた結果です。",
+    "2": "原因の属性に、送出した自作の例外が入ると考えた結果です。",
+    "3": "登録のないコードでも、その分を無視して足し算が終わると考えた結果です。"
+   },
+   "domain": "errors",
+   "service": "辞書と例外の置き換え",
+   "difficulty": 3,
+   "tags": [
+    "from",
+    "辞書"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "未登録: C3 KeyError"
+   }
+  },
+  {
+   "id": "d-er2-09",
+   "question": "次のコードの出力はどれか。\n```python\nlines = []\ntry:\n    with open('data.txt', 'w', encoding='utf-8') as f:\n        f.write('12')\n    with open('data.txt', encoding='utf-8') as f:\n        lines.append(int(f.read()) * 10)\n        raise KeyError('途中')\nexcept KeyError:\n    print(lines, f.closed)\n```",
+   "choices": [
+    "[120] False",
+    "[] True",
+    "['12'] True",
+    "[120] True"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "1つ目の with で '12' を書いて閉じます。2つ目の with で読んだ '12' を int で数値にして 10 倍し、120 をリストに加えたあと KeyError が起きます。ファイルは閉じられてから例外が外へ伝わるので、f.closed は True です。",
+   "wrongChoiceExplanations": {
+    "0": "例外で抜けたときはファイルが閉じられないと考えた結果です。",
+    "1": "例外が起きると、それまでにリストへ加えた値も消えると考えた結果です。",
+    "2": "ファイルから読んだ値が、数値に変わらず文字列のまま入ると考えた結果です。"
+   },
+   "domain": "errors",
+   "service": "with とリスト",
+   "difficulty": 3,
+   "tags": [
+    "with",
+    "リスト"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[120] True"
+   }
+  },
+  {
+   "id": "d-er2-10",
+   "question": "関数の中で ValueError を受け取ったら「記録」と表示し、同じ ValueError を呼び出し元へ伝えたい。except 節として正しいものはどれか。",
+   "choices": [
+    "except ValueError: print('記録'); pass",
+    "except ValueError: print('記録'); raise",
+    "except ValueError: print('記録'); return",
+    "except ValueError: print('記録'); raise RuntimeError"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "except 節の中で引数なしの raise を書くと、受け取った ValueError が型もメッセージもそのまま呼び出し元へ送り直されます。記録だけ残して、対応は呼び出し元に任せる典型的な書き方です。",
+   "wrongChoiceExplanations": {
+    "0": "表示したあと何もしないので、例外はここで消え、呼び出し元は失敗に気づけません。",
+    "2": "関数を抜けて None を返すだけで、例外は呼び出し元に伝わりません。",
+    "3": "別の型の例外を新しく送出するので、呼び出し元が受け取る型が変わります。"
+   },
+   "domain": "errors",
+   "service": "記録して送り直す",
+   "difficulty": 3,
+   "tags": [
+    "再送出",
+    "except"
+   ],
+   "beginnerNote": null
+  }
+ ],
+ "cards": {
+  "id": "l-er2",
+  "units": [
+   {
+    "title": "raise で起こす",
+    "goal": "raise の書き方と、受け取った例外の中身が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "raise は例外を起こす文",
+      "body": "raise は、自分のコードから例外を発生させる文です。不正な値に気づいたら、その場で処理を止めて呼び出し元に知らせます。値を返す return とは別物で、受け取るのは except、後片付けは finally の役目です。",
+      "ex": "数量が 0 なら raise ValueError('数量は1以上です')"
+     },
+     {
+      "t": "point",
+      "head": "クラスでもインスタンスでも",
+      "body": "raise のあとには例外クラスか、そのインスタンスを書きます。raise ValueError とクラス名だけ書くと、引数なしの ValueError() と同じインスタンスが自動で作られて送出されます。文法エラーにはなりません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er2-01"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er2-02"
+     },
+     {
+      "t": "point",
+      "head": "print(e) の表示",
+      "body": "except ValueError as e: で受け取った e を print すると、渡したメッセージだけが出ます。型名や引用符は付きません。型名は type(e).__name__ で取り出します。",
+      "ex": "raise ValueError('単価が不正') なら print(e) は 単価が不正"
+     },
+     {
+      "t": "point",
+      "head": "args は引数のタプル",
+      "body": "e.args は例外を作るときに渡した引数のタプルです。引数1つなら ('単価が不正',) のようにカンマが付きます。クラス名だけで送出したときは引数がないので、args は空のタプル ()、print(e) は空の行です。None にはなりません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er2-08"
+     },
+     {
+      "t": "point",
+      "head": "書けるのは例外だけ",
+      "body": "raise のあとに文字列や、例外を継承していない普通のクラス・関数を書くと、実行したときに TypeError が起きます。文法は正しいので SyntaxError ではありません。"
+     },
+     {
+      "t": "point",
+      "head": "raise の下は動かない",
+      "body": "raise を実行するとそこで処理が止まり、同じブロックの下の行は飛ばされます。ループの中で except が受け取った場合は、次の回へ進みます。",
+      "ex": "raise の下の total += a は、その回だけ実行されない"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er2-10"
+     }
+    ]
+   },
+   {
+    "title": "送り直しと連鎖",
+    "goal": "引数なしの raise と from・__cause__・__context__ が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "引数なしの raise",
+      "body": "except 節の中で raise とだけ書くと、いま処理中の例外を型もメッセージもそのまま送り直します（再送出）。記録だけ残し、対応は呼び出し元に任せるときに使います。この下の行は実行されません。"
+     },
+     {
+      "t": "point",
+      "head": "送り直さないとどうなるか",
+      "body": "except 節で表示だけして何もしない（pass）、または return で抜けると、例外はそこで消えて呼び出し元は失敗に気づけません。raise RuntimeError のように別の型を送出すると、受け取る側の型が変わります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er2-03"
+     },
+     {
+      "t": "point",
+      "head": "処理中の例外がないとき",
+      "body": "except 節の外など、処理中の例外がない所で引数なしの raise を実行すると、送り直すものがないので RuntimeError が起きます。文法エラーではないので、その前の行は実行されます。"
+     },
+     {
+      "t": "point",
+      "head": "from で原因を結ぶ",
+      "body": "raise 新しい例外 from 元の例外 と書くと、送出されるのは新しい例外です。元の例外は新しい例外の __cause__ に原因として入ります。送出は1つだけで、前後を逆に書くと元の例外が送出されます。",
+      "ex": "except ValueError as e: raise RuntimeError('失敗') from e"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er2-04"
+     },
+     {
+      "t": "point",
+      "head": "from を書かないとき",
+      "body": "except 節の中で from を付けずに別の例外を送出しても、元の例外は自動で記録されます。このときは __context__ に入り、__cause__ は None のままです。トレースバックには両方が表示されます。"
+     },
+     {
+      "t": "point",
+      "head": "from None と注意",
+      "body": "from None と書くと連鎖は表示されず、__cause__ も None です。raise 新しい例外, 元の例外 とカンマで並べる書き方は Python 3 では文法エラーです。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er2-15"
+     }
+    ]
+   },
+   {
+    "title": "自作の例外",
+    "goal": "例外クラスの作り方と、親クラスで受け取る動きが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "Exception を継承する",
+      "body": "自作の例外は class 名前(Exception): と書いて作ります。中身が要らなければ pass だけで足ります。名前は Error で終えるのが慣習です。",
+      "ex": "```python\nclass StockError(Exception):\n    pass\n```"
+     },
+     {
+      "t": "point",
+      "head": "一番上の親との違い",
+      "body": "BaseException はさらに上の親で、プログラムの終了やキーボードからの中断まで含みます。普通のエラーは Exception の子孫なので、自作もそこに入れます。何も継承しないクラスは例外でなく、raise すると TypeError です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er2-05"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er2-11"
+     },
+     {
+      "t": "point",
+      "head": "親クラスで子も受け取れる",
+      "body": "例外クラスは親子にできます。except で親クラスを指定すると、子クラスの例外も受け取れます。親子関係にない組み込みの例外（ValueError など）の except では受け取れません。受け取ったあとも型は子のままです。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er2-13"
+     },
+     {
+      "t": "point",
+      "head": "except は上から1つだけ",
+      "body": "except 節が複数あると、上から順に調べて最初に当てはまった節だけが実行されます。親の except を先に書くと、子の例外も親の節に入り、子の節は実行されません。子の except を先に書きます。"
+     }
+    ]
+   },
+   {
+    "title": "finally の動き",
+    "goal": "finally が動く時と、return との関係が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "finally は必ず動く",
+      "body": "finally 節は try 文を抜けるときに必ず実行されます。例外がないとき、受け取ったとき、受け取れずに外へ伝わるとき、return や break で抜けるときも同じです。後片付けを書く場所です。"
+     },
+     {
+      "t": "point",
+      "head": "実行の順番",
+      "body": "1. try 節\n2. 例外があれば当てはまる except 節、なければ else 節\n3. 最後に finally 節\nexcept 節は例外がないときは入りません。",
+      "ex": "例外なしなら try・else・finally の順"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er2-06"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er2-09"
+     },
+     {
+      "t": "point",
+      "head": "伝わる例外は片付けの後",
+      "body": "受け取る except がない例外や、except 節・else 節の中で新しく起きた例外は、まず finally 節を実行してから外へ伝わります。外側の try で受け取られるか、プログラムが止まります。止まれば以降の行は実行されません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er2-12"
+     },
+     {
+      "t": "point",
+      "head": "try 内の return",
+      "body": "try 節で return すると、返す値はその時点で決まり、そのあと finally 節が実行されてから関数を抜けます。finally 節で変数に別の値を入れても、決まった戻り値は変わりません。"
+     },
+     {
+      "t": "point",
+      "head": "finally で return",
+      "body": "finally 節に return があると、その値が戻り値になり、try 節の return を上書きします。捕まえていない例外も消えて、呼び出し元に伝わりません。だから finally に return は書かないのが安全です。"
+     },
+     {
+      "t": "point",
+      "head": "戻り値のない抜け方",
+      "body": "except 節で表示だけして return しないまま関数を抜けると、戻り値は None です。このときも finally 節は実行されます。"
+     }
+    ]
+   },
+   {
+    "title": "with で後片付け",
+    "goal": "with 文がファイルを閉じる仕組みと書き方が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "with はブロックの後で閉じる",
+      "body": "with open(...) as f: のブロックを抜けると、最後まで進んだときも途中で例外が起きたときも、ファイルは自動で閉じられます。f.closed は閉じていれば True です。ブロックの後も f は使えます。"
+     },
+     {
+      "t": "point",
+      "head": "with は例外を消さない",
+      "body": "with 文は閉じるだけで、例外は受け取りません。ブロック内の例外は、閉じたあとそのまま外へ伝わります。処理を続けたいなら try と except で受け取ります。それまでにリストへ加えた値などは残ります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er2-07"
+     },
+     {
+      "t": "point",
+      "head": "try で書くと finally",
+      "body": "with と同じ後片付けを try 文で書くなら、f.close() を finally 節に置きます。else 節や except 節、try 節の最後では、抜け方によって閉じられないことがあります。",
+      "ex": "```python\nf = open('memo.txt')\ntry:\n    text = f.read()\nfinally:\n    f.close()\n```"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er2-14"
+     },
+     {
+      "t": "point",
+      "head": "with の書き方",
+      "body": "with 式 as 名前: の順に書きます。with f = open(...) のように = で代入したり、as の位置を入れ替えたりすると文法エラーです。ブロックが1行なら、コロンのあとに続けて書けます。",
+      "ex": "with open('a.txt') as f: data = f.read()"
+     }
+    ]
+   }
+  ]
+ },
+ "hints": {
+  "b-er2-01": "例外に関わる文や節は、起こす・受け取る・後片付けで役目が分かれます。この文はどの役目かを考えます。",
+  "b-er2-02": "raise の後ろにクラス名だけがあるとき、Python がそのクラスをどう扱うかを考えます。括弧付きで書いた場合と比べます。",
+  "b-er2-03": "引数がないので、何を送出するかは「今どの例外を処理しているか」で決まります。",
+  "b-er2-04": "from の前と後ろのどちらが実際に送出されるかに注目します。もう一方は記録されるだけです。",
+  "b-er2-05": "普通のエラーを表す組み込みの例外が、どのクラスの子孫として作られているかを思い出します。",
+  "b-er2-06": "後片付けを書く節なので、どんな抜け方のときに後片付けが要るかを考えます。",
+  "b-er2-07": "ブロックの途中で失敗した場合に、ファイルがどうなり、例外がどこへ行くかを分けて考えます。",
+  "b-er2-08": "受け取った e を print したとき、型名・引用符・メッセージのどれが出るかに注目します。",
+  "b-er2-09": "try 節で例外が起きないので、except と else のどちらに進むかを先に決めます。",
+  "b-er2-10": "raise の後ろに書けるのは例外クラスかそのインスタンスだけです。そうでないものが1つ混ざっています。",
+  "b-er2-11": "raise できるのはどんなクラスか、そしてそれが定義のどこで決まるかを考えます。",
+  "b-er2-12": "except がないので例外は外へ伝わります。伝わる前に何が実行されるか、最後の print まで進むかを考えます。",
+  "b-er2-13": "InputError がどのクラスを継承しているかを、定義の括弧の中からたどります。",
+  "b-er2-14": "成功しても途中で失敗しても閉じたい点に注目し、抜け方によって実行されないことがある節を避けて考えます。",
+  "b-er2-15": "from のあとに書くものによって、元の例外の記録のされ方が変わります。結び付けない指定を思い出します。",
+  "q-er2-01": "クラス名だけで送出すると、作るときに渡した引数は何個かを考えます。args はいつもタプルです。",
+  "q-er2-02": "関数の中の except で表示したあと、最後の raise が何をするかを追います。",
+  "q-er2-03": "raise がどこに置かれているかと、それが実行される時点で処理中の例外があるかを順に確かめます。",
+  "q-er2-04": "外側で受け取る err は from の前の例外です。__cause__ に何が入るかは from の後ろを見ます。",
+  "q-er2-05": "from を書いていない点に注目します。自動で記録されるとき、元の例外が入る属性はどちらかを考えます。",
+  "q-er2-06": "from None の影響を受けるのは __cause__ です。print(err) で何が表示されるかも分けて考えます。",
+  "q-er2-07": "except 節は上から順に調べます。InputError が1つ目の節のクラスに当てはまるかを確かめます。",
+  "q-er2-08": "return n * 2 で値が決まったあと、関数を抜ける前に何が実行されるかを追います。",
+  "q-er2-09": "try 節の return のあとにも finally 節が実行されます。その中に何が書いてあるかを見ます。",
+  "q-er2-10": "6 / 0 で例外が起きたあと、finally 節の2行がそれぞれ何をするかを順に追います。",
+  "q-er2-11": "ブロックの途中で例外が起きたとき、外へ伝わる前に with が何をするかを考えます。",
+  "q-er2-12": "'3' と 'x' の回それぞれで、どの節が実行され、関数が何を返すかを1回ずつ追います。",
+  "q-er2-13": "Shortage の定義の行で親クラスを確かめ、raise できるものの条件と照らします。",
+  "q-er2-14": "with の後ろに書く順番は「式」「キーワード」「名前」です。そのキーワードを思い出します。",
+  "q-er2-15": "b.csv の回で break したとき、try 文を抜ける前に何が実行されるかを考えます。",
+  "d-er2-01": "4つの説明を1つずつ、送出する例外・記録される属性・処理中の例外があるかと照らします。",
+  "d-er2-02": "4つの説明を1つずつ、finally が動く時・return の扱い・with の役目と照らします。",
+  "d-er2-03": "8000 の回は raise の行で止まり、その下の行は飛ばされます。ループがそのあと続くかを追います。",
+  "d-er2-04": "n が 2 の回で例外が起きたとき、止まる前に実行される行があるかを考えます。",
+  "d-er2-05": "from の前に書くのが送出する例外、後ろに書くのが原因です。原因を残したいことにも注意します。",
+  "d-er2-06": "return n の時点で何が決まるか、finally 節に return があるかに注目します。",
+  "d-er2-07": "except 節の中で新しい例外が起きます。内側の try 文を抜ける前に何が実行されるかを追います。",
+  "d-er2-08": "'A1' は見つかりますが 'C3' で例外が起きます。足し算と print が完了するかを考えます。",
+  "d-er2-09": "リストに値を加えたのは例外の前か後か、ファイルは例外が伝わる前に閉じられるかを考えます。",
+  "d-er2-10": "各行の最後の文で比べます。呼び出し元が受け取る型が変わらないか、例外がそこで消えないかの2点を見ます。"
+ },
+ "glossary": [
+  {
+   "term": "raise 文",
+   "explanation": "例外を自分のコードから発生させる文。後ろに例外クラスかそのインスタンスを書く。"
+  },
+  {
+   "term": "再送出（re-raise）",
+   "explanation": "except 節で引数なしの raise を書き、処理中の例外をそのまま送り直すこと。"
+  },
+  {
+   "term": "例外の連鎖",
+   "explanation": "raise 新 from 元 で元の例外を原因として記録すること。原因は __cause__ に入る。"
+  },
+  {
+   "term": "ユーザー定義例外",
+   "explanation": "Exception を継承して自分で作る例外クラス。名前は Error で終えるのが慣習。"
+  },
+  {
+   "term": "finally 節",
+   "explanation": "try 文を抜けるときに例外の有無にかかわらず実行される、後片付け用の節。"
+  },
+  {
+   "term": "with 文",
+   "explanation": "ブロックを抜けるとき、例外が起きても後片付けを自動で行う文。ファイルを閉じる用途が代表。"
+  }
+ ]
+}

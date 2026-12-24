@@ -1,0 +1,1512 @@
+{
+ "lesson": {
+  "id": "l-ct5",
+  "title": "lambda・アノテーション・コーディングスタイル",
+  "domain": "control",
+  "estimatedMinutes": 20,
+  "summary": "名前の無い小さな関数を作る lambda 式と、sorted・max・min の key への渡し方を学びます。あわせて、関数の説明を書く docstring、型を書き添える関数アノテーション、PEP 8 の主な書き方を押さえます。",
+  "sections": [
+   {
+    "heading": "lambda 式で小さな関数を作る",
+    "body": "lambda 式（lambda expression）は、名前を付けずに小さな関数を作る書き方です。lambda の後に引数を並べ、コロンの後に式を1つだけ書きます。できた関数を呼び出すと、その式を計算した値が戻ります。式の値がそのまま戻り値になるので、return は書きません。\ndef で書いた関数と比べると、働きの違いが分かります。ここでは説明のために lambda 式を変数に入れています。\n```python\ndef add_tax(price):\n    return price + price // 10\n\nadd_tax2 = lambda price: price + price // 10\nprint(add_tax(500))\nprint(add_tax2(500))\nprint(add_tax2.__name__)\n```\n```text\n550\n550\n<lambda>\n```\n実行すると 550 が2回表示され、最後に <lambda> と表示されます。2つの関数は同じ計算をします。def で作った関数には add_tax という名前が付きますが、lambda 式で作った関数そのものには名前が無いため、__name__ を調べると <lambda> になります。変数に代入しても、その変数名が関数の名前になるわけではありません。\n引数の位置には名前を書きます（m[1] などは不可）。引数は0個でも複数でもかまいません。def と同じように、引数にデフォルト値も付けられます。\n```python\nmake_zero = lambda: 0\narea = lambda w, h=1: w * h\nprint(make_zero())\nprint(area(3, 4))\nprint(area(5))\n```\n```text\n0\n12\n5\n```\n実行すると 0、12、5 の順に表示されます。引数を取らない lambda 式は、lambda の直後にコロンを書きます。area(5) では h に渡す値が無いので、デフォルト値の1が使われます。\n本体に書けるのは式1つだけです。代入（x = 1 など）、return 文、for 文や if 文のような文は書けず、書くと SyntaxError（構文エラー）になります。ただし、2つの値から1つを選ぶ条件式（値1 if 条件 else 値2）は文ではなく式なので使えます。\n```python\njudge = lambda score: '合格' if score >= 60 else '再試験'\nprint(judge(60))\nprint(judge(59))\n```\n```text\n合格\n再試験\n```\n実行すると 合格、再試験 の順に表示されます。60 は score >= 60 を満たすので合格になり、59 は満たさないので再試験になります。境界の値を含むかどうかは、比較演算子が >= か > かで変わります。\nlambda 式は「関数を作る式」です。書いた時点では本体の式は計算されず、呼び出したときに初めて計算されます。実務では、その場で一度だけ使う短い計算に向いています。何度も使う処理や、処理が長くなるものは def で名前を付けて定義したほうが読みやすくなります。後で学ぶ PEP 8 でも、lambda 式を変数に代入して名前の代わりにするより、def を使うことが勧められています。"
+   },
+   {
+    "heading": "key 引数に lambda 式を渡す",
+    "body": "並べ替えの sorted や、最大値・最小値を求める max と min には、比べる基準を関数で指定する key 引数があります。key に渡した関数は各要素を1つずつ受け取り、その戻り値どうしが比べられます。「この場だけで使う基準」を書くのに、lambda 式がよく使われます。\n```python\nstaff = [('佐藤', 72), ('鈴木', 85), ('高橋', 64)]\nby_score = sorted(staff, key=lambda s: s[1])\nprint(by_score)\nprint(sorted(staff, key=lambda s: s[1], reverse=True)[0])\n```\n```text\n[('高橋', 64), ('佐藤', 72), ('鈴木', 85)]\n('鈴木', 85)\n```\n実行すると、点数の低い順に並んだリストと、点数が最も高い ('鈴木', 85) が表示されます。key の lambda 式は名前と点数のタプルを受け取り、s[1] の点数を返します。基準は点数ですが、結果に並ぶのは元の要素であるタプルそのものです。key の戻り値が要素の代わりに並ぶわけではありません。reverse=True を付けると大きい順になります。key を付けないと、タプルは先頭の要素（ここでは名前の文字列）から比べられます。\n基準の値が同じ要素どうしは、元のリストでの順番のまま並びます。この性質を安定（stable）といいます。reverse=True を付けて大きい順にしても、同じ値どうしの順番は元のままで、逆にはなりません。また key の式で数値の符号を反転させる（lambda s: -s[1] のように書く）と、大きい値ほど小さい基準になるので、大きい順に並びます。\n```python\nitems = ['ペン', 'ノートブック', '付箋']\nprint(max(items, key=lambda w: len(w)))\nprint(min(items, key=len))\nprint(sorted(items, key=len))\n```\n```text\nノートブック\nペン\n['ペン', '付箋', 'ノートブック']\n```\n実行すると、最も長い ノートブック、最も短い ペン、短い順のリストが表示されます。ペンと付箋はどちらも2文字です。max や min は基準の値が同じ要素が複数あるとき、先に出てくる要素を返すので、min の結果は ペン になります。max や min が返すのも元の要素で、key の戻り値（ここでは文字数）ではありません。\nkey=len のように、すでにある関数を名前だけで渡すこともできます。key=len() と括弧を付けると、その場で len を呼び出してしまい、引数が無いので TypeError になります。key='len' のような文字列も、呼び出せないので TypeError です。また key=lambda w: len と書くと、lambda 式が文字数ではなく関数 len そのものを返してしまい、関数どうしは大小を比べられないので TypeError になります。\n実務では、受注データを数量の順に並べる、名簿から最高点の人を探すといった場面で使います。何を基準にするかを key に書き、何が結果に並ぶかは元の要素だと覚えておくと読み違えません。"
+   },
+   {
+    "heading": "lambda 式と外側の変数",
+    "body": "lambda 式の本体では、引数のほかに、外側にある変数も使えます。関数の中で lambda 式を作って返すと、外側の関数の引数を覚えた関数を作れます。\n```python\ndef make_discount(rate):\n    return lambda price: price * (100 - rate) // 100\n\noff20 = make_discount(20)\nprint(off20(1500))\nprint(make_discount(50)(800))\n```\n```text\n1200\n400\n```\n実行すると 1200 と 400 が表示されます。make_discount(20) が返した関数は、rate が20だったことを覚えていて、1500 の2割引きを計算します。make_discount(50)(800) のように、返ってきた関数をそのまま続けて呼び出すこともできます。\n注意したいのは、外側の変数の値が「呼び出したときの値」で使われることです。lambda 式を作った時点の値が保存されるわけではありません。\n```python\nfuncs = []\nfor n in range(3):\n    funcs.append(lambda x: x + n)\nprint(funcs[0](10))\nfixed = []\nfor n in range(3):\n    fixed.append(lambda x, n=n: x + n)\nprint(fixed[0](10))\n```\n```text\n12\n10\n```\n実行すると 12 と 10 が表示されます。最初のループで作った3つの関数は、どれも同じ変数 n を参照しています。呼び出した時点ではループが終わっていて n は2なので、funcs[0](10) は 10 + 2 で12です。作った時点の値を残したいときは、2つ目のループのように n=n とデフォルト引数にします。デフォルト値は関数を作った時点で1回だけ評価されるので、それぞれの関数がその時の n を持ちます。\n同じことは、ふつうの変数でも起こります。たとえば rate = 10 の後に calc = lambda p: p * rate と書き、その後 rate = 20 に変えてから calc(100) を呼ぶと、結果は 100 に 20 を掛けた値になります。また関数の中で lambda 式を作った後に、同じ関数の中で外側の変数を書き換えてから lambda 式を返した場合も、呼び出したときには書き換えた後の値が使われます。\n実務では、割引率や基準値だけを変えた関数をいくつも作る場面で役立ちます。ループの中で関数を作るときは、後から呼び出したときに変数がどの値になっているかを意識しましょう。"
+   },
+   {
+    "heading": "ドキュメンテーション文字列",
+    "body": "ドキュメンテーション文字列（docstring）は、関数が何をするかを説明する文字列です。def の行の次、関数の本体の最初の文として文字列リテラルを置くと、その文字列が関数の __doc__ 属性に入ります。help(関数名) で調べたときにも表示されます。関数を呼び出しただけでは表示されません。\n```python\ndef to_yen(amount):\n    \"\"\"金額に円の単位を付けた文字列を返す。\"\"\"\n    return str(amount) + '円'\n\nprint(to_yen.__doc__)\nprint(to_yen(300))\n```\n```text\n金額に円の単位を付けた文字列を返す。\n300円\n```\n実行すると、説明の文字列と 300円 が表示されます。三重引用符で囲むのが慣習ですが、一重引用符で囲んだ1行の文字列でも、本体の最初の文であれば docstring になります。\ndocstring になるのは、本体の最初の文に置いた文字列だけです。# で始まるコメントは文字列ではないので docstring になりません。本体の途中に置いた文字列も docstring になりません。説明が無い関数でも __doc__ という属性はあり、値は None です。\n```python\ndef first(rows):\n    # 先頭の行を返す\n    return rows[0]\n\ndef count(rows):\n    n = len(rows)\n    \"\"\"行数を返す。\"\"\"\n    return n\n\nprint(first.__doc__, count.__doc__)\n```\n```text\nNone None\n```\n実行すると None None と表示されます。first にはコメントしかなく、count の文字列は2つ目の文なので、どちらも説明として登録されていません。\n書き方の主な慣習は次のとおりです。\n・三重引用符（\"\"\"）で囲む。1行で済む場合も同じ\n・1行目は目的を短くまとめた要約にする。関数名や引数の型はほかの方法で分かるので、1行目で繰り返さない\n・英語で書くときは、1行目を大文字で始めピリオドで終える\n・複数行にするときは、2行目を空行にして要約と分け、3行目から詳しい説明（引数・戻り値・注意点など）を書く\n・2行目以降の字下げは、docstring を処理する道具の側で取り除く約束になっている\n```python\ndef split_name(full):\n    \"\"\"氏名を姓と名に分ける。\n\n    full は空白で区切った氏名の文字列。\n    姓と名のタプルを返す。\n    \"\"\"\n    family, given = full.split()\n    return family, given\n```\n実務では、関数を作った人以外が使い方を調べるときに docstring が読まれます。何をする関数かを1行目だけで分かるようにしておくと、help で一覧を見たときに探しやすくなります。"
+   },
+   {
+    "heading": "関数アノテーション",
+    "body": "関数アノテーション（function annotation）は、引数や戻り値にどんな値を想定しているかを書き添える、任意の情報です。引数には名前の後にコロンと式を書きます。戻り値には、引数を囲む閉じ括弧と行末のコロンの間に -> と式を書きます。デフォルト値がある引数は、アノテーションの後に = とデフォルト値を書きます。\n```python\ndef repeat_mark(mark: str, times: int = 3) -> str:\n    return mark * times\n\nprint(repeat_mark('='))\nprint(repeat_mark.__annotations__)\nprint(repeat_mark.__annotations__['return'])\n```\n```text\n===\n{'mark': <class 'str'>, 'times': <class 'int'>, 'return': <class 'str'>}\n<class 'str'>\n```\n実行すると ===、アノテーションの辞書、<class 'str'> の順に表示されます。アノテーションは関数の __annotations__ 属性に辞書として入ります。キーは引数の名前で、戻り値のものは 'return' というキーになります。値はコロンや -> の後に書いた式の値で、型の str や int を書いた場合は <class 'str'> のように表示されます。デフォルト値の 3 は辞書には入りません。\nアノテーションは一部の引数にだけ付けても、まったく付けなくてもかまいません。付けていない引数は辞書に入りません。1つも付けていない関数の __annotations__ は空の辞書です。また、書く式は型でなくてもよく、文字列などでもかまいません。\n大事なのは、Python が実行時にアノテーションを使って型を確かめたり、値を変換したりしないことです。\n```python\ndef half(n: int) -> int:\n    return n / 2\n\nprint(half(7))\nprint(half(5.0))\nprint(half.__annotations__['n'])\n```\n```text\n3.5\n2.5\n<class 'int'>\n```\n実行すると 3.5、2.5、<class 'int'> が表示されます。戻り値に int と書いていても、7 / 2 は小数の3.5 になります。引数に int と書いていても、5.0 を渡してエラーにはなりません。文字列を渡しても、関数の中の計算ができればそのまま進みます。たとえば引数に int と書いた加算の関数に '2026-12-' と '24' を渡すと、文字列がつながるだけで、TypeError にも ValueError にもなりません。型の食い違いを見つけたいときは、アノテーションを読んで検査する外部の道具（型チェッカー。mypy など）を使います。\n書く場所の間違いにも気をつけます。def f(x) -> int: が正しい形です。def f(x): -> int のように行末のコロンの後に書いたり、-> を括弧の中に書いたり、コロンを忘れたりすると文法エラーです。\n実務では、引数に何を渡せばよいかをコードを読む人や開発の道具に伝えるために使います。docstring と組み合わせると、使い方がさらに分かりやすくなります。"
+   },
+   {
+    "heading": "PEP 8 とコーディングスタイル",
+    "body": "PEP 8 は、Python のコードの書き方をそろえるための公式のスタイルガイド（style guide）です。守らなくても文法が正しければプログラムは動きますが、多くのプロジェクトがこれに従うので、ほかの人が読みやすいコードになります。主な内容は次のとおりです。\n・字下げは半角スペース4つで1段にする。タブは使わない（タブは環境によって幅が変わり、スペースと混ぜると TabError になることもある）\n・1行は79文字以下にする。長くなるときは括弧の中で改行する\n・トップレベルの関数やクラスの定義は、前後を2行の空行で区切る。クラスの中のメソッドどうしは1行の空行で区切る。関数の中の大きめのまとまりも空行で区切ってよい\n・コメントは、できれば独立した行に書く\n・docstring を書く\n・演算子（=、+、== など）の前後と、カンマの後に空白を1つ入れる。括弧のすぐ内側には空白を入れない\n・キーワード引数や、アノテーションの無い引数のデフォルト値の = の前後には空白を入れない（例：rate=0.1）。アノテーションのある引数のデフォルト値は times: int = 3 のように前後に入れる\n・クラス名は単語の頭を大文字にしてつなぐ（UpperCamelCase。例：SalesReport）。関数名・メソッド名は小文字の単語を _ でつなぐ（例：calc_total）。定数は大文字の単語を _ でつなぐ（例：MAX_COUNT）\n・メソッドの最初の引数の名前には self を使う\n・ソースファイルの文字コードは UTF-8（または ASCII）にする。ほかの国の人も読む可能性があるなら、変数名などの名前に英数字以外の文字を使わない\n次の2つは同じ働きをするコードです。上は PEP 8 から外れた書き方、下は沿った書き方です。\n```python\ndef CalcTotal( prices,rate = 0.1 ):\n    total=sum( prices )*( 1+rate )\n    return total\n```\n```python\ndef calc_total(prices, rate=0.1):\n    total = sum(prices) * (1 + rate)\n    return total\n```\n上のコードも文法としては正しく、同じように動きます。しかし関数名に大文字を混ぜている、括弧の内側に空白がある、カンマの後に空白が無い、デフォルト値の = の前後に空白がある、演算子の前後に空白が無い、という点が PEP 8 から外れています。\n長い式を79文字以内に収めたいときは、括弧で囲めば途中で改行できます。\n```python\ntotal = (base_price\n         + shipping_fee\n         - discount)\n```\n実務では、チームで書き方をそろえるとコードを読む時間が減り、変更したところも見つけやすくなります。PEP 8 に沿っているかを自動で調べる道具もあります。"
+   },
+   {
+    "heading": "間違えやすい点のまとめ",
+    "body": "・lambda 式の本体は式1つだけ。代入・return・for 文などの文を書くと SyntaxError になる。条件式（値1 if 条件 else 値2）は書ける\n・lambda 式は呼び出したときに本体を計算する。return を書かなくても、式の値が戻る\n・lambda 式で作った関数の __name__ は <lambda> になる\n・key に渡した関数の戻り値は比べるためだけに使われ、結果に並ぶのは元の要素\n・基準の値が同じ要素は、元の順番のまま並ぶ（reverse=True でも同じ値どうしは逆にならない）。max・min は同じ値なら先に出てくる要素を返す\n・key=len は関数を渡す書き方。key=len() と書くとその場で呼び出してしまい TypeError になる\n・lambda 式が使う外側の変数は、呼び出したときの値になる。作った時点の値を残すには n=n のようにデフォルト引数を使う\n・docstring になるのは本体の最初の文に置いた文字列だけ。コメントや2つ目以降の文の文字列は None のまま\n・docstring の1行目は短い要約、複数行なら2行目は空行\n・アノテーションは __annotations__ の辞書に入り、戻り値は 'return' のキー。付けていない引数は入らない\n・アノテーションと違う型の値を渡してもエラーにならない（実行時には確かめない）\n・戻り値のアノテーションは def f(x) -> int: の形。デフォルト値は x: int = 1 のようにアノテーションの後\n・PEP 8：字下げはスペース4つ、1行79文字以下、演算子の前後とカンマの後に空白、括弧のすぐ内側には空白を入れない\n・PEP 8：クラス名は SalesReport の形、関数名は calc_total の形、定数は MAX_COUNT の形"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "b-ct5-01",
+   "question": "lambda 式の説明として正しいものはどれか。",
+   "choices": [
+    "名前を付けずに、式1つで小さな関数を作る書き方",
+    "複数の文を1行にまとめて関数を作る書き方",
+    "定義した時点で本体の式を計算して値を残す書き方",
+    "すでにある関数に別の名前を付け直すための文"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "lambda 式は、lambda の後に引数、コロンの後に式を1つ書いて関数を作ります。作られた関数そのものには名前が無く、__name__ は <lambda> です。式の値がそのまま戻るので return は書きません。",
+   "wrongChoiceExplanations": {
+    "1": "本体に置けるのは式1つで、代入や for 文のような文を並べると SyntaxError になります。",
+    "2": "書いた時点では本体の式は計算されず、呼び出したときに初めて計算されます。",
+    "3": "既存の関数を別の変数に代入すれば別名になりますが、それは代入文の働きで lambda の役目ではありません。"
+   },
+   "domain": "control",
+   "service": "lambda式の基本",
+   "difficulty": 1,
+   "tags": [
+    "lambda",
+    "関数"
+   ],
+   "beginnerNote": "lambda は「名前の無い小さな関数」と覚えましょう。"
+  },
+  {
+   "id": "b-ct5-02",
+   "question": "次の lambda 式と同じ値を返す関数を def で書いたものはどれか。\n```python\ndouble = lambda n: n * 2\n```",
+   "choices": [
+    "def double(n): n * 2",
+    "def double(n): return n * 2",
+    "def double(): return n * 2",
+    "def double(n) -> n * 2"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "lambda 式ではコロンの後の式の値がそのまま戻りますが、def では値を戻すために return を書く必要があります。def double(n): return n * 2 のように、短い本体なら1行で書くこともできます。",
+   "wrongChoiceExplanations": {
+    "0": "計算はしていますが、値を呼び出し元へ戻す文が無いので、呼び出すと None が返ります。",
+    "2": "引数の並びが空なので、double(5) のように値を渡すと TypeError になります。",
+    "3": "-> は戻り値のアノテーションを書く記号で計算した値を戻す働きは無く、行末のコロンも無いので文法エラーです。"
+   },
+   "domain": "control",
+   "service": "lambda式の基本",
+   "difficulty": 2,
+   "tags": [
+    "lambda",
+    "関数"
+   ],
+   "beginnerNote": "def では値を戻す文を書く点が lambda と違います。"
+  },
+  {
+   "id": "b-ct5-03",
+   "question": "lambda 式の本体に書けるものはどれか。",
+   "choices": [
+    "total = price * 2 のような代入",
+    "for 文による繰り返し",
+    "'A' if x > 0 else 'B' のような条件式",
+    "return price * 2 のような return 文"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "lambda 式の本体には式を1つだけ書けます。値1 if 条件 else 値2 の条件式は、2つの値から1つを選ぶ式なので書けます。代入・return・for 文などの文を書くと SyntaxError になります。",
+   "wrongChoiceExplanations": {
+    "0": "代入は文なので本体には置けず、書くと SyntaxError になります。",
+    "1": "for 文は字下げしたブロックを伴う文で、式1つしか置けない場所には書けません。",
+    "3": "lambda 式は式の値をそのまま戻す作りなので、戻すための文を書くと構文エラーです。"
+   },
+   "domain": "control",
+   "service": "lambda式の基本",
+   "difficulty": 1,
+   "tags": [
+    "lambda",
+    "関数"
+   ],
+   "beginnerNote": "文と式の違いがポイントです。"
+  },
+  {
+   "id": "b-ct5-04",
+   "question": "sorted 関数の key 引数の役割として正しいものはどれか。",
+   "choices": [
+    "並べ替えた結果から取り出す要素の個数を指定する",
+    "要素どうしを比べずに、元の順番のまま返すよう指定する",
+    "key が返した値を、元の要素の代わりに並べて返させる",
+    "各要素から比べるための値を取り出す関数を指定する"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "key には関数を渡します。sorted は各要素をその関数に渡し、戻った値どうしを比べて並べます。結果に並ぶのは元の要素で、key の戻り値ではありません。lambda 式はこの関数を短く書くのによく使われます。",
+   "wrongChoiceExplanations": {
+    "0": "個数を絞る働きは無く、全要素が並べ替えられて返ります。",
+    "1": "元の順番が保たれるのは基準の値が同じ要素どうしだけで、全体は並べ替えられます。",
+    "2": "結果のリストに並ぶのは元の要素で、key の戻り値に置き換わることはありません。"
+   },
+   "domain": "control",
+   "service": "並べ替えのkey",
+   "difficulty": 1,
+   "tags": [
+    "lambda",
+    "sorted・max・min"
+   ],
+   "beginnerNote": "key は「何を基準に比べるか」を渡す引数です。"
+  },
+  {
+   "id": "b-ct5-05",
+   "question": "次のコードの出力はどれか。\n```python\nstaff = [('田中', 30), ('小林', 25), ('中村', 41)]\nprint(sorted(staff, key=lambda s: s[1])[0][0])\n```",
+   "choices": [
+    "小林",
+    "田中",
+    "中村",
+    "25"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "key の lambda 式は各タプルの s[1]（数値）を返すので、数値の小さい順に並びます。先頭は ('小林', 25) で、その [0] は名前の 小林 です。並ぶのは元のタプルなので、[0][0] で名前を取り出せます。",
+   "wrongChoiceExplanations": {
+    "1": "元のリストの先頭の名前で、並べ替えが行われたことを見落としています。",
+    "2": "数値の大きい順と取り違えた場合や、key を付けずに名前の文字列で比べた場合に先頭になる名前です。",
+    "3": "最後の添字を [1] と読んだ場合の値で、[0][0] はタプルの最初の要素を指します。"
+   },
+   "domain": "control",
+   "service": "並べ替えのkey",
+   "difficulty": 2,
+   "tags": [
+    "lambda",
+    "sorted・max・min"
+   ],
+   "beginnerNote": "並ぶのは元のタプルだと意識しましょう。",
+   "run": {
+    "stdout": "小林"
+   }
+  },
+  {
+   "id": "b-ct5-06",
+   "question": "次のコードの出力はどれか。\n```python\npick = max(['りんご', 'みかん', 'もも'], key=lambda w: len(w))\nprint(pick)\n```",
+   "choices": [
+    "みかん",
+    "りんご",
+    "もも",
+    "3"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "key により文字数で比べます。りんご と みかん はどちらも3文字で最大です。max は基準の値が同じ要素が複数あるとき、先に出てくる要素を返すので りんご になります。返るのは元の要素で、文字数ではありません。",
+   "wrongChoiceExplanations": {
+    "0": "最大の文字数の要素が2つあるとき、後ろの要素が選ばれると考えた値です。",
+    "2": "文字数が最も少ない要素で、最小を求める関数と取り違えています。",
+    "3": "key の戻り値である文字数がそのまま返ると考えた値です。"
+   },
+   "domain": "control",
+   "service": "並べ替えのkey",
+   "difficulty": 2,
+   "tags": [
+    "lambda",
+    "sorted・max・min"
+   ],
+   "beginnerNote": "同じ値が並んだときにどれが返るかに注意します。",
+   "run": {
+    "stdout": "りんご"
+   }
+  },
+  {
+   "id": "b-ct5-07",
+   "question": "文字数の少ない順に並べたい。sorted(words, ...) に渡す key 引数の書き方として正しいものはどれか。\n```python\nwords = ['会議室', '本', '書類']\n```",
+   "choices": [
+    "key=len()",
+    "key='len'",
+    "key=len",
+    "key=lambda w: len"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "key には関数そのものを渡します。len は名前だけを書けば関数として渡せるので key=len で文字数の順に並びます。lambda w: len(w) と書いても同じ結果です。",
+   "wrongChoiceExplanations": {
+    "0": "括弧を付けるとその場で len を呼び出してしまい、引数が無いので TypeError になります。",
+    "1": "文字列 'len' は関数ではないので、要素に対して呼び出せず TypeError になります。",
+    "3": "この lambda 式は文字数ではなく関数 len そのものを返すので、比べられず TypeError になります。"
+   },
+   "domain": "control",
+   "service": "並べ替えのkey",
+   "difficulty": 2,
+   "tags": [
+    "lambda",
+    "sorted・max・min"
+   ],
+   "beginnerNote": "関数を渡すときは括弧を付けません。"
+  },
+  {
+   "id": "b-ct5-08",
+   "question": "ドキュメンテーション文字列（docstring）の説明として正しいものはどれか。",
+   "choices": [
+    "関数の def の行より前に書く、# で始まる説明",
+    "関数の最後に書く、戻り値を説明するコメント",
+    "関数を呼び出すたびに画面に表示される説明文",
+    "関数の本体の最初の文として書く文字列リテラル"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "docstring は、def の次の行から始まる本体の最初の文として置いた文字列です。関数の __doc__ 属性に入り、help で調べたときに表示されます。慣習として三重引用符で囲みます。",
+   "wrongChoiceExplanations": {
+    "0": "# で始まる行はコメントで、文字列ではないため __doc__ には入りません。",
+    "1": "本体の最後に置いた文字列やコメントは、関数の説明として登録されません。",
+    "2": "呼び出しただけでは説明は表示されず、help などで調べたときに読まれます。"
+   },
+   "domain": "control",
+   "service": "ドキュメント文字列",
+   "difficulty": 1,
+   "tags": [
+    "docstring",
+    "関数"
+   ],
+   "beginnerNote": "置く場所が決まっている点を押さえましょう。"
+  },
+  {
+   "id": "b-ct5-09",
+   "question": "関数 f のドキュメンテーション文字列を取り出す書き方として正しいものはどれか。",
+   "choices": [
+    "f.__doc__",
+    "f.__name__",
+    "f.__annotations__",
+    "f.__doc__()"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "docstring は関数の __doc__ 属性に文字列として入っています。f.__doc__ と書けば取り出せます。説明を書いていない関数でもこの属性はあり、その場合の値は None です。",
+   "wrongChoiceExplanations": {
+    "1": "関数の名前の文字列が得られる属性で、lambda 式で作った関数なら <lambda> になります。",
+    "2": "引数や戻り値に付けたアノテーションをまとめた辞書が得られる属性です。",
+    "3": "文字列は関数ではないので、後ろに括弧を付けて呼び出すと TypeError になります。"
+   },
+   "domain": "control",
+   "service": "ドキュメント文字列",
+   "difficulty": 1,
+   "tags": [
+    "docstring",
+    "関数"
+   ],
+   "beginnerNote": "__ が前後に付く特別な属性名を区別しましょう。"
+  },
+  {
+   "id": "b-ct5-10",
+   "question": "ドキュメンテーション文字列の書き方の慣習として正しいものはどれか。",
+   "choices": [
+    "1行目には関数名と引数の型を並べて書いておく",
+    "1行目は目的の要約にし、詳しい説明は空行の後に書く",
+    "複数行にするときは、2行目からすぐ詳しい説明を続ける",
+    "一重引用符で囲み、1行に収まらない説明は書かない"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "1行目は関数の目的を短くまとめた要約にします。複数行にするときは2行目を空行にして要約と分け、3行目から引数や戻り値などの詳しい説明を書きます。囲みは三重引用符が慣習です。",
+   "wrongChoiceExplanations": {
+    "0": "関数名や型は関数の定義やアノテーションから分かるため、1行目で繰り返さないのが慣習です。",
+    "2": "要約のすぐ下に本文を続けると、要約と詳しい説明の境目が分からなくなります。",
+    "3": "囲みは三重引用符が慣習で、複数行の詳しい説明を書いてもかまいません。"
+   },
+   "domain": "control",
+   "service": "ドキュメント文字列",
+   "difficulty": 2,
+   "tags": [
+    "docstring",
+    "関数"
+   ],
+   "beginnerNote": "1行目は要約、と覚えましょう。"
+  },
+  {
+   "id": "b-ct5-11",
+   "question": "戻り値が int であることを関数アノテーションで示す書き方として正しいものはどれか。",
+   "choices": [
+    "def area(w, h): -> int",
+    "def area(w, h) int:",
+    "def area(w, h) -> int:",
+    "def area(w, h -> int):"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "戻り値のアノテーションは、引数を囲む閉じ括弧の後、行末のコロンの前に -> と式を書きます。この形なら関数の __annotations__ に 'return' というキーで記録されます。",
+   "wrongChoiceExplanations": {
+    "0": "行末のコロンの後に置いているので、関数の本体の位置に矢印が来てしまい文法エラーです。",
+    "1": "型の前に矢印の記号が無く、Python はこの行を解釈できず文法エラーになります。",
+    "3": "矢印は引数の並びの中には書けないので、文法エラーになります。"
+   },
+   "domain": "control",
+   "service": "関数アノテーション",
+   "difficulty": 1,
+   "tags": [
+    "アノテーション",
+    "関数"
+   ],
+   "beginnerNote": "矢印とコロンの順番を確かめましょう。"
+  },
+  {
+   "id": "b-ct5-12",
+   "question": "関数アノテーションの説明として正しいものはどれか。",
+   "choices": [
+    "指定と違う型の値を渡すと、実行時に TypeError になる",
+    "指定した型へ、渡した引数の値が自動で変換される",
+    "どれか1つの引数に付けたら、全部の引数に付けないと文法エラーになる",
+    "実行時に型は確かめられず、関数に添えた情報として残る"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "アノテーションは想定する型などを書き添える任意の情報で、__annotations__ に辞書として残ります。Python は実行時にこれを使って型を確かめたり変換したりしません。型の食い違いは外部の型チェッカーで調べます。",
+   "wrongChoiceExplanations": {
+    "0": "int と書いた引数に 5.0 を渡しても、関数の中の計算ができればそのまま進みます。",
+    "1": "'8' を渡せば文字列のまま関数の中で使われ、int などへ変換されることはありません。",
+    "2": "一部の引数にだけ付けることも、1つも付けないこともできます。"
+   },
+   "domain": "control",
+   "service": "関数アノテーション",
+   "difficulty": 2,
+   "tags": [
+    "アノテーション",
+    "関数"
+   ],
+   "beginnerNote": "書いても型が強制されない点が大事です。"
+  },
+  {
+   "id": "b-ct5-13",
+   "question": "次のコードの出力はどれか。\n```python\ndef unit_price(total: int, qty: int) -> float:\n    return total / qty\n\nprint(unit_price.__annotations__['return'])\n```",
+   "choices": [
+    "<class 'float'>",
+    "<class 'int'>",
+    "None",
+    "例外 KeyError"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "戻り値のアノテーションは __annotations__ の辞書に 'return' というキーで入ります。値は -> の後に書いた float で、print すると <class 'float'> と表示されます。関数そのものは呼び出していません。",
+   "wrongChoiceExplanations": {
+    "1": "引数 total や qty に付けたアノテーションの値で、戻り値のものとは別のキーです。",
+    "2": "関数を呼び出していないので戻り値は関係なく、辞書に入っている型が取り出されます。",
+    "3": "-> で書いた情報も辞書に記録されるので、このキーで取り出せます。"
+   },
+   "domain": "control",
+   "service": "関数アノテーション",
+   "difficulty": 2,
+   "tags": [
+    "アノテーション",
+    "関数"
+   ],
+   "beginnerNote": "戻り値の情報がどのキーで入るかを思い出しましょう。",
+   "run": {
+    "stdout": "<class 'float'>"
+   }
+  },
+  {
+   "id": "b-ct5-14",
+   "question": "PEP 8 が勧める字下げの書き方はどれか。",
+   "choices": [
+    "タブ1つで1段を表す",
+    "半角スペース4つで1段を表す",
+    "半角スペース2つで1段を表す",
+    "段ごとにタブとスペースを交互に使う"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "PEP 8 は字下げを半角スペース4つで1段にし、タブを使わないよう勧めています。タブは環境によって表示の幅が変わるためです。字下げの幅がそろっていれば文法上はほかの幅でも動きますが、スタイルとしてはこの書き方です。",
+   "wrongChoiceExplanations": {
+    "0": "タブは環境によって幅が変わるため、PEP 8 では字下げに使わないよう勧めています。",
+    "2": "2つでも文法上は動きますが、PEP 8 が勧める幅より狭い書き方です。",
+    "3": "タブとスペースを混ぜると見た目と解釈がずれ、TabError になることもあります。"
+   },
+   "domain": "control",
+   "service": "PEP 8のスタイル",
+   "difficulty": 1,
+   "tags": [
+    "PEP 8",
+    "スタイル"
+   ],
+   "beginnerNote": "PEP 8 は公式のスタイルガイドです。"
+  },
+  {
+   "id": "b-ct5-15",
+   "question": "PEP 8 の命名の慣習に沿った組み合わせはどれか。",
+   "choices": [
+    "クラス名 sales_report、関数名 CalcTotal",
+    "クラス名 SALESREPORT、関数名 calcTotal",
+    "クラス名 SalesReport、関数名 calc_total",
+    "クラス名 salesReport、関数名 Calc_Total"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "PEP 8 では、クラス名は単語の頭を大文字にしてつなぐ形、関数名やメソッド名は小文字の単語を _ でつなぐ形にします。全部大文字の単語を _ でつなぐ形は定数に使います。",
+   "wrongChoiceExplanations": {
+    "0": "クラスと関数で使う書き方が入れ替わった組み合わせです。",
+    "1": "全部大文字の名前は定数に使う慣習で、途中だけ大文字の calcTotal も関数名の形から外れます。",
+    "3": "先頭を小文字にした salesReport はクラス名の形から外れ、大文字を混ぜた Calc_Total も関数名の形ではありません。"
+   },
+   "domain": "control",
+   "service": "PEP 8のスタイル",
+   "difficulty": 2,
+   "tags": [
+    "PEP 8",
+    "スタイル"
+   ],
+   "beginnerNote": "クラスと関数で名前の形が違います。"
+  },
+  {
+   "id": "q-ct5-01",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\nfee = lambda km, base=200: base + km * 50\nprint(fee(3))\nprint(fee(3, 100))\n```",
+   "choices": [
+    "150 250",
+    "350 350",
+    "250 350",
+    "350 250"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "1回目は base を省略したのでデフォルト値の200が使われ、200 + 3 * 50 で350です。2回目は base に100を渡したので 100 + 150 で250です。lambda 式の引数にも def と同じようにデフォルト値を付けられます。",
+   "wrongChoiceExplanations": {
+    "0": "1回目でデフォルト値を足し忘れ、km * 50 の部分だけを計算した値です。",
+    "1": "2回目に渡した 100 で base が上書きされることを見落としています。",
+    "2": "2つの呼び出しの結果を逆の順に並べています。"
+   },
+   "domain": "control",
+   "service": "lambda式の基本",
+   "difficulty": 2,
+   "tags": [
+    "lambda",
+    "関数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "350\n250"
+   }
+  },
+  {
+   "id": "q-ct5-02",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\norders = [('B-02', 3), ('A-10', 5), ('C-01', 3)]\nfor code, qty in sorted(orders, key=lambda o: o[1]):\n    print(code)\n```",
+   "choices": [
+    "B-02 C-01 A-10",
+    "C-01 B-02 A-10",
+    "A-10 B-02 C-01",
+    "3 3 5"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "数量 o[1] の小さい順に並べます。数量3の B-02 と C-01 は基準の値が同じなので、元のリストでの順番のまま B-02、C-01 と並び、最後に数量5の A-10 が来ます。for でタプルを code と qty に分けて code だけを表示します。",
+   "wrongChoiceExplanations": {
+    "1": "同じ数量の要素がコードの順にも並べ直されると考えた結果です。",
+    "2": "key を付けずに、タプルの先頭のコード文字列で比べた場合の順番です。",
+    "3": "key の戻り値である数量が表示されると考えた結果で、print しているのは code です。"
+   },
+   "domain": "control",
+   "service": "並べ替えのkey",
+   "difficulty": 2,
+   "tags": [
+    "lambda",
+    "sorted・max・min"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "B-02\nC-01\nA-10"
+   }
+  },
+  {
+   "id": "q-ct5-03",
+   "question": "次のコードの出力はどれか。\n```python\ndef make_check(limit):\n    return lambda value: value <= limit\n\ncheck = make_check(100)\nprint(check(100), check(150))\n```",
+   "choices": [
+    "False False",
+    "True False",
+    "True True",
+    "False True"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "make_check(100) が返した lambda 式は、外側の引数 limit が100であることを覚えています。100 <= 100 は境界を含むので True、150 <= 100 は False です。",
+   "wrongChoiceExplanations": {
+    "0": "<= を < と読み、境界の100を範囲外と考えた結果です。",
+    "2": "limit が100に決まっていることを見落とし、150 も範囲内としています。",
+    "3": "<= を > と読み、limit より大きいかどうかを調べたと考えた結果で、100 は範囲外、150 は範囲内になります。"
+   },
+   "domain": "control",
+   "service": "外側の変数の参照",
+   "difficulty": 2,
+   "tags": [
+    "lambda",
+    "スコープ"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "True False"
+   }
+  },
+  {
+   "id": "q-ct5-04",
+   "question": "次のコードの出力はどれか。\n```python\ndef count_rows(rows):\n    n = len(rows)\n    \"\"\"行数を返す。\"\"\"\n    return n\n\nprint(count_rows.__doc__)\n```",
+   "choices": [
+    "行数を返す。",
+    "count_rows",
+    "None",
+    "例外 AttributeError"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "docstring になるのは本体の最初の文に置いた文字列だけです。このコードでは最初の文が代入で、文字列は2つ目の文なので説明として登録されず、__doc__ は None のままです。",
+   "wrongChoiceExplanations": {
+    "0": "文字列は書いてありますが、本体の先頭ではない位置に置かれています。",
+    "1": "関数の名前が入っているのは __name__ で、ここで調べている属性とは別です。",
+    "3": "説明が無い関数でもこの属性自体は存在するので、例外にはなりません。"
+   },
+   "domain": "control",
+   "service": "ドキュメント文字列",
+   "difficulty": 2,
+   "tags": [
+    "docstring",
+    "関数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "None"
+   }
+  },
+  {
+   "id": "q-ct5-05",
+   "question": "次のコードの出力はどれか。\n```python\ndef ship(item, qty: int = 1) -> str:\n    return item * qty\n\nprint(ship.__annotations__)\n```",
+   "choices": [
+    "{'item': None, 'qty': <class 'int'>, 'return': <class 'str'>}",
+    "{'qty': 1, 'return': <class 'str'>}",
+    "{'qty': <class 'int'>}",
+    "{'qty': <class 'int'>, 'return': <class 'str'>}"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "アノテーションを付けたのは qty と戻り値だけなので、辞書のキーは 'qty' と 'return' の2つです。値はコロンや -> の後に書いた型で、デフォルト値の1は入りません。item は付けていないので辞書に現れません。",
+   "wrongChoiceExplanations": {
+    "0": "アノテーションの無い引数は辞書に入らず、None で埋められることもありません。",
+    "1": "1 は引数のデフォルト値で、アノテーションとして記録される情報ではありません。",
+    "2": "-> で示した戻り値の情報を見落としています。"
+   },
+   "domain": "control",
+   "service": "関数アノテーション",
+   "difficulty": 2,
+   "tags": [
+    "アノテーション",
+    "関数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "{'qty': <class 'int'>, 'return': <class 'str'>}"
+   }
+  },
+  {
+   "id": "q-ct5-06",
+   "question": "次のコードの出力はどれか。\n```python\ndef add_days(start: int, days: int) -> int:\n    return start + days\n\nprint(add_days('2026-12-', '24'))\n```",
+   "choices": [
+    "2026-12-24",
+    "例外 TypeError",
+    "例外 ValueError",
+    "None"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "アノテーションに int と書いても、Python は実行時に型を確かめません。文字列どうしの + は連結なので、'2026-12-' と '24' がつながって 2026-12-24 と表示されます。",
+   "wrongChoiceExplanations": {
+    "1": "int 指定の引数に文字列を渡すと止まると考えた結果ですが、実行時の型の検査は行われません。",
+    "2": "int への変換が試みられて失敗すると考えた結果ですが、値の変換は行われません。",
+    "3": "関数は加算の結果を戻しているので、何も返らない形にはなりません。"
+   },
+   "domain": "control",
+   "service": "関数アノテーション",
+   "difficulty": 3,
+   "tags": [
+    "アノテーション",
+    "関数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2026-12-24"
+   }
+  },
+  {
+   "id": "q-ct5-07",
+   "question": "次のリストを価格の高い順に並べたリストを表示するコードとして正しいものはどれか。\n```python\nmenu = [('コーヒー', 450), ('紅茶', 400), ('ケーキ', 520)]\n```",
+   "choices": [
+    "print(sorted(menu, key=lambda m: m[1]))",
+    "print(sorted(menu, key=lambda m: m[1], reverse=True))",
+    "print(sorted(menu, key=lambda m: m[0], reverse=True))",
+    "print(sorted(menu, key=lambda m[1]: m, reverse=True))"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "価格はタプルの m[1] なので key=lambda m: m[1] を基準にし、reverse=True で大きい順にします。結果は ケーキ、コーヒー、紅茶 の順のタプルのリストです。",
+   "wrongChoiceExplanations": {
+    "0": "基準は価格で合っていますが、reverse の指定が無いので安い順に並びます。",
+    "2": "m[0] は品名なので、価格ではなく品名の文字列の順に並びます。",
+    "3": "lambda の後に置けるのは引数の名前で、m[1] のような添字は書けず文法エラーです。"
+   },
+   "domain": "control",
+   "service": "並べ替えのkey",
+   "difficulty": 2,
+   "tags": [
+    "lambda",
+    "sorted・max・min"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-ct5-08",
+   "question": "次のコードの出力はどれか。\n```python\nrate = 10\ncalc = lambda price: price * rate\nrate = 20\nprint(calc(100))\n```",
+   "choices": [
+    "1000",
+    "None",
+    "2000",
+    "例外 NameError"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "lambda 式が使う外側の変数 rate は、作った時点ではなく呼び出したときの値で計算されます。calc(100) を呼ぶ時点で rate は20なので、100 * 20 で2000です。",
+   "wrongChoiceExplanations": {
+    "0": "lambda 式を作った時点の rate が保存されると考えた値です。",
+    "1": "return が無いので値が戻らないと考えた結果ですが、lambda 式は本体の式の値を戻します。",
+    "3": "rate は呼び出す前に定義されているので、名前が見つからないことはありません。"
+   },
+   "domain": "control",
+   "service": "外側の変数の参照",
+   "difficulty": 3,
+   "tags": [
+    "lambda",
+    "スコープ"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2000"
+   }
+  },
+  {
+   "id": "q-ct5-09",
+   "question": "次のコードの出力はどれか。\n```python\ntasks = []\nfor n in range(1, 4):\n    tasks.append(lambda x, n=n: x * n)\nprint(tasks[0](5), tasks[2](5))\n```",
+   "choices": [
+    "15 15",
+    "0 10",
+    "5 10",
+    "5 15"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "n=n のデフォルト引数は関数を作った時点で評価されるので、3つの関数はそれぞれ n が1、2、3を持ちます。tasks[0](5) は 5 * 1 で5、tasks[2](5) は 5 * 3 で15です。",
+   "wrongChoiceExplanations": {
+    "0": "デフォルト引数が無い場合のように、全部の関数がループ終了後の n を使うと考えた結果です。",
+    "1": "range(1, 4) が0から始まると考え、n を0と2にした値です。",
+    "2": "tasks[2] を2番目の関数と数えて、n を2にした値です。"
+   },
+   "domain": "control",
+   "service": "外側の変数の参照",
+   "difficulty": 3,
+   "tags": [
+    "lambda",
+    "スコープ"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "5 15"
+   }
+  },
+  {
+   "id": "q-ct5-10",
+   "question": "PEP 8 の空白の入れ方に沿っている行はどれか。",
+   "choices": [
+    "total = price * qty + fee",
+    "total=price*qty+fee",
+    "total = sum( prices ) + fee",
+    "items = [10 , 20 , 30]"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "PEP 8 は代入の = や + などの演算子の前後に空白を1つ入れ、括弧のすぐ内側やカンマの前には空白を入れないよう勧めています。どの行も文法としては正しく動きます。",
+   "wrongChoiceExplanations": {
+    "1": "代入や演算子の前後に空白が無く、詰まって読みにくい書き方です。",
+    "2": "括弧のすぐ内側に空白を入れているのが PEP 8 から外れています。",
+    "3": "カンマの前に空白を入れているのが PEP 8 から外れています。"
+   },
+   "domain": "control",
+   "service": "PEP 8のスタイル",
+   "difficulty": 2,
+   "tags": [
+    "PEP 8",
+    "スタイル"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-ct5-11",
+   "question": "点数 s が80以上なら 'A'、それ以外なら 'B' を返す関数を作るコードとして正しいものはどれか。",
+   "choices": [
+    "grade = lambda s: if s >= 80: 'A' else: 'B'",
+    "grade = lambda s: 'A' if s >= 80 else 'B'",
+    "grade = lambda s: return 'A' if s >= 80 else 'B'",
+    "grade = lambda s: 'A' if s > 80 else 'B'"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "lambda 式の本体には式を1つ書きます。値1 if 条件 else 値2 の条件式は式なので使えます。80以上という条件なので比較は >= にし、80 ちょうどでも 'A' になるようにします。",
+   "wrongChoiceExplanations": {
+    "0": "if 文の形で書いており、文は lambda 式の本体に置けないので SyntaxError です。",
+    "2": "戻すための文を本体に書いているので、SyntaxError になります。",
+    "3": "> は80を含まないので、80点のときに 'B' が返り条件と合いません。"
+   },
+   "domain": "control",
+   "service": "lambda式の基本",
+   "difficulty": 2,
+   "tags": [
+    "lambda",
+    "関数"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-ct5-12",
+   "question": "次のコードの出力はどれか。\n```python\nshops = [('北店', 120), ('南店', 95), ('東店', 95)]\nbest = min(shops, key=lambda s: s[1])\nprint(best[0])\n```",
+   "choices": [
+    "東店",
+    "北店",
+    "南店",
+    "95"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "key により数値で比べます。最小の95を持つのは 南店 と 東店 の2つで、min は同じ値なら先に出てくる要素を返すので ('南店', 95) です。その [0] で 南店 が表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "最小の値を持つ要素が2つあるとき、後ろの要素が返ると考えた結果です。",
+    "1": "最大の値を持つ要素で、大きいほうを求める関数と取り違えています。",
+    "3": "返ったタプルの [1] を表示したと考えた値で、表示しているのは [0] です。"
+   },
+   "domain": "control",
+   "service": "並べ替えのkey",
+   "difficulty": 2,
+   "tags": [
+    "lambda",
+    "sorted・max・min"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "南店"
+   }
+  },
+  {
+   "id": "q-ct5-13",
+   "question": "次のコードの出力はどれか。\n```python\ncodes = ['X3', 'A9', 'K1']\nprint(sorted(codes, key=lambda c: c[-1]))\n```",
+   "choices": [
+    "['A9', 'K1', 'X3']",
+    "['A9', 'X3', 'K1']",
+    "['1', '3', '9']",
+    "['K1', 'X3', 'A9']"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "c[-1] は文字列の最後の1文字です。基準は '3'、'9'、'1' で、小さい順は '1'、'3'、'9' なので、元の要素は K1、X3、A9 の順に並びます。",
+   "wrongChoiceExplanations": {
+    "0": "key を付けずに先頭の文字から比べた場合の順番です。",
+    "1": "最後の文字を基準にしていますが、大きい順に並べた場合の順番です。",
+    "2": "key の戻り値が要素の代わりに並ぶと考えた結果です。"
+   },
+   "domain": "control",
+   "service": "並べ替えのkey",
+   "difficulty": 3,
+   "tags": [
+    "lambda",
+    "sorted・max・min"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['K1', 'X3', 'A9']"
+   }
+  },
+  {
+   "id": "q-ct5-14",
+   "question": "PEP 8 の内容として正しいものはどれか。",
+   "choices": [
+    "1行は79文字以下に収めることを勧めている",
+    "トップレベルの関数定義の間は空行を入れずに詰める",
+    "コメントはできるだけ文の右側に続けて書く",
+    "1行は120文字以下なら何文字でもよいとしている"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "PEP 8 は1行を79文字以下にすることを勧めています。長い式は括弧の中で改行して収めます。あわせて、関数やクラスの定義を空行で区切ること、コメントはできれば独立した行に書くことも勧めています。",
+   "wrongChoiceExplanations": {
+    "1": "トップレベルの関数やクラスの定義は、前後を2行の空行で区切るよう勧めています。",
+    "2": "コメントは、できれば独立した行に書くよう勧めています。",
+    "3": "120 は PEP 8 が示す上限ではなく、もっと短い文字数が目安として書かれています。"
+   },
+   "domain": "control",
+   "service": "PEP 8のスタイル",
+   "difficulty": 2,
+   "tags": [
+    "PEP 8",
+    "スタイル"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-ct5-15",
+   "question": "次のコードの出力はどれか。\n```python\ndef rate():\n    '税率を返す。'\n    return 10\n\nprint(rate.__doc__, rate())\n```",
+   "choices": [
+    "None 10",
+    "税率を返す。 10",
+    "'税率を返す。' 10",
+    "10"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "本体の最初の文が文字列リテラルなので、一重引用符で囲んだ1行の文字列でも docstring になります。print は文字列を引用符なしで表示し、続けて rate() の戻り値10を空白で区切って表示します。",
+   "wrongChoiceExplanations": {
+    "0": "三重引用符でないと docstring にならないと考えた結果です。",
+    "2": "print は文字列を引用符を付けずに表示するので、引用符は出ません。",
+    "3": "print に渡した2つの値のうち、先の値が表示されないと考えた結果です。"
+   },
+   "domain": "control",
+   "service": "ドキュメント文字列",
+   "difficulty": 2,
+   "tags": [
+    "docstring",
+    "関数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "税率を返す。 10"
+   }
+  },
+  {
+   "id": "d-ct5-01",
+   "question": "lambda 式の説明として誤っているものはどれか。",
+   "choices": [
+    "引数にデフォルト値を付けることができる",
+    "引数を1つも取らない lambda 式も書ける",
+    "本体には return 文を含む複数の文を書ける",
+    "外側の関数の変数を本体の式で参照できる"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "lambda 式の本体に書けるのは式1つだけで、return 文などの文を書くと SyntaxError になります。デフォルト値、引数なし、外側の変数の参照はいずれもできます。",
+   "wrongChoiceExplanations": {
+    "0": "lambda w, h=1: w * h のように、def と同じ形でデフォルト値を指定できます。",
+    "1": "lambda: 0 のように、lambda の直後にコロンを書けば引数なしの関数になります。",
+    "3": "関数の中で作った lambda 式は、その関数の引数などを本体の式で使えます。"
+   },
+   "domain": "control",
+   "service": "lambda式の基本",
+   "difficulty": 3,
+   "tags": [
+    "lambda",
+    "関数"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-ct5-02",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\nscores = [('A班', 70), ('B班', 85), ('C班', 70)]\nranked = sorted(scores, key=lambda s: -s[1])\nfor name, pt in ranked:\n    print(name)\n```",
+   "choices": [
+    "B班 C班 A班",
+    "A班 C班 B班",
+    "C班 A班 B班",
+    "B班 A班 C班"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "key は点数の符号を反転した値なので、点数の大きいものほど基準が小さくなり、大きい順に並びます。85 の B班 が先頭です。70 の A班 と C班 は基準が同じなので、元の順番のまま A班、C班 と並びます。",
+   "wrongChoiceExplanations": {
+    "0": "同じ点数どうしの順番まで逆になると考えた結果です。",
+    "1": "符号の反転を見落とし、点数の小さい順に並べた結果です。",
+    "2": "符号の反転を見落として点数の小さい順に並べ、さらに同じ70点の A班 と C班 の順番まで入れ替えた結果です。"
+   },
+   "domain": "control",
+   "service": "並べ替えのkey",
+   "difficulty": 3,
+   "tags": [
+    "lambda",
+    "sorted・max・min"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "B班\nA班\nC班"
+   }
+  },
+  {
+   "id": "d-ct5-03",
+   "question": "次のコードの出力はどれか。\n```python\ndef make_labeler(prefix):\n    label = lambda s: prefix + s\n    prefix = prefix + '-'\n    return label\n\nf = make_labeler('No')\nprint(f('7'))\n```",
+   "choices": [
+    "No-7",
+    "No7",
+    "No7-",
+    "例外 NameError"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "lambda 式が使う外側の変数 prefix は、呼び出したときの値になります。lambda 式を作った後で prefix が 'No-' に書き換えられ、その後に f('7') を呼ぶので、'No-' と '7' がつながります。",
+   "wrongChoiceExplanations": {
+    "1": "lambda 式を作った時点の prefix の値が保存されると考えた結果です。",
+    "2": "書き換えで付けた文字が、引数の後ろに付くと読み違えた結果です。",
+    "3": "make_labeler が終わった後でも、返した関数は外側の変数を参照できます。"
+   },
+   "domain": "control",
+   "service": "外側の変数の参照",
+   "difficulty": 3,
+   "tags": [
+    "lambda",
+    "スコープ"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "No-7"
+   }
+  },
+  {
+   "id": "d-ct5-04",
+   "question": "関数アノテーションの説明として誤っているものはどれか。",
+   "choices": [
+    "戻り値のアノテーションは 'return' というキーで記録される",
+    "アノテーションと違う型の値を渡すと、実行時に止まる",
+    "アノテーションには型だけでなく文字列なども書ける",
+    "デフォルト値と一緒に書くときは、アノテーションを先に書く"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "Python は実行時にアノテーションを使って型を確かめないので、違う型の値を渡しても、関数の中の処理ができればそのまま進みます。キーの名前・書ける式・デフォルト値との順番の記述は正しい内容です。",
+   "wrongChoiceExplanations": {
+    "0": "-> の後に書いた情報は、__annotations__ の辞書に 'return' のキーで入ります。",
+    "2": "アノテーションは式であればよく、ship(item, qty: '個数') のような文字列も書けます。",
+    "3": "times: int = 3 のように、コロンと型の後に = とデフォルト値を書きます。"
+   },
+   "domain": "control",
+   "service": "関数アノテーション",
+   "difficulty": 3,
+   "tags": [
+    "アノテーション",
+    "関数"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-ct5-05",
+   "question": "次のコードの出力はどれか。\n```python\ndef apply_all(func, *values):\n    result = []\n    for v in values:\n        result.append(func(v))\n    return result\n\nprint(apply_all(lambda p: p // 100, 250, 999, 1000))\n```",
+   "choices": [
+    "[2.5, 9.99, 10.0]",
+    "[3, 10, 10]",
+    "[2, 9, 10]",
+    "[2]"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "lambda 式は関数なので、引数としてほかの関数に渡せます。*values には 250、999、1000 がタプルで入り、それぞれに p // 100 を計算します。// は小数点以下を切り捨てる割り算なので 2、9、10 です。",
+   "wrongChoiceExplanations": {
+    "0": "// を小数まで求める割り算 / と取り違えた結果です。",
+    "1": "切り捨てではなく四捨五入や切り上げをすると考えた結果です。",
+    "3": "*values が最初の1つの値しか受け取らないと考えた結果です。"
+   },
+   "domain": "control",
+   "service": "lambda式の基本",
+   "difficulty": 3,
+   "tags": [
+    "lambda",
+    "関数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[2, 9, 10]"
+   }
+  },
+  {
+   "id": "d-ct5-06",
+   "question": "次の行を PEP 8 に沿って書き直したものとして最も適切なものはどれか。\n```python\ndef GetTax( Price,Rate=0.1 ):\n    return Price * Rate\n```",
+   "choices": [
+    "def get_tax(price, rate = 0.1):",
+    "def GetTax(price, rate=0.1):",
+    "def get_tax( price, rate=0.1 ):",
+    "def get_tax(price, rate=0.1):"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "関数名と引数名は小文字の単語を _ でつなぐ形にし、括弧のすぐ内側には空白を入れず、カンマの後に空白を1つ入れます。アノテーションの無い引数のデフォルト値の = の前後には空白を入れません。",
+   "wrongChoiceExplanations": {
+    "0": "アノテーションの無いデフォルト値の = の前後に空白を入れており、PEP 8 の勧めと異なります。",
+    "1": "関数名が単語の頭を大文字にする形のままで、これはクラス名に使う形です。",
+    "2": "括弧のすぐ内側に空白が残っています。"
+   },
+   "domain": "control",
+   "service": "PEP 8のスタイル",
+   "difficulty": 3,
+   "tags": [
+    "PEP 8",
+    "スタイル"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-ct5-07",
+   "question": "次のコードの出力はどれか。\n```python\npick = lambda n: 'まとめ買い' if n >= 10 else '通常'\nlabels = []\nfor qty in [9, 10, 12]:\n    labels.append(pick(qty))\nprint(labels)\n```",
+   "choices": [
+    "['通常', 'まとめ買い', 'まとめ買い']",
+    "['通常', '通常', 'まとめ買い']",
+    "['まとめ買い', '通常', '通常']",
+    "例外 SyntaxError"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "条件式は文ではなく式なので、lambda 式の本体に書けます。9 は n >= 10 を満たさず 通常、10 は境界を含むので まとめ買い、12 も まとめ買い です。結果を順にリストへ加えて表示します。",
+   "wrongChoiceExplanations": {
+    "1": ">= を > と読み、10 ちょうどを条件外と考えた結果です。",
+    "2": "条件が成り立つときと成り立たないときの値を入れ替えて読んだ結果です。",
+    "3": "if を含む lambda 式は書けないと考えた結果ですが、条件式の形なら文法上正しく書けます。"
+   },
+   "domain": "control",
+   "service": "lambda式の基本",
+   "difficulty": 3,
+   "tags": [
+    "lambda",
+    "関数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['通常', 'まとめ買い', 'まとめ買い']"
+   }
+  },
+  {
+   "id": "d-ct5-08",
+   "question": "次のコードの出力はどれか。\n```python\nnames = ['Mori', 'Ito', 'Sato', 'Abe']\nprint(sorted(names, key=len, reverse=True))\n```",
+   "choices": [
+    "['Sato', 'Mori', 'Abe', 'Ito']",
+    "['Mori', 'Sato', 'Ito', 'Abe']",
+    "['Sato', 'Mori', 'Ito', 'Abe']",
+    "['Abe', 'Ito', 'Mori', 'Sato']"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "文字数の大きい順です。4文字の Mori と Sato、3文字の Ito と Abe はそれぞれ基準が同じなので、reverse=True を付けても元の順番のまま並びます。結果は Mori、Sato、Ito、Abe です。",
+   "wrongChoiceExplanations": {
+    "0": "短い順に並べたものを丸ごと逆にした結果で、同じ文字数どうしの順番まで逆になっています。",
+    "2": "4文字どうしだけ元の順番を逆にしており、同じ値の扱いが一貫していません。",
+    "3": "文字数ではなくアルファベット順に並べた結果です。"
+   },
+   "domain": "control",
+   "service": "並べ替えのkey",
+   "difficulty": 3,
+   "tags": [
+    "lambda",
+    "sorted・max・min"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['Mori', 'Sato', 'Ito', 'Abe']"
+   }
+  },
+  {
+   "id": "d-ct5-09",
+   "question": "次のコードの出力はどれか。\n```python\ndef to_code(n: int) -> str:\n    \"\"\"番号を管理用の文字列にする。\"\"\"\n    return 'No.' + str(n)\n\nprint(to_code(42), to_code.__annotations__['n'])\n```",
+   "choices": [
+    "No.42 <class 'str'>",
+    "No.42 int",
+    "No.42 <class 'int'>",
+    "例外 KeyError"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "to_code(42) は 'No.' と '42' をつないだ No.42 を返します。__annotations__ のキー 'n' には引数に書いた int が入っていて、print すると <class 'int'> と表示されます。docstring はアノテーションに影響しません。",
+   "wrongChoiceExplanations": {
+    "0": "'return' のキーに入っている戻り値の型と取り違えた結果です。",
+    "1": "型を print すると名前だけが表示されると考えた結果です。",
+    "3": "引数のアノテーションは引数の名前をキーにして辞書に入るので、このキーで取り出せます。"
+   },
+   "domain": "control",
+   "service": "関数アノテーション",
+   "difficulty": 3,
+   "tags": [
+    "アノテーション",
+    "関数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "No.42 <class 'int'>"
+   }
+  },
+  {
+   "id": "d-ct5-10",
+   "question": "PEP 8 の内容として誤っているものはどれか。",
+   "choices": [
+    "メソッドの最初の引数の名前には self を使う",
+    "演算子の前後とカンマの後に空白を1つ入れる",
+    "クラスの中のメソッドの定義どうしは空行1行で区切る",
+    "括弧のすぐ内側にも空白を入れて見やすくする"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "PEP 8 は括弧のすぐ内側には空白を入れないよう勧めています。sum( prices ) ではなく sum(prices) と書きます。self の名前、演算子とカンマの空白、メソッド間の空行1行は PEP 8 の内容どおりです。",
+   "wrongChoiceExplanations": {
+    "0": "メソッドの最初の引数を self と名付けるのは PEP 8 にある慣習です。",
+    "1": "a = f(1, 2) + g(3, 4) のように空白を入れるのが PEP 8 の勧める書き方です。",
+    "2": "トップレベルの定義は2行、クラスの中のメソッドどうしは1行の空行で区切ります。"
+   },
+   "domain": "control",
+   "service": "PEP 8のスタイル",
+   "difficulty": 3,
+   "tags": [
+    "PEP 8",
+    "スタイル"
+   ],
+   "beginnerNote": null
+  }
+ ],
+ "cards": {
+  "id": "l-ct5",
+  "units": [
+   {
+    "title": "lambda 式の基本",
+    "goal": "lambda 式の書き方と、本体に書けるものが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "lambda 式とは",
+      "body": "lambda 式は、名前を付けずに小さな関数を作る書き方です。lambda の後に引数、コロンの後に式を1つ書きます。作った関数の __name__ は <lambda> です。",
+      "ex": "lambda price: price + price // 10"
+     },
+     {
+      "t": "point",
+      "head": "return は書かない",
+      "body": "式の値がそのまま戻るので、lambda 式に return は書きません。def で同じ関数を書くときは return が必要で、無いと None が返ります。\n```python\ndouble = lambda n: n * 2\ndef double2(n): return n * 2\n```"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct5-01"
+     },
+     {
+      "t": "point",
+      "head": "呼び出したときに計算",
+      "body": "lambda 式は関数を作るだけです。本体の式は、書いた時点ではなく呼び出したときに計算されます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct5-02"
+     },
+     {
+      "t": "point",
+      "head": "引数とデフォルト値",
+      "body": "引数は0個でも複数でもかまいません。引数なしは lambda: 0 のように直後にコロンを書きます。def と同じくデフォルト値も付けられます。",
+      "ex": "fee = lambda km, base=200: base + km * 50 なら fee(3) は350、fee(3, 100) は250"
+     },
+     {
+      "t": "point",
+      "head": "本体は式1つだけ",
+      "body": "代入・return 文・for 文・if 文などの文は書けず、書くと SyntaxError です。lambda m[1]: m のように引数の位置に添字を書くのも文法エラーです。"
+     },
+     {
+      "t": "point",
+      "head": "条件式は書ける",
+      "body": "値1 if 条件 else 値2 は式なので本体に書けます。境界を含むかは >= か > かで決まります。\n```python\njudge = lambda s: '合格' if s >= 60 else '再試験'\n```",
+      "ex": "judge(60) は合格、judge(59) は再試験"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct5-03"
+     }
+    ]
+   },
+   {
+    "title": "key に関数を渡す",
+    "goal": "sorted・max・min の key の働きと結果が読める",
+    "cards": [
+     {
+      "t": "point",
+      "head": "key 引数",
+      "body": "sorted・max・min の key には、各要素から比べる値を取り出す関数を渡します。戻った値どうしを比べて並べます。reverse=True で大きい順です。"
+     },
+     {
+      "t": "point",
+      "head": "並ぶのは元の要素",
+      "body": "結果に並ぶのは元の要素で、key の戻り値ではありません。max・min が返すのも元の要素です。key を付けないとタプルは先頭の要素から比べます。\n```python\nstaff = [('佐藤', 72), ('高橋', 64)]\nsorted(staff, key=lambda s: s[1])\n```",
+      "ex": "結果は [('高橋', 64), ('佐藤', 72)]"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct5-04"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct5-05"
+     },
+     {
+      "t": "point",
+      "head": "同じ値は元の順",
+      "body": "基準の値が同じ要素は元の順番のまま並びます（安定）。reverse=True でも同じ値どうしは逆になりません。max・min は同じ値なら先に出てくる要素を返します。",
+      "ex": "min(['ペン', 'ノートブック', '付箋'], key=len) は ペン"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct5-06"
+     },
+     {
+      "t": "point",
+      "head": "符号を反転する",
+      "body": "key の式で lambda s: -s[1] のように符号を反転すると、大きい値ほど基準が小さくなり、大きい順に並びます。"
+     },
+     {
+      "t": "point",
+      "head": "関数は名前で渡す",
+      "body": "key=len のように関数は名前だけで渡します。\n・key=len() は引数なしで呼び出してしまい TypeError\n・key='len' は文字列で呼び出せず TypeError\n・key=lambda w: len は関数 len を返し比べられず TypeError"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct5-07"
+     },
+     {
+      "t": "point",
+      "head": "最後の文字で並べる",
+      "body": "key は要素から好きな値を取り出せます。c[-1] なら最後の1文字が基準です。",
+      "ex": "['X3', 'A9', 'K1'] を最後の文字で並べると ['K1', 'X3', 'A9']"
+     }
+    ]
+   },
+   {
+    "title": "外側の変数",
+    "goal": "lambda 式が外側の変数をいつの値で使うか分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "外側の変数を使える",
+      "body": "lambda 式の本体では外側の変数も使えます。関数の中で lambda 式を作って返すと、外側の引数を覚えた関数になります。\n```python\ndef make_discount(rate):\n    return lambda p: p * (100 - rate) // 100\n```",
+      "ex": "make_discount(20)(1500) は1200"
+     },
+     {
+      "t": "point",
+      "head": "呼び出し時の値",
+      "body": "外側の変数は、作った時点ではなく呼び出したときの値で使われます。作った後に書き換えると、書き換えた後の値で計算されます。",
+      "ex": "rate = 10、calc を作る、rate = 20 の順なら calc(100) は2000"
+     },
+     {
+      "t": "point",
+      "head": "ループで作るとき",
+      "body": "ループで lambda x: x + n を作ると、全部が同じ n を参照し、呼び出す時点の n（ループ後の値）を使います。lambda x, n=n: x + n とすると、デフォルト値は作った時点で評価されるので、その時の n が残ります。"
+     },
+     {
+      "t": "point",
+      "head": "関数を引数に渡す",
+      "body": "lambda 式もふつうの関数なので、ほかの関数の引数に渡せます。*values で受けた値それぞれに func(v) を使う、といった書き方ができます。// は小数点以下を切り捨てる割り算です。"
+     }
+    ]
+   },
+   {
+    "title": "docstring",
+    "goal": "docstring の置き場所・取り出し方・慣習が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "docstring とは",
+      "body": "ドキュメンテーション文字列（docstring）は、関数の本体の最初の文として置いた文字列リテラルです。__doc__ 属性に入り、help で表示されます。呼び出しただけでは表示されません。"
+     },
+     {
+      "t": "point",
+      "head": "最初の文だけ",
+      "body": "コメント（# で始まる行）は文字列でないので docstring になりません。本体の2つ目以降の文の文字列もなりません。一重引用符の1行の文字列でも、最初の文ならなります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct5-08"
+     },
+     {
+      "t": "point",
+      "head": "__doc__ で取り出す",
+      "body": "f.__doc__ で取り出せます。説明が無くても属性はあり、値は None です。\n・__name__ は名前（lambda なら <lambda>）\n・__annotations__ はアノテーションの辞書\n・文字列に () を付けると TypeError"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct5-09"
+     },
+     {
+      "t": "point",
+      "head": "書き方の慣習",
+      "body": "・三重引用符で囲む（1行でも）\n・1行目は目的の短い要約。名前や型は繰り返さない\n・複数行なら2行目は空行、3行目から詳しく\n・2行目以降の字下げは道具が取り除く"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct5-10"
+     }
+    ]
+   },
+   {
+    "title": "関数アノテーション",
+    "goal": "アノテーションの書き方と実行時の扱いが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "書き方",
+      "body": "引数は名前の後にコロンと式、戻り値は閉じ括弧と行末のコロンの間に -> と式を書きます。デフォルト値はアノテーションの後です。\n```python\ndef repeat_mark(mark: str, times: int = 3) -> str:\n    return mark * times\n```"
+     },
+     {
+      "t": "point",
+      "head": "書く場所の誤り",
+      "body": "def f(x): -> int のようにコロンの後に書く、-> を括弧の中に書く、矢印を忘れる、はどれも文法エラーです。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct5-11"
+     },
+     {
+      "t": "point",
+      "head": "型は強制されない",
+      "body": "Python は実行時にアノテーションで型を確かめたり変換したりしません。違う型を渡しても処理ができれば進みます。型の食い違いは外部の型チェッカーで調べます。",
+      "ex": "half(n: int) に5.0 を渡すと2.5。文字列どうしなら + で連結される"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct5-12"
+     },
+     {
+      "t": "point",
+      "head": "__annotations__",
+      "body": "アノテーションは __annotations__ の辞書に入ります。キーは引数名、戻り値は 'return'。付けていない引数とデフォルト値は入りません。型を print すると <class 'int'> の形です。",
+      "ex": "{'qty': <class 'int'>, 'return': <class 'str'>}"
+     },
+     {
+      "t": "point",
+      "head": "型以外も書ける",
+      "body": "アノテーションは一部の引数だけでも、無くてもかまいません。書く式は型でなくてもよく、qty: '個数' のような文字列も書けます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct5-13"
+     }
+    ]
+   },
+   {
+    "title": "PEP 8",
+    "goal": "PEP 8 の主な書き方を見分けられる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "PEP 8 とは",
+      "body": "PEP 8 は公式のスタイルガイドです。守らなくても文法が正しければ動きますが、読みやすさがそろいます。"
+     },
+     {
+      "t": "point",
+      "head": "字下げと行の長さ",
+      "body": "字下げは半角スペース4つで1段、タブは使いません（混ぜると TabError のことも）。1行は79文字以下にし、長い式は括弧の中で改行します。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct5-14"
+     },
+     {
+      "t": "point",
+      "head": "空行とコメント",
+      "body": "トップレベルの関数・クラスの定義は前後を2行の空行で、クラスの中のメソッドどうしは1行の空行で区切ります。コメントはできれば独立した行に書きます。"
+     },
+     {
+      "t": "point",
+      "head": "空白の入れ方",
+      "body": "演算子の前後とカンマの後に空白を1つ。括弧のすぐ内側とカンマの前には入れません。キーワード引数と、アノテーションの無いデフォルト値の = には空白を入れません。",
+      "ex": "total = sum(prices) * (1 + rate)、def f(price, rate=0.1):"
+     },
+     {
+      "t": "point",
+      "head": "名前の付け方",
+      "body": "・クラス名：SalesReport の形\n・関数名・メソッド名：calc_total の形\n・定数：MAX_COUNT の形\n・メソッドの最初の引数は self"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct5-15"
+     },
+     {
+      "t": "point",
+      "head": "文字コード",
+      "body": "ソースは UTF-8（または ASCII）にします。ほかの国の人も読むなら、名前には英数字以外を使いません。"
+     }
+    ]
+   }
+  ]
+ },
+ "hints": {
+  "b-ct5-01": "lambda で作ったものを print で調べると <lambda> という名前が出ます。何ができあがるのかを考えます。",
+  "b-ct5-02": "lambda 式はコロンの後の値が自動で戻ります。def ではそのために何を書く必要があるかを考えます。",
+  "b-ct5-03": "本体に置けるのは「値になるもの」1つだけです。各選択肢が文か式かを見分けます。",
+  "b-ct5-04": "sorted が並べ終えたリストに入っているのが何か、要素か基準の値かを思い出します。",
+  "b-ct5-05": "まず s[1] の数値で小さい順に並べ、先頭のタプルの [0] が何かを確かめます。",
+  "b-ct5-06": "3つの文字数を数えると、最大の値を持つ要素が2つあります。同じ値のとき max はどちらを返すか。",
+  "b-ct5-07": "key には関数を呼ぶのではなく、関数そのものを渡します。括弧を付けた瞬間に何が起こるかを考えます。",
+  "b-ct5-08": "__doc__ に入るのはコメントか文字列か、そして本体のどの位置に置いたものかに注目します。",
+  "b-ct5-09": "関数の説明・名前・アノテーションは、それぞれ別の特別な属性に入っています。説明が入る属性はどれか。",
+  "b-ct5-10": "1行目にだけ目を通した人にも目的が伝わるか、要約と本文の間に何をはさむかで判断します。",
+  "b-ct5-11": "戻り値の印は、閉じ括弧と行末のコロンのどちら側に置くかを考えます。",
+  "b-ct5-12": "int と書いた引数に 5.0 を渡したとき、Python がそれを止めるかどうかを思い出します。",
+  "b-ct5-13": "-> の後に書いた型は、__annotations__ のどのキーに入るかを考えます。関数は呼び出していません。",
+  "b-ct5-14": "タブは環境によって幅が変わる点がカギです。PEP 8 はスペースをいくつ使うと勧めているか。",
+  "b-ct5-15": "クラスは単語の頭を大文字でつなぎ、関数は小文字を何でつなぐか。両方の形を1つずつ確かめます。",
+  "q-ct5-01": "1回目の呼び出しでは base を渡していません。そのとき base に入る値から計算します。",
+  "q-ct5-02": "数量が同じ2件がどの順に並ぶかがカギです。基準が同じ要素の並び方を思い出します。",
+  "q-ct5-03": "limit は100に決まっています。<= が境界の100を含むかどうかを1つ目の呼び出しで確かめます。",
+  "q-ct5-04": "本体の1行目が代入文になっています。docstring として扱われる文字列の位置を思い出します。",
+  "q-ct5-05": "アノテーションを書いた場所を数えます。item には何も付いていない点と、-> の後にも注目します。",
+  "q-ct5-06": "int と書いても実行時に型の検査は行われません。文字列どうしの + が何をするかを考えます。",
+  "q-ct5-07": "価格はタプルの何番目の要素か、そして大きい順にするには何を足すかの2点を確かめます。",
+  "q-ct5-08": "calc(100) を呼ぶ行の時点で rate がいくつになっているかを、上から順に追います。",
+  "q-ct5-09": "n=n のデフォルト値は関数を作るたびに評価されます。tasks[0] と tasks[2] を作ったときの n を数えます。",
+  "q-ct5-10": "代入の = と演算子の前後、括弧の内側、カンマの前後の4か所の空白を1行ずつ見比べます。",
+  "q-ct5-11": "本体は式1つという決まりと、80点ちょうどのときに何を返すべきかの2点で絞ります。",
+  "q-ct5-12": "最小の値を持つ店が2つあります。min は同じ値の要素が並んだときにどちらを返すか。",
+  "q-ct5-13": "c[-1] で取り出した最後の1文字を各要素について書き出し、その文字の順に元の要素を並べます。",
+  "q-ct5-14": "PEP 8 が示す1行の文字数の目安と、空行やコメントの置き方の勧めを1つずつ照らします。",
+  "q-ct5-15": "本体の最初の文が一重引用符の文字列です。三重引用符でなくても扱いが変わるかを考えます。",
+  "d-ct5-01": "lambda 式で書けることを、デフォルト値・引数なし・外側の変数・本体の中身の順に照らします。",
+  "d-ct5-02": "key は点数に - を付けた値です。85 と 70 のどちらの基準が小さくなるか、同じ点数の順番はどうなるかを追います。",
+  "d-ct5-03": "lambda 式を作った行と f('7') を呼ぶ行の間で、prefix がどう変わったかに注目します。",
+  "d-ct5-04": "実行時にアノテーションが何かの働きをするか、という点で4つの説明を照らします。",
+  "d-ct5-05": "*values に入る値の数と、// が小数点以下をどう扱うかを1つずつ確かめます。",
+  "d-ct5-06": "関数名の形、括弧の内側、カンマの後、デフォルト値の = の前後の4点を順に見ます。",
+  "d-ct5-07": "9、10、12 のそれぞれで n >= 10 が成り立つかを書き出します。境界の10に注意します。",
+  "d-ct5-08": "4文字どうし・3文字どうしの並びが、reverse=True で入れ替わるかどうかがカギです。",
+  "d-ct5-09": "表示されるのは呼び出しの結果と、引数 n のアノテーションの2つです。型を print したときの形にも注意します。",
+  "d-ct5-10": "空白を入れる場所と入れない場所を、演算子・カンマ・括弧ごとに思い出して照らします。"
+ },
+ "glossary": [
+  {
+   "term": "lambda 式",
+   "explanation": "名前を付けずに、式1つで小さな関数を作る書き方。式の値がそのまま戻る。"
+  },
+  {
+   "term": "key 引数",
+   "explanation": "sorted・max・min で、各要素から比べる値を取り出す関数を渡す引数。"
+  },
+  {
+   "term": "ドキュメンテーション文字列",
+   "explanation": "関数の本体の最初の文に置く説明の文字列。__doc__ に入る。docstring とも呼ぶ。"
+  },
+  {
+   "term": "関数アノテーション",
+   "explanation": "引数や戻り値に想定する型などを書き添える情報。実行時には確かめない。"
+  },
+  {
+   "term": "PEP 8",
+   "explanation": "Python の公式のスタイルガイド。字下げ・行の長さ・空白・命名などの目安。"
+  }
+ ]
+}

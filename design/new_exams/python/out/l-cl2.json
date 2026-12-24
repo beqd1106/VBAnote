@@ -1,0 +1,1601 @@
+{
+ "lesson": {
+  "id": "l-cl2",
+  "title": "継承・イテレータ・ジェネレータ",
+  "domain": "errors",
+  "estimatedMinutes": 15,
+  "summary": "継承とオーバーライド、super()、isinstance と issubclass、多重継承の探す順番、_ と __ の名前の扱い、for の裏で動くイテレータ、yield を使うジェネレータとジェネレータ式を、コードの動きで学びます。",
+  "sections": [
+   {
+    "heading": "継承とオーバーライド",
+    "body": "継承（inheritance）は、すでにあるクラスをもとに、機能を足したり一部を変えたりした新しいクラスを作るしくみです。もとのクラスを基底クラス（base class）、新しいクラスを派生クラス（derived class）と呼びます。書き方は class 派生クラス名(基底クラス名): で、新しいクラス名のあとの括弧に基底クラスを書きます。括弧を付けないクラスは object を受け継ぎます。\n共通の処理を基底クラスに1回だけ書き、違う部分だけを派生クラスに書けば、修正は1か所で済みます。\n派生クラスのインスタンスで属性やメソッドを使うと、Python はまず派生クラスの中を探し、見つからなければ基底クラスへ進んで探します。さらに先祖があればその先までたどり、どこにも見つからなければ AttributeError になります。\n```python\nclass Report:\n    def __init__(self, title):\n        self.title = title\n    def header(self):\n        return '[' + self.title + ']'\n    def show(self):\n        print(self.header())\n\nclass SalesReport(Report):\n    def header(self):\n        return '売上:' + self.title\n\nReport('月報').show()\nSalesReport('12月').show()\n```\n```text\n[月報]\n売上:12月\n```\n実行すると、1行目に [月報]、2行目に 売上:12月 と表示されます。SalesReport に書いていない __init__ と show は、Report のものが使われます。\nheader のように、派生クラスで基底クラスと同じ名前のメソッドを定義し直して動きを置き換えることを、オーバーライド（override）と呼びます。基底クラスのメソッドは消えず、Report のインスタンスでは元の header が使われます。同じ名前が両方にあっても、動くのは先に見つかった1つだけで、両方が続けて動くことはありません。\nshow は基底クラスのメソッドですが、self には呼び出したインスタンスが入るので、SalesReport のインスタンスなら self.header() は派生クラスの header を探し当てます。基底クラスのメソッドの中から呼んだメソッドでも、オーバーライドしていれば派生クラス側が使われます。\n基底クラスの元の処理も使いたいときは、基底クラス名.メソッド名(self, 引数) の形で、基底クラスのメソッドを直接呼び出せます。SalesReport の header を return Report.header(self) + '売上' と書けば [12月]売上 が返ります。この形では self が自動で渡らないので、自分で最初の引数に書きます。\n実務では、帳票の流れを基底クラスに置き、書式の違いだけを派生クラスでオーバーライドします。\n間違えやすいのは、派生クラスに __init__ を書いた場合です。基底クラスの __init__ は自動では呼ばれないので、基底側で設定していた属性が作られず、読んだときに AttributeError になります。"
+   },
+   {
+    "heading": "super() と isinstance・issubclass",
+    "body": "組み込み関数 super() を使い、メソッドの中で super().メソッド名(引数) と書くと、基底クラスのメソッドを今のインスタンスに対して呼び出せます。基底クラス名.メソッド名(self, 引数) と違い、self は渡しません（super() が今のインスタンスを結び付けます）。\nよく使うのは __init__ の中で、super().__init__(…) で基底クラスの初期化を済ませてから、派生クラスの属性を足します。\n```python\nclass Item:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n    def label(self):\n        return self.name + ' ' + str(self.price) + '円'\n\nclass SaleItem(Item):\n    def __init__(self, name, price, rate):\n        super().__init__(name, price)\n        self.rate = rate\n    def label(self):\n        return super().label() + ' ' + str(self.rate) + '%引き'\n\nprint(SaleItem('ペン', 120, 10).label())\n```\n```text\nペン 120円 10%引き\n```\n実行すると ペン 120円 10%引き と表示されます。super().__init__(name, price) で name と price が設定され、label では基底クラスが作った ペン 120円 の後ろに割引の表示を足しています。\nA←B←C の3段で C と B が super() を呼べば、C から B、B から A へと呼び出しがつながり、A の結果に B、最後に C が手を加えた値が返ります。基底クラスの __init__ がクラス変数で作った数を数えていれば、super().__init__() を呼ぶ派生クラスの分も数に入ります。\nよくある書き間違いは次のとおりです。\n・super().__init__(self, name)：self を自分で渡すと引数が1つ多くなり、TypeError になる\n・Staff.__init__(name)：基底クラス名で呼ぶときに self を書き忘れると、引数が足りず TypeError になる\n・self.__init__(name)：自分のクラスの __init__ を呼んでしまい、引数の数が合わなければ TypeError になる\n・super().__init__ の呼び出しを書き忘れる：基底クラスの属性が作られず、読んだときに AttributeError になる\n次は、オブジェクトとクラスの関係を調べる組み込み関数です。\n・isinstance(obj, cls)：obj が cls のインスタンスか、cls の派生クラスのインスタンスなら True\n・issubclass(cls1, cls2)：クラス cls1 が cls2 と同じか、cls2 の派生クラス（孫以降も含む）なら True\nisinstance の2つ目の引数にクラスのタプルを渡すと、どれか1つに当てはまれば True になります。bool は int の派生クラスなので、issubclass(bool, int) も isinstance(True, int) も True です。True は計算では 1 なので、sum で True の個数を数えられます。一方、float は int の派生クラスではないので、isinstance(3.0, int) は False です。\n```python\nclass Doc:\n    pass\nclass Memo(Doc):\n    pass\nm = Memo()\nprint(isinstance(m, Doc), isinstance(Doc(), Memo))\nprint(issubclass(Memo, Doc), issubclass(Doc, Memo))\nprint(issubclass(bool, int), isinstance(3.0, int))\n```\n```text\nTrue False\nTrue False\nTrue False\n```\n実行すると、3行とも True False と表示されます。\ntype(x) は x を作ったクラスそのものを返すので、type(m) == Doc は False です。種類として扱えるかを調べるときは isinstance を使います。\n実務で isinstance(v, (int, float)) を使うときは、True も数えられ、文字列の '4' は当てはまらない点に気を付けます。"
+   },
+   {
+    "heading": "多重継承とプライベート変数",
+    "body": "基底クラスを2つ以上持つことを多重継承（multiple inheritance）と呼び、class 派生クラス名(基底1, 基底2): のように並べます。\n複数の基底クラスに同じ名前のメソッドがあるときは、単純な場合、次の順で探すと考えます。\n1. まず派生クラス自身を探す\n2. なければ、括弧の左に書いた基底クラスを探し、そこにもなければその基底クラスの先祖までさかのぼる\n3. それでもなければ、右隣の基底クラスとその先祖を探す\n深さ優先で左から右へ探すわけです。実際の順番は、同じクラスを2度探さないよう Python が調整したメソッド解決順序（MRO）で、クラス名.__mro__ で確かめられます。まずは「左から右、左の先祖が先」と覚えます。\n```python\nclass Base:\n    def save(self):\n        return 'Baseで保存'\nclass Csv(Base):\n    pass\nclass Pdf:\n    def save(self):\n        return 'PDFで保存'\n    def pages(self):\n        return 2\nclass Export(Csv, Pdf):\n    pass\n\ne = Export()\nprint(e.save(), e.pages())\n```\n```text\nBaseで保存 2\n```\n実行すると Baseで保存 2 と表示されます。save は Export にも左の Csv にもありませんが、Csv の基底クラス Base にあるので、右の Pdf より先にそちらが使われます。pages は左側のどこにもないので、右の Pdf のものが使われます。\n次はプライベート変数です。Python には、外から絶対に触れない変数はなく、名前の付け方で意図を伝えます。\n・先頭にアンダースコア1つの名前（例：_unit）：内部用という約束の目印。Python は何も制限せず、外からも派生クラスからも読み書きできる\n・先頭にアンダースコア2つ以上、末尾は1つ以下の名前（例：__count）：クラスの定義の中で書くと _クラス名__count に自動で置き換わる。これを名前修飾（name mangling）と呼ぶ\n・__init__ のように前後に __ が付いた特別な名前は、名前修飾されない\n```python\nclass Counter:\n    def __init__(self):\n        self._unit = '件'\n        self.__count = 0\n    def add(self):\n        self.__count += 1\n        return str(self.__count) + self._unit\nc = Counter()\nc.add()\nprint(c.add(), c._unit)\nprint(c._Counter__count)\ntry:\n    print(c.__count)\nexcept AttributeError:\n    print('AttributeError')\n```\n```text\n2件 件\n2\nAttributeError\n```\n実行すると、1行目に 2件 件、2行目に 2、3行目に AttributeError と表示されます。self.__count は _Counter__count として保存され、クラスの外で書いた c.__count は置き換えられないので AttributeError になります。置き換え後の名前を書けば読めるので、外からの操作を完全に防ぐしくみではありません。\n名前修飾の目的は、派生クラスとの名前の衝突を防ぐことです。Base の中の self.__id は _Base__id、派生クラス Child の中の self.__id は _Child__id になり、別の属性です。基底クラスのメソッドの中の self.__id は、派生クラスのインスタンスでも _Base__id を指します。\n"
+   },
+   {
+    "heading": "イテレータと for 文のしくみ",
+    "body": "for 文がリストや文字列、辞書、range などを同じ書き方で回せる裏には、イテレータ（iterator）という「次の要素を1つずつ渡す取り出し口」があります。for で回せるもの（イテラブル）は、組み込み関数 iter() に渡すとイテレータを返します。\nfor 文は、まず iter() でイテレータを取り出し、組み込み関数 next() で要素を1つずつ受け取ります。要素がなくなると、next() は値を返す代わりに StopIteration という例外を発生させ、for 文はこれを合図にループを終えます（エラーは表示されません）。list() にイテレータを渡したときも、同じしくみで残りの要素を取り出します。\n```python\ncodes = ['A1', 'B2']\nit = iter(codes)\nprint(next(it))\nprint(next(it))\ntry:\n    next(it)\nexcept StopIteration:\n    print('もうない')\n```\n```text\nA1\nB2\nもうない\n```\n実行すると A1、B2、もうない が順に表示されます。3回目の next(it) では StopIteration が発生し、except で受け止めています。None が返るわけではありません。\nイテレータには次の性質があります。\n・一度進んだら戻らない。next で取り出した要素は、そのあと list(it) や for で回しても出てこない（続きからになる）\n・最後まで進んだイテレータは空のまま。もう一度最初から回したいときは、iter() で新しく作り直す\n・リストはイテラブルだが、イテレータそのものではない。next(リスト) と書くと TypeError になるので、先に iter() を通す\n自作のクラスも、2つのメソッドを定義すれば for で回せます。__iter__ は for が最初に呼び、イテレータを返します（自分自身なら self）。__next__ は next() が呼び、次の値を返し、値がなければ raise StopIteration で終わりを知らせます。\n```python\nclass Countdown:\n    def __init__(self, start):\n        self.n = start\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.n <= 0:\n            raise StopIteration\n        self.n -= 1\n        return self.n + 1\n\nc = Countdown(3)\nprint(list(c))\nprint(list(c))\n```\n```text\n[3, 2, 1]\n[]\n```\n実行すると、1行目に [3, 2, 1]、2行目に [] と表示されます。c 自身がイテレータなので、1回目の list(c) で self.n は 0 まで減ったまま残り、2回目は最初の __next__ ですぐ終わって空のリストです。\n実務では大きなファイルの行を順に取り出すときなどに役立ちます。同じイテレータを2回使い回すと、2回目は何も出ない点に注意します。"
+   },
+   {
+    "heading": "ジェネレータとジェネレータ式",
+    "body": "ジェネレータ（generator）を使うと、イテレータを普通の関数の形で短く書けます。関数の中に yield を書くと、その関数はジェネレータ関数になります。\nジェネレータ関数を呼んでも本体は動かず、ジェネレータが返ります。next() を呼ぶと本体が動き始め、yield に来たところで値を渡して一時停止します。次の next() では止まった位置の続きから動き、次の yield まで進みます。ローカル変数の値も、止まっていた間そのまま覚えています。関数の終わりに達すると StopIteration が発生します。__iter__ と __next__ は自動で用意されるので、for でそのまま回せます。\n```python\ndef tasks():\n    print('準備')\n    yield '受付'\n    print('処理中')\n    yield '完了'\n\ng = tasks()\nprint('作成した')\nprint(next(g))\nprint(next(g))\n```\n```text\n作成した\n準備\n受付\n処理中\n完了\n```\n実行すると、作成した、準備、受付、処理中、完了 の順に表示されます。tasks() を呼んだ時点では何も表示されず、最初の next(g) で 準備 が表示されて 受付 が渡されます。処理中 は2回目の next(g) で初めて表示されます。ここでさらに next(g) を呼ぶと、次の yield がないまま関数の終わりに達し、StopIteration が発生します。\nreturn は値を返して関数を終わらせますが、yield は関数を終わらせずに止まるだけです。そのため、ループの中で yield を使えば、条件に合う値を見つけるたびに1つずつ渡せます。\nジェネレータ式（generator expression）は、リスト内包表記と同じ形を丸括弧で囲んだものです。角括弧ならリスト、波括弧なら集合ですが、丸括弧ではタプルではなくジェネレータができます（タプルが欲しいときは tuple() に渡します）。括弧で囲まずに g = x * 2 for x in data のように代入すると構文エラーです。関数の引数がジェネレータ式1つだけなら、呼び出しの括弧が兼ねるので二重にしなくて構いません。\n```python\nprices = [120, 300, 80]\nqty = [3, 1, 5]\nprint(sum(p * q for p, q in zip(prices, qty)))\ng = (p for p in prices if p >= 100)\nprint(list(g))\nprint(list(g))\n```\n```text\n1060\n[120, 300]\n[]\n```\n実行すると、1行目に 1060、2行目に [120, 300]、3行目に [] と表示されます。sum には 360、300、400 が1つずつ渡されて合計されます。g は 100 以上の値だけを渡すジェネレータで、1回目の list で最後まで進むので、2回目は空のリストです。\nジェネレータ式は全要素のリストを先に作らず1つずつ計算するので、大量のデータの集計でメモリを節約できます。一度最後まで使ったら使い直せない点に注意します。"
+   },
+   {
+    "heading": "間違えやすい点のまとめ",
+    "body": "・メソッドは派生クラス → 基底クラス → その先祖の順に探す\n・オーバーライドしても基底クラスのメソッドは消えない。動くのは先に見つかった1つだけ\n・基底クラスのメソッドの中の self.メソッド() も、派生クラスでオーバーライドしていれば派生クラス側が使われる\n・派生クラスに __init__ を書くと、基底クラスの __init__ は自動では呼ばれない。super().__init__(…) で呼ぶ\n・super() で呼ぶときは self を書かない。基底クラス名.メソッド名(self, …) で呼ぶときは self を書く\n・isinstance は派生クラスのインスタンスも True。type(x) == 基底クラス は派生クラスのインスタンスで False\n・issubclass(A, A) は True。bool は int の派生クラスで、True は 1 として足せる。float は int の派生ではない\n・多重継承は左から右。左の基底クラスの先祖が、右の基底クラスより先に探される\n・先頭 _ 1つは約束だけで、外から読める。クラスの中の __名前 は _クラス名__名前 に置き換わる（前後に __ の名前は対象外）\n・クラスの外で obj.__名前 と書くと AttributeError。名前修飾の目的は派生クラスとの衝突を防ぐこと\n・next はイテレータに使う。リストに直接使うと TypeError。要素がなくなると StopIteration（None は返らない）\n・イテレータとジェネレータは一度進んだら戻らない（2回目の list() は空）\n・ジェネレータ関数は呼んだだけでは動かず、next のたびに次の yield まで進む\n・( ) の内包表記はジェネレータ式でタプルではない。引数1つなら括弧を二重にしなくてよい"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "b-cl2-01",
+   "question": "継承で、新しいクラスのもとになるクラスを何と呼ぶか。",
+   "choices": [
+    "派生クラス",
+    "インスタンス",
+    "基底クラス",
+    "メソッドオブジェクト"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "class 派生クラス名(基底クラス名): の括弧の中に書く、もとになるクラスを基底クラスと呼びます。受け継いで新しく作る側は派生クラスです。基底クラスの属性やメソッドは、派生クラスのインスタンスからそのまま使えます。",
+   "wrongChoiceExplanations": {
+    "0": "もとのクラスを受け継いで、新しく作る側のクラスを指す呼び名です。",
+    "1": "クラスから作られた個々のオブジェクトの呼び名で、クラスどうしの親子関係を表す言葉ではありません。",
+    "3": "インスタンスと関数が結び付いたものの呼び名で、継承の関係とは別の言葉です。"
+   },
+   "domain": "errors",
+   "service": "継承の基本用語",
+   "difficulty": 1,
+   "tags": [
+    "継承",
+    "基底クラス"
+   ],
+   "beginnerNote": "もとになる側と、受け継いで作る側で呼び名が分かれます。"
+  },
+  {
+   "id": "b-cl2-02",
+   "question": "クラス Report を受け継いで、新しいクラス SalesReport を定義したい。1行目の書き方として正しいものはどれか。",
+   "choices": [
+    "class SalesReport(Report):",
+    "class Report(SalesReport):",
+    "class SalesReport: Report",
+    "class SalesReport extends Report:"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "基底クラスは、新しく作る派生クラスの名前のあとの括弧に書き、行末にコロンを付けます。新しく作る SalesReport を class の直後に置き、受け継ぐ Report を括弧に入れる形です。",
+   "wrongChoiceExplanations": {
+    "1": "括弧の外と中が逆で、Report の側が SalesReport を受け継ぐ定義になります。",
+    "2": "コロンのあとはクラスの本体として扱われ、Report を受け継がない別のクラスになります。",
+    "3": "extends で受け継ぐのはほかのプログラミング言語の書き方で、Python では構文エラーです。"
+   },
+   "domain": "errors",
+   "service": "派生クラスの定義",
+   "difficulty": 1,
+   "tags": [
+    "継承",
+    "class"
+   ],
+   "beginnerNote": "新しいクラス名の後ろの括弧が、受け継ぐ相手の場所です。"
+  },
+  {
+   "id": "b-cl2-03",
+   "question": "派生クラスのインスタンスでメソッドを呼んだとき、Python がメソッドを探す順番として正しいものはどれか。",
+   "choices": [
+    "基底クラスを先に探し、なければ派生クラスを探す",
+    "派生クラスだけを探し、なければすぐ AttributeError",
+    "両方にあるときは、両方のメソッドを順に実行する",
+    "派生クラスを先に探し、なければ基底クラスを探す"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "Python はまず派生クラスの中を探し、見つからなければ基底クラス、さらにその先祖へと順にたどります。派生クラスに同じ名前のメソッドがあれば先にそれが見つかるので、オーバーライドした動きが使われます。どこにもなければ AttributeError です。",
+   "wrongChoiceExplanations": {
+    "0": "この順だと、派生クラスで定義し直したメソッドが使われる場面がなくなってしまいます。",
+    "1": "派生クラスに書いていないメソッドでも、受け継いだものは呼べるので、ここで止まりはしません。",
+    "2": "同じ名前があるときに動くのは先に見つかった1つだけで、続けて両方が動くことはありません。"
+   },
+   "domain": "errors",
+   "service": "メソッドの探索順",
+   "difficulty": 1,
+   "tags": [
+    "継承",
+    "探索順"
+   ],
+   "beginnerNote": "近いクラスから遠い先祖へ向かって探します。"
+  },
+  {
+   "id": "b-cl2-04",
+   "question": "継承におけるオーバーライドの説明として正しいものはどれか。",
+   "choices": [
+    "派生クラスで、基底クラスのメソッドを削除して使えなくすること",
+    "派生クラスで、基底クラスと同じ名前のメソッドを定義し直すこと",
+    "基底クラスと派生クラスの同じ名前のメソッドを、続けて両方動かすこと",
+    "派生クラスのインスタンスを、基底クラスのインスタンスに変換すること"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "オーバーライド（override）は、派生クラスに基底クラスと同じ名前のメソッドを書いて、派生クラスのインスタンスでの動きを置き換えることです。基底クラスのメソッドは消えずに残り、基底クラスのインスタンスや super() からは呼べます。",
+   "wrongChoiceExplanations": {
+    "0": "基底クラスのメソッドは消えずに残り、基底クラスのインスタンスからは今までどおり呼べます。",
+    "2": "同じ名前なら先に見つかった方だけが動き、元の処理も使いたいときは自分で呼び出す書き方が要ります。",
+    "3": "インスタンスの種類を変える操作ではなく、メソッドの中身の置き換えに関する言葉です。"
+   },
+   "domain": "errors",
+   "service": "オーバーライド",
+   "difficulty": 1,
+   "tags": [
+    "オーバーライド",
+    "継承"
+   ],
+   "beginnerNote": "同じ名前で書いたとき、どちらが優先されるかの話です。"
+  },
+  {
+   "id": "b-cl2-05",
+   "question": "派生クラスの __init__ の中に super().__init__(name, price) と書いた。この行の働きとして正しいものはどれか。",
+   "choices": [
+    "基底クラスの __init__ を呼び出し、基底クラス側の初期化を行う",
+    "派生クラス自身の __init__ を、もう一度最初から呼び出す",
+    "基底クラスのインスタンスを新しく1つ作り、それを返す",
+    "基底クラスの __init__ が二度と呼ばれないように止める"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "super() は基底クラスのメソッドを呼ぶための組み込み関数です。super().__init__(name, price) で基底クラスの __init__ が今のインスタンスに対して動き、name と price が設定されます。self は super() が結び付けるので、自分では渡しません。",
+   "wrongChoiceExplanations": {
+    "1": "super() が探すのは今のクラスより上のクラスなので、自分の __init__ には戻りません。",
+    "2": "新しいインスタンスは作らず、いま初期化している self に対して処理が動きます。",
+    "3": "止める働きはなく、むしろ書かなかったときに基底クラス側の処理が抜け落ちます。"
+   },
+   "domain": "errors",
+   "service": "super() の役割",
+   "difficulty": 1,
+   "tags": [
+    "super",
+    "__init__"
+   ],
+   "beginnerNote": "派生クラスで __init__ を書いたら、基底側の準備も忘れずに。"
+  },
+  {
+   "id": "b-cl2-06",
+   "question": "次のコードの出力はどれか。\n```python\nclass Ledger:\n    pass\n\nclass CashLedger(Ledger):\n    pass\n\nbook = CashLedger()\nprint(isinstance(book, Ledger), isinstance(Ledger(), CashLedger))\n```",
+   "choices": [
+    "True True",
+    "False False",
+    "True False",
+    "False True"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "isinstance(obj, cls) は、obj が cls かその派生クラスのインスタンスなら True です。book は CashLedger のインスタンスで、CashLedger は Ledger の派生クラスなので1つ目は True。Ledger() は CashLedger の派生ではないので2つ目は False です。",
+   "wrongChoiceExplanations": {
+    "0": "基底クラスのインスタンスも派生クラスの種類に当てはまると読んだ並びです。",
+    "1": "派生クラスのインスタンスが基底クラスの種類として扱われないと読んだ並びです。",
+    "3": "親子の向きを逆に読んだ並びで、受け継いだ側のインスタンスこそ基底クラスにも当てはまります。"
+   },
+   "domain": "errors",
+   "service": "isinstance",
+   "difficulty": 2,
+   "tags": [
+    "isinstance",
+    "継承"
+   ],
+   "beginnerNote": "派生のインスタンスは、基底の種類でもあります。",
+   "run": {
+    "stdout": "True False"
+   }
+  },
+  {
+   "id": "b-cl2-07",
+   "question": "issubclass(A, B) が True を返すのはどのような場合か。正しいものはどれか。",
+   "choices": [
+    "インスタンス A が、クラス B から作られたものの場合",
+    "クラス A が B と同じか、B を受け継いだクラスの場合",
+    "クラス B が、クラス A を受け継いだクラスの場合",
+    "クラス A と B が、同じ名前のメソッドを持つ場合"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "issubclass は2つのクラスの継承関係を調べます。1つ目のクラスが2つ目と同じか、その派生クラス（孫以降も含む）なら True です。同じクラスどうしの issubclass(A, A) も True になります。",
+   "wrongChoiceExplanations": {
+    "0": "インスタンスがどのクラスの種類かを調べるのは、もう一方の組み込み関数の役割です。",
+    "2": "親子の向きを逆に読んでいて、B が A の子孫でも、その逆でなければ成り立ちません。",
+    "3": "メソッドの名前がそろっているかは調べず、クラスどうしの継承の関係だけを見ます。"
+   },
+   "domain": "errors",
+   "service": "issubclass",
+   "difficulty": 1,
+   "tags": [
+    "issubclass",
+    "継承"
+   ],
+   "beginnerNote": "issubclass はクラスどうしの関係を調べます。"
+  },
+  {
+   "id": "b-cl2-08",
+   "question": "class Export(Csv, Pdf): と定義した。Csv と Pdf はどちらも save メソッドを持ち、どちらも基底クラスを指定せずに定義されている。Export には save がない。Export のインスタンスで save を呼んだときに使われるものはどれか。",
+   "choices": [
+    "Pdf の save",
+    "Csv と Pdf の save を順に両方",
+    "どちらも使われず TypeError",
+    "Csv の save"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "多重継承では、派生クラスにないメソッドを、括弧の左に書いた基底クラスから順に探します（左の基底クラスの先祖まで探してから右へ進みます）。save は左の Csv で先に見つかるので、それが使われます。",
+   "wrongChoiceExplanations": {
+    "0": "右に書いた基底クラスは、左側で見つからなかったときに探されます。",
+    "1": "同じ名前のメソッドは見つかった1つだけが使われ、続けて動くことはありません。",
+    "2": "同じ名前が複数の基底クラスにあってもエラーにはならず、探す順番で1つに決まります。"
+   },
+   "domain": "errors",
+   "service": "多重継承の探索順",
+   "difficulty": 2,
+   "tags": [
+    "多重継承",
+    "探索順"
+   ],
+   "beginnerNote": "多重継承では、括弧に並べた順番が大事です。"
+  },
+  {
+   "id": "b-cl2-09",
+   "question": "クラスの中で self._unit = '件' と、先頭にアンダースコアを1つ付けた属性を作った。この属性について正しいものはどれか。",
+   "choices": [
+    "クラスの外から読もうとすると、AttributeError になる",
+    "Python が自動で _クラス名_unit という名前に置き換える",
+    "派生クラスのメソッドからは、読むことも書くこともできない",
+    "内部用という約束の目印で、クラスの外からも読み書きできる"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "先頭にアンダースコアを1つ付けた名前は「クラスの内部で使うもの」という慣習の目印です。Python は何も制限しないので、c._unit のように外からも読み書きできます。使う人がその約束を守ることで、内部の値をうっかり変えないようにします。",
+   "wrongChoiceExplanations": {
+    "0": "アンダースコア1つの名前に Python は何の制限もかけないので、外から読んでも止まりません。",
+    "1": "名前の置き換えが起きるのは、先頭にアンダースコアが2つ以上付いた名前のときです。",
+    "2": "派生クラスからの使用を禁じるしくみはなく、受け継いだメソッドの中からも使えます。"
+   },
+   "domain": "errors",
+   "service": "プライベート変数",
+   "difficulty": 1,
+   "tags": [
+    "プライベート変数",
+    "アンダースコア"
+   ],
+   "beginnerNote": "_ 1つは目印だけで、Python は何も止めません。"
+  },
+  {
+   "id": "b-cl2-10",
+   "question": "class Counter: の定義の中で self.__count = 0 と書いた。インスタンスに実際に作られる属性の名前はどれか。",
+   "choices": [
+    "_Counter__count",
+    "__Counter_count",
+    "Counter__count",
+    "__count"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "クラスの定義の中で先頭にアンダースコアを2つ付けた名前（末尾のアンダースコアは1つ以下）は、名前修飾（name mangling）で _クラス名__名前 に置き換えられます。Counter の中の __count は _Counter__count です。外から c.__count と書いても見つかりません。",
+   "wrongChoiceExplanations": {
+    "1": "アンダースコアの数と位置を入れ替えた形で、この名前の属性は作られません。",
+    "2": "先頭にアンダースコアを1つも付けていない形で、置き換え後の名前とは違います。",
+    "3": "書いたままの名前で残ると考えていますが、クラスの中で先頭に __ を付けた名前は置き換えられます。"
+   },
+   "domain": "errors",
+   "service": "名前修飾のしくみ",
+   "difficulty": 2,
+   "tags": [
+    "名前修飾",
+    "プライベート変数"
+   ],
+   "beginnerNote": "クラスの中の __名前 には、クラス名が足されます。"
+  },
+  {
+   "id": "b-cl2-11",
+   "question": "イテレータから次の要素を1つ取り出す組み込み関数はどれか。",
+   "choices": [
+    "iter",
+    "next",
+    "reversed",
+    "enumerate"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "for 文は裏で、まず iter() でイテレータを取り出し、next() で要素を1つずつ受け取ります。next(it) を呼ぶたびに次の要素が返り、要素がなくなると StopIteration が発生します。",
+   "wrongChoiceExplanations": {
+    "0": "リストなどからイテレータを取り出す関数で、要素そのものは返しません。",
+    "2": "並びを後ろから順にたどるための関数で、受け取るには別の関数を組み合わせます。",
+    "3": "番号と要素の組を作る関数で、主に for 文と一緒に使います。"
+   },
+   "domain": "errors",
+   "service": "イテレータの基本",
+   "difficulty": 1,
+   "tags": [
+    "イテレータ",
+    "next"
+   ],
+   "beginnerNote": "取り出し口を作る関数と、そこから受け取る関数は別です。"
+  },
+  {
+   "id": "b-cl2-12",
+   "question": "イテレータの要素をすべて取り出したあと、さらに next を呼ぶとどうなるか。正しいものはどれか。",
+   "choices": [
+    "IndexError が発生する",
+    "None が返される",
+    "StopIteration が発生する",
+    "最初の要素が返される"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "イテレータは要素がなくなると、next の呼び出しで StopIteration 例外を発生させて終わりを知らせます。for 文はこれを合図にループを終えるので、for の中ではエラーとして表示されません。next を自分で呼ぶときは try で受け止めます。",
+   "wrongChoiceExplanations": {
+    "0": "範囲外の番号でリストから取り出したときの例外で、取り出し口の終わりの合図とは別です。",
+    "1": "値を返す形では終わりを知らせないので、None のような値が返ることはありません。",
+    "3": "一度最後まで進んだイテレータは先頭に戻らず、使い直すには新しく作ります。"
+   },
+   "domain": "errors",
+   "service": "StopIteration",
+   "difficulty": 1,
+   "tags": [
+    "イテレータ",
+    "StopIteration"
+   ],
+   "beginnerNote": "終わりの合図は、値ではなく例外で伝えられます。"
+  },
+  {
+   "id": "b-cl2-13",
+   "question": "自作したクラスのインスタンスを for 文で回せるイテレータにしたい。定義するメソッドの組み合わせとして正しいものはどれか。",
+   "choices": [
+    "__init__ と __next__",
+    "__iter__ と __len__",
+    "__iter__ と __next__",
+    "__next__ と __str__"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "for 文は、まず iter() でイテレータを取り出し（このとき __iter__ が呼ばれる）、次に next() で値を受け取ります（このとき __next__ が呼ばれる）。__iter__ は自分自身 self を返し、__next__ は次の値を返して、なくなったら StopIteration を起こすように書きます。",
+   "wrongChoiceExplanations": {
+    "0": "__init__ は初期化のためのメソッドで、for が取り出し口を求めるときには呼ばれません。",
+    "1": "__len__ は要素の数を返すためのもので、次の値を1つずつ渡す働きはありません。",
+    "3": "__str__ は print などで文字列にするときに使われるもので、反復とは関係しません。"
+   },
+   "domain": "errors",
+   "service": "自作イテレータ",
+   "difficulty": 2,
+   "tags": [
+    "イテレータ",
+    "__next__"
+   ],
+   "beginnerNote": "取り出し口を返すものと、次の値を返すものの2つです。"
+  },
+  {
+   "id": "b-cl2-14",
+   "question": "関数の中で使うと、その関数をジェネレータ関数にするキーワードはどれか。",
+   "choices": [
+    "yield",
+    "return",
+    "lambda",
+    "global"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "関数の中に yield を書くと、その関数はジェネレータ関数になります。呼び出すと本体はすぐには動かず、ジェネレータが返ります。next のたびに次の yield まで進んで値を渡し、そこで止まります。",
+   "wrongChoiceExplanations": {
+    "1": "値を返して関数を終わらせるキーワードで、これだけでは続きから動く関数になりません。",
+    "2": "名前のない小さな関数を式として作るキーワードで、値を1つずつ渡す働きはありません。",
+    "3": "関数の中から外側の変数に代入するための宣言で、関数の種類は変わりません。"
+   },
+   "domain": "errors",
+   "service": "ジェネレータ",
+   "difficulty": 1,
+   "tags": [
+    "ジェネレータ",
+    "yield"
+   ],
+   "beginnerNote": "値を渡して一時停止するキーワードです。"
+  },
+  {
+   "id": "b-cl2-15",
+   "question": "リスト data の各要素を2倍した値を、1つずつ作るジェネレータ式はどれか。\nア\n```python\ng = [x * 2 for x in data]\n```\nイ\n```python\ng = (x * 2 for x in data)\n```\nウ\n```python\ng = {x * 2 for x in data}\n```\nエ\n```python\ng = x * 2 for x in data\n```",
+   "choices": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "ジェネレータ式は、内包表記と同じ形を丸括弧で囲んで書きます。値はまとめて作られず、取り出されるたびに1つずつ計算されます。丸括弧ですがタプルを作るわけではない点に注意します。",
+   "wrongChoiceExplanations": {
+    "0": "角括弧で囲むとリスト内包表記になり、全部の値を並べたリストを先に作ります。",
+    "2": "波括弧で囲むと集合の内包表記になり、重複を除いた集合がまとめて作られます。",
+    "3": "括弧で囲まずに代入の右側へ書くと、構文エラーになります。"
+   },
+   "domain": "errors",
+   "service": "ジェネレータ式",
+   "difficulty": 2,
+   "tags": [
+    "ジェネレータ式",
+    "内包表記"
+   ],
+   "beginnerNote": "外側の括弧の種類で、作られるものが変わります。",
+   "syntaxErrorOK": true
+  },
+  {
+   "id": "q-cl2-01",
+   "question": "次のコードの出力はどれか。\n```python\nclass Notice:\n    def body(self):\n        return '通常'\n    def send(self):\n        return '送信:' + self.body()\n\nclass Urgent(Notice):\n    def body(self):\n        return '至急'\n\nprint(Notice().send(), Urgent().send())\n```",
+   "choices": [
+    "送信:通常 送信:通常",
+    "通常 至急",
+    "送信:至急 送信:至急",
+    "送信:通常 送信:至急"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "Urgent は send を受け継ぎ、body だけをオーバーライドしています。send の中の self.body() は、self が Urgent のインスタンスなら Urgent の body を探し当てます。Notice のインスタンスでは基底クラスの body が使われます。",
+   "wrongChoiceExplanations": {
+    "0": "基底クラスの send の中では基底クラスの body が呼ばれると読んだ並びですが、self.body() は self のクラスから探されます。",
+    "1": "send が付ける前置きの文字を読み飛ばした並びです。",
+    "2": "派生クラスで書き直したことで、基底クラスのインスタンスの動きまで変わると読んだ並びです。"
+   },
+   "domain": "errors",
+   "service": "オーバーライド",
+   "difficulty": 2,
+   "tags": [
+    "オーバーライド",
+    "self"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "送信:通常 送信:至急"
+   }
+  },
+  {
+   "id": "q-cl2-02",
+   "question": "次のコードを実行したときの動きとして正しいものはどれか。\n```python\nclass Staff:\n    def __init__(self, name):\n        self.name = name\n\nclass Part(Staff):\n    def __init__(self, name, hours):\n        self.hours = hours\n\np = Part('佐藤', 20)\nprint(p.hours)\nprint(p.name)\n```",
+   "choices": [
+    "20 と 佐藤 が順に表示される",
+    "20 と表示されたあと、AttributeError が発生する",
+    "何も表示されずに TypeError が発生する",
+    "20 と None が順に表示される"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "Part は __init__ をオーバーライドしているので、基底クラス Staff の __init__ は自動では呼ばれず、self.name は作られません。p.hours の 20 は表示されますが、p.name を読んだところで AttributeError が発生します。super().__init__(name) を書けば防げます。",
+   "wrongChoiceExplanations": {
+    "0": "派生クラスの __init__ が基底クラスの __init__ を自動で呼ぶと考えた動きですが、ここでは呼ばれていません。",
+    "2": "Part('佐藤', 20) は Part の __init__ の引数の数と合っているので、インスタンスは作られます。",
+    "3": "設定されていない属性が None として読めると考えた動きですが、属性そのものが作られていません。"
+   },
+   "domain": "errors",
+   "service": "__init__ と継承",
+   "difficulty": 2,
+   "tags": [
+    "__init__",
+    "AttributeError",
+    "super"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "20\n例外: AttributeError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-cl2-03",
+   "question": "次のコードの出力はどれか。\n```python\nclass Price:\n    def calc(self, x):\n        return x * 2\n\nclass TaxPrice(Price):\n    def calc(self, x):\n        return super().calc(x) + 10\n\nclass RoundPrice(TaxPrice):\n    def calc(self, x):\n        return super().calc(x) // 10 * 10\nprint(RoundPrice().calc(123))\n```",
+   "choices": [
+    "250",
+    "256",
+    "246",
+    "260"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "RoundPrice の calc は super() で TaxPrice の calc を呼び、TaxPrice の calc はさらに super() で Price の calc を呼びます。123 * 2 で 246、TaxPrice で 10 を足して 256、最後に RoundPrice で 256 // 10 * 10 となり 250 です。",
+   "wrongChoiceExplanations": {
+    "1": "RoundPrice で10の位未満を落とす処理を読み飛ばした値です。",
+    "2": "基底クラス Price の calc だけが動くと読んだ値ですが、各段の super() で処理がつながっています。",
+    "3": "// 10 * 10 を四捨五入と読んだ値ですが、// は小数点以下を切り捨てる割り算です。"
+   },
+   "domain": "errors",
+   "service": "super() の連鎖",
+   "difficulty": 3,
+   "tags": [
+    "super",
+    "//",
+    "オーバーライド"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "250"
+   }
+  },
+  {
+   "id": "q-cl2-04",
+   "question": "次のコードの出力はどれか。\n```python\nvalues = [3, 2.5, True, '4']\ncount = 0\nfor v in values:\n    if isinstance(v, (int, float)):\n        count += 1\nprint(count)\n```",
+   "choices": [
+    "2",
+    "4",
+    "3",
+    "1"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "isinstance の2つ目の引数にタプルを渡すと、どれか1つに当てはまれば True です。3 は int、2.5 は float、True は int の派生クラスである bool のインスタンスなので数えます。'4' は文字列なので数えず、合計 3 です。",
+   "wrongChoiceExplanations": {
+    "0": "True を数値に含めないと考えた値ですが、bool は int の派生クラスです。",
+    "1": "引用符で囲んだ '4' も数値として数えた値ですが、これは str です。",
+    "3": "type で比べたときのように、int そのものの値だけを数えた結果です。"
+   },
+   "domain": "errors",
+   "service": "isinstance",
+   "difficulty": 2,
+   "tags": [
+    "isinstance",
+    "bool",
+    "for"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "3"
+   }
+  },
+  {
+   "id": "q-cl2-05",
+   "question": "次のコードの出力はどれか。\n```python\nclass Form:\n    pass\n\nclass Invoice(Form):\n    pass\n\ninv = Invoice()\nprint(type(inv) == Form, isinstance(inv, Form), issubclass(Invoice, Invoice))\n```",
+   "choices": [
+    "True True True",
+    "False True True",
+    "False True False",
+    "True True False"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "type(inv) は Invoice なので、Form と == で比べると False です。isinstance は派生クラスのインスタンスも含むので True、issubclass は同じクラスどうしでも True です。種類として扱えるかを調べるなら isinstance を使います。",
+   "wrongChoiceExplanations": {
+    "0": "type で比べても派生クラスを含むと考えた並びですが、type は作ったクラスそのものを返します。",
+    "2": "同じクラスどうしの issubclass は成り立たないと読んだ並びです。",
+    "3": "type の比べ方と、同じクラスどうしの issubclass の両方を逆に読んだ並びです。"
+   },
+   "domain": "errors",
+   "service": "型の判定の違い",
+   "difficulty": 2,
+   "tags": [
+    "type",
+    "isinstance",
+    "issubclass"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "False True True"
+   }
+  },
+  {
+   "id": "q-cl2-06",
+   "question": "次のコードの出力はどれか。\n```python\nclass Pages:\n    def __init__(self, total):\n        self.total, self.now = total, 0\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.now >= self.total:\n            raise StopIteration\n        self.now += 1\n        return self.now\np = Pages(3)\nprint(list(p), list(p))\n```",
+   "choices": [
+    "[1, 2, 3] [1, 2, 3]",
+    "[0, 1, 2] []",
+    "[1, 2] []",
+    "[1, 2, 3] []"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "__iter__ が self を返すので、インスタンス自身がイテレータです。1回目の list(p) で now が 1, 2, 3 と進み、次の呼び出しで StopIteration になって [1, 2, 3] です。2回目は now が 3 のままなので、最初の __next__ ですぐ終わり、空のリストになります。",
+   "wrongChoiceExplanations": {
+    "0": "list に渡すたびに最初から数え直すと読んだ並びですが、now は1回目の終わりの値のまま残ります。",
+    "1": "1 を足す前の now を返すと読んだ並びですが、足してから返しています。",
+    "2": "now が total と同じになった回で止まると読んだ並びですが、その回はまだ値を返しています。"
+   },
+   "domain": "errors",
+   "service": "自作イテレータ",
+   "difficulty": 3,
+   "tags": [
+    "__iter__",
+    "__next__",
+    "StopIteration"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[1, 2, 3] []"
+   }
+  },
+  {
+   "id": "q-cl2-07",
+   "question": "次のコードを実行したときの動きとして正しいものはどれか。\n```python\nclass Card:\n    def __init__(self, owner, pin):\n        self._owner = owner\n        self.__pin = pin\n\nc = Card('山田', '1234')\nprint(c._owner)\nprint(c.__pin)\n```",
+   "choices": [
+    "山田 と 1234 が順に表示される",
+    "最初の print で AttributeError が発生する",
+    "山田 と表示されたあと、NameError が発生する",
+    "山田 と表示されたあと、AttributeError が発生する"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "クラスの中の self.__pin は名前修飾で _Card__pin として保存されます。クラスの外で c.__pin と書いても置き換えは起きないので、その名前の属性は見つからず AttributeError です。self._owner は制限がないので 山田 は表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "クラスの中で書いた __pin が、書いたままの名前で保存されると考えた動きです。",
+    "1": "アンダースコア1つの名前も外から読めなくなると考えた動きですが、こちらは何も制限されません。",
+    "2": "NameError は変数名そのものが見つからないときの例外で、変数 c はここで定義されています。"
+   },
+   "domain": "errors",
+   "service": "名前修飾のしくみ",
+   "difficulty": 2,
+   "tags": [
+    "名前修飾",
+    "AttributeError"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "山田\n例外: AttributeError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-cl2-08",
+   "question": "次のコードの出力はどれか。\n```python\nit = iter(['A', 'B', 'C'])\nfirst = next(it)\nrest = list(it)\nprint(first, rest, list(it))\n```",
+   "choices": [
+    "A ['B', 'C'] []",
+    "A ['A', 'B', 'C'] ['A', 'B', 'C']",
+    "A ['B', 'C'] ['B', 'C']",
+    "A ['A', 'B', 'C'] []"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "next(it) で 'A' が取り出され、it は2つ目の位置まで進みます。list(it) は続きの 'B' と 'C' を取り出し、ここで it は最後まで進みます。最後の list(it) では残りがないので空のリストです。",
+   "wrongChoiceExplanations": {
+    "1": "イテレータを list に渡すたびに先頭から取り出すと読んだ並びです。",
+    "2": "最後の list(it) でも同じ要素が取り出せると読んだ並びですが、rest を作った時点で最後まで進んでいます。",
+    "3": "next で取り出した要素も list(it) に含まれると読んだ並びですが、取り出した分はもう戻りません。"
+   },
+   "domain": "errors",
+   "service": "iter と next",
+   "difficulty": 2,
+   "tags": [
+    "iter",
+    "next",
+    "list"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "A ['B', 'C'] []"
+   }
+  },
+  {
+   "id": "q-cl2-09",
+   "question": "次のコードの出力はどれか。\n```python\nstock = [5, 3]\ntry:\n    print(next(stock))\nexcept TypeError:\n    print('TypeError')\nexcept StopIteration:\n    print('StopIteration')\n```",
+   "choices": [
+    "5",
+    "TypeError",
+    "StopIteration",
+    "[5, 3]"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "next に渡せるのはイテレータです。リストは for で回せるイテラブルですが、イテレータそのものではないので、next(stock) は TypeError になります。先に it = iter(stock) とすれば 5 が取り出せます。",
+   "wrongChoiceExplanations": {
+    "0": "リストが先頭の要素を返すと考えた値ですが、リストは iter を通さないと取り出し口になりません。",
+    "2": "要素の終わりに達したときの例外で、ここでは1つ目すら取り出せていません。",
+    "3": "リスト全体がそのまま表示されると考えた値です。"
+   },
+   "domain": "errors",
+   "service": "iter と next",
+   "difficulty": 3,
+   "tags": [
+    "next",
+    "TypeError",
+    "try"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "TypeError"
+   }
+  },
+  {
+   "id": "q-cl2-10",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\ndef steps():\n    print('開始')\n    yield 1\n    print('途中')\n    yield 2\n\ng = steps()\nprint('呼んだ')\nprint(next(g))\n```",
+   "choices": [
+    "開始 呼んだ 1",
+    "呼んだ 開始 1 途中",
+    "呼んだ 開始 1",
+    "呼んだ 1"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "ジェネレータ関数を呼ぶと、本体は動かずにジェネレータだけが返ります。最初の next で本体が先頭から動き、開始 を表示して yield 1 で止まり、1 を渡します。途中 は次の next まで表示されません。",
+   "wrongChoiceExplanations": {
+    "0": "steps() を呼んだ時点で本体が動き出すと読んだ並びです。",
+    "1": "値を受け取ったあとも、次の yield の手前まで進むと読んだ並びです。",
+    "3": "本体の print は yield の手前にあっても動かないと読んだ並びです。"
+   },
+   "domain": "errors",
+   "service": "ジェネレータの動き",
+   "difficulty": 2,
+   "tags": [
+    "ジェネレータ",
+    "yield",
+    "next"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "呼んだ\n開始\n1"
+   }
+  },
+  {
+   "id": "q-cl2-11",
+   "question": "次のコードの出力はどれか。\n```python\ndef evens(nums):\n    for n in nums:\n        if n % 2 == 0:\n            yield n * 10\n\nprint(list(evens([3, 4, 7, 8])))\n```",
+   "choices": [
+    "[4, 8]",
+    "[30, 70]",
+    "[40, 80]",
+    "[40]"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "for の各回で、2 で割った余りが 0 になる 4 と 8 だけが条件を通り、それぞれ 10 倍した値が yield されます。yield は関数を終わらせずに止まるだけなので、list がすべて取り出して [40, 80] です。",
+   "wrongChoiceExplanations": {
+    "0": "yield の右側の式を読み飛ばし、選んだ要素をそのまま渡すと読んだ並びです。",
+    "1": "% 2 == 0 を奇数の条件と読み違えた並びです。",
+    "3": "最初の yield で関数全体が終わると読んだ並びですが、yield は関数を終わらせません。"
+   },
+   "domain": "errors",
+   "service": "ジェネレータ関数",
+   "difficulty": 2,
+   "tags": [
+    "yield",
+    "list",
+    "%"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[40, 80]"
+   }
+  },
+  {
+   "id": "q-cl2-12",
+   "question": "次のコードの出力はどれか。\n```python\nsales = [1200, 800, 1500]\nbig = (s for s in sales if s >= 1000)\nprint(sum(big), sum(big))\n```",
+   "choices": [
+    "2700 0",
+    "2700 2700",
+    "3500 0",
+    "3500 3500"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "big は 1000 以上の値を1つずつ渡すジェネレータです。1回目の sum で 1200 と 1500 が足されて 2700 になり、big は最後まで進みます。2回目の sum には渡す値が残っていないので 0 です。",
+   "wrongChoiceExplanations": {
+    "1": "ジェネレータ式を何度でも最初から使えると読んだ並びです。",
+    "2": "条件の if を読み飛ばして、全部を足した値から始めた並びです。",
+    "3": "条件を読み飛ばし、さらにジェネレータを2回とも使えると読んだ並びです。"
+   },
+   "domain": "errors",
+   "service": "ジェネレータ式",
+   "difficulty": 2,
+   "tags": [
+    "ジェネレータ式",
+    "sum"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2700 0"
+   }
+  },
+  {
+   "id": "q-cl2-13",
+   "question": "次のコードの出力はどれか。\n```python\ng = (n * n for n in range(3))\nprint(isinstance(g, tuple), list(g))\n```",
+   "choices": [
+    "True [0, 1, 4]",
+    "False [1, 4, 9]",
+    "True [1, 4, 9]",
+    "False [0, 1, 4]"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "丸括弧で囲んだ内包表記の形はジェネレータ式で、タプルではないので isinstance は False です。range(3) は 0, 1, 2 なので、2乗した 0, 1, 4 を list で取り出します。タプルが欲しいときは tuple() に渡します。",
+   "wrongChoiceExplanations": {
+    "0": "丸括弧の内包表記がタプルを作ると考えた並びです。",
+    "1": "range(3) が 1 から 3 まで数えると読んだ並びですが、0 から始まり 3 を含みません。",
+    "2": "丸括弧でタプルができ、さらに range が 1 から始まると、二重に読み違えた並びです。"
+   },
+   "domain": "errors",
+   "service": "ジェネレータ式",
+   "difficulty": 2,
+   "tags": [
+    "ジェネレータ式",
+    "range",
+    "isinstance"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "False [0, 1, 4]"
+   }
+  },
+  {
+   "id": "q-cl2-14",
+   "question": "次のコードの出力はどれか。\n```python\nstock = {'pen': 0, 'note': 5, 'clip': 2}\n\ndef in_stock(d):\n    for name, n in d.items():\n        if n > 0:\n            yield name\n\nprint(list(in_stock(stock)))\n```",
+   "choices": [
+    "['pen', 'note', 'clip']",
+    "['note', 'clip']",
+    "['note']",
+    "[5, 2]"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "items() はキーと値の組を辞書の順に渡します。n > 0 を満たす 'note' と 'clip' のキーだけが yield され、list がすべて取り出します。yield は return と違い、関数を終わらせずにそこで止まります。",
+   "wrongChoiceExplanations": {
+    "0": "在庫が 0 の品も条件を満たすと読んだ並びですが、n > 0 は 0 を含みません。",
+    "2": "最初の yield で関数全体が終わると読んだ並びですが、次の要求で続きから動きます。",
+    "3": "辞書の値の側を渡すと読んだ並びですが、yield しているのはキーを受けた変数です。"
+   },
+   "domain": "errors",
+   "service": "ジェネレータと辞書",
+   "difficulty": 3,
+   "tags": [
+    "yield",
+    "辞書",
+    "items"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['note', 'clip']"
+   }
+  },
+  {
+   "id": "q-cl2-15",
+   "question": "次のコードの出力はどれか。\n```python\nclass Mail:\n    def subject(self, text):\n        return '件名:' + text\n\nclass Reply(Mail):\n    def subject(self, text):\n        return Mail.subject(self, 'Re:' + text)\n\nprint(Reply().subject('見積'))\n```",
+   "choices": [
+    "件名:Re:見積",
+    "Re:件名:見積",
+    "件名:見積",
+    "Re:見積"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "Reply の subject は、基底クラスの subject を Mail.subject(self, …) の形で直接呼んでいます。渡す文字列は 'Re:見積' で、基底クラスがその前に 件名: を付けます。基底クラス名で呼ぶときは self を自分で渡します。",
+   "wrongChoiceExplanations": {
+    "1": "派生クラスの前置きが基底クラスの結果の前に付くと読んだ並びですが、前置きは渡す引数の側に付いています。",
+    "2": "派生クラスの subject が使われず、基底クラスだけが動くと読んだ値です。",
+    "3": "基底クラスの subject が呼ばれないと読んだ値ですが、return の中で直接呼んでいます。"
+   },
+   "domain": "errors",
+   "service": "基底クラスの呼び出し",
+   "difficulty": 2,
+   "tags": [
+    "オーバーライド",
+    "基底クラス"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "件名:Re:見積"
+   }
+  },
+  {
+   "id": "d-cl2-01",
+   "question": "次の Staff を継承した Part で、Part('佐藤', 20) と作ったときに name と hours の両方が設定されるようにしたい。コメントの行に入れる1行として正しいものはどれか。\n```python\nclass Staff:\n    def __init__(self, name):\n        self.name = name\n\nclass Part(Staff):\n    def __init__(self, name, hours):\n        # ここに1行を入れる\n        self.hours = hours\n```\nア super().__init__(self, name)\nイ Staff.__init__(name)\nウ self.__init__(name)\nエ super().__init__(name)",
+   "choices": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "super() は基底クラスのメソッドを今のインスタンスに結び付けて呼ぶので、self は書かずに name だけを渡します。これで Staff の __init__ が動いて self.name が設定され、次の行で hours が設定されます。基底クラス名で呼ぶなら Staff.__init__(self, name) と self が要ります。",
+   "wrongChoiceExplanations": {
+    "0": "super() がインスタンスを結び付けるので、self を自分で渡すと引数が1つ多くなり TypeError になります。",
+    "1": "基底クラス名で呼ぶ形では self が自動で渡されないので、引数が足りず TypeError になります。",
+    "2": "self.__init__ は Part 自身の __init__ を呼んでしまい、hours の引数が足りず TypeError になります。"
+   },
+   "domain": "errors",
+   "service": "super() の書き方",
+   "difficulty": 3,
+   "tags": [
+    "super",
+    "__init__",
+    "TypeError"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-cl2-02",
+   "question": "isinstance・issubclass・type の説明として、誤っているものはどれか。",
+   "choices": [
+    "isinstance(True, int) は True を返す",
+    "issubclass(int, int) は True を返す",
+    "派生クラスのインスタンスを type(x) == 基底クラス で比べると True になる",
+    "isinstance(x, (int, float)) は、x が int か float の種類なら True を返す"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "type(x) は x を作ったクラスそのものを返すので、派生クラスのインスタンスを基底クラスと == で比べると False です。派生クラスも含めて種類を調べたいときは isinstance を使います。ほかの記述はいずれも Python の動きと合っています。",
+   "wrongChoiceExplanations": {
+    "0": "正しい記述です。bool は int の派生クラスなので、True は int のインスタンスとしても扱われます。",
+    "1": "正しい記述です。issubclass は、2つが同じクラスどうしでも成り立ちます。",
+    "3": "正しい記述です。タプルで渡した型のどれか1つに当てはまれば成り立ちます。"
+   },
+   "domain": "errors",
+   "service": "型を調べる関数",
+   "difficulty": 3,
+   "tags": [
+    "type",
+    "isinstance",
+    "issubclass"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-cl2-03",
+   "question": "Python のプライベート変数の考え方について、正しいものはどれか。",
+   "choices": [
+    "先頭に _ が1つの属性は、クラスの外から読もうとすると AttributeError になる",
+    "クラスの中で self.__total と書いた属性は、外から c._クラス名__total の名前で読める",
+    "__init__ のように前後に __ が付いた名前も、名前修飾で別の名前に置き換わる",
+    "名前修飾は、クラスの外からの書き換えを完全に防ぐためのしくみである"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "クラスの定義の中で先頭に __ を付けた名前は _クラス名__名前 に置き換えられます。外から c.__total と書くと見つかりませんが、置き換え後の名前を使えば読めます。完全に隠すしくみではなく、派生クラスとの名前の衝突を防ぐための工夫です。",
+   "wrongChoiceExplanations": {
+    "0": "アンダースコア1つは約束の目印にすぎず、外から読んでも止まりません。",
+    "2": "前後に __ が付いた特別な名前は、置き換えの対象から外れます。",
+    "3": "名前修飾の目的は派生クラスとの名前の衝突を避けることで、外からの操作を締め出す鍵ではありません。"
+   },
+   "domain": "errors",
+   "service": "プライベート変数",
+   "difficulty": 3,
+   "tags": [
+    "名前修飾",
+    "プライベート変数"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-cl2-04",
+   "question": "次のコードの出力はどれか。\n```python\nclass Base:\n    def __init__(self):\n        self.__id = 'B'\n    def base_id(self):\n        return self.__id\nclass Child(Base):\n    def __init__(self):\n        super().__init__()\n        self.__id = 'C'\nc = Child()\nprint(c.base_id(), c._Child__id)\n```",
+   "choices": [
+    "C C",
+    "B B",
+    "C B",
+    "B C"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "Base の中の self.__id は _Base__id、Child の中の self.__id は _Child__id に置き換わるので、別の属性になります。base_id は Base の中に書かれているので _Base__id の 'B' を返し、c._Child__id は 'C' です。",
+   "wrongChoiceExplanations": {
+    "0": "派生クラスでの代入が基底クラスの属性を上書きすると読んだ並びですが、2つの __id は別々の名前に置き換わっています。",
+    "1": "c._Child__id にも基底クラスで設定した値が入ると読んだ並びです。",
+    "2": "基底クラスのメソッドが派生クラス側の値を読み、置き換え後の名前で基底クラス側を読むと、両方を入れ替えた並びです。"
+   },
+   "domain": "errors",
+   "service": "名前修飾と継承",
+   "difficulty": 3,
+   "tags": [
+    "名前修飾",
+    "super",
+    "継承"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "B C"
+   }
+  },
+  {
+   "id": "d-cl2-05",
+   "question": "次のコードの出力はどれか。\n```python\nclass Log:\n    def kind(self):\n        return 'Log'\nclass Mail(Log): pass\nclass Note:\n    def kind(self):\n        return 'Note'\n    def size(self):\n        return 'S'\nclass Job(Mail, Note): pass\nclass Job2(Note, Mail): pass\nprint(Job().kind(), Job2().kind(), Job().size())\n```",
+   "choices": [
+    "Note Note S",
+    "Log Log S",
+    "Note Log S",
+    "Log Note S"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "多重継承では、左の基底クラスとその先祖を探してから右へ進みます。Job の kind は Mail にはないものの、その基底クラス Log にあるので Log です。Job2 は左の Note 自身に kind があるので Note です。size は Note だけが持っているので S です。",
+   "wrongChoiceExplanations": {
+    "0": "左の Mail 自身に kind がないとすぐ右の Note へ進むと読んだ並びですが、左の基底クラスの先祖が先に探されます。",
+    "1": "先祖の Log がいつも先に探されると読んだ並びですが、Job2 では左に書いた Note 自身が先に見つかります。",
+    "2": "括弧の右に書いた基底クラスから探すと、向きを逆に読んだ並びです。"
+   },
+   "domain": "errors",
+   "service": "多重継承の探索順",
+   "difficulty": 3,
+   "tags": [
+    "多重継承",
+    "探索順"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "Log Note S"
+   }
+  },
+  {
+   "id": "d-cl2-06",
+   "question": "list(evens(5)) の値が [2, 4] になる evens の定義はどれか。\nア\n```python\ndef evens(n):\n    for i in range(1, n + 1):\n        if i % 2 == 0:\n            return i\n```\nイ\n```python\ndef evens(n):\n    for i in range(1, n + 1):\n        if i % 2 == 0:\n            yield i\n```\nウ\n```python\ndef evens(n):\n    for i in range(n):\n        if i % 2 == 0:\n            yield i\n```\nエ\n```python\ndef evens(n):\n    yield [i for i in range(1, n + 1) if i % 2 == 0]\n```",
+   "choices": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "yield を使うと、条件を満たす値を見つけるたびに1つずつ渡し、関数を終えずに続きを探せます。range(1, n + 1) は 1 から 5 までなので、偶数の 2 と 4 が順に渡され、list でまとめると [2, 4] です。",
+   "wrongChoiceExplanations": {
+    "0": "return は最初の偶数を返した時点で関数を終わらせ、整数は list に渡せないので TypeError になります。",
+    "2": "range(n) は 0 から始まるので、0 も偶数として含まれた並びになります。",
+    "3": "内包表記で作ったリストを1回だけ yield するので、リストを1つ要素に持つリストになります。"
+   },
+   "domain": "errors",
+   "service": "正しく動くジェネレータ",
+   "difficulty": 3,
+   "tags": [
+    "yield",
+    "range",
+    "内包表記"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-cl2-07",
+   "question": "ジェネレータ式の説明として、正しいものはどれか。",
+   "choices": [
+    "値を取り出されるたびに1つずつ作るので、全要素のリストを先に作らない",
+    "最後まで使ったあとでも、もう一度 for で回せば最初から値を返す",
+    "(x for x in data) は、タプルを作るための内包表記の書き方である",
+    "関数の唯一の引数として渡すときも、外側の括弧は省略できない"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "ジェネレータ式は、取り出されるたびに値を1つずつ計算します。リスト内包表記のように全要素を並べたリストを先に作らないので、合計を求めるだけのときなどにメモリを節約できます。一方で、一度使い切ると同じものはもう使えません。",
+   "wrongChoiceExplanations": {
+    "1": "一度最後まで進んだジェネレータは先頭に戻らず、続けて回しても値は出てきません。",
+    "2": "丸括弧で囲んでもタプルにはならず、タプルにしたいときは tuple() に渡します。",
+    "3": "引数がそれ1つだけなら、関数呼び出しの括弧が外側の括弧を兼ねられます。"
+   },
+   "domain": "errors",
+   "service": "ジェネレータ式",
+   "difficulty": 3,
+   "tags": [
+    "ジェネレータ式",
+    "内包表記"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-cl2-08",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\ndef numbered(items):\n    n = 0\n    for item in items:\n        n += 1\n        yield str(n) + '.' + item\n\ng = numbered(['請求', '発注', '納品'])\nfirst = next(g)\nfor line in g:\n    print(line)\nprint(first)\n```",
+   "choices": [
+    "1.請求 2.発注 3.納品 1.請求",
+    "1.請求 2.発注 3.納品",
+    "2.発注 3.納品 1.請求",
+    "1.発注 2.納品 1.請求"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "next(g) で最初の yield まで進み、'1.請求' が first に入ります。for はその続きから回るので、n は 2, 3 と増えて 2.発注 と 3.納品 が表示されます。最後に first の 1.請求 が表示されます。ジェネレータはローカル変数と止まった位置を覚えています。",
+   "wrongChoiceExplanations": {
+    "0": "for 文がジェネレータを先頭から回し直すと読んだ並びです。",
+    "1": "next で取り出した分も for の中で表示され、最後の print が無いかのように読んだ並びです。",
+    "3": "for で回し始めるときに n が 0 に戻ると読んだ並びですが、ローカル変数は止まった時点の値のまま残ります。"
+   },
+   "domain": "errors",
+   "service": "ジェネレータの追跡",
+   "difficulty": 3,
+   "tags": [
+    "ジェネレータ",
+    "next",
+    "for"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2.発注\n3.納品\n1.請求"
+   }
+  },
+  {
+   "id": "d-cl2-09",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\ndef two():\n    yield 'A'\n    yield 'B'\n\ng = two()\nfor _ in range(3):\n    try:\n        print(next(g))\n    except StopIteration:\n        print('終了')\n```",
+   "choices": [
+    "A B A",
+    "A B None",
+    "A B 終了",
+    "A A A"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "1回目と2回目の next で 'A' と 'B' が表示されます。3回目は次の yield がないまま関数の終わりに達し、StopIteration が発生します。except で受け止めて 終了 と表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "最後まで進んだジェネレータが先頭に戻ると読んだ並びです。",
+    "1": "値がなくなった next が None を返すと読んだ並びです。",
+    "3": "next のたびに関数が最初から動き直すと読んだ並びですが、止まった位置から続きが動きます。"
+   },
+   "domain": "errors",
+   "service": "ジェネレータの終わり",
+   "difficulty": 3,
+   "tags": [
+    "ジェネレータ",
+    "StopIteration",
+    "try"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "A\nB\n終了"
+   }
+  },
+  {
+   "id": "d-cl2-10",
+   "question": "次のコードの出力はどれか。\n```python\nclass Base:\n    count = 0\n    def __init__(self):\n        Base.count += 1\nclass Sub(Base):\n    def __init__(self, tag):\n        super().__init__()\n        self.tag = tag\nitems = [Base(), Sub('x'), Sub('y')]\nn_sub = sum(isinstance(i, Sub) for i in items)\nn_base = sum(isinstance(i, Base) for i in items)\nprint(Base.count, n_sub, n_base)\n```",
+   "choices": [
+    "3 2 3",
+    "1 2 3",
+    "3 2 1",
+    "3 3 3"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "Sub の __init__ は super().__init__() で Base の __init__ を呼ぶので、3回とも Base.count が1増えて 3 です。isinstance(i, Sub) は Sub の2つだけ True、isinstance(i, Base) は派生の Sub も含めて3つとも True です。True は 1 として足されます。",
+   "wrongChoiceExplanations": {
+    "1": "派生クラスの初期化では基底クラスの __init__ が動かないと読んだ値ですが、super() で呼んでいます。",
+    "2": "isinstance が派生クラスのインスタンスを含まないと読んだ値です。",
+    "3": "基底クラスのインスタンスも派生クラスの種類に数えると読んだ値です。"
+   },
+   "domain": "errors",
+   "service": "継承と型の判定",
+   "difficulty": 3,
+   "tags": [
+    "super",
+    "isinstance",
+    "クラス変数",
+    "ジェネレータ式"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "3 2 3"
+   }
+  }
+ ],
+ "cards": {
+  "id": "l-cl2",
+  "units": [
+   {
+    "title": "継承の基本",
+    "goal": "基底クラスと派生クラス、探す順番が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "継承とは",
+      "body": "継承は、すでにあるクラスをもとに新しいクラスを作るしくみです。\n・基底クラス：もとになるクラス\n・派生クラス：受け継いで新しく作る側\n共通の処理は基底クラスに1回だけ書けます。"
+     },
+     {
+      "t": "point",
+      "head": "書き方",
+      "body": "class 派生クラス名(基底クラス名): と、新しいクラス名の後ろの括弧に、もとのクラスを書きます。括弧を書かないクラスは object を受け継ぎます。extends などは使いません。",
+      "ex": "class SalesReport(Report):"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl2-01"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl2-02"
+     },
+     {
+      "t": "point",
+      "head": "探す順番",
+      "body": "派生クラスのインスタンスでメソッドや属性を使うと、まず派生クラスを探し、なければ基底クラス、さらにその先祖へとたどります。どこにもなければ AttributeError です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl2-03"
+     }
+    ]
+   },
+   {
+    "title": "オーバーライド",
+    "goal": "派生クラスで書き直したメソッドの動きが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "オーバーライド",
+      "body": "派生クラスで基底クラスと同じ名前のメソッドを定義し直し、動きを置き換えることです。基底クラスのメソッドは消えず、基底クラスのインスタンスでは元の動きのままです。"
+     },
+     {
+      "t": "point",
+      "head": "動くのは1つだけ",
+      "body": "同じ名前のメソッドが両方にあっても、動くのは先に見つかった1つだけです。両方が続けて動くことはありません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl2-04"
+     },
+     {
+      "t": "point",
+      "head": "self で呼ぶと派生側",
+      "body": "基底クラスのメソッドの中の self.メソッド() は、self が派生クラスのインスタンスなら、派生クラスでオーバーライドした方が使われます。",
+      "ex": "基底の show が self.header() を呼ぶ → 派生のインスタンスでは派生の header"
+     },
+     {
+      "t": "point",
+      "head": "基底の処理を直接呼ぶ",
+      "body": "基底クラス名.メソッド名(self, 引数) で、基底クラスの元のメソッドを呼べます。この形では self が自動で渡らないので、最初の引数に自分で書きます。",
+      "ex": "return Report.header(self) + '売上' → [12月]売上"
+     }
+    ]
+   },
+   {
+    "title": "super() と初期化",
+    "goal": "super() で基底クラスの処理を呼ぶ書き方が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "__init__ も上書き",
+      "body": "派生クラスに __init__ を書くと、基底クラスの __init__ は自動では呼ばれません。基底側で作る属性ができず、読むと AttributeError になります。"
+     },
+     {
+      "t": "point",
+      "head": "super() とは",
+      "body": "super().メソッド名(引数) で、基底クラスのメソッドを今のインスタンスに対して呼べます。self は書きません。\n```python\nclass SaleItem(Item):\n    def __init__(self, name, price, rate):\n        super().__init__(name, price)\n        self.rate = rate\n```"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl2-05"
+     },
+     {
+      "t": "point",
+      "head": "よくある書き間違い",
+      "body": "・super().__init__(self, name)：引数が1つ多く TypeError\n・Staff.__init__(name)：self がなく TypeError\n・self.__init__(name)：自分の __init__ を呼び、引数が合わず TypeError"
+     },
+     {
+      "t": "point",
+      "head": "super() は段をつなぐ",
+      "body": "A←B←C の3段で、C と B が super() を呼ぶと、C→B→A とつながります。戻り値に手を加える書き方なら、A の結果に B、最後に C の順で手が加わります。",
+      "ex": "57 // 10 * 10 は 50（// は切り捨ての割り算）"
+     },
+     {
+      "t": "point",
+      "head": "基底の処理も毎回動く",
+      "body": "基底の __init__ でクラス変数を使って作った数を数えていれば、派生クラスから super().__init__() を呼ぶたびにその処理も動き、派生クラスの分も数に入ります。"
+     }
+    ]
+   },
+   {
+    "title": "型を調べる関数",
+    "goal": "isinstance・issubclass と type の違いが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "isinstance",
+      "body": "isinstance(obj, cls) は、obj が cls か、その派生クラスのインスタンスなら True です。2つ目にクラスのタプルを渡すと、どれか1つに当てはまれば True です。",
+      "ex": "isinstance(v, (int, float))"
+     },
+     {
+      "t": "point",
+      "head": "issubclass",
+      "body": "issubclass(A, B) は、クラス A が B と同じか、B の派生クラス（孫以降も）なら True です。同じクラスどうしの issubclass(A, A) も True です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl2-06"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl2-07"
+     },
+     {
+      "t": "point",
+      "head": "bool は int の派生",
+      "body": "bool は int の派生クラスなので、isinstance(True, int) は True です。True は計算では 1 として足されます。float は int の派生ではありません。",
+      "ex": "sum([True, False, True]) は 2、isinstance(3.0, int) は False、'4' は str"
+     },
+     {
+      "t": "point",
+      "head": "type との違い",
+      "body": "type(x) は x を作ったクラスそのものを返します。type(x) == 基底クラス は、派生クラスのインスタンスでは False です。種類の判定には isinstance を使います。"
+     }
+    ]
+   },
+   {
+    "title": "多重継承",
+    "goal": "基底クラスが2つ以上のときの探す順番が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "多重継承とは",
+      "body": "class C(A, B): のように、基底クラスを2つ以上並べられます。同じ名前のメソッドがあるときは、探す順番で使われる1つが決まり、エラーにはなりません。"
+     },
+     {
+      "t": "point",
+      "head": "左から、深さ優先",
+      "body": "派生クラス → 左の基底クラス → その先祖 → 右の基底クラス → その先祖、の順に探します。左の基底クラス自身に無くても、その先祖にあれば右より先に使われます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl2-08"
+     },
+     {
+      "t": "point",
+      "head": "実際の順番",
+      "body": "実際の順番は、同じクラスを2度探さないよう Python が調整したメソッド解決順序（MRO）で、クラス名.__mro__ で確かめられます。単純な形では左から右と考えます。"
+     }
+    ]
+   },
+   {
+    "title": "プライベート変数",
+    "goal": "_ と __ の付いた名前の扱いの違いが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "完全な非公開はない",
+      "body": "Python には、クラスの外から絶対に触れない変数はありません。名前の付け方で意図を伝えます。"
+     },
+     {
+      "t": "point",
+      "head": "_ 1つは約束",
+      "body": "先頭に _ が1つの名前（_unit）は内部用という約束の目印です。Python は制限しないので、外からも派生クラスからも読み書きできます。名前も置き換わりません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl2-09"
+     },
+     {
+      "t": "point",
+      "head": "__ は名前修飾",
+      "body": "クラスの定義の中で先頭に __ を付けた名前（末尾の _ は1つ以下）は、_クラス名__名前 に置き換わります。前後に __ が付く __init__ などは置き換わりません。",
+      "ex": "Shop の中の self.__code → _Shop__code"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl2-10"
+     },
+     {
+      "t": "point",
+      "head": "外からは元の名前では読めない",
+      "body": "クラスの外で obj.__名前 と書いても置き換わらないので、AttributeError になります。置き換え後の名前を書けば読めるので、完全に隠すしくみではありません。"
+     },
+     {
+      "t": "point",
+      "head": "目的は衝突を防ぐこと",
+      "body": "基底の中の __id は _Base__id、派生の中の __id は _Child__id になり、別の属性です。基底のメソッドの中の self.__id は、派生のインスタンスでも _Base__id を指します。"
+     }
+    ]
+   },
+   {
+    "title": "イテレータ",
+    "goal": "for の裏で動く iter と next の働きが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "for の裏側",
+      "body": "for 文は、まず iter() でイテレータ（値を1つずつ渡す取り出し口）を作り、next() で要素を1つずつ受け取ります。list() も同じしくみで取り出します。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl2-11"
+     },
+     {
+      "t": "point",
+      "head": "終わりの合図",
+      "body": "要素がなくなると、next は値を返さず StopIteration 例外を起こします。for はこれを合図に終わるので、エラーは表示されません。None は返りません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl2-12"
+     },
+     {
+      "t": "point",
+      "head": "一度進んだら戻らない",
+      "body": "next で取り出した分は、後の list() や for には出てきません（続きから）。最後まで進んだら空のままで、使い直すには iter() で作り直します。",
+      "ex": "it = iter([1, 2]); next(it) のあと list(it) は [2]、もう一度 list(it) は []"
+     },
+     {
+      "t": "point",
+      "head": "リストに next は不可",
+      "body": "リストは for で回せるイテラブルですが、イテレータそのものではありません。next(リスト) は TypeError です。先に iter() を通します。"
+     }
+    ]
+   },
+   {
+    "title": "自作イテレータ",
+    "goal": "クラスに2つのメソッドを書いて for で回せる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "2つのメソッド",
+      "body": "クラスに次の2つを書くと for で回せます。\n・__iter__：for が最初に呼ぶ。self を返す\n・__next__：次の値を返し、なければ raise StopIteration"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl2-13"
+     },
+     {
+      "t": "point",
+      "head": "使えるのは1回",
+      "body": "__iter__ が self を返すクラスは、インスタンス自身がイテレータです。一度最後まで回すと、属性は終わりの値のまま残り、2回目の list() は空になります。"
+     },
+     {
+      "t": "point",
+      "head": "値を返す順番に注意",
+      "body": "__next__ の中で、属性を増やしてから返すのか、返す値を先に決めるのかで、出てくる数がずれます。終わりの条件も、何回目で止まるかを1回ずつ追います。"
+     }
+    ]
+   },
+   {
+    "title": "ジェネレータ",
+    "goal": "yield で値を1つずつ渡す関数の動きが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "ジェネレータ関数",
+      "body": "関数の中に yield を書くとジェネレータ関数になります。呼んでも本体は動かず、ジェネレータが返ります。__iter__ と __next__ は自動で用意されます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl2-14"
+     },
+     {
+      "t": "point",
+      "head": "次の yield まで進む",
+      "body": "next のたびに、止まった位置から次の yield まで動いて値を渡し、そこで止まります。yield の手前の print もこのとき動きます。ローカル変数の値も覚えています。"
+     },
+     {
+      "t": "point",
+      "head": "関数の終わりで停止",
+      "body": "次の yield がないまま関数の終わりに達すると StopIteration が起きます。for はそこで終わります。最後まで進んだジェネレータは最初に戻りません。"
+     },
+     {
+      "t": "point",
+      "head": "return との違い",
+      "body": "return は値を返して関数を終えます。yield は関数を終えずに止まるだけなので、ループの中で条件に合う値を何度でも1つずつ渡せます。",
+      "ex": "for name, n in d.items(): で辞書のキーと値を順に受け取れる"
+     }
+    ]
+   },
+   {
+    "title": "ジェネレータ式",
+    "goal": "丸括弧の内包表記の性質と使い方が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "括弧で決まる",
+      "body": "内包表記の形の外側の括弧で、作られるものが変わります。\n・[ ]：リスト\n・{ }：集合\n・( )：ジェネレータ（タプルではない）\n括弧なしで代入すると構文エラーです。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cl2-15"
+     },
+     {
+      "t": "point",
+      "head": "1つずつ計算",
+      "body": "値を取り出されるたびに1つずつ計算し、全要素のリストを先に作りません。合計を求めるだけなら、メモリを節約できます。タプルが欲しいときは tuple() に渡します。",
+      "ex": "range(3) は 0, 1, 2 を渡す"
+     },
+     {
+      "t": "point",
+      "head": "使えるのは1回",
+      "body": "一度最後まで使うと値は残りません。sum を2回呼ぶと2回目は 0、list なら空のリストです。"
+     },
+     {
+      "t": "point",
+      "head": "括弧の省略",
+      "body": "関数の引数がジェネレータ式1つだけなら、関数呼び出しの括弧が外側の括弧を兼ねます。括弧を二重にしなくて構いません。",
+      "ex": "sum(p * q for p, q in zip(prices, qty))"
+     }
+    ]
+   }
+  ]
+ },
+ "hints": {
+  "b-cl2-01": "class 文の括弧の中に書かれる側か、class の直後に名前を書く側か、どちらの呼び名かを考えます。",
+  "b-cl2-02": "新しく作るクラスの名前を class の直後に置いたとき、受け継ぐ相手を Python の文法ではどこに書くかに注目します。",
+  "b-cl2-03": "オーバーライドした動きが実際に使われるには、探す順番がどうなっている必要があるかを考えます。",
+  "b-cl2-04": "書き直したあと、基底クラスのインスタンスで同じメソッドを呼ぶとどう動くかを想像して比べます。",
+  "b-cl2-05": "super() が指すのは今のクラスの上か下か、そしてその処理がどのインスタンスに対して動くかを考えます。",
+  "b-cl2-06": "Ledger と CashLedger のどちらがどちらを受け継いでいるかを確かめ、2つの呼び出しに1つずつ当てはめます。",
+  "b-cl2-07": "2つの引数がどちらもクラスである点と、1つ目と2つ目のどちらが子孫の側かに注目します。",
+  "b-cl2-08": "多重継承では、括弧に並べた順番が探す順番に関わります。どちらが先に書かれているかを見ます。",
+  "b-cl2-09": "先頭のアンダースコアの数で扱いが変わります。1つのとき、Python が何かを止めるかどうかを考えます。",
+  "b-cl2-10": "クラスの中で先頭に __ を付けた名前には、どのクラスの中で書いたかが分かる情報が足されます。",
+  "b-cl2-11": "for 文の裏で動く2つの組み込み関数のうち、取り出し口を作る方と、そこから受け取る方を区別します。",
+  "b-cl2-12": "終わりを知らせるのは値か例外か。for 文がどうやってループの終わりを知るかを思い出します。",
+  "b-cl2-13": "for はまず取り出し口を求め、次に値を1つずつ求めます。その2つの段階で呼ばれるメソッドを考えます。",
+  "b-cl2-14": "呼び出しのたびに途中で止まって値を渡し、次は止まった位置の続きから動く関数を作るための語です。",
+  "b-cl2-15": "外側の括弧の種類で、リスト・集合・それ以外のどれになるかが決まります。括弧がない形も確かめます。",
+  "q-cl2-01": "send の中の self.body() の self に、どのクラスのインスタンスが入っているかを呼び出しごとに確かめます。",
+  "q-cl2-02": "Part の __init__ の中に、Staff の __init__ を呼んでいる行があるかを探します。",
+  "q-cl2-03": "一番下の RoundPrice から super() をたどり、Price の計算から順に値を追います。// の意味にも注意します。",
+  "q-cl2-04": "リストの4つの値の型を1つずつ書き出し、bool と int の関係も考えます。",
+  "q-cl2-05": "type は作ったクラスそのものを返します。3つの式を1つずつ親子関係に当てはめます。",
+  "q-cl2-06": "1回目の list(p) が終わったとき、self.now がいくつで残っているかに注目します。",
+  "q-cl2-07": "クラスの外に書いた c.__pin が、名前の置き換えの対象になるかどうかを考えます。",
+  "q-cl2-08": "next(it) と rest = list(it) のあと、it がどこまで進んでいるかを順に追います。",
+  "q-cl2-09": "next() に渡せるものにはどんな条件があったかを思い出し、変数 stock に入っているものと照らし合わせます。",
+  "q-cl2-10": "steps() を呼んだ行で、関数の本体がどこまで動くかを考えます。",
+  "q-cl2-11": "for の各回で if の条件を通る要素を選び、yield の右側の式に当てはめます。",
+  "q-cl2-12": "1回目の sum のあと、big に取り出せる値が残っているかを考えます。",
+  "q-cl2-13": "丸括弧の内包表記の形が何を作るかと、range(3) が渡す数の並びを確かめます。",
+  "q-cl2-14": "items() で渡る組のうち n > 0 で外れるものと、yield しているのがどちらの変数かを見ます。",
+  "q-cl2-15": "return の中で Mail.subject に渡している文字列を先に作り、基底クラスがそれに何を付けるかを追います。",
+  "d-cl2-01": "super() で呼ぶ場合と、基底クラス名や self で呼ぶ場合とで、どのメソッドが呼ばれ、self を誰が渡すかを比べます。",
+  "d-cl2-02": "各記述を、bool と int の関係・同じクラスどうし・タプルで渡す型・type の返す値の4点で1つずつ確かめます。",
+  "d-cl2-03": "アンダースコアの数、前後に付くかどうか、置き換え後の名前で読めるか、の3点で各記述を確かめます。",
+  "d-cl2-04": "Base の中と Child の中で書いた self.__id が、それぞれどんな名前に置き換わるかを考えます。",
+  "d-cl2-05": "kind を探すとき、左の基底クラス自身に無ければ右へ進む前にどこを見るかを考えます。Job と Job2 で括弧の順番が違う点にも注目します。",
+  "d-cl2-06": "候補ごとに、値を1つずつ渡しているか、range の開始の数、渡しているものの形の3点を確かめます。",
+  "d-cl2-07": "ジェネレータ式が値を作るタイミングと、使い終わったあとの状態を軸に比べます。",
+  "d-cl2-08": "for で回し始める前に next が1回呼ばれている点と、n が呼び出しの間も保たれるかに注目します。",
+  "d-cl2-09": "3回目の next のとき、ジェネレータに残っている yield があるかを確かめます。",
+  "d-cl2-10": "Sub の __init__ が Base の __init__ を呼ぶかどうかと、isinstance が派生クラスを含むかに注目します。"
+ },
+ "glossary": [
+  {
+   "term": "継承（inheritance）",
+   "explanation": "既存のクラス（基底クラス）をもとに、派生クラスを作るしくみ。"
+  },
+  {
+   "term": "オーバーライド",
+   "explanation": "派生クラスで基底クラスと同じ名前のメソッドを定義し直し、動きを置き換えること。"
+  },
+  {
+   "term": "super()",
+   "explanation": "基底クラスのメソッドを今のインスタンスに対して呼ぶ組み込み関数。self は渡さない。"
+  },
+  {
+   "term": "名前修飾（name mangling）",
+   "explanation": "クラスの中の __名前 が _クラス名__名前 に置き換わるしくみ。"
+  },
+  {
+   "term": "イテレータ（iterator）",
+   "explanation": "next() で要素を1つずつ渡す取り出し口。終わると StopIteration。"
+  },
+  {
+   "term": "ジェネレータ（generator）",
+   "explanation": "yield を含む関数やジェネレータ式で作る、値を1つずつ渡すイテレータ。"
+  }
+ ]
+}

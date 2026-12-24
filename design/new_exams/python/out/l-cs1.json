@@ -1,0 +1,1616 @@
+{
+ "lesson": {
+  "id": "l-cs1",
+  "title": "総合：コードを読んで答える",
+  "domain": "basics",
+  "estimatedMinutes": 20,
+  "summary": "本番と同じ「コードを読んで答える」形で、基本・制御構造と関数・データ構造・モジュールと入出力・例外とクラス・標準ライブラリの急所をまとめて確かめます。値を表にして追う読み方も身につけます。",
+  "sections": [
+   {
+    "heading": "コードを読む問題の進め方",
+    "body": "この総合レッスンでは、これまでのレッスンで学んだ文法を、本番と同じ「コードを読んで答える」形でまとめて確かめます。出題は、基本と入門・制御構造と関数・データ構造・モジュールと入出力・例外とクラス・標準ライブラリの6つの領域にまたがります。頭の中だけで急いで追うと、1つの読み違いがそのまま誤答になります。次の手順で読むと取り違えが減ります。\n1. 変数ごとに、いまの値を書き出す表を作るつもりで読む\n2. ループは1回ずつ、関数は呼ばれた順に追う\n3. 最後に、print が何をどう区切って表示するかを確かめる\nprint は、カンマで並べた値を半角スペース1つで区切って表示し、最後に改行を出します。end 引数を指定すると、最後の改行の代わりにその文字列を出します。また、print はかっこの中の引数をすべて左から順に計算し終えてから、まとめて表示します。引数に関数の呼び出しがあれば、その関数の中の print が先に表示されます。\n```python\nfor qty in [2, 5]:\n    print('数量', qty, end='/')\nprint('合計', 7)\n```\n```text\n数量 2/数量 5/合計 7\n```\n実行すると、1回目と2回目の表示が / でつながり、最後の print だけが改行で終わります。\n文字列をそのまま print すると引用符は付きませんが、リストや辞書の中の文字列は引用符付きで表示されます。['A', 'B'] と A B は別の出力として区別します。\n例外で止まるコードは、エラーメッセージの文面ではなく、ZeroDivisionError や KeyError などの例外の型名で答えます。止まった行より前の print はすでに表示されています。\n対話モード（interactive mode）では、>>> の後に式を入力するとその値が表示されます。最後に表示された式の値は、変数 _ に入ります。代入文は何も表示しないので、_ は変わりません。\n```text\n>>> rate = 8\n>>> rate * 3\n24\n>>> _ + 1\n25\n```\nここで _ は直前に表示された 24 です。rate = 8 の行は代入なので、_ に 8 は入りません。\n実務でも、ほかの人が書いた集計スクリプトを直す前に同じ手順で値を追うと、どこで期待と違う値になるかを見つけやすくなります。"
+   },
+   {
+    "heading": "基本：数値・文字列・リストの急所",
+    "body": "Python はインタープリタ（interpreter）で動く言語で、コンパイルやリンクの手順を踏まずに、書いたコードをすぐ実行できます。変数の型を前もって宣言する必要はなく、処理のまとまり（ブロック）は波括弧ではなく字下げで表します。標準ライブラリが豊富な点も特徴です。\n数値の演算では、/ は割り切れても float を返します。// は小さい方向へ切り捨てた商、% はその余りです。負の数では「0 に近づける」切り捨てではない点に注意します。演算子の優先順位は、べき乗の ** がいちばん高く、次に * と / と // と %、その次に + と - です。同じ順位どうしは左から計算します。\n```python\nprint(-9 // 4, -9 % 4)\nprint(1 + 2 * 3 ** 2 // 4)\n```\n```text\n-3 3\n5\n```\n-9 // 4 は -2.25 を小さい方へ切り捨てて -3 です。余りは -9 から 4 × (-3) を引いた 3 になります。2行目は 3 の 2 乗の 9、2 * 9 で 18、18 // 4 で 4、1 + 4 で 5 の順に計算されます。\n文字列は不変（immutable）で、s[0] = 'X' のような一部への代入は TypeError になります。インデックスは 0 から数え、負の数は末尾から数えます。スライス s[i:j] は i 番目から j 番目の手前までで、j の位置は含みません。範囲外を含むスライスはエラーにならず、ある分だけを返します。\nraw 文字列 r'...' の中では、\\ がそのまま1文字の \\ になります。通常の文字列では \\\\ と書いて \\ 1文字を表します。並べて書いた文字列リテラルは自動で連結されます。\n```python\npath = r'D:\\box' '\\\\in'\nprint(len(path), path[-3:], path[3:99])\n```\n```text\n9 \\in box\\in\n```\n実行すると 9 \\in box\\in と表示されます。r'D:\\box' は6文字、'\\\\in' は3文字で、連結して9文字です。path[3:99] は範囲外まで指定していますが、あるところまでを返します。\nリストのスライス a[:] は新しいリストを作りますが、浅いコピー（shallow copy）です。外側のリストは別になる一方、中に入っているリストは元と同じものを指します。\n```python\ngroups = [['北'], ['南']]\ncopy = groups[:]\ncopy[1].append('西')\ncopy.append(['東'])\nprint(groups)\n```\n```text\n[['北'], ['南', '西']]\n```\n中のリストへの append は元の groups からも見えますが、外側への append は copy だけに加わります。"
+   },
+   {
+    "heading": "制御構造と関数",
+    "body": "range(開始, 終了, 増分) は開始から増分ずつ進み、終了の値は含みません。range はリストではないので、中身を見るには list(range(...)) とします。for や while にはループの else 節を付けられます。else 節は、ループが break で抜けずに最後まで回ったときだけ実行されます。\n```python\nfor n in range(3, 12, 4):\n    if n % 5 == 0:\n        print('5の倍数', n)\n        break\nelse:\n    print('見つからず')\nprint(list(range(3, 12, 4)))\n```\n```text\n見つからず\n[3, 7, 11]\n```\n3、7、11 のどれも 5 で割り切れないので break せず、else 節が動きます。break で抜けた場合は else 節は飛ばされます。\n関数のデフォルト引数の値は、def 文が実行されて関数が作られたときに1回だけ評価されます。リストのような可変オブジェクトをデフォルトにすると、省略した呼び出しのたびに同じリストが使い回されます。避けるには、デフォルトを None にして関数の中で新しいリストを作ります。\n```python\ndef keep(msg, box=[]):\n    box.append(msg)\n    return len(box)\n\ndef safe(msg, box=None):\n    if box is None:\n        box = []\n    box.append(msg)\n    return len(box)\n\nprint(keep('a'), keep('b'), safe('a'), safe('b'))\n```\n```text\n1 2 1 1\n```\n引数の決まりは次のとおりです。\n・デフォルト値のある引数の後ろに、デフォルト値のない引数は置けない（SyntaxError）\n・*args は余った位置引数をタプルで、**kwargs は余ったキーワード引数を辞書で受け取る\n・引数の並びの * より後ろはキーワード専用引数で、デフォルト値がなければ省略できない（省略すると TypeError）\n```python\ndef entry(code, *nums, **info):\n    print(code, nums, len(nums), info)\n\nentry('K1', 4, 9, shop='本店')\n```\n```text\nK1 (4, 9) 2 {'shop': '本店'}\n```\n関数の中で変数に代入すると、その名前は関数全体でローカル変数になります。代入より前にその名前を読むと、外に同じ名前のグローバル変数があっても UnboundLocalError（NameError の一種）が発生します。グローバル変数を書き換えるには、関数の先頭で global 文を使って宣言します。\nlambda 式は式を1つだけ持つ小さな関数で、sort や sorted の key によく使います。key が返す値を基準に並べ、reverse=True を付けると大きい順になります。\n```python\nitems = [('箱', 300), ('袋', 80), ('缶', 150)]\nitems.sort(key=lambda t: t[1], reverse=True)\nprint([name for name, yen in items])\n```\n```text\n['箱', '缶', '袋']\n```"
+   },
+   {
+    "heading": "データ構造",
+    "body": "リストの append・extend・insert・remove・sort・reverse などは、リストそのものをその場で変更し、戻り値は None です。pop は取り出した要素を返します。組み込み関数の sorted() は、元を変えずに並べ替えた新しいリストを返します。\n```python\ntasks = ['b', 'c', 'a']\nr = tasks.sort()\nlast = tasks.pop()\nprint(r, last, tasks)\n```\n```text\nNone c ['a', 'b']\n```\nr = tasks.sort() の r は None です。並べ替えた結果を変数に入れたいときは sorted(tasks) を使います。\n集合（set）は重複がなく順序もないコレクションです。空の集合は set() で作ります。{} と書くと空の辞書になります。差は -、和は |、積（両方にある要素）は &、どちらか一方だけにある要素は ^ で求めます。表示の順を決めたいときは sorted で並べたリストにします。\n```python\ndone = {'A', 'B', 'C'}\ntodo = {'C', 'D'}\nprint(sorted(done - todo), sorted(done ^ todo), type({}).__name__)\n```\n```text\n['A', 'B'] ['A', 'B', 'D'] dict\n```\n辞書のキーには、数値・文字列・不変な要素だけでできたタプルなど、ハッシュ可能なものを使います。リストは中身を変えられるのでキーにできず、TypeError になります。辞書をそのまま for で回すとキーだけが取り出され、sorted(辞書) はキーを並べたリストを返します。キーと値の組で回すには items() を使います。\n内包表記（comprehension）で for を2つ書くと、左の for が外側、右の for が内側のループです。if は組み合わせごとに判定されます。辞書の内包表記は波括弧の中に キー: 値 の形で書きます。コロンを書かずに値を1つだけ書くと、集合の内包表記になります。\n```python\nstock = {'pen': 120, 'ink': 40, 'pad': 300}\nbig = {k: v for k, v in stock.items() if v >= 100}\ngrid = [a + b for a in 'xy' for b in '12' if a == 'x' or b == '2']\nprint(big, grid)\n```\n```text\n{'pen': 120, 'pad': 300} ['x1', 'x2', 'y2']\n```\na が 'x' の間は or の左が真なので両方が残り、'y' のときは b が '2' の組だけが残ります。"
+   },
+   {
+    "heading": "モジュール・入出力・例外・クラス",
+    "body": "ファイルを直接実行すると、そのファイルの __name__ には '__main__' が入ります。別のファイルから import されたときはモジュール名が入るので、if __name__ == '__main__': の下は直接実行したときだけ動きます。\nvenv はプロジェクトごとに独立した Python の環境を作る仕組みです。有効にした環境で pip install したパッケージはその中に入るので、プロジェクトごとにパッケージとその版を分けられます。\nf文字列（f-string）では、{x!r} が repr() の形（文字列なら引用符付き）、{x:.2f} が小数点以下2桁、{x:>3} が幅3の右寄せです。\n```python\nunit = '箱'\ncost = 98.766\nprint(f'{unit!r} {cost:.2f} [{unit:>3}]')\n```\n```text\n'箱' 98.77 [  箱]\n```\njson.dumps は Python の値を JSON の文字列に、json.loads は JSON の文字列を Python の値に変えます。JSON にはタプルがないので、タプルは配列として書き出され、読み込むとリストに戻ります。True と False は JSON の中では true と false と書かれ、読み込むと True と False に戻ります。\n```python\nimport json\ntext = json.dumps({'tags': ('新', '急'), 'ok': True}, ensure_ascii=False)\nprint(text)\nprint(json.loads(text)['tags'])\n```\n```text\n{\"tags\": [\"新\", \"急\"], \"ok\": true}\n['新', '急']\n```\n例外処理では、try 節で例外が起きると except 節を上から順に調べ、最初に合った1つだけを実行します。except (KeyError, IndexError): のようにタプルでまとめられます。else 節は try 節で例外が起きなかったときだけ、finally 節は例外の有無にかかわらず try 文を抜ける前に実行されます。return で関数を抜ける場合も、その前に finally 節が動きます。except 節の中で raise とだけ書くと、受け止めた例外を送出し直します。自分の例外は Exception を継承したクラスで作ります。except Exception as e で受けると、e には実際に起きた例外のインスタンスが入り、type(e).__name__ でその型名、print(e) で raise のときに渡した文字列が分かります。\n```python\ndef check(v):\n    try:\n        r = 10 // v\n    except ZeroDivisionError:\n        print('zero', end=' ')\n        return None\n    else:\n        print('ok', end=' ')\n        return r\n    finally:\n        print('end', end=' ')\n\nprint(check(0), check(5))\n```\n```text\nzero end ok end None 2\n```\nクラスの本体に直接書いた変数はクラス変数で、インスタンスどうしで共有されます。可変なリストをクラス変数にすると、どのインスタンスからの追加も共有のリストに入ります。インスタンスごとに持たせるなら、__init__ の中で self に代入します。\n```python\nclass Counter:\n    shared = []\n    def __init__(self):\n        self.own = []\n\na = Counter()\nb = Counter()\na.shared.append(1)\na.own.append(1)\nprint(b.shared, b.own)\n```\n```text\n[1] []\n```"
+   },
+   {
+    "heading": "標準ライブラリ",
+    "body": "re.findall(パターン, 文字列) は、一致した部分をすべて文字列のリストで返します。パターンに丸括弧のグループが1つあると、一致した全体ではなくグループの部分だけを並べます。\ndatetime.date どうしの引き算は日数の差（timedelta）になり、.days で日数を取り出します。strftime の %m と %d は、月と日を0で埋めた2桁で表示します。うるう年の2月は29日まであります。\nstatistics.median は中央値で、値を小さい順に並べて中央を取ります。要素の数が偶数のときは、中央の2つの平均です。\n```python\nimport re\nfrom datetime import date\nfrom statistics import median\nprint(re.findall(r'(\\d+)個', '箱3個と袋12個'))\nprint((date(2023, 3, 1) - date(2023, 2, 26)).days)\nprint(median([4, 1, 7, 2]), median([4, 1, 7]))\n```\n```text\n['3', '12']\n3\n3.0 4\n```\n2023年はうるう年ではないので、2月26日から3月1日までは3日です。[4, 1, 7, 2] は並べると 1, 2, 4, 7 で、中央の2と4の平均の 3.0 になります。\nmath.floor は小さい方向の整数、math.ceil は大きい方向の整数を返します。float は2進数で値を持つため、0.1 + 0.2 は 0.3 とわずかにずれます。decimal.Decimal に文字列で値を渡すと、10進数のまま正確に計算できるので、金額の計算に向きます。\n```python\nimport math\nfrom decimal import Decimal\nprint(0.1 + 0.2 == 0.3, Decimal('0.1') + Decimal('0.2'))\nprint(math.floor(-1.5), math.ceil(-1.5))\n```\n```text\nFalse 0.3\n-2 -1\n```\nコマンドライン引数は sys.argv で文字列のリストとして受け取れますが、解析は自分で書く必要があります。argparse を使うと、受け取るオプションを定義しておくだけで解析し、--help を付けたときの使い方の表示も作ってくれます。"
+   },
+   {
+    "heading": "間違えやすい点のまとめ",
+    "body": "・print は引数をすべて計算してから表示する。end を指定すると改行の代わりにその文字列が付く\n・対話モードの _ は、最後に表示された式の値。代入文では変わらない\n・// は小さい方向へ切り捨てる。-7 // 2 は -3 ではない\n・べき乗は、掛け算や // より先に計算される\n・文字列の一部への代入は TypeError。スライスの終わりの位置は含まない\n・raw 文字列の \\ は1文字。通常の文字列の \\\\ も1文字\n・a[:] は浅いコピー。中のリストは共有される\n・range の終了の値は含まない。ループの else は break しなかったときだけ\n・デフォルト引数は定義時に1回だけ評価される。可変な値は None で回避する\n・デフォルト値のある引数の後ろに、デフォルト値のない引数は置けない\n・関数の中で代入した名前はローカル。代入前に読むと UnboundLocalError\n・sort や append の戻り値は None。sorted は新しいリストを返す\n・{} は空の辞書。空の集合は set()\n・リストは辞書のキーにできない。辞書を for で回すとキーだけが出る\n・else は例外が起きなかったとき、finally は例外の有無にかかわらず最後に動く\n・可変なクラス変数はインスタンスどうしで共有される\n・JSON を往復するとタプルはリストになる\n・findall はグループがあればグループの部分を文字列で返す\n・median は偶数個なら中央2つの平均。math.floor は負の数で小さい方へ進む"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "b-cs1-01",
+   "question": "業務の自動化によく使われる Python という言語の特徴として、正しいものはどれか。",
+   "choices": [
+    "変数を使う前に、その型を宣言しておく必要がある",
+    "処理のまとまりは、波括弧で囲んで表す決まりになっている",
+    "コンパイルやリンクの手順なしに、書いたコードをすぐ実行できる",
+    "標準ライブラリは小さく、多くの機能を別に入れて使う"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "Python はインタープリタで動く言語なので、コンパイルとリンクの手順を踏まずに、書いたコードをそのまま実行して結果を確かめられます。型の宣言は要らず、ブロックは字下げで表し、標準ライブラリも豊富です。",
+   "wrongChoiceExplanations": {
+    "0": "代入した値によって変数の型が決まる動的型付けなので、型を前もって宣言しません。",
+    "1": "波括弧でブロックを表す言語もありますが、Python は行頭の字下げでまとまりを表します。",
+    "3": "ファイル操作や正規表現、日付の計算など、多くの機能が最初から標準ライブラリに入っています。"
+   },
+   "domain": "basics",
+   "service": "Pythonの特徴",
+   "difficulty": 1,
+   "tags": [
+    "特徴",
+    "インタープリタ"
+   ],
+   "beginnerNote": "書いてすぐ動かせるのが Python の持ち味です。"
+  },
+  {
+   "id": "b-cs1-02",
+   "question": "対話モードで次のように入力した。最後の行のあとに表示される値はどれか。\n```text\n>>> price = 250\n>>> price * 4\n1000\n>>> _ + 100\n```",
+   "choices": [
+    "1100",
+    "350",
+    "1000",
+    "100"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "対話モードでは、最後に表示された式の値が _ に入ります。price = 250 は代入文で何も表示しないので _ は変わらず、price * 4 の 1000 が _ に入ります。そのため _ + 100 は 1100 です。",
+   "wrongChoiceExplanations": {
+    "1": "_ に代入の 250 が入っていると考えた値で、代入文は何も表示せず _ も変えません。",
+    "2": "_ + 100 の足し算を飛ばし、直前に表示された値をもう一度書いた値です。",
+    "3": "_ を 0 として計算した値で、_ にはすでに表示済みの式の値が入っています。"
+   },
+   "domain": "basics",
+   "service": "対話モードの_",
+   "difficulty": 1,
+   "tags": [
+    "対話モード",
+    "_"
+   ],
+   "beginnerNote": "_ は直前に表示された値を指します。"
+  },
+  {
+   "id": "b-cs1-03",
+   "question": "次のコードを実行したときの結果として正しいものはどれか。\n```python\ncode = 'A-100'\ncode[0] = 'B'\nprint(code)\n```",
+   "choices": [
+    "B-100 と表示される",
+    "A-100 と表示される",
+    "IndexError が発生して止まる",
+    "TypeError が発生して止まる"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "文字列は不変なので、code[0] = 'B' のように一部の文字へ代入すると TypeError が発生し、print の行には進みません。先頭を変えたいときは 'B' + code[1:] のように新しい文字列を作ります。",
+   "wrongChoiceExplanations": {
+    "0": "リストのように要素へ代入できると考えた結果で、文字列は作ったあとに中身を変えられません。",
+    "1": "代入の行が無視されて元のまま表示されると考えた結果ですが、代入の行で止まります。",
+    "2": "0 は 'A-100' の範囲内の位置なので、位置が範囲外のときの例外は起きません。"
+   },
+   "domain": "basics",
+   "service": "文字列は不変",
+   "difficulty": 1,
+   "tags": [
+    "文字列",
+    "TypeError"
+   ],
+   "beginnerNote": "文字列は一部だけを書き換えられません。",
+   "run": {
+    "stdout": "例外: TypeError",
+    "choice": false
+   }
+  },
+  {
+   "id": "b-cs1-04",
+   "question": "式 -7 // 2 の値はどれか。",
+   "choices": [
+    "-3",
+    "-4",
+    "-3.5",
+    "-4.0"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "// は商を小さい方向へ切り捨てます。-7 / 2 は -3.5 なので、それより小さい側の整数の -4 になります。整数どうしの // なので、結果も整数で表されます。",
+   "wrongChoiceExplanations": {
+    "0": "0 に近づける方向に切り捨てた値で、// は負の数を小さい方へ丸めます。",
+    "2": "/ で割ったときの値で、// は小数部分を残しません。",
+    "3": "float を含む計算なら小数の形になりますが、ここは整数どうしの計算です。"
+   },
+   "domain": "basics",
+   "service": "切り捨ての割り算",
+   "difficulty": 2,
+   "tags": [
+    "//",
+    "負の数"
+   ],
+   "beginnerNote": "// は小さい方へ切り捨てます。"
+  },
+  {
+   "id": "b-cs1-05",
+   "question": "range(2, 10, 3) が順に生み出す値として正しいものはどれか。",
+   "choices": [
+    "2, 5, 8, 11",
+    "2, 5, 8",
+    "5, 8",
+    "3, 6, 9"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "range(開始, 終了, 増分) は開始の 2 から 3 ずつ進み、終了の 10 に届く手前で止まります。2、5、8 の次は 11 で 10 を超えるので含みません。",
+   "wrongChoiceExplanations": {
+    "0": "終了の値を超えるまで続けると考えた並びで、終了の値以上になった時点で止まります。",
+    "2": "開始の値を含まないと考えた並びで、開始の値は最初に生み出されます。",
+    "3": "引数の役割を取り違え、3 を開始の値として数えたときの並びです。"
+   },
+   "domain": "control",
+   "service": "rangeの範囲",
+   "difficulty": 1,
+   "tags": [
+    "range",
+    "増分"
+   ],
+   "beginnerNote": "range は終わりの値を含みません。"
+  },
+  {
+   "id": "b-cs1-06",
+   "question": "for 文に付けた else 節が実行されるのはどのときか。",
+   "choices": [
+    "ループの途中で break が実行されたとき",
+    "ループの中で例外が発生したとき",
+    "ループの中の if 文の条件が偽だったとき",
+    "break で抜けずに、ループが最後まで回り終えたとき"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "ループの else 節は、break で抜けなかったときに、ループが終わったあとで1回実行されます。探し物が見つかったら break し、見つからなかったときだけ else で知らせる、という使い方をします。",
+   "wrongChoiceExplanations": {
+    "0": "break でループを抜けた場合は、else 節は飛ばされます。",
+    "1": "例外が起きると処理はループの外へ移り、else 節には進みません。",
+    "2": "この else はループに付いたもので、ループの中の if 文の結果とは別に決まります。"
+   },
+   "domain": "control",
+   "service": "ループのelse節",
+   "difficulty": 1,
+   "tags": [
+    "for",
+    "else",
+    "break"
+   ],
+   "beginnerNote": "for の else は「break しなかったら」です。"
+  },
+  {
+   "id": "b-cs1-07",
+   "question": "関数のデフォルト引数の値が評価されるタイミングとして正しいものはどれか。",
+   "choices": [
+    "関数を定義する def 文が実行されたときに1回",
+    "関数が呼び出されるたびに、その都度",
+    "その引数を省略して呼び出したときに、その都度",
+    "関数の中でその引数が初めて使われたとき"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "デフォルト引数の値は、def 文が実行されて関数が作られたときに1回だけ評価されます。リストなど可変なものをデフォルトにすると、省略した呼び出しのたびに同じオブジェクトが使い回されるので、None を使って関数の中で作り直します。",
+   "wrongChoiceExplanations": {
+    "1": "毎回作り直されるなら、可変なデフォルト値に前の呼び出しの変更が残る動きは起きません。",
+    "2": "省略した呼び出しで使われるのは、すでに作られている同じ値で、そのたびに評価し直すわけではありません。",
+    "3": "本体を実行する前に値は決まっていて、使う時点まで遅らせて評価する仕組みはありません。"
+   },
+   "domain": "control",
+   "service": "デフォルト引数",
+   "difficulty": 2,
+   "tags": [
+    "デフォルト引数",
+    "関数"
+   ],
+   "beginnerNote": "デフォルト値は作るときに1回だけ決まります。"
+  },
+  {
+   "id": "b-cs1-08",
+   "question": "list.sort() と sorted() の説明として正しいものはどれか。",
+   "choices": [
+    "sort() は並べ替えた新しいリストを返し、元のリストの並びは変えない",
+    "sorted() は渡したリストを並べ替え、戻り値は None になる",
+    "sort() は元のリストを並べ替えて None を返し、sorted() は新しいリストを返す",
+    "どちらも元のリストは変えずに、並べ替えた新しいリストを返す"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "sort はリストのメソッドで、そのリスト自身を並べ替え、戻り値は None です。sorted は組み込み関数で、元を変えずに並べ替えた新しいリストを返します。r = data.sort() と書くと r は None になるので注意します。",
+   "wrongChoiceExplanations": {
+    "0": "メソッドの sort() に新しいリストを返す役割があると考えた説明で、sort() は呼んだリスト自体を書き換えます。",
+    "1": "組み込み関数の sorted() が引数のリストを書き換えると考えた説明で、渡したリストはそのまま残ります。",
+    "3": "メソッドの sort() も元を残すと考えた説明で、呼んだあとは元のリストの並びが変わっています。"
+   },
+   "domain": "data",
+   "service": "sortとsorted",
+   "difficulty": 1,
+   "tags": [
+    "sort",
+    "sorted",
+    "None"
+   ],
+   "beginnerNote": "sort() は戻り値ではなく元のリストを変えます。"
+  },
+  {
+   "id": "b-cs1-09",
+   "question": "空の集合を作って変数 seen に入れる書き方として正しいものはどれか。",
+   "choices": [
+    "seen = set()",
+    "seen = {}",
+    "seen = []",
+    "seen = ()"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "空の集合は set() で作ります。{} は波括弧ですが空の辞書になります。要素があるときは {'A', 'B'} のように波括弧で集合を書けますが、空のときだけは set() を使います。",
+   "wrongChoiceExplanations": {
+    "1": "波括弧だけを書くと、集合ではなく空の辞書ができます。",
+    "2": "角括弧は空のリストで、重複を除く集合の働きはありません。",
+    "3": "丸括弧だけを書くと、空のタプルになります。"
+   },
+   "domain": "data",
+   "service": "空の集合",
+   "difficulty": 1,
+   "tags": [
+    "集合",
+    "set"
+   ],
+   "beginnerNote": "空の {} は辞書になります。"
+  },
+  {
+   "id": "b-cs1-10",
+   "question": "社員の名簿を辞書で管理したい。次のうち、辞書のキーとして使えないものはどれか。",
+   "choices": [
+    "'T001' のような文字列",
+    "2024 のような整数",
+    "['東京', '大阪'] のようなリスト",
+    "('東京', 1) のようなタプル"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "辞書のキーにはハッシュ可能なもの、つまり数値や文字列、不変な要素だけでできたタプルなどを使います。リストは中身を変えられるのでキーにできず、使うと TypeError になります。",
+   "wrongChoiceExplanations": {
+    "0": "文字列は不変なので、社員番号のような文字列はキーによく使います。",
+    "1": "数値は不変で、年や番号をそのままキーにできます。",
+    "3": "中に可変なものを含まないタプルは不変なので、組み合わせのキーとして使えます。"
+   },
+   "domain": "data",
+   "service": "辞書のキー",
+   "difficulty": 2,
+   "tags": [
+    "辞書",
+    "キー",
+    "ハッシュ可能"
+   ],
+   "beginnerNote": "中身を変えられるものはキーにできません。"
+  },
+  {
+   "id": "b-cs1-11",
+   "question": "if __name__ == '__main__': の下に書いた処理が実行されるのはどのときか。",
+   "choices": [
+    "そのファイルを別のファイルから import したとき",
+    "そのファイルをスクリプトとして直接実行したとき",
+    "import したときと直接実行したときの両方",
+    "そのファイルの関数が初めて呼ばれたとき"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "直接実行したファイルでは __name__ に '__main__' が入り、import されたときはモジュール名が入ります。そのため、この if の下は直接実行したときだけ動きます。部品として使う関数と、単体で試す処理を1つのファイルに同居させるときに使います。",
+   "wrongChoiceExplanations": {
+    "0": "import されたときの __name__ にはモジュール名が入るので、条件が成り立ちません。",
+    "2": "両方で動くなら if で分ける意味がなく、import されたときは条件が偽になります。",
+    "3": "条件を決めるのは関数の呼び出しではなく、ファイルがどう読み込まれたかです。"
+   },
+   "domain": "modules",
+   "service": "__name__の判定",
+   "difficulty": 1,
+   "tags": [
+    "__name__",
+    "import"
+   ],
+   "beginnerNote": "直接動かしたときだけの処理を書く場所です。"
+  },
+  {
+   "id": "b-cs1-12",
+   "question": "venv で仮想環境を作る主な目的として正しいものはどれか。",
+   "choices": [
+    "Python のコードを実行前に機械語へ変換して速くする",
+    "標準ライブラリを最新の版へ自動で更新する",
+    "作ったスクリプトを、ほかの人のパソコンへ配る",
+    "プロジェクトごとに、使うパッケージとその版を分けて管理する"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "venv は、プロジェクト用に独立した Python の環境をフォルダとして作ります。有効にした環境で pip install したパッケージはその中に入るので、別のプロジェクトが同じパッケージの違う版を使っていても衝突しません。",
+   "wrongChoiceExplanations": {
+    "0": "仮想環境はパッケージの置き場所を分ける仕組みで、コードの実行速度は変わりません。",
+    "1": "標準ライブラリは Python 本体に付属するもので、仮想環境を作っても版は変わりません。",
+    "2": "環境は手元のパソコンの中に作るもので、配布には別の手段を使います。"
+   },
+   "domain": "modules",
+   "service": "仮想環境の目的",
+   "difficulty": 1,
+   "tags": [
+    "venv",
+    "pip"
+   ],
+   "beginnerNote": "仮想環境はプロジェクトごとの道具箱です。"
+  },
+  {
+   "id": "b-cs1-13",
+   "question": "try 文の else 節が実行されるのはどのときか。",
+   "choices": [
+    "try 節で例外が発生し、except 節で処理したあと",
+    "例外の有無にかかわらず、try 文のいちばん最後",
+    "どの except 節にも合わない例外が発生したとき",
+    "try 節で例外が発生しなかったとき"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "else 節は、try 節が例外なしで終わったときだけ実行されます。成功したときにだけ続けたい処理を else に置くと try 節を短くでき、思わぬ例外まで except で受け止めてしまうことを防げます。",
+   "wrongChoiceExplanations": {
+    "0": "例外を except で受け止めた場合は、else 節は飛ばされます。",
+    "1": "例外の有無にかかわらず最後に動くのは、finally 節の役目です。",
+    "2": "合う except 節がない例外は呼び出し元へ伝わり、else 節は動きません。"
+   },
+   "domain": "errors",
+   "service": "tryのelse節",
+   "difficulty": 1,
+   "tags": [
+    "try",
+    "else"
+   ],
+   "beginnerNote": "try の else は「うまくいったら」です。"
+  },
+  {
+   "id": "b-cs1-14",
+   "question": "クラス定義の本体で、メソッドの外に items = [] と書いた。この items の説明として正しいものはどれか。",
+   "choices": [
+    "インスタンスを作るたびに、新しい空のリストが用意される",
+    "インスタンスどうしで同じリストを共有するクラス変数になる",
+    "self を付けていないので、メソッドの中からは読み書きできない",
+    "最初に作ったインスタンスだけが持つインスタンス変数になる"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "クラスの本体に直接書いた変数はクラス変数で、インスタンスどうしで共有されます。リストのような可変なものをクラス変数にして append すると、ほかのインスタンスからも追加が見えます。インスタンスごとに持たせるなら、__init__ の中で self.items = [] とします。",
+   "wrongChoiceExplanations": {
+    "0": "インスタンスごとに新しく作られるのは、__init__ の中で self に代入した変数です。",
+    "2": "メソッドの中からも self.items でクラス変数を読めて、self.items.append のような中身の変更は共有のリストに届きます。",
+    "3": "特定のインスタンスに属する変数ではなく、クラスそのものに属します。"
+   },
+   "domain": "errors",
+   "service": "クラス変数",
+   "difficulty": 2,
+   "tags": [
+    "クラス",
+    "クラス変数"
+   ],
+   "beginnerNote": "クラスの本体の変数は共有されます。"
+  },
+  {
+   "id": "b-cs1-15",
+   "question": "コマンドライン引数を解析し、--help を付けたときの使い方の表示も用意できる標準ライブラリのモジュールはどれか。",
+   "choices": [
+    "glob",
+    "statistics",
+    "argparse",
+    "sys"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "argparse は、受け取るオプションを定義しておくと、コマンドラインの文字列を解析し、--help を付けたときの使い方の表示も作ります。sys.argv は引数を文字列のリストで渡すだけなので、解析は自分で書く必要があります。",
+   "wrongChoiceExplanations": {
+    "0": "glob は、ワイルドカードに合うファイル名の一覧を得るモジュールです。",
+    "1": "statistics は、平均や中央値などを計算するモジュールです。",
+    "3": "sys.argv で引数の文字列のリストは得られますが、オプションの解析や使い方の表示までは作りません。"
+   },
+   "domain": "stdlib",
+   "service": "引数の解析",
+   "difficulty": 1,
+   "tags": [
+    "argparse",
+    "sys.argv"
+   ],
+   "beginnerNote": "引数の解析と使い方の表示は任せられます。"
+  },
+  {
+   "id": "q-cs1-01",
+   "question": "次のコードの出力はどれか。\n```python\ncode = 'TK-2024-09'\nprint(code[3:7], code[-2:])\n```",
+   "choices": [
+    "2024 09",
+    "2024- 09",
+    "-202 09",
+    "2024 -09"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "'TK-2024-09' は T が 0 番目、K が 1 番目、ハイフンが 2 番目なので、3 番目は 2 です。[3:7] は 3〜6 番目の 2024 で、7 番目のハイフンは含みません。[-2:] は末尾から2文字の 09 です。",
+   "wrongChoiceExplanations": {
+    "1": "終わりの 7 番目まで含めて切り出した結果で、スライスの終わりの位置は含みません。",
+    "2": "先頭を 1 番目と数えた位置で切り出した結果で、インデックスは 0 から数えます。",
+    "3": "末尾から3文字を取った結果で、[-2:] が取るのは末尾から数えて2文字です。"
+   },
+   "domain": "basics",
+   "service": "スライスの範囲",
+   "difficulty": 2,
+   "tags": [
+    "文字列",
+    "スライス"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2024 09"
+   }
+  },
+  {
+   "id": "q-cs1-02",
+   "question": "次のコードの出力はどれか。\n```python\nprint(2 + 3 * 4 ** 2 // 10)\n```",
+   "choices": [
+    "8",
+    "19",
+    "6",
+    "6.8"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "最初にべき乗の部分で 4 の 2 乗の 16、次に同じ順位の * と // を左から計算して 3 * 16 で 48、48 // 10 で 4 です。最後に 2 + 4 で 6 になります。",
+   "wrongChoiceExplanations": {
+    "0": "2 + 3 を先に計算した値で、足し算は掛け算や // より後に計算します。",
+    "1": "2 + 3 * 4 の 14 を先に2乗して 196 とし、それを 10 で切り捨てて割った値で、べき乗は 4 と 2 の間だけに働きます。",
+    "3": "// を / と同じ割り算と見た値で、// は小数部分を切り捨てた商を返します。"
+   },
+   "domain": "basics",
+   "service": "演算子の優先順位",
+   "difficulty": 2,
+   "tags": [
+    "演算子",
+    "優先順位"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "6"
+   }
+  },
+  {
+   "id": "q-cs1-03",
+   "question": "次のコードの出力はどれか。\n```python\na = [[1, 2], [3]]\nb = a[:]\nb[0].append(9)\nb.append([5])\nprint(a)\n```",
+   "choices": [
+    "[[1, 2], [3]]",
+    "[[1, 2, 9], [3], [5]]",
+    "[[1, 2], [3], [5]]",
+    "[[1, 2, 9], [3]]"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "a[:] は新しい外側のリストを作りますが、中の [1, 2] と [3] は a と同じものを指す浅いコピーです。b[0].append(9) は共有している [1, 2] を変えるので a からも見えます。一方 b.append([5]) は b の外側のリストだけに加わります。",
+   "wrongChoiceExplanations": {
+    "0": "スライスで中のリストまで別に作られると考えた結果で、中のリストは a と共有されています。",
+    "1": "b と a がまったく同じリストだと考えた結果で、外側のリストはスライスで別に作られています。",
+    "2": "外側への追加だけが a に届くと考えた結果で、別に作られるものと共有されるものの関係が逆です。"
+   },
+   "domain": "basics",
+   "service": "浅いコピー",
+   "difficulty": 2,
+   "tags": [
+    "リスト",
+    "スライス",
+    "コピー"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[[1, 2, 9], [3]]"
+   }
+  },
+  {
+   "id": "q-cs1-04",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\nfor n in [3, 1, 2]:\n    print(n * 2, end=',')\nprint('end')\n```",
+   "choices": [
+    "6,2,4,end",
+    "6,2,4end",
+    "6,2,4, end",
+    "6 2 4 end"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "end=',' を付けた print は、改行の代わりにカンマを出します。3回のループで 6、2、4 のあとにそれぞれカンマが付き、最後の print('end') がその続きに end と表示して、ここで改行されます。",
+   "wrongChoiceExplanations": {
+    "1": "カンマが値と値の間にだけ入ると考えた結果で、end の文字列は毎回の表示の後ろに付きます。",
+    "2": "最後の print の前に空白が入ると考えた結果で、前の表示との間に区切りは出ません。",
+    "3": "end を指定しなかったときと同じく、1つずつ改行されると考えた並びです。"
+   },
+   "domain": "basics",
+   "service": "printのend",
+   "difficulty": 2,
+   "tags": [
+    "print",
+    "end",
+    "for"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "6,2,4,end"
+   }
+  },
+  {
+   "id": "q-cs1-05",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\nstock = {'A': 3, 'B': 0, 'C': 5}\nfor name, n in stock.items():\n    if n == 0:\n        print(name, '在庫切れ')\n        break\nelse:\n    print('すべてあり')\nprint('確認終了')\n```",
+   "choices": [
+    "B 在庫切れ すべてあり 確認終了",
+    "B 在庫切れ 確認終了",
+    "すべてあり 確認終了",
+    "B 在庫切れ"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "辞書を items() で回すと、登録した順にキーと値の組が取り出されます。'B' の値が 0 なので B 在庫切れ と表示して break します。break で抜けたのでループの else 節は飛ばされ、最後の print だけが実行されます。",
+   "wrongChoiceExplanations": {
+    "0": "break で抜けたあとも else 節が動くと考えた並びで、else 節は break しなかったときのものです。",
+    "2": "値が 0 の組を見落とし、ループが最後まで回ったと考えた並びです。",
+    "3": "break でプログラム全体が終わると考えた並びで、break が抜けるのはループだけです。"
+   },
+   "domain": "control",
+   "service": "breakとelse",
+   "difficulty": 2,
+   "tags": [
+    "for",
+    "break",
+    "else",
+    "辞書"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "B 在庫切れ\n確認終了"
+   }
+  },
+  {
+   "id": "q-cs1-06",
+   "question": "次のコードの出力はどれか。\n```python\ndef add_tag(tag, tags=[]):\n    tags.append(tag)\n    return tags\n\nadd_tag('urgent')\nprint(add_tag('memo'))\n```",
+   "choices": [
+    "['memo']",
+    "['urgent', 'memo']",
+    "['memo', 'urgent']",
+    "None"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "デフォルトの [] は def 文の実行時に1回だけ作られます。1回目の呼び出しでそのリストに 'urgent' が入り、2回目も省略したので同じリストに 'memo' が加わります。return tags でそのリストを返すので、2つの要素が表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "呼び出しのたびに新しい空のリストが作られると考えた結果です。",
+    "2": "後から加えた要素が先頭に来ると考えた並びで、append は要素をリストの後ろに付け足します。",
+    "3": "append の戻り値が返ると考えた結果で、関数は append のあとの tags を返しています。"
+   },
+   "domain": "control",
+   "service": "可変なデフォルト値",
+   "difficulty": 3,
+   "tags": [
+    "デフォルト引数",
+    "リスト"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['urgent', 'memo']"
+   }
+  },
+  {
+   "id": "q-cs1-07",
+   "question": "次のコードの出力はどれか。\n```python\ndef report(title, *values, **opts):\n    print(title, len(values), sorted(opts))\n\nreport('月次', 10, 20, 30, unit='円', round=True)\n```",
+   "choices": [
+    "月次 3 ['round', 'unit']",
+    "月次 5 []",
+    "月次 3 ['unit', 'round']",
+    "月次 1 ['round', 'unit']"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "title に '月次' が入り、残りの位置引数 10, 20, 30 は *values にタプルとしてまとまるので len は 3 です。名前付きの unit と round は **opts に辞書として入り、sorted(opts) はキーを並べたリストを返すので、アルファベット順になります。",
+   "wrongChoiceExplanations": {
+    "1": "名前付きの引数も位置引数と一緒に数えた結果で、キーワード引数は別の辞書に入ります。",
+    "2": "渡した順のまま表示されると考えた結果で、キーは sorted で並べ替えられています。",
+    "3": "余った位置引数を1つの値と数えた結果で、len はタプルの中の要素の数を返します。"
+   },
+   "domain": "control",
+   "service": "可変長の引数",
+   "difficulty": 2,
+   "tags": [
+    "*args",
+    "**kwargs",
+    "sorted"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "月次 3 ['round', 'unit']"
+   }
+  },
+  {
+   "id": "q-cs1-08",
+   "question": "次のコードを実行したときの結果として正しいものはどれか。\n```python\ncount = 0\ndef increment():\n    count += 1\n    return count\n\nprint(increment())\n```",
+   "choices": [
+    "1 と表示される",
+    "0 と表示される",
+    "SyntaxError が発生する",
+    "UnboundLocalError が発生する"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "関数の中で count に代入しているので、count はこの関数のローカル変数として扱われます。count += 1 は代入の前に count を読もうとしますが、ローカルの count にはまだ値がないため UnboundLocalError（NameError の一種）が発生します。外の count を書き換えるには、関数の先頭で global count と宣言します。",
+   "wrongChoiceExplanations": {
+    "0": "外のグローバル変数を読んで足すと考えた結果で、代入がある名前は関数全体でローカルになります。",
+    "1": "足し算の結果が外の変数に届かないだけと考えた結果で、足し算をしようとした時点で止まります。",
+    "2": "書き方は文法どおりなので実行前の確認は通り、実行して count を読もうとした時点で問題が起きます。"
+   },
+   "domain": "control",
+   "service": "ローカル変数",
+   "difficulty": 3,
+   "tags": [
+    "スコープ",
+    "UnboundLocalError"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "例外: UnboundLocalError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-cs1-09",
+   "question": "次のコードの出力はどれか。\n```python\nstaff = [('佐藤', 32), ('鈴木', 25), ('高橋', 41)]\nstaff.sort(key=lambda p: p[1], reverse=True)\nprint([name for name, age in staff])\n```",
+   "choices": [
+    "['鈴木', '佐藤', '高橋']",
+    "['佐藤', '鈴木', '高橋']",
+    "['高橋', '佐藤', '鈴木']",
+    "['高橋', '鈴木', '佐藤']"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "key=lambda p: p[1] で、各タプルの 1 番目の要素である年齢を基準に並べます。reverse=True なので年齢の大きい順の 41、32、25 になり、内包表記で名前だけを取り出します。",
+   "wrongChoiceExplanations": {
+    "0": "reverse=True を見落とし、年齢の小さい順に並べた結果です。",
+    "1": "並べ替えが起きず元の順のままと考えた結果で、sort はその場でリストを並べ替えます。",
+    "3": "名前の文字を基準に並べたと考えた結果で、基準になるのは p[1] の値です。"
+   },
+   "domain": "control",
+   "service": "lambdaで並べ替え",
+   "difficulty": 2,
+   "tags": [
+    "lambda",
+    "sort",
+    "内包表記"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['高橋', '佐藤', '鈴木']"
+   }
+  },
+  {
+   "id": "q-cs1-10",
+   "question": "次のコードの出力はどれか。\n```python\nscores = [70, 85, 60]\nresult = scores.append(90)\nprint(result, len(scores))\n```",
+   "choices": [
+    "None 4",
+    "[70, 85, 60, 90] 4",
+    "None 3",
+    "90 4"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "append はリストの末尾に要素を加えてリスト自体を変更し、戻り値は None です。そのため result は None で、scores には 90 が加わって要素が4つになります。",
+   "wrongChoiceExplanations": {
+    "1": "append が追加後のリストを返すと考えた結果で、変更はリストそのものに対して行われます。",
+    "2": "戻り値が空なので追加も行われなかったと考えた結果ですが、要素は加わっています。",
+    "3": "加えた要素が戻り値になると考えた結果で、要素を返すのは取り出す pop のほうです。"
+   },
+   "domain": "data",
+   "service": "appendの戻り値",
+   "difficulty": 2,
+   "tags": [
+    "append",
+    "None"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "None 4"
+   }
+  },
+  {
+   "id": "q-cs1-11",
+   "question": "次のコードの出力はどれか。\n```python\na = {'東京', '大阪', '福岡'}\nb = {'大阪', '札幌'}\nprint(sorted(a - b), sorted(a & b))\n```",
+   "choices": [
+    "['札幌', '東京', '福岡'] ['大阪']",
+    "['東京', '福岡'] ['大阪']",
+    "['大阪'] ['東京', '福岡']",
+    "['東京', '福岡'] ['大阪', '札幌', '東京', '福岡']"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "a - b は a にあって b にない要素で、東京と福岡です。a & b は両方にある要素で、大阪だけです。集合には順序がないので、sorted で並べたリストにして表示しています。",
+   "wrongChoiceExplanations": {
+    "0": "どちらか一方にだけある要素を集めた結果で、それは ^ の働きです。",
+    "2": "- と & の働きを入れ替えて読んだ結果です。",
+    "3": "& を両方の要素を合わせる演算と読んだ結果で、合わせるのは | の働きです。"
+   },
+   "domain": "data",
+   "service": "集合の演算",
+   "difficulty": 2,
+   "tags": [
+    "集合",
+    "差",
+    "積"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['東京', '福岡'] ['大阪']"
+   }
+  },
+  {
+   "id": "q-cs1-12",
+   "question": "次のコードの出力はどれか。\n```python\npairs = [(x, y) for x in 'AB' for y in range(2) if x != 'B' or y > 0]\nprint(pairs)\n```",
+   "choices": [
+    "[('A', 0), ('A', 1), ('B', 0), ('B', 1)]",
+    "[('A', 0), ('A', 1)]",
+    "[('A', 0), ('A', 1), ('B', 1)]",
+    "[('A', 1), ('B', 1)]"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "左の for x が外側、右の for y が内側のループです。x が 'A' のときは x != 'B' が真なので y の 0 と 1 の両方が残り、x が 'B' のときは y > 0 を満たす 1 だけが残ります。",
+   "wrongChoiceExplanations": {
+    "0": "if の条件で除かれる組がないと考えた結果で、'B' と 0 の組は or のどちらの条件も満たしません。",
+    "1": "x が 'B' の組をすべて除くと読んだ結果で、or の右側の条件を満たす組は残ります。",
+    "3": "or の左側を見落とし、y が 0 の組をすべて除いた結果です。"
+   },
+   "domain": "data",
+   "service": "内包表記の順序",
+   "difficulty": 3,
+   "tags": [
+    "内包表記",
+    "or"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[('A', 0), ('A', 1), ('B', 1)]"
+   }
+  },
+  {
+   "id": "q-cs1-13",
+   "question": "次のコードの出力はどれか。\n```python\nprice = 1234.5\nname = 'ペン'\nprint(f'{name!r}:{price:.2f}')\n```",
+   "choices": [
+    "ペン:1234.50",
+    "'ペン':1234.5",
+    "ペン:1234.5",
+    "'ペン':1234.50"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "!r は repr() で変換するので、文字列は引用符付きの 'ペン' になります。:.2f は小数点以下を2桁にそろえる書式なので、1234.5 は 1234.50 と表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "!r を付けても str() と同じ表示になると考えた結果で、repr の形では文字列の区切りの記号も表示されます。",
+    "1": ".2f の指定を見落とした結果で、指定した桁数に足りない分は 0 で埋められます。",
+    "2": "!r と :.2f を、どちらも表示に影響しない飾りと読んだ結果です。"
+   },
+   "domain": "modules",
+   "service": "f文字列の書式",
+   "difficulty": 2,
+   "tags": [
+    "f文字列",
+    "!r",
+    "書式指定"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "'ペン':1234.50"
+   }
+  },
+  {
+   "id": "q-cs1-14",
+   "question": "次のコードの出力はどれか。\n```python\nclass StockError(Exception):\n    pass\n\ndef take(n):\n    if n < 0:\n        raise StockError('負の数')\n    return n\n\ntry:\n    take(-1)\nexcept Exception as e:\n    print(type(e).__name__, e)\n```",
+   "choices": [
+    "Exception 負の数",
+    "StockError",
+    "ValueError 負の数",
+    "StockError 負の数"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "StockError は Exception を継承しているので、except Exception で受け止められます。e には実際に送出された StockError のインスタンスが入り、type(e).__name__ はその型名を、print した e は raise のときに渡した '負の数' を表します。",
+   "wrongChoiceExplanations": {
+    "0": "except に書いたクラスの名前が表示されると考えた結果で、e は実際に起きた例外です。",
+    "1": "例外を print しても渡した文字列は出ないと考えた結果です。",
+    "2": "負の数を渡したので値の誤りを表す組み込みの例外になると考えた結果で、送出しているのは自分で定義したクラスです。"
+   },
+   "domain": "errors",
+   "service": "ユーザー定義例外",
+   "difficulty": 2,
+   "tags": [
+    "raise",
+    "Exception",
+    "継承"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "StockError 負の数"
+   }
+  },
+  {
+   "id": "q-cs1-15",
+   "question": "次のコードの出力はどれか。\n```python\nimport re\nmemo = '注文 A-12 と B-7、返品 A-3'\nprint(re.findall(r'A-(\\d+)', memo))\n```",
+   "choices": [
+    "['A-12', 'A-3']",
+    "[12, 3]",
+    "['12', '3']",
+    "['12', '7', '3']"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "パターン A-(\\d+) は「A-」に続く数字に一致し、丸括弧のグループが1つあるので、findall はグループの部分だけを並べたリストを返します。B-7 は A- で始まらないので一致しません。返る要素は文字列です。",
+   "wrongChoiceExplanations": {
+    "0": "グループがあっても一致した全体を返すと考えた結果です。",
+    "1": "数字の部分が整数に変換されると考えた結果で、findall が返す要素は文字列のままです。",
+    "3": "A- の部分を見落とし、数字ならすべて拾うと考えた結果です。"
+   },
+   "domain": "stdlib",
+   "service": "正規表現findall",
+   "difficulty": 2,
+   "tags": [
+    "re",
+    "findall",
+    "グループ"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['12', '3']"
+   }
+  },
+  {
+   "id": "d-cs1-01",
+   "question": "次のコードの出力はどれか。\n```python\ndef parse(text):\n    try:\n        n = int(text)\n    except ValueError:\n        print('NG', end=' ')\n        return -1\n    else:\n        print('OK', end=' ')\n        return n\n    finally:\n        print('fin', end=' ')\nprint(parse('5'), parse('x'))\n```",
+   "choices": [
+    "OK fin 5 NG fin -1",
+    "OK fin NG fin 5 -1",
+    "OK NG 5 -1",
+    "OK fin NG 5 -1"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "print の引数は左から順に計算されるので、先に parse('5') が動き、else 節で OK を出して return しますが、関数を抜ける前に finally 節の fin が出ます。続く parse('x') は except 節で NG を出し、ここでも finally 節の fin が出ます。最後に print が2つの戻り値を並べます。",
+   "wrongChoiceExplanations": {
+    "0": "1つ目の戻り値が2つ目の呼び出しより先に表示されると考えた並びで、print は引数をすべて計算してから表示します。",
+    "2": "return があると finally 節が飛ばされると考えた並びです。",
+    "3": "except 節から return したときだけ finally 節が飛ばされると考えた並びで、どちらの経路でも後片付けの節は動きます。"
+   },
+   "domain": "errors",
+   "service": "finallyとreturn",
+   "difficulty": 3,
+   "tags": [
+    "try",
+    "else",
+    "finally",
+    "return"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "OK fin NG fin 5 -1"
+   }
+  },
+  {
+   "id": "d-cs1-02",
+   "question": "次のコードの出力はどれか。\n```python\nclass Cart:\n    items = []\n    def __init__(self, owner):\n        self.owner = owner\n    def add(self, item):\n        self.items.append(item)\n\na = Cart('A')\nb = Cart('B')\na.add('りんご')\nb.add('みかん')\nprint(a.items)\n```",
+   "choices": [
+    "['りんご', 'みかん']",
+    "['りんご']",
+    "['みかん']",
+    "['みかん', 'りんご']"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "items はクラスの本体に書いたクラス変数なので、a と b は同じリストを共有しています。self.items.append は、その共有のリストに要素を加えるので、a から見ても2つの追加がどちらも入っています。",
+   "wrongChoiceExplanations": {
+    "1": "items がインスタンスごとに別のリストだと考えた結果で、__init__ で作っているのは owner だけです。",
+    "2": "最後の追加で中身が置き換わると考えた結果で、append は要素を足すだけです。",
+    "3": "新しく加えた要素が前に入ると考えた並びで、追加は呼んだ順に後ろへ並びます。"
+   },
+   "domain": "errors",
+   "service": "可変なクラス変数",
+   "difficulty": 3,
+   "tags": [
+    "クラス変数",
+    "インスタンス"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['りんご', 'みかん']"
+   }
+  },
+  {
+   "id": "d-cs1-03",
+   "question": "次のコードの出力はどれか。\n```python\nfolder = r'C:\\temp' '\\\\logs'\nprint(len(folder), folder[-5:])\n```",
+   "choices": [
+    "13 \\logs",
+    "11 \\logs",
+    "12 \\logs",
+    "12 \\\\logs"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "r'C:\\temp' は raw 文字列なので \\ もそのまま1文字に数え、C、:、\\、t、e、m、p の7文字です。'\\\\logs' は通常の文字列で、\\\\ が \\ 1文字を表すので5文字です。並べて書いたリテラルは連結されて12文字になり、末尾の5文字は \\logs です。",
+   "wrongChoiceExplanations": {
+    "0": "通常の文字列の \\\\ を2文字と数えた長さです。",
+    "1": "raw 文字列の中の \\t をタブ1文字と数えた長さで、raw 文字列ではバックスラッシュも普通の文字です。",
+    "3": "print が文字列を書いたときの形のまま表示すると考えた結果で、print は中身の文字だけを出します。"
+   },
+   "domain": "basics",
+   "service": "raw文字列と連結",
+   "difficulty": 3,
+   "tags": [
+    "raw文字列",
+    "エスケープ",
+    "連結"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "12 \\logs"
+   }
+  },
+  {
+   "id": "d-cs1-04",
+   "question": "関数 total_price を、tax を省略して呼んだときは 0.1 として計算するように定義したい。total_price(1000) が文法エラーや例外にならずに動く定義はどれか。",
+   "choices": [
+    "def total_price(price, tax=0.1): return price + price * tax",
+    "def total_price(tax=0.1, price): return price + price * tax",
+    "def total_price(price, *, tax): return price + price * tax",
+    "def total_price(price, tax=None): return price + price * tax"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "デフォルト値のある引数は、デフォルト値のない引数の後ろに置きます。price を先に、tax=0.1 を後ろに書けば、total_price(1000) で tax は 0.1 になり、1100.0 が返ります。",
+   "wrongChoiceExplanations": {
+    "1": "デフォルト値のある引数の後ろにデフォルト値のない引数を置いているので、定義の時点で SyntaxError になります。",
+    "2": "* の後ろの tax はキーワード専用で、デフォルト値がないので、省略して呼ぶと TypeError になります。",
+    "3": "省略すると tax が None のまま掛け算に使われ、数値と None の掛け算で TypeError になります。"
+   },
+   "domain": "control",
+   "service": "引数の並びの規則",
+   "difficulty": 3,
+   "tags": [
+    "デフォルト引数",
+    "キーワード専用引数"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-cs1-05",
+   "question": "辞書 price = {'pen': 120, 'ink': 40, 'pad': 300} から、値が 100 以上の項目だけを集めた新しい辞書を作りたい。意図どおりに動く式はどれか。",
+   "choices": [
+    "{k: v for k, v in price if v >= 100}",
+    "{k: v for k, v in price.items() if v >= 100}",
+    "[k: v for k, v in price.items() if v >= 100]",
+    "{k for k, v in price.items() if v >= 100}"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "辞書の内包表記は、波括弧の中に キー: 値 の形で書きます。items() でキーと値の組を取り出し、if で 100 以上だけを残すので、{'pen': 120, 'pad': 300} ができます。",
+   "wrongChoiceExplanations": {
+    "0": "辞書をそのまま for で回すとキーの文字列だけが出てくるので、k と v に分けられず ValueError になります。",
+    "2": "角括弧の中には キー: 値 の形を書けないので、SyntaxError になります。",
+    "3": "コロンがなく値を書いていないので、辞書ではなくキーだけの集合ができます。"
+   },
+   "domain": "data",
+   "service": "辞書の内包表記",
+   "difficulty": 3,
+   "tags": [
+    "辞書",
+    "内包表記",
+    "items"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-cs1-06",
+   "question": "例外処理の説明として誤っているものはどれか。",
+   "choices": [
+    "except 節は上から順に調べられ、最初に合った節だけが実行される",
+    "except (KeyError, IndexError): のように、複数の例外をタプルでまとめられる",
+    "except 節の中で raise とだけ書くと、受け止めた例外を送出し直す",
+    "finally 節は、try 節で例外が起きなかったときだけ実行される"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "finally 節は、例外が起きたときも起きなかったときも、try 文を抜ける前に実行されます。例外が起きなかったときだけ実行されるのは else 節です。ファイルを閉じるなどの後片付けを finally に書くのはこのためです。",
+   "wrongChoiceExplanations": {
+    "0": "except 節は書いた順に照らされ、最初に合った1つだけが動くので、正しい説明です。",
+    "1": "丸括弧で例外の型を並べると、どれが起きても同じ節で処理できるので、正しい説明です。",
+    "2": "引数なしの raise は、いま処理している例外をそのまま呼び出し元へ伝えるので、正しい説明です。"
+   },
+   "domain": "errors",
+   "service": "例外処理の規則",
+   "difficulty": 3,
+   "tags": [
+    "except",
+    "finally",
+    "raise"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-cs1-07",
+   "question": "次のコードの出力はどれか。\n```python\nfrom datetime import date\nstart = date(2024, 2, 27)\nend = date(2024, 3, 2)\nprint((end - start).days, start.strftime('%m/%d'))\n```",
+   "choices": [
+    "3 02/27",
+    "4 02/27",
+    "5 02/27",
+    "4 2/27"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "2024年はうるう年なので2月は29日まであります。2月27日から3月2日までは、28日、29日、3月1日、2日と進んで4日です。date どうしの引き算で得た timedelta の days がこの日数です。%m と %d は0で埋めた2桁で表示します。",
+   "wrongChoiceExplanations": {
+    "0": "2月を28日までとして数えた日数で、2024年の2月には29日があります。",
+    "2": "開始日と終了日の両方を数に入れた日数で、引き算が返すのは日付の差です。",
+    "3": "%m が月を0で埋めない形で表示すると考えた結果です。"
+   },
+   "domain": "stdlib",
+   "service": "日付の計算",
+   "difficulty": 3,
+   "tags": [
+    "datetime",
+    "strftime",
+    "うるう年"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "4 02/27"
+   }
+  },
+  {
+   "id": "d-cs1-08",
+   "question": "次のコードの出力はどれか。\n```python\nimport math\nimport statistics\ndata = [3, 8, 1, 8, 5, 2]\nprint(statistics.median(data), math.floor(-2.5))\n```",
+   "choices": [
+    "4.0 -2",
+    "4.5 -3",
+    "5 -3",
+    "4.0 -3"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "median は値を小さい順に並べた 1, 2, 3, 5, 8, 8 の中央を見ます。要素の数が偶数なので、中央の2つの 3 と 5 の平均で 4.0 です。math.floor は小さい方向の整数を返すので、-2.5 は -3 になります。",
+   "wrongChoiceExplanations": {
+    "0": "floor を小数部分を切り落とすだけの働きと読んだ結果で、負の数では数直線の左へ進みます。",
+    "1": "並べ替えずに、元の並びの中央にある 1 と 8 で平均した結果です。",
+    "2": "中央の2つのうち後ろの値だけを取った結果で、偶数個のときは2つの値を使います。"
+   },
+   "domain": "stdlib",
+   "service": "中央値と切り捨て",
+   "difficulty": 3,
+   "tags": [
+    "statistics",
+    "median",
+    "math"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "4.0 -3"
+   }
+  },
+  {
+   "id": "d-cs1-09",
+   "question": "次のコードの出力はどれか。\n```python\nfrom decimal import Decimal\nx = 0.1 + 0.2\ny = Decimal('0.1') + Decimal('0.2')\nprint(x == 0.3, y == Decimal('0.3'), y)\n```",
+   "choices": [
+    "True True 0.3",
+    "False True 0.30000000000000004",
+    "False True 0.3",
+    "False False 0.3"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "float は2進数で値を持つので、0.1 + 0.2 は 0.3 とわずかにずれ、== は False です。Decimal に文字列で値を渡すと10進数のまま正確に計算するので、y はちょうど 0.3 になり、Decimal('0.3') と等しくなります。",
+   "wrongChoiceExplanations": {
+    "0": "float の足し算も見た目どおりの値になると考えた結果です。",
+    "1": "Decimal にも float と同じずれが出ると考えた表示で、文字列から作った Decimal は10進数で計算します。",
+    "3": "表示は同じでも、Decimal どうしの比較にずれが残ると考えた結果です。"
+   },
+   "domain": "stdlib",
+   "service": "10進数の計算",
+   "difficulty": 3,
+   "tags": [
+    "decimal",
+    "float",
+    "誤差"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "False True 0.3"
+   }
+  },
+  {
+   "id": "d-cs1-10",
+   "question": "次のコードの出力はどれか。\n```python\nimport json\norder = {'id': 7, 'items': ('pen', 'ink'), 'paid': False}\ntext = json.dumps(order)\nback = json.loads(text)\nprint(back['items'], back['paid'])\n```",
+   "choices": [
+    "['pen', 'ink'] False",
+    "('pen', 'ink') False",
+    "['pen', 'ink'] false",
+    "('pen', 'ink') false"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "JSON にはタプルの型がないので、dumps でタプルは配列として書き出され、loads で戻すとリストになります。False は JSON の文字列の中では false と書かれますが、loads で読み込むと Python の False に戻ります。",
+   "wrongChoiceExplanations": {
+    "1": "元のタプルのまま戻ると考えた結果で、JSON を通るとタプルとリストの区別は失われます。",
+    "2": "JSON の中の書き方が、そのまま Python の値として表示されると考えた結果です。",
+    "3": "タプルがそのまま残ることと、JSON の真偽値の書き方が残ることの両方を仮定した結果です。"
+   },
+   "domain": "modules",
+   "service": "JSONの往復",
+   "difficulty": 3,
+   "tags": [
+    "json",
+    "dumps",
+    "loads",
+    "タプル"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['pen', 'ink'] False"
+   }
+  }
+ ],
+ "cards": {
+  "id": "l-cs1",
+  "units": [
+   {
+    "title": "コードの読み方",
+    "goal": "表示の形と対話モードの _ を正しく読める",
+    "cards": [
+     {
+      "t": "point",
+      "head": "値を表にして追う",
+      "body": "出力を問うコードは、変数ごとのいまの値を書き出すつもりで追います。ループは1回ずつ、関数は呼ばれた順に追い、最後に表示の形を確かめます。"
+     },
+     {
+      "t": "point",
+      "head": "print の区切り",
+      "body": "print はカンマで並べた値を半角スペース1つで区切り、最後に改行を出します。end を指定すると、改行の代わりにその文字列が毎回の表示の後ろに付きます。",
+      "ex": "print(1, end='/') を2回 → 1/1/"
+     },
+     {
+      "t": "point",
+      "head": "引数を先に全部計算",
+      "body": "print は引数をすべて左から計算し終えてから表示します。引数の中の関数が print すると、その表示が先に出ます。"
+     },
+     {
+      "t": "point",
+      "head": "引用符が付く場面",
+      "body": "文字列をそのまま print すると引用符は付きません。リストや辞書の中の文字列は、['A', 'B'] のように引用符付きで表示されます。"
+     },
+     {
+      "t": "point",
+      "head": "対話モードの _",
+      "body": "対話モードでは、最後に表示された式の値が _ に入ります。代入文は何も表示しないので、_ は変わりません。",
+      "ex": ">>> x = 5 のあと >>> x * 2 で 10 → _ は 10"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cs1-02"
+     },
+     {
+      "t": "point",
+      "head": "Python の特徴",
+      "body": "Python はインタープリタで動き、コンパイルやリンクなしに書いたコードをすぐ実行できます。\n・型の宣言は不要（動的型付け）\n・ブロックは字下げで表す\n・標準ライブラリが豊富"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cs1-01"
+     }
+    ]
+   },
+   {
+    "title": "数値と文字列",
+    "goal": "割り算・優先順位・スライス・コピーを正しく追える",
+    "cards": [
+     {
+      "t": "point",
+      "head": "/ と // と %",
+      "body": "/ は割り切れても float を返します。// は小さい方向へ切り捨てた商、% はその余りです。負の数では 0 に近づける切り捨てではありません。",
+      "ex": "-9 // 4 は -2.25 の小さい側で -3、-9 % 4 は 3"
+     },
+     {
+      "t": "point",
+      "head": "整数どうしの //",
+      "body": "整数どうしの // は整数で返ります。小数の形になるのは float を含む計算のときです。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cs1-04"
+     },
+     {
+      "t": "point",
+      "head": "演算子の優先順位",
+      "body": "いちばん先にべき乗、次に * と / と // と %、最後に + と - を計算します。同じ順位どうしは左から順に計算します。",
+      "ex": "1 + 2 * 9 // 4 → 18 // 4 で 4 → 5"
+     },
+     {
+      "t": "point",
+      "head": "文字列は不変",
+      "body": "文字列は作ったあとに一部を変えられません。s[0] = 'X' のような代入は TypeError で、その行で止まります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cs1-03"
+     },
+     {
+      "t": "point",
+      "head": "位置とスライス",
+      "body": "インデックスは 0 から数え、負の数は末尾から数えます。s[i:j] は i 番目から j 番目の手前までで、j は含みません。範囲外を含んでも、ある分だけを返します。",
+      "ex": "'ABCDE'[1:3] は 'BC'、[-2:] は 'DE'"
+     },
+     {
+      "t": "point",
+      "head": "raw 文字列と連結",
+      "body": "r'...' の中の \\ はそのまま1文字です。通常の文字列は \\\\ と書いて \\ 1文字を表します。並べて書いた文字列リテラルは自動で連結されます。",
+      "ex": "r'D:\\box' は6文字、'\\\\in' は3文字"
+     },
+     {
+      "t": "point",
+      "head": "スライスは浅いコピー",
+      "body": "a[:] は外側のリストを新しく作りますが、中のリストは元と同じものを指します。中のリストへの append は元からも見え、外側への append はコピー側だけに入ります。"
+     }
+    ]
+   },
+   {
+    "title": "制御構造と関数",
+    "goal": "range・else・引数・スコープ・lambda を追える",
+    "cards": [
+     {
+      "t": "point",
+      "head": "range の範囲",
+      "body": "range(開始, 終了, 増分) は開始から増分ずつ進み、終了の値に届いたら止まります。終了の値は含みません。中身を見るには list(range(...)) とします。",
+      "ex": "range(3, 12, 4) → 3, 7, 11"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cs1-05"
+     },
+     {
+      "t": "point",
+      "head": "ループの else 節",
+      "body": "for や while の else 節は、break で抜けずにループが最後まで回ったときだけ実行されます。break で抜けると飛ばされます。break が抜けるのはループだけです。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cs1-06"
+     },
+     {
+      "t": "point",
+      "head": "デフォルト値は1回",
+      "body": "デフォルト引数の値は、def 文が実行されたときに1回だけ評価されます。可変なリストをデフォルトにすると、省略した呼び出しで同じリストが使い回されます。回避はデフォルトを None にして中で作ります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cs1-07"
+     },
+     {
+      "t": "point",
+      "head": "引数の並びの決まり",
+      "body": "・デフォルト値のある引数の後ろに、ない引数は置けない（SyntaxError）\n・* より後ろはキーワード専用。デフォルト値がなければ省略で TypeError"
+     },
+     {
+      "t": "point",
+      "head": "*args と **kwargs",
+      "body": "*args は余った位置引数をタプルで、**kwargs は余ったキーワード引数を辞書で受け取ります。sorted(辞書) はキーを並べたリストを返します。",
+      "ex": "f('K1', 4, 9, shop='本店') → (4, 9) と {'shop': '本店'}"
+     },
+     {
+      "t": "point",
+      "head": "代入した名前はローカル",
+      "body": "関数の中で代入した名前は、関数全体でローカル変数になります。代入より前に読むと UnboundLocalError（NameError の一種）です。外の変数を書き換えるには global 文を使います。"
+     },
+     {
+      "t": "point",
+      "head": "lambda で並べ替え",
+      "body": "lambda は式1つの小さな関数で、sort や sorted の key によく使います。key が返す値を基準に並べ、reverse=True で大きい順になります。sort はその場で並べ替えます。"
+     }
+    ]
+   },
+   {
+    "title": "データ構造",
+    "goal": "メソッドの戻り値・集合・辞書・内包表記を区別できる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "戻り値が None のもの",
+      "body": "append・extend・insert・remove・sort・reverse は、リストそのものを変え、戻り値は None です。pop は取り出した要素を返します。append は末尾に加えます。"
+     },
+     {
+      "t": "point",
+      "head": "sort と sorted",
+      "body": "sort() はリストのメソッドで元を並べ替えます。組み込み関数の sorted() は元を変えずに、並べ替えた新しいリストを返します。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cs1-08"
+     },
+     {
+      "t": "point",
+      "head": "空の集合は set()",
+      "body": "集合は重複がなく順序もありません。空の集合は set() で作ります。{} と書くと空の辞書になります。[] は空のリスト、() は空のタプルです。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cs1-09"
+     },
+     {
+      "t": "point",
+      "head": "集合の演算",
+      "body": "・a - b：a にあって b にない\n・a | b：どちらかにある\n・a & b：両方にある\n・a ^ b：どちらか一方だけにある"
+     },
+     {
+      "t": "point",
+      "head": "辞書のキー",
+      "body": "辞書のキーには数値・文字列・不変な要素だけのタプルなどを使います。リストは中身を変えられるのでキーにできず、TypeError になります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cs1-10"
+     },
+     {
+      "t": "point",
+      "head": "辞書を for で回す",
+      "body": "辞書をそのまま for で回すとキーだけが出てきます。キーと値の組で回すには items() を使い、登録した順に取り出されます。"
+     },
+     {
+      "t": "point",
+      "head": "内包表記の読み方",
+      "body": "for を2つ書くと左が外側、右が内側のループです。if は組み合わせごとに判定されます。辞書は {キー: 値 for ...}、コロンなしの {x for ...} は集合、角括弧に キー: 値 は SyntaxError です。"
+     }
+    ]
+   },
+   {
+    "title": "モジュールと入出力",
+    "goal": "__name__・venv・f文字列・JSON の動きが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "__name__ の値",
+      "body": "直接実行したファイルの __name__ は '__main__'、import されたときはモジュール名です。if __name__ == '__main__': の下は直接実行したときだけ動きます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cs1-11"
+     },
+     {
+      "t": "point",
+      "head": "venv と pip",
+      "body": "venv はプロジェクトごとに独立した Python の環境を作ります。有効にした環境で pip install したパッケージはその中に入り、プロジェクトごとにパッケージと版を分けられます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cs1-12"
+     },
+     {
+      "t": "point",
+      "head": "f文字列の指定",
+      "body": "・{x!r}：repr() の形。文字列は引用符付き\n・{x:.2f}：小数点以下2桁。足りない桁は0で埋める\n・{x:>3}：幅3の右寄せ",
+      "ex": "cost = 98.766 なら f'{cost:.2f}' は 98.77"
+     },
+     {
+      "t": "point",
+      "head": "JSON の往復",
+      "body": "json.dumps は値を JSON の文字列に、json.loads は Python の値に戻します。JSON にはタプルがないので、往復するとリストになります。true と false は読み込むと True と False に戻ります。"
+     }
+    ]
+   },
+   {
+    "title": "例外とクラス",
+    "goal": "try 文の各節の順序とクラス変数の共有が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "else と finally",
+      "body": "try 文の else 節は、try 節で例外が起きなかったときだけ動きます。finally 節は例外の有無にかかわらず、try 文を抜ける前に動きます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cs1-13"
+     },
+     {
+      "t": "point",
+      "head": "return と finally",
+      "body": "try 節や except 節や else 節で return しても、関数を抜ける前に finally 節が実行されます。"
+     },
+     {
+      "t": "point",
+      "head": "except の決まり",
+      "body": "・上から順に調べ、最初に合った1つだけ実行\n・(KeyError, IndexError) のようにタプルでまとめられる\n・except の中で raise だけを書くと送出し直す"
+     },
+     {
+      "t": "point",
+      "head": "自分の例外",
+      "body": "自分の例外は Exception を継承したクラスで作ります。except Exception as e の e は実際に起きた例外で、type(e).__name__ が型名、print(e) が raise で渡した文字列です。"
+     },
+     {
+      "t": "point",
+      "head": "クラス変数は共有",
+      "body": "クラスの本体に直接書いた変数はクラス変数で、インスタンスどうしで共有されます。可変なリストなら、どのインスタンスからの追加も同じリストに入ります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cs1-14"
+     },
+     {
+      "t": "point",
+      "head": "インスタンス変数",
+      "body": "__init__ の中で self.own = [] のように代入した変数は、インスタンスごとに別に作られます。self.x = 値 と代入すると、同じ名前のクラス変数があってもインスタンス側に新しく作られます。"
+     },
+     {
+      "t": "point",
+      "head": "self から見たクラス変数",
+      "body": "メソッドの中で self.items と読むと、インスタンスに同じ名前がなければクラス変数が見えます。self.items.append(…) のような中身の変更は共有のリストに届きますが、代入ではクラス変数は変わりません。"
+     }
+    ]
+   },
+   {
+    "title": "標準ライブラリ",
+    "goal": "re・日付・統計・decimal・argparse の結果を読める",
+    "cards": [
+     {
+      "t": "point",
+      "head": "re.findall",
+      "body": "findall は一致した部分をすべて文字列のリストで返します。丸括弧のグループが1つあると、一致の全体ではなくグループの部分だけを並べます。",
+      "ex": "findall(r'(\\d+)個', '箱3個と袋12個') → ['3', '12']"
+     },
+     {
+      "t": "point",
+      "head": "日付の引き算",
+      "body": "date どうしの引き算は日数の差になり、.days で日数を取り出します。うるう年の2月は29日まであります。strftime の %m と %d は0で埋めた2桁です。"
+     },
+     {
+      "t": "point",
+      "head": "中央値と floor",
+      "body": "statistics.median は小さい順に並べた中央の値で、偶数個なら中央2つの平均です。math.floor は小さい方向、math.ceil は大きい方向の整数を返します。",
+      "ex": "median([4, 1, 7, 2]) は 3.0、floor(-1.5) は -2"
+     },
+     {
+      "t": "point",
+      "head": "float と Decimal",
+      "body": "float は2進数で値を持つので、0.1 + 0.2 は 0.3 とわずかにずれます。Decimal に文字列で値を渡すと10進数のまま正確に計算できます。"
+     },
+     {
+      "t": "point",
+      "head": "引数を解析する道具",
+      "body": "sys.argv は引数を文字列のリストで渡すだけです。argparse はオプションを定義しておくと解析し、--help の使い方の表示も作ります。glob はファイル名の一覧、statistics は平均や中央値です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-cs1-15"
+     }
+    ]
+   }
+  ]
+ },
+ "hints": {
+  "b-cs1-01": "各選択肢を、型の扱い・ブロックの表し方・付属の機能・動かすまでの手順の4つの観点で本文と照らします。",
+  "b-cs1-02": "_ に入るのは、どの行で表示された値か。代入の行が何かを表示したかどうかに注目します。",
+  "b-cs1-03": "変数 code に入っているのが文字列かリストかで、2行目の代入ができるかどうかが決まります。",
+  "b-cs1-04": "まず / で割った値を数直線に置き、「小さい方向」に進んだ最初の整数はどちらかを考えます。",
+  "b-cs1-05": "開始の値から増分ずつ足していき、終了の値に届いたところで止めます。値を1つずつ書き出して確かめます。",
+  "b-cs1-06": "探し物のループで、見つけて抜けた場合と、見つからずに終わった場合のどちらで知らせたいかを考えます。",
+  "b-cs1-07": "可変なデフォルト値は、省略して2回呼ぶと前回の変更が残ります。そこから値がいつ作られるかを考えます。",
+  "b-cs1-08": "片方はリストのメソッド、もう片方は組み込み関数です。呼んだあとに元のリストがどうなっているかに注目します。",
+  "b-cs1-09": "波括弧は集合と辞書のどちらにも使われます。中身が空のとき、どちらとして扱われるかを考えます。",
+  "b-cs1-10": "キーは途中で変わっては困るものです。作ったあとに中身を変えられる型はどれかを考えます。",
+  "b-cs1-11": "__name__ に入る値が、ファイルの読み込まれ方によって変わる点に注目します。",
+  "b-cs1-12": "あるプロジェクトでは古い版、別のプロジェクトでは新しい版のパッケージが要る場面を思い浮かべます。",
+  "b-cs1-13": "else 節に置くのは、try の中の処理がどうなったときに続けたい処理かを考えます。",
+  "b-cs1-14": "変数を書いた場所が __init__ の中かクラスの本体かで、誰のものになるかが変わります。",
+  "b-cs1-15": "引数の文字列を受け取るだけのものと、オプションの意味まで定義できるものを区別します。",
+  "q-cs1-01": "文字列の先頭を 0 番目として、各文字の位置番号を書き出してから切り出します。",
+  "q-cs1-02": "演算子の強さは、べき乗、掛け算と割り算のなかま、足し算の順です。同じ強さは左から計算します。",
+  "q-cs1-03": "a[:] で別になるのは外側か中か。2つの変更が、それぞれどちらのリストに働くかを分けて追います。",
+  "q-cs1-04": "end に渡した文字が毎回の表示のどこに付くかに注目します。最後の print には end の指定がありません。",
+  "q-cs1-05": "どの組で break したか、そして break したときにループの else 節がどう扱われるかを順に追います。",
+  "q-cs1-06": "デフォルトの空リストがいつ作られるかを思い出し、1回目の呼び出しのあとそのリストに何が残るかを追います。",
+  "q-cs1-07": "* の付いた引数と ** の付いた引数に、それぞれどの引数が入るかを分けます。sorted に辞書を渡すと何が並ぶかも確かめます。",
+  "q-cs1-08": "関数の中で count に代入している点に注目し、そのとき count がどのスコープの名前になるかを考えます。",
+  "q-cs1-09": "p[1] がタプルのどの値を指すかを確かめ、reverse=True のときの並びの向きを考えます。",
+  "q-cs1-10": "append がリストをどう変えるかと、append の式そのものの値とは、分けて考えます。",
+  "q-cs1-11": "- と & がそれぞれ何を残す演算かを思い出し、2つの集合の要素を1つずつ照らします。",
+  "q-cs1-12": "for を書いた順にループが入れ子になります。x ごとに、or の左右のどちらかが真になる y を探します。",
+  "q-cs1-13": "! の後ろの文字とコロンの後ろの指定が、それぞれ表示の何を変えるかを分けて考えます。",
+  "q-cs1-14": "except Exception as e の e に入るのは、どのクラスのインスタンスかを raise の行から追います。",
+  "q-cs1-15": "パターンの丸括弧がどこを囲んでいるかと、A- 以外で始まる部分がどう扱われるかに注目します。",
+  "d-cs1-01": "print の引数の2つの呼び出しがどの順で動くかを決め、それぞれ try 文のどの節を通って return するかを追います。",
+  "d-cs1-02": "items を書いた場所がクラスの本体か __init__ の中かを確かめ、a と b が同じリストを見ているかを考えます。",
+  "d-cs1-03": "r の付いたリテラルと付いていないリテラルで、バックスラッシュがそれぞれ何文字になるかを先に数えます。",
+  "d-cs1-04": "4つの定義を、引数を並べる順の決まりと、省略したときに tax に入る値の2点で確かめます。",
+  "d-cs1-05": "辞書を for で回したときに何が取り出されるかと、波括弧の中の書き方で辞書と集合のどちらになるかを確かめます。",
+  "d-cs1-06": "4つの説明を、それぞれ try 文のどの節の性質かに当てはめ、本文の定義と1つずつ照らします。",
+  "d-cs1-07": "まず2024年の2月が何日まであるかを確かめ、2月27日から1日ずつ進めて数えます。",
+  "d-cs1-08": "データを小さい順に並べ直し、要素の数が偶数か奇数かを確かめます。floor が数直線のどちら向きかも考えます。",
+  "d-cs1-09": "float と、文字列から作った Decimal とで、0.1 という値をそれぞれ何進数で持っているかを比べます。",
+  "d-cs1-10": "JSON にどんな型があるかを思い出し、往復したあとのタプルと False がそれぞれ何になるかを考えます。"
+ },
+ "glossary": [
+  {
+   "term": "浅いコピー（shallow copy）",
+   "explanation": "外側の入れ物だけを新しく作るコピー。中のリストなどは元と共有される。a[:] や copy() がこれ。"
+  },
+  {
+   "term": "ループの else 節",
+   "explanation": "for や while の後ろに付ける節。break で抜けずに最後まで回ったときだけ実行される。"
+  },
+  {
+   "term": "デフォルト引数",
+   "explanation": "省略したときに使う値。def 文の実行時に1回だけ評価されるので、可変な値は共有される。"
+  },
+  {
+   "term": "クラス変数",
+   "explanation": "クラスの本体に直接書いた変数。インスタンスどうしで共有される。"
+  },
+  {
+   "term": "finally 節",
+   "explanation": "例外の有無にかかわらず、try 文を抜ける前に実行される後片付けの節。return があっても動く。"
+  },
+  {
+   "term": "対話モードの _",
+   "explanation": "対話モードで最後に表示された式の値が入る変数。代入文では変わらない。"
+  }
+ ]
+}

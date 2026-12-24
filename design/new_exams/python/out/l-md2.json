@@ -1,0 +1,1570 @@
+{
+ "lesson": {
+  "id": "l-md2",
+  "title": "入出力",
+  "domain": "modules",
+  "estimatedMinutes": 15,
+  "summary": "f文字列・str.format・% 書式による埋め込み、str() と repr() の違い、open のモードと with 文、read・readline・write、json での保存と読み込みを、業務の記録や集計の例で学びます。",
+  "sections": [
+   {
+    "heading": "f文字列で値を埋め込む",
+    "body": "集計した値を「コピー用紙を3個で1350円」のような文に埋め込んで表示したい場面はよくあります。値を文字列に埋め込む書き方のうち、いちばん手軽なのがf文字列（f-string）です。\n引用符の前に fを付けると、文字列の中の波かっこ {} に書いた式が実行時に評価され、その値に置きかわります。波かっこの中には計算式も書けます。\n```python\nitem = 'コピー用紙'\nprice = 450\nqty = 3\nprint(f'{item}を{qty}個で{price * qty}円')\nprint(f'{qty}個')\nprint('{qty}個')\n```\n```text\nコピー用紙を3個で1350円\n3個\n{qty}個\n```\n実行すると、2行目は {qty} が 3 に置きかわりますが、3行目のように f を付け忘れると、波かっこごとそのまま表示されます。f は引用符の前に付けます。'…'f のように後ろに書くと文法エラーです。置きかえの印になるのは波かっこだけで、丸かっこや $ はふつうの文字として扱われます。\n波かっこの中で式の後ろにコロン : を書くと、その後ろに書式指定（format specification）を付けられます。\n・:6 のように数字だけを書くと、最低6文字の幅を取ります。幅だけの指定では、文字列は左寄せ、数値は右寄せで空白が補われます。\n・:<6 は左寄せ、:>6 は右寄せ、:^6 は中央寄せです。\n・:.2f は小数点以下2桁で表します。次の桁で丸められます。\n・:8.1f のように幅と桁数を組み合わせることもできます。\n```python\nname = '佐藤'\nscore = 82.46\npen = 'ボールペン'\nprint(f'[{name:6}][{score:8.1f}]')\nprint(f'[{name:>6}][{score:.2f}]')\nprint(f'[{pen:3}]')\n```\n```text\n[佐藤    ][    82.5]\n[    佐藤][82.46]\n[ボールペン]\n```\n実行すると、1行目は 佐藤 の後ろと 82.5 の前に空白が4つずつ入ります。.1f で小数点以下1桁に丸められ、82.46 が 82.5 になっています。2行目は > で 佐藤 が右に寄ります。3行目のように、幅より長い文字列は切られずに全部表示されます。幅は「最低の文字数」です。\n式の後ろに !r を付けると、値を repr() に通した表現で埋め込みます（repr() は3つ目の節で説明します）。文字列なら引用符付きになるので、前後に空白が紛れ込んでいないかを確かめるときに便利です。バックスラッシュをそのまま扱う raw 文字列の r とは関係ありません。\n実務では、集計結果の一覧表示やファイル名づくりでよく使います。間違えやすいのは、丸めを切り捨てと思い込むことと、幅より長い文字列が切られると思い込むことです。"
+   },
+   {
+    "heading": "str.format と % 書式",
+    "body": "f文字列より前からある書き方に、文字列のメソッド str.format() と、% を使う % 書式があります。既存のコードでよく見かけます。\nstr.format() は、文字列の中の {} に format() の引数を埋め込みます。\n・{} だけを並べると、引数が前から順に入ります。\n・{0} {1} のように番号を書くと、引数の位置を指定できます。番号は 0 から数え、同じ番号を何度使ってもかまいません。\n・{name} のように名前を書くと、同じ名前のキーワード引数が入ります。キーワード引数を書く順番は関係ありません。\n```python\nprint('{}は{}件'.format('東京', 12))\nprint('{0}/{1}/{0}'.format('A', 'B'))\nprint('{dept}:{rate:.1f}%'.format(rate=3.14159, dept='営業'))\nprint('[{:>5}]'.format(42))\n```\n```text\n東京は12件\nA/B/A\n営業:3.1%\n[   42]\n```\n実行すると、2行目は {0} が2回使われて A/B/A、3行目は名前で値が入り、3.14159 が 3.1 に丸められます。4行目は右寄せで最低5文字なので、42 の前に空白が3つ入ります。{0:6} と書いたとき、コロンの前の 0 は引数の位置、後ろの 6 は幅です。コロンの前と後ろで数字の役割が違います。\n% 書式は、'%d件' % n のように、書式の文字列の右に % と値を書く古い書き方です。左側が数値なら % は割り算の余りを求める演算子ですが、左側が文字列のときは書式化の演算子として働きます。\n・%s は値を str() に通して埋め込みます。\n・%d は整数として埋め込みます。小数を渡すと小数点以下が切り捨てられます。\n・%5.2f は全体を最低5文字、小数点以下2桁で埋め込みます。\n・値が2つ以上なら、'%s:%d' % (a, b) のようにタプルにまとめて渡します。\n```python\ncost = 6.75\nprint('[%5.2f]' % cost)\nprint('[%d]' % cost)\nprint('%s:%d件' % ('大阪', 7))\n```\n```text\n[ 6.75]\n[6]\n大阪:7件\n```\n実行すると、1行目は 6.75 の前に空白が1つ入って5文字になります。2行目は %d なので小数点以下が切り捨てられ、7 ではなく 6 になります。\n間違えやすいのは、print('%s:%d' % a, b) のようにタプルのかっこを忘れる書き方です。% はカンマより強く結び付くので、先に '%s:%d' % a だけが計算されます。指定が2つあるのに値が1つしかないため、TypeError になります。"
+   },
+   {
+    "heading": "str() と repr()",
+    "body": "値を文字列に変える組み込み関数には、str() と repr() の2つがあります。どちらも文字列を返しますが、想定している読み手が違います。\n・str() は、人が読みやすい表現を返します。文字列は引用符を付けずにそのまま返します。print() が表示に使うのもこの表現です。\n・repr() は、インタープリタが読み取れる形に近い、開発者向けの表現を返します。文字列には引用符が付き、改行のような見えにくい文字は \\n のように書き表されます。どんな値でも渡せます。\n整数や小数は、どちらでも同じ結果になります。\n```python\ncode = 'A01 '\nnote = '1行目\\n2行目'\nprint(str(code) + '|')\nprint(repr(code), repr(note))\nprint(str(3.5), repr(3.5))\nprint(str(['A01', 7]))\nprint(f'{code!r}')\n```\n```text\nA01 |\n'A01 ' '1行目\\n2行目'\n3.5 3.5\n['A01', 7]\n'A01 '\n```\n実行すると、2行目では code の後ろの空白が引用符の内側に見え、note の改行が \\n と表示されます。3行目のとおり、3.5 はどちらも同じです。4行目のようにリストを str() に通すと、中の要素は repr() の表現で並ぶので、'A01' は引用符付きのまま出ます。5行目は !r を付けたf文字列で、repr(code) と同じ表現になります。\n対話モードで式だけを入力すると、その値の repr() が表示されます。print() を使ったときは str() の表現です。\n```text\n>>> code = 'A-01'\n>>> code\n'A-01'\n>>> print(code)\nA-01\n```\n実務では、ログや動作確認の表示に repr() を使うと、'10' という文字列と 10 という数値の違いや、混ざり込んだ空白・改行にすぐ気づけます。print(10) と print('10') はどちらも 10 と表示されますが、repr() に通すと 10 と '10' に分かれます。そのため str(10) == str('10') は True、repr(10) == repr('10') は False です。間違えやすいのは、print も文字列に引用符を付けて表示すると思い込むことです。"
+   },
+   {
+    "heading": "ファイルを開く：モードと with 文",
+    "body": "ファイルを読み書きするには、組み込み関数 open() でファイルを開き、ファイルオブジェクト（file object）を受け取ります。基本の形は open(ファイル名, モード, encoding='utf-8') です。モードは、ファイルをどう扱うかを表す文字列です。\n・'r' は読み込み用です。モードを省略したときもこれになります。ファイルが無いと新しく作らず、FileNotFoundError が発生します。\n・'w' は書き込み用です。ファイルが無ければ作り、あれば最初に中身を空にしてから書きます。\n・'a' は追記用です。ファイルが無ければ作り、あれば元の内容を残して末尾から書き足します。\n・'r+' は読み書きの両方ができ、中身は消えません。\n・b を付けて 'rb' や 'wb' とすると、バイナリモード（binary mode）になります。\nb を付けないテキストモードでは、読んだ内容は文字列（str）で返ります。バイナリモードでは文字に読み解かず、bytes 型のまま扱い、改行の変換もしません。画像や PDF のような文字ではないファイルはバイナリモードで扱います。文字コードの既定は環境で違うため、日本語のファイルでは encoding='utf-8' を指定します。\n開いたファイルは、使い終わったら close() で閉じます。閉じ忘れを防ぐ書き方が with 文です。with のブロックを抜けるとき、ファイルは自動で閉じられます。途中で例外が起きて抜けた場合も同じです。\n```python\nwith open('report.txt', 'w', encoding='utf-8') as f:\n    f.write('4月 売上 1350円\\n')\n    print(f.closed)\nprint(f.closed)\nwith open('report.txt', encoding='utf-8') as f:\n    print(f.read(), end='')\n```\n```text\nFalse\nTrue\n4月 売上 1350円\n```\n実行すると、f.closed はブロックの中で False、抜けた後は True です。変数 f は外でも参照できますが、閉じたファイルに write() や read() を呼ぶと ValueError が発生します。with 文は閉じる仕事を引き受けるだけで、中身を勝手に読み込んだり、例外を防いだりはしません。\n'w' と 'a' の違いを繰り返しの中で確かめます（どちらのファイルもまだ無い状態で実行した場合）。readlines() は、全部の行を改行付きのリストで返すメソッドです。\n```python\nfor word in ['受付', '確認']:\n    with open('w.txt', 'w', encoding='utf-8') as f:\n        f.write(word + '\\n')\n    with open('a.txt', 'a', encoding='utf-8') as f:\n        f.write(word + '\\n')\nwith open('w.txt', encoding='utf-8') as f:\n    print(f.readlines())\nwith open('a.txt', encoding='utf-8') as f:\n    print(f.readlines())\n```\n```text\n['確認\\n']\n['受付\\n', '確認\\n']\n```\n実行すると、'w' のほうは開き直すたびに中身が消えて最後の '確認\\n' だけが残り、'a' のほうは2行ともたまっています。ログをためる処理を 'w' で書くと、前の記録が消えてしまいます。"
+   },
+   {
+    "heading": "ファイルを読む・書く",
+    "body": "・f.read() は、残りの内容全体を1つの文字列で返します。f.read(4) のように数を渡すと、その文字数だけ読みます。\n・f.readline() は1行を読み、行末の改行 \\n を含めた文字列を返します。\n・f.readlines() や list(f) は、全部の行を改行付きのリストで返します。\n・f.write(文字列) は、渡した文字列をそのまま書き、書いた文字数を返します。改行は付きません。\nファイルオブジェクトはどこまで読んだかを覚えていて、次は続きから読みます。最後まで読んだ後の read() や readline() は空文字列 '' を返し、None や例外にはなりません。空行を readline() で読むと '\\n' なので、'' が返ったら読み終わりと判断できます。\n```python\nwith open('items.txt', 'w', encoding='utf-8') as f:\n    n = f.write('ペン\\n\\nノート')\nprint(n)\nwith open('items.txt', encoding='utf-8') as f:\n    print(repr(f.readline()), repr(f.readline()))\n    print(repr(f.readline()), repr(f.readline()))\n```\n```text\n7\n'ペン\\n' '\\n'\n'ノート' ''\n```\n実行すると、write() は書いた文字数の 7 を返し、読むと 'ペン\\n'、空行の '\\n'、改行の無い 'ノート'、読み終わりの '' の順に返ります。read(数) と readline() を混ぜても、読む位置は引き継がれます。\n```python\nwith open('c.txt', 'w', encoding='utf-8') as f:\n    f.write('2024-04\\n売上\\n')\nwith open('c.txt', encoding='utf-8') as f:\n    print(f.read(4))\n    print(repr(f.readline()))\n    print(repr(f.read()))\n```\n```text\n2024\n'-04\\n'\n'売上\\n'\n```\n実行すると、read(4) で先頭の 2024 を読み、次の readline() はその続きから行末までの '-04\\n' を返します。\n1行ずつ処理するときは、for 文でファイルオブジェクトを直接回すのが手軽です。取り出した行は改行付きなので、そのまま print すると改行が二重になります。print(line, end='') と書けば防げます。\n```python\nwith open('sales.txt', 'w', encoding='utf-8') as f:\n    for amount in [1200, 800, 450]:\n        f.write(str(amount) + '\\n')\ntotal = 0\nwith open('sales.txt', encoding='utf-8') as f:\n    for line in f:\n        total += int(line)\nprint(total)\n```\n```text\n2450\n```\n実行すると 2450 と表示されます。int() は前後の改行を無視するので、行をそのまま渡せます。\nテキストモードの write() に渡せるのは文字列だけです。整数を渡したり、整数と文字列を + でつないだりすると TypeError になるので、str() やf文字列で文字列にしてから書きます。print(値, file=f) のように file を指定すれば print でもファイルに書けますが、指定しない print は画面に出すだけです。"
+   },
+   {
+    "heading": "json でデータを保存する",
+    "body": "辞書やリストを保存したり受け渡ししたりするときに広く使われるのが、JSON（JavaScript Object Notation）という文字の書式です。標準ライブラリの json モジュールで、Python のデータと JSON の文字列を変換できます。主な関数は4つで、変換の向きと、相手が文字列かファイルかで使い分けます。\n・json.dumps(データ) は、データを JSON の文字列にして返します。\n・json.dump(データ, f) は、データを JSON にしてファイル f に書き込みます。\n・json.loads(文字列) は、JSON の文字列を Python のデータに戻します。\n・json.load(f) は、ファイル f から JSON を読み込んで Python のデータに戻します。\n名前の最後の s は文字列（string）が相手という印です。json.loads() にファイルオブジェクトを渡すと TypeError になり、json.read() という関数はありません。\nJSON に変えると、書き方が JSON の決まりに直されます。文字列は二重引用符 \" で囲まれ、True と False は true と false、None は null になります。タプルはリストと同じ配列になり、辞書のキーは文字列だけなので整数のキーは文字列に変わります。読み戻すと逆向きに変換されますが、タプルはリストとして、整数だったキーは文字列として戻ります。\n```python\nimport json\norder = {7: ('ペン', 'ノート'), 'paid': False, 'memo': None}\ntext = json.dumps(order, ensure_ascii=False)\nprint(text)\nprint(json.loads(text))\n```\n```text\n{\"7\": [\"ペン\", \"ノート\"], \"paid\": false, \"memo\": null}\n{'7': ['ペン', 'ノート'], 'paid': False, 'memo': None}\n```\n実行すると、1行目ではキーの 7 が \"7\" に、タプルが配列に、False が false に、None が null になっています。読み戻した2行目でも、キーは文字列 '7'、値はリストのままです。dumps() は既定では日本語を \\u58f2 のような形に置きかえるので、そのまま残したいときは ensure_ascii=False を指定します。\n```python\nimport json\nwith open('tasks.json', 'w', encoding='utf-8') as f:\n    json.dump({'todo': ['請求']}, f)\nwith open('tasks.json', encoding='utf-8') as f:\n    data = json.load(f)\ndata['todo'].append('発注')\nprint(data)\n```\n```text\n{'todo': ['請求', '発注']}\n```\n実行すると、読み戻した data は普通の辞書なので、中のリストに append で要素を加えられます。表示は Python の表現なので、引用符は ' です。\n単一引用符で囲んだ文字列のように、JSON の決まりに合わないものを loads() に渡すと JSONDecodeError が発生します。"
+   },
+   {
+    "heading": "間違えやすい点のまとめ",
+    "body": "・f文字列の f は引用符の前に付ける。付け忘れると {qty} がそのまま表示される。\n・幅だけの指定では文字列は左寄せ、数値は右寄せ。幅は最低の文字数で、長い文字列は切られない。\n・:.2f は小数点以下2桁に丸める。切り捨てではない。\n・{0:6} の 0 は引数の位置（0 から数える）、6 は幅。format のキーワード引数は書く順番に関係なく名前で入る。\n・%d に小数を渡すと切り捨て。値が2つ以上ならタプルで渡し、かっこを忘れると TypeError。\n・print は str()、対話モードで式だけを入力したときは repr()。リストを表示すると中の文字列は引用符付き。\n・'w' は開いた時点で中身が消え、'a' は末尾に書き足す。'r' はファイルが無いと FileNotFoundError で、作らない。\n・'b' を付けると read() は bytes を返す。\n・with のブロックを抜けるとファイルは閉じる。閉じた後に write() すると ValueError。\n・readline() は改行付き。空行は '\\n'、読み終わりは ''。read() を続けて2回呼ぶと2回目は ''。\n・write() は改行を付けず、文字列しか受け取らない。戻り値は書いた文字数。\n・dumps と loads は文字列、dump と load はファイルが相手。\n・JSON を通すと、タプルはリストに、整数のキーは文字列になる。"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "b-md2-01",
+   "question": "f文字列（f-string）の書き方として正しいものはどれか。",
+   "choices": [
+    "引用符の前に f を付け、波かっこの中に式を書く",
+    "引用符の後ろに f を付け、波かっこの中に式を書く",
+    "引用符の前に f を付け、丸かっこの中に式を書く",
+    "引用符の前に f を付け、$ の後ろに変数名を書く"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "f文字列は、引用符の前に f を付け、文字列の中の {} に変数や計算式を書きます。実行時に式が評価され、その値が埋め込まれます。f を付け忘れると {} ごとそのまま表示されます。",
+   "wrongChoiceExplanations": {
+    "1": "f は文字列の前に付ける決まりで、'…'f のように後ろに書くと文法エラーになります。",
+    "2": "丸かっこは置きかえの印として扱われず、中に書いた名前もそのまま文字として出ます。",
+    "3": "$ はf文字列の中ではふつうの文字で、後ろの変数名も置きかわらずに表示されます。"
+   },
+   "domain": "modules",
+   "service": "f文字列の基本",
+   "difficulty": 1,
+   "tags": [
+    "f文字列",
+    "書式化"
+   ],
+   "beginnerNote": "f は前、置きかえる式は {} の中。"
+  },
+  {
+   "id": "b-md2-02",
+   "question": "f'{rate:.2f}' の :.2f が指定している内容として正しいものはどれか。",
+   "choices": [
+    "全体の幅を2文字分にして表示する",
+    "整数部分を2桁にそろえて表示する",
+    "小数点以下を2桁にそろえて表示する",
+    "先頭から2文字だけを取り出して表示する"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": ".2f は小数点以下2桁で表す指定です。次の桁で丸められるので、rate が 0.4567 なら 0.46 と表示されます。幅も決めたいときは :8.2f のように点の前に数字を書きます。",
+   "wrongChoiceExplanations": {
+    "0": "幅は :8 のようにコロンの直後の数字で指定し、点の後ろの数字は幅を表しません。",
+    "1": "点の前の整数部分はこの指定では変わらず、123.456 なら整数部分は 123 のままです。",
+    "3": "先頭の文字を取り出すのはスライスの役割で、f は数値を小数で表す種類の指定です。"
+   },
+   "domain": "modules",
+   "service": "書式指定の桁数",
+   "difficulty": 1,
+   "tags": [
+    "f文字列",
+    "書式指定"
+   ],
+   "beginnerNote": ".2f の点と数字は小数の桁の話。"
+  },
+  {
+   "id": "b-md2-03",
+   "question": "f文字列で {name!r} のように !r を付けたときの働きとして正しいものはどれか。",
+   "choices": [
+    "値を右寄せにして埋め込む",
+    "値を repr() に通した表現で埋め込む",
+    "値を四捨五入して埋め込む",
+    "値を raw 文字列として埋め込む"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "!r は、埋め込む値を repr() に通した表現にする指定です。文字列なら引用符付きで埋め込まれるので、'A01 ' のように後ろに空白が紛れ込んでいても見つけられます。",
+   "wrongChoiceExplanations": {
+    "0": "右寄せは :>10 のようにコロンの後ろで指定し、! の後ろの文字とは別の書き方です。",
+    "2": "桁を丸めるのは :.2f のような桁数の指定で、! の後ろに書くものではありません。",
+    "3": "raw 文字列は r'…' のように引用符の前に r を付ける書き方で、バックスラッシュをそのまま扱うためのものです。"
+   },
+   "domain": "modules",
+   "service": "f文字列の !r",
+   "difficulty": 1,
+   "tags": [
+    "f文字列",
+    "repr"
+   ],
+   "beginnerNote": "! の後ろは変換の種類を選ぶ印。"
+  },
+  {
+   "id": "b-md2-04",
+   "question": "'{0}と{1}'.format(a, b) の波かっこの中の 0 や 1 が表すものとして正しいものはどれか。",
+   "choices": [
+    "format に渡した引数の位置。1 から数える",
+    "埋め込んだ値を表示するときの最低の幅",
+    "埋め込んだ値の小数点以下の桁数",
+    "format に渡した引数の位置。0 から数える"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "format の {} に書いた番号は、format に渡した引数の何番目を入れるかを表し、0 から数えます。同じ番号は何度でも使えるので、'{0}/{1}/{0}' のように同じ値を2回入れられます。",
+   "wrongChoiceExplanations": {
+    "0": "1から数えると、最初の引数を指す番号が無くなってしまいます。",
+    "1": "幅は {1:6} のようにコロンの後ろに書く数字で、コロンの前の数字とは役割が違います。",
+    "2": "桁数は {1:.2f} のようにコロンの後ろの点と数字で指定します。"
+   },
+   "domain": "modules",
+   "service": "format の番号",
+   "difficulty": 1,
+   "tags": [
+    "str.format",
+    "位置引数"
+   ],
+   "beginnerNote": "番号はコロンの前、幅はコロンの後ろ。"
+  },
+  {
+   "id": "b-md2-05",
+   "question": "% 書式で '%d件' % n のように使う %d の役割として正しいものはどれか。",
+   "choices": [
+    "値を小数として文字列に埋め込む",
+    "値をそのまま str() に通して埋め込む",
+    "値を整数として文字列に埋め込む",
+    "n で割った余りを求めて埋め込む"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "%d は、右側の値を整数として埋め込む指定です。小数を渡すと小数点以下が切り捨てられ、'%d' % 6.75 は '6' になります。% 書式は古い書き方ですが、既存のコードでよく見かけます。",
+   "wrongChoiceExplanations": {
+    "0": "小数で埋め込むのは %f や %5.2f の指定で、桁数もそこで決めます。",
+    "1": "str() に通して埋め込むのは %s の指定で、文字列でも数値でも受け取れます。",
+    "3": "左側が数値なら % は余りの演算子ですが、左側が文字列のときは書式化の演算子として働きます。"
+   },
+   "domain": "modules",
+   "service": "% 書式の指定",
+   "difficulty": 1,
+   "tags": [
+    "%書式",
+    "書式化"
+   ],
+   "beginnerNote": "% の後ろの1文字で埋め込み方が決まる。"
+  },
+  {
+   "id": "b-md2-06",
+   "question": "str() と比べたときの repr() の説明として正しいものはどれか。",
+   "choices": [
+    "インタープリタが読み取れる形に近い、開発者向けの表現を返す",
+    "人が読みやすい表現を返し、文字列には引用符を付けない",
+    "数値にだけ使え、文字列を渡すと TypeError になる",
+    "値を画面に表示し、戻り値として None を返す"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "repr() は、値をインタープリタが読み取れる形に近い表現にして返します。文字列には引用符が付き、改行は \\n と書かれます。人が読む表示には str() を使い、数値のように両方が同じになる値もあります。",
+   "wrongChoiceExplanations": {
+    "1": "引用符を付けずに読みやすく返すのは、print が表示に使う側の関数の性質です。",
+    "2": "どんな値でも渡せる関数で、文字列を渡してもエラーにはなりません。",
+    "3": "画面に表示して None を返すのは print の動きで、こちらは表現を文字列として返すだけです。"
+   },
+   "domain": "modules",
+   "service": "str と repr",
+   "difficulty": 1,
+   "tags": [
+    "repr",
+    "str"
+   ],
+   "beginnerNote": "repr は確認用、str は人に見せる用。"
+  },
+  {
+   "id": "b-md2-07",
+   "question": "open() のモードに 'w' を指定したときの動きとして正しいものはどれか。",
+   "choices": [
+    "書き込み用に開き、すでにある中身の後ろに書き足す",
+    "読み込み用に開き、ファイルが無ければ空で作る",
+    "読み書きの両方ができ、中身はそのまま残る",
+    "書き込み用に開き、すでにある中身は最初に消される"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "'w' は書き込み用のモードです。ファイルが無ければ新しく作り、すでにあれば中身を最初に空にしてから書きます。前の内容を残したいときに 'w' で開くと消えてしまいます。",
+   "wrongChoiceExplanations": {
+    "0": "中身を残して後ろに書き足すのは、追記用のモードの動きです。",
+    "1": "読み込み用のモードは、ファイルが無いと FileNotFoundError になり、新しく作りません。",
+    "2": "中身を残したまま読み書きするのは、+ を付けた 'r+' のようなモードです。"
+   },
+   "domain": "modules",
+   "service": "open のモード",
+   "difficulty": 1,
+   "tags": [
+    "open",
+    "モード"
+   ],
+   "beginnerNote": "'w' で開いた瞬間に元の中身は消える。"
+  },
+  {
+   "id": "b-md2-08",
+   "question": "ログファイル log.txt の末尾に、元の内容を残したまま書き足したい。open('log.txt', モード, encoding='utf-8') のモードとして正しいものはどれか。",
+   "choices": [
+    "'w'",
+    "'a'",
+    "'r'",
+    "'rb'"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "'a' は追記用のモードで、ファイルが無ければ作り、あれば元の内容を残して末尾から書き足します。処理のたびに結果をログとしてためていく場面に向きます。",
+   "wrongChoiceExplanations": {
+    "0": "開いた時点で元の内容が消えるので、前の行が残りません。",
+    "2": "読み込み専用のモードなので、write を呼ぶと書き込めずに io.UnsupportedOperation という例外になります。",
+    "3": "バイナリの読み込み用で書き込みはできず、扱うのも bytes です。"
+   },
+   "domain": "modules",
+   "service": "追記のモード",
+   "difficulty": 1,
+   "tags": [
+    "open",
+    "モード",
+    "追記"
+   ],
+   "beginnerNote": "前の記録を残すなら消えないモード。"
+  },
+  {
+   "id": "b-md2-09",
+   "question": "open() のモードに 'b' を付けて開いたファイルから、read() で読んだときに得られる値の型として正しいものはどれか。",
+   "choices": [
+    "str",
+    "bytes",
+    "list",
+    "int"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "モードに 'b' を付けたバイナリモードでは、内容が文字に読み解かれず bytes 型で返ります。画像や PDF のような文字ではないファイルを扱うときに使い、改行の変換も行われません。",
+   "wrongChoiceExplanations": {
+    "0": "テキストモードで開いたときに返る型で、文字コードで読み解いた文字列です。",
+    "2": "行のリストを得るのは readlines() や list(f) で、read() はひとまとまりの値を返します。",
+    "3": "中身から1バイトを取り出すと整数ですが、read() 全体は整数1つではありません。"
+   },
+   "domain": "modules",
+   "service": "バイナリモード",
+   "difficulty": 1,
+   "tags": [
+    "open",
+    "バイナリ"
+   ],
+   "beginnerNote": "画像などは 'b' を付けて開く。"
+  },
+  {
+   "id": "b-md2-10",
+   "question": "with open(...) as f: のように with 文でファイルを開く利点として正しいものはどれか。",
+   "choices": [
+    "ブロックの中では、ファイル操作で例外が起きなくなる",
+    "ファイルが無いときは、モードに関係なく新しく作られる",
+    "ブロックに入った時点で、中身がすべて読み込まれる",
+    "ブロックを抜けるとき、途中で例外が起きてもファイルが閉じられる"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "with 文で開いたファイルは、ブロックを抜けるときに自動で閉じられます。途中で例外が起きて抜けた場合も同じです。close() の呼び忘れを防げるので、ファイルを扱うときの基本の書き方です。",
+   "wrongChoiceExplanations": {
+    "0": "with を使っても、読み込み用のファイルに書こうとすれば例外は起きます。",
+    "1": "ファイルを作るかどうかはモードで決まり、'r' なら無いと FileNotFoundError です。",
+    "2": "読むのは中で read() などを呼んだときで、with が勝手に読み込むことはありません。"
+   },
+   "domain": "modules",
+   "service": "with 文",
+   "difficulty": 1,
+   "tags": [
+    "with",
+    "close"
+   ],
+   "beginnerNote": "with を抜けたら自動で後片付け。"
+  },
+  {
+   "id": "b-md2-11",
+   "question": "f.readline() の説明として正しいものはどれか。",
+   "choices": [
+    "1行を読み、行末の改行も含めた文字列を返す",
+    "1行を読み、行末の改行を取り除いた文字列を返す",
+    "残りの全行を、1行ずつの要素にしたリストで返す",
+    "ファイルの残り全体を、1つの文字列で返す"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "readline() は1行分を読み、行末の改行 \\n を付けたまま返します。空行なら '\\n'、読み終わったら空文字列 '' が返るので、2つを区別できます。改行の無い最後の行は、改行なしで返ります。",
+   "wrongChoiceExplanations": {
+    "1": "改行が外れていると、空行を読んだときと読み終わったときの区別がつかなくなります。",
+    "2": "全行をリストで返すのは、名前の最後に s が付いたメソッドの働きです。",
+    "3": "残り全体を1つの文字列で返すのは read() の動きです。"
+   },
+   "domain": "modules",
+   "service": "readline",
+   "difficulty": 1,
+   "tags": [
+    "readline",
+    "改行"
+   ],
+   "beginnerNote": "1回で1行。行末の記号に注意。"
+  },
+  {
+   "id": "b-md2-12",
+   "question": "テキストモードで開いたファイルを最後まで読んだあと、さらに f.read() を呼んだときに起きることとして正しいものはどれか。",
+   "choices": [
+    "None が返る",
+    "改行 '\\n' が返る",
+    "空文字列 '' が返る",
+    "EOFError が発生する"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "ファイルの終わりに達した後の read() や readline() は、空文字列 '' を返します。空行は '\\n' なので、'' が返ってきたら読み終わったと判断できます。",
+   "wrongChoiceExplanations": {
+    "0": "読むものが無いことを None で知らせるのではなく、型は文字列のままです。",
+    "1": "改行だけの文字列は、空行を readline() で読んだときに返る値です。",
+    "3": "EOFError は input() で入力が尽きたときなどの例外で、ファイルの read() では起きません。"
+   },
+   "domain": "modules",
+   "service": "読み終わりの値",
+   "difficulty": 1,
+   "tags": [
+    "read",
+    "ファイルの終わり"
+   ],
+   "beginnerNote": "読み終わっても型は変わらない。"
+  },
+  {
+   "id": "b-md2-13",
+   "question": "テキストモードの f.write() の説明として正しいものはどれか。",
+   "choices": [
+    "書き込んだ文字数を返し、行末の改行を自動で付ける",
+    "整数を渡すと、自動で文字列に変えて書き込む",
+    "書き込みが終わると、自動でファイルを閉じる",
+    "書き込んだ文字数を返し、行末の改行は自動で付けない"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "write() は渡した文字列をそのまま書き、書き込んだ文字数を返します。改行は付かないので、行を分けるには '\\n' を自分で付けます。数値は str() やf文字列で文字列にしてから渡します。",
+   "wrongChoiceExplanations": {
+    "0": "行末に改行を足すのは print の動きで、write は渡した文字列だけを書きます。",
+    "1": "テキストモードの write は str 以外を受け取らず、整数を渡すと TypeError になります。",
+    "2": "閉じるのは close() を呼んだときか with のブロックを抜けたときで、write のたびには閉じません。"
+   },
+   "domain": "modules",
+   "service": "write",
+   "difficulty": 1,
+   "tags": [
+    "write",
+    "改行"
+   ],
+   "beginnerNote": "行を分けたいなら改行も自分で書く。"
+  },
+  {
+   "id": "b-md2-14",
+   "question": "Python の辞書を JSON 形式の文字列に変換して、変数に入れたい。使う関数として正しいものはどれか。",
+   "choices": [
+    "json.dump",
+    "json.dumps",
+    "json.loads",
+    "json.load"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "json.dumps() は Python のデータを JSON 形式の文字列にして返します。名前の最後の s は文字列が相手という印と覚えると、ファイルに書き込む dump() と区別できます。",
+   "wrongChoiceExplanations": {
+    "0": "ファイルオブジェクトを受け取ってそこへ書き込む関数で、文字列は返しません。",
+    "2": "JSON の文字列を Python のデータに戻す向きの関数です。",
+    "3": "JSON が書かれたファイルを読み、Python のデータに戻す関数です。"
+   },
+   "domain": "modules",
+   "service": "json の変換",
+   "difficulty": 1,
+   "tags": [
+    "json",
+    "dumps"
+   ],
+   "beginnerNote": "向きと相手の2軸で4つを覚える。"
+  },
+  {
+   "id": "b-md2-15",
+   "question": "JSON が書かれたファイルを開いたファイルオブジェクト f から、内容を Python のデータとして読み込みたい。書き方として正しいものはどれか。",
+   "choices": [
+    "json.loads(f) と書く",
+    "json.dump(f) と書く",
+    "json.load(f) と書く",
+    "json.read(f) と書く"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "json.load(f) は、ファイルから JSON を読み込んで辞書やリストに戻します。f.read() で中身を文字列にしてから json.loads() に渡しても同じ結果になります。",
+   "wrongChoiceExplanations": {
+    "0": "文字列を受け取る関数なので、ファイルオブジェクトを渡すと TypeError になります。",
+    "1": "データを書き出す向きの関数で、書き出す値とファイルの2つを渡して使います。",
+    "3": "json モジュールにこの名前の関数は無く、AttributeError になります。"
+   },
+   "domain": "modules",
+   "service": "json の読み込み",
+   "difficulty": 1,
+   "tags": [
+    "json",
+    "load"
+   ],
+   "beginnerNote": "相手がファイルか文字列かで関数が違う。"
+  },
+  {
+   "id": "q-md2-01",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nitem = 'ペン'\nqty = 12\nprint(f'[{item:6}][{qty:4}]')\n```",
+   "choices": [
+    "[ペン    ][  12]",
+    "[    ペン][  12]",
+    "[ペン    ][12  ]",
+    "[    ペン][12  ]"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": ":6 や :4 のように幅だけを指定すると、文字列は左寄せ、数値は右寄せで空白が補われます。'ペン' は2文字なので後ろに空白4つ、12 は2文字なので前に空白2つが入ります。",
+   "wrongChoiceExplanations": {
+    "1": "文字列も数値と同じく右寄せになると考えた結果です。",
+    "2": "数値も文字列と同じく左寄せになると考えた結果です。",
+    "3": "文字列と数値の寄せ方を逆に覚えている結果です。"
+   },
+   "domain": "modules",
+   "service": "幅の指定",
+   "difficulty": 2,
+   "tags": [
+    "f文字列",
+    "書式指定",
+    "幅"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[ペン    ][  12]"
+   }
+  },
+  {
+   "id": "q-md2-02",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\nrate = 2 / 3\nprint(f'{rate:.3f}')\nprint(f'{rate * 100:.1f}%')\n```",
+   "choices": [
+    "0.667 66.7%",
+    "0.666 66.6%",
+    "0.667 66.6%",
+    "0.6666666666666666 66.7%"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "2 / 3 は 0.6666… です。:.3f は小数点以下3桁で表し、次の桁で丸めるので 0.667 になります。2行目は 66.666… を小数点以下1桁に丸めて 66.7 となり、後ろの % はただの文字です。",
+   "wrongChoiceExplanations": {
+    "1": "桁を指定すると残す桁より後ろが切り捨てられると考えた結果です。",
+    "2": "1行目は丸めたのに、2行目の 66.66… では次の桁を切り捨てた結果です。",
+    "3": "1行目の書式指定を見落とし、割り算の結果をそのまま表示すると考えた結果です。"
+   },
+   "domain": "modules",
+   "service": "書式指定の桁数",
+   "difficulty": 2,
+   "tags": [
+    "f文字列",
+    "丸め"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "0.667\n66.7%"
+   }
+  },
+  {
+   "id": "q-md2-03",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\nname = '佐藤'\nprint(f'担当:{name}')\nprint(f'担当:{name!r}')\n```",
+   "choices": [
+    "担当:'佐藤' 担当:佐藤",
+    "担当:佐藤 担当:佐藤",
+    "担当:'佐藤' 担当:'佐藤'",
+    "担当:佐藤 担当:'佐藤'"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "{name} は str() と同じ表現なので引用符は付きません。{name!r} は repr() を通した表現になり、文字列は引用符付きで埋め込まれます。",
+   "wrongChoiceExplanations": {
+    "0": "!r の有無による違いを、2つの行で逆に当てはめた結果です。",
+    "1": "!r を付けても文字列の表示は変わらないと考えた結果です。",
+    "2": "f文字列に埋め込むと、文字列にはいつも引用符が付くと考えた結果です。"
+   },
+   "domain": "modules",
+   "service": "f文字列の !r",
+   "difficulty": 2,
+   "tags": [
+    "f文字列",
+    "repr"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "担当:佐藤\n担当:'佐藤'"
+   }
+  },
+  {
+   "id": "q-md2-04",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nroute = '{1}→{0}→{1}'.format('大阪', '東京')\nprint(route)\n```",
+   "choices": [
+    "大阪→東京→大阪",
+    "東京→大阪",
+    "東京→大阪→東京",
+    "IndexError が発生する"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "{1} は format に渡した2つ目の引数 '東京'、{0} は1つ目の '大阪' を指します。番号は 0 から数え、同じ番号を何度使ってもかまいません。",
+   "wrongChoiceExplanations": {
+    "0": "番号を1から数え、{1} が最初の引数を指すと考えた結果です。",
+    "1": "同じ番号は1回しか使えず、2回目の {1} は消えると考えた結果です。",
+    "3": "同じ番号を2回使うと引数が足りなくなると考えた結果ですが、番号は何度でも使えます。"
+   },
+   "domain": "modules",
+   "service": "format の番号",
+   "difficulty": 2,
+   "tags": [
+    "str.format",
+    "位置引数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "東京→大阪→東京"
+   }
+  },
+  {
+   "id": "q-md2-05",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nline = '{name}さん {score:.1f}点'.format(score=82.46, name='田中')\nprint(line)\n```",
+   "choices": [
+    "田中さん 82.4点",
+    "田中さん 82.5点",
+    "田中さん 82.46点",
+    "KeyError が発生する"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "{name} や {score} は、format のキーワード引数を名前で指します。引数を書く順番は関係ありません。:.1f で 82.46 は小数点以下1桁に丸められて 82.5 になります。",
+   "wrongChoiceExplanations": {
+    "0": "小数点以下2桁目の 6 を切り捨て、1桁目をそのまま残した結果です。",
+    "2": "名前で指定した引数には書式指定が効かないと考えた結果です。",
+    "3": "キーワード引数を書く順番と波かっこの順番がそろっていないと、失敗すると考えた結果です。"
+   },
+   "domain": "modules",
+   "service": "format の名前指定",
+   "difficulty": 2,
+   "tags": [
+    "str.format",
+    "キーワード引数",
+    "丸め"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "田中さん 82.5点"
+   }
+  },
+  {
+   "id": "q-md2-06",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\nprice = 2.718\nprint('[%5.2f]' % price)\nprint('[%d]' % price)\n```",
+   "choices": [
+    "[ 2.72] [3]",
+    "[2.72] [2]",
+    "[ 2.72] [2]",
+    "[ 2.71] [2]"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "%5.2f は全体を最低5文字、小数点以下を2桁で表すので、2.72 の前に空白が1つ入ります。%d は整数として埋め込む指定で、2.718 の小数点以下は切り捨てられます。",
+   "wrongChoiceExplanations": {
+    "0": "%d が小数を四捨五入して整数にすると考えた結果です。",
+    "1": "%5.2f の 5 を見落とし、全体の幅を取らないと考えた結果です。",
+    "3": "小数点以下3桁目の 8 を切り捨てて2桁にした結果です。"
+   },
+   "domain": "modules",
+   "service": "% 書式の指定",
+   "difficulty": 2,
+   "tags": [
+    "%書式",
+    "丸め"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[ 2.72]\n[2]"
+   }
+  },
+  {
+   "id": "q-md2-07",
+   "question": "次のコードを実行したときの結果として正しいものはどれか。\n```python\nname = '山本'\nage = 30\nprint('%s(%d)' % name, age)\n```",
+   "choices": [
+    "山本(30) と表示される",
+    "TypeError が発生する",
+    "山本(%d) 30 と表示される",
+    "ValueError が発生する"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "% は , より強く結び付くので、まず '%s(%d)' % name が計算されます。指定が2つあるのに値が1つしかないため TypeError になります。複数の値はタプルにして '%s(%d)' % (name, age) と渡します。",
+   "wrongChoiceExplanations": {
+    "0": "% の右側に name と age の両方が入ると考えた結果ですが、カンマは print の引数を区切っています。",
+    "2": "埋め込めなかった指定はそのまま残ると考えた結果ですが、値の数が足りないと埋め込みは失敗します。",
+    "3": "値の中身が不正なときの例外と混同した結果で、ここで食い違っているのは値の個数です。"
+   },
+   "domain": "modules",
+   "service": "% 書式のタプル",
+   "difficulty": 3,
+   "tags": [
+    "%書式",
+    "タプル",
+    "TypeError"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "例外: TypeError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-md2-08",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\ncodes = ['A1', 'B2']\nprint(str(codes[0]), repr(codes[0]))\nprint(str(codes))\n```",
+   "choices": [
+    "A1 'A1' ['A1', 'B2']",
+    "A1 'A1' [A1, B2]",
+    "'A1' A1 ['A1', 'B2']",
+    "A1 A1 ['A1', 'B2']"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "codes[0] は 'A1' なので、str() では A1、repr() では引用符付きの 'A1' です。リストを str() に通すと、中の要素は repr() の表現で並ぶため、['A1', 'B2'] と引用符付きで表示されます。",
+   "wrongChoiceExplanations": {
+    "1": "リストを str() に通すと、中の文字列も引用符なしになると考えた結果です。",
+    "2": "str() と repr() の表現を逆に覚えている結果です。",
+    "3": "repr() も文字列に引用符を付けないと考えた結果です。"
+   },
+   "domain": "modules",
+   "service": "str と repr",
+   "difficulty": 2,
+   "tags": [
+    "repr",
+    "str",
+    "リスト"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "A1 'A1'\n['A1', 'B2']"
+   }
+  },
+  {
+   "id": "q-md2-09",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\nwith open('memo.txt', 'w', encoding='utf-8') as f:\n    f.write('朝会')\n    f.write('日報\\n')\nwith open('memo.txt', 'a', encoding='utf-8') as f:\n    f.write('週報\\n')\nwith open('memo.txt', encoding='utf-8') as f:\n    for line in f:\n        print(line, end='')\n```",
+   "choices": [
+    "朝会 日報 週報",
+    "週報",
+    "週報 朝会日報",
+    "朝会日報 週報"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "write は改行を付けないので、'朝会' と '日報\\n' はつながって1行になります。'a' で開くと元の内容の後ろに書き足されるので、ファイルは2行です。print の end='' で、行末の改行が二重にならずに表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "write を呼ぶたびに行が分かれると考えた結果です。",
+    "1": "'a' で開いたときにも、それまでの内容が消えると考えた結果です。",
+    "2": "'a' で書いた内容が、ファイルの先頭に入ると考えた結果です。"
+   },
+   "domain": "modules",
+   "service": "読み書きの流れ",
+   "difficulty": 3,
+   "tags": [
+    "write",
+    "追記",
+    "for",
+    "print"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "朝会日報\n週報"
+   }
+  },
+  {
+   "id": "q-md2-10",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nwith open('list.txt', 'w', encoding='utf-8') as f:\n    f.write('赤\\n\\n青\\n')\nwith open('list.txt', encoding='utf-8') as f:\n    a = f.readline()\n    b = f.readline()\n    c = f.readline()\n    d = f.readline()\nprint(len(a), len(b), len(c), len(d))\n```",
+   "choices": [
+    "1 0 1 0",
+    "2 1 2 0",
+    "2 0 2 0",
+    "EOFError が発生する"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "readline() は行末の改行を含めて返すので、'赤\\n' は2文字、空行の '\\n' は1文字です。3行を読み終えた4回目は空文字列 '' が返り、長さは 0 になります。",
+   "wrongChoiceExplanations": {
+    "0": "readline() が行末の改行を外して返すと考えた結果です。",
+    "2": "空行を読むと、何も入っていない文字列が返ると考えた結果です。",
+    "3": "ファイルの終わりを越えて読むと例外になると考えた結果です。"
+   },
+   "domain": "modules",
+   "service": "readline",
+   "difficulty": 3,
+   "tags": [
+    "readline",
+    "len",
+    "改行"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2 1 2 0"
+   }
+  },
+  {
+   "id": "q-md2-11",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nwith open('a.txt', 'w', encoding='utf-8') as f:\n    f.write('OK\\n')\nwith open('a.txt', encoding='utf-8') as f:\n    first = f.read()\n    second = f.read()\nprint(repr(first), repr(second))\n```",
+   "choices": [
+    "'OK\\n' ''",
+    "'OK\\n' 'OK\\n'",
+    "'OK' ''",
+    "'OK\\n' None"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "1回目の read() でファイルの最後まで読み進めるので、2回目は読むものが無く空文字列 '' を返します。repr() を通しているので、改行は \\n と表示されます。",
+   "wrongChoiceExplanations": {
+    "1": "read() を呼ぶたびに、ファイルの先頭から読み直すと考えた結果です。",
+    "2": "read() が最後の改行を外して返すと考えた結果です。",
+    "3": "読む内容が無いときは None が返ると考えた結果です。"
+   },
+   "domain": "modules",
+   "service": "読み終わりの値",
+   "difficulty": 2,
+   "tags": [
+    "read",
+    "repr",
+    "ファイルの終わり"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "'OK\\n' ''"
+   }
+  },
+  {
+   "id": "q-md2-12",
+   "question": "次のコードの ... の部分に1行を入れて、ファイル t.txt に 120 を1行書き込みたい。正しく動くものはどれか。\n```python\ntotal = 120\nwith open('t.txt', 'w', encoding='utf-8') as f:\n    ...\n```",
+   "choices": [
+    "f.write(total + '\\n') と書く",
+    "f.write(total) と書く",
+    "print(total) と書く",
+    "f.write(str(total) + '\\n') と書く"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "write() に渡せるのは文字列だけなので、str(total) で文字列にしてから改行を付けます。f'{total}\\n' と書いても同じです。print(total, file=f) のように file を指定すれば print でも書き込めます。",
+   "wrongChoiceExplanations": {
+    "0": "整数と文字列を + でつなごうとして、書き込む前に TypeError になります。",
+    "1": "テキストモードの write は str しか受け取らないので、整数のままでは TypeError です。",
+    "2": "file を指定しない print は画面に出すだけで、ファイルには何も書かれません。"
+   },
+   "domain": "modules",
+   "service": "write と型",
+   "difficulty": 2,
+   "tags": [
+    "write",
+    "str",
+    "TypeError"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-md2-13",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nimport json\ndata = {'id': 7, 'ok': True, 'memo': None}\nprint(json.dumps(data))\n```",
+   "choices": [
+    "{'id': 7, 'ok': True, 'memo': None}",
+    "{\"id\": 7, \"ok\": True, \"memo\": None}",
+    "{\"id\": 7, \"ok\": true, \"memo\": null}",
+    "{\"id\": \"7\", \"ok\": \"true\", \"memo\": \"\"}"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "json.dumps() は JSON の決まりに従った文字列を返します。文字列は二重引用符で囲まれ、True は true、None は null になります。数値の 7 は引用符なしの数値のままです。",
+   "wrongChoiceExplanations": {
+    "0": "辞書をそのまま print した表示で、JSON の決まりに直されていません。",
+    "1": "引用符だけが直り、真偽値と値なしは Python の書き方のまま残ると考えた結果です。",
+    "3": "すべての値が文字列に変えられると考えた結果です。"
+   },
+   "domain": "modules",
+   "service": "JSON への変換",
+   "difficulty": 2,
+   "tags": [
+    "json",
+    "dumps"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "{\"id\": 7, \"ok\": true, \"memo\": null}"
+   }
+  },
+  {
+   "id": "q-md2-14",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nimport json\ntext = '{\"name\": \"佐藤\", \"done\": false, \"note\": null}'\nrec = json.loads(text)\nprint(rec['done'], rec['note'])\n```",
+   "choices": [
+    "false null",
+    "0 None",
+    "KeyError が発生する",
+    "False None"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "json.loads() は JSON の文字列を Python のデータに戻します。false は False に、null は None に変換されるので、辞書から取り出して表示すると False と None です。",
+   "wrongChoiceExplanations": {
+    "0": "JSON の書き方のまま Python の値になると考えた結果です。",
+    "1": "false を数値の 0 に読みかえると考えた結果です。",
+    "2": "JSON のキーが Python の辞書のキーとして使えないと考えた結果です。"
+   },
+   "domain": "modules",
+   "service": "JSON からの変換",
+   "difficulty": 2,
+   "tags": [
+    "json",
+    "loads"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "False None"
+   }
+  },
+  {
+   "id": "q-md2-15",
+   "question": "対話モードで次のように入力した。2行目と3行目の入力のあとに表示される内容の組み合わせとして正しいものはどれか。\n```text\n>>> code = 'A-01'\n>>> code\n>>> print(code)\n```",
+   "choices": [
+    "A-01 のあとに 'A-01'",
+    "A-01 のあとに A-01",
+    "'A-01' のあとに A-01",
+    "'A-01' のあとに 'A-01'"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "対話モードで式だけを入力すると、その値の repr() の表現が表示されるので、文字列は引用符付きです。print() は str() の表現で表示するので、引用符は付きません。",
+   "wrongChoiceExplanations": {
+    "0": "式だけを入力したときと print の表示の仕方を、逆に覚えている結果です。",
+    "1": "式だけを入力したときも、print と同じ表示になると考えた結果です。",
+    "3": "print も文字列を引用符付きで表示すると考えた結果です。"
+   },
+   "domain": "modules",
+   "service": "対話モードの表示",
+   "difficulty": 2,
+   "tags": [
+    "対話モード",
+    "repr",
+    "print"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-md2-01",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nimport json\nsrc = {1: ('A', 'B')}\nback = json.loads(json.dumps(src))\nprint(back)\n```",
+   "choices": [
+    "{1: ('A', 'B')}",
+    "{'1': ['A', 'B']}",
+    "{1: ['A', 'B']}",
+    "{'1': ('A', 'B')}"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "JSON のオブジェクトのキーは文字列だけなので、整数の 1 は '1' に変わります。タプルは JSON の配列として書かれ、読み戻すとリストになります。JSON を通すと元の型に戻らないことがある例です。",
+   "wrongChoiceExplanations": {
+    "0": "JSON を通しても、元の辞書と同じ形に戻ると考えた結果です。",
+    "2": "タプルの変化には気づいたものの、整数のキーは整数で戻ると考えた結果です。",
+    "3": "キーの変化には気づいたものの、値の組はタプルで戻ると考えた結果です。"
+   },
+   "domain": "modules",
+   "service": "JSON の往復",
+   "difficulty": 3,
+   "tags": [
+    "json",
+    "タプル",
+    "辞書"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "{'1': ['A', 'B']}"
+   }
+  },
+  {
+   "id": "d-md2-02",
+   "question": "次の変数を使って「1500円×3=4500円」と1行表示したい。この1行にならないものはどれか。\n```python\nprice = 1500\nqty = 3\n```",
+   "choices": [
+    "print('{0}円×{1}={2}円'.format(price * qty, price, qty)) と書く",
+    "print(f'{price}円×{qty}={price * qty}円') と書く",
+    "print('{}円×{}={}円'.format(price, qty, price * qty)) と書く",
+    "print('%d円×%d=%d円' % (price, qty, price * qty)) と書く"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "{0}・{1}・{2} は format の引数の位置を指します。この書き方では最初の引数が price * qty なので、先頭に 4500 が入り「4500円×1500=3円」となります。ほかの3つはどれも目的の1行になります。",
+   "wrongChoiceExplanations": {
+    "1": "f文字列の波かっこには計算式も書けるので、合計もその場で求められます。",
+    "2": "番号なしの {} には、format の引数が前から順に入ります。",
+    "3": "値が3つあるのでタプルで渡しており、%d がそれぞれ整数として埋め込みます。"
+   },
+   "domain": "modules",
+   "service": "書式化の書き比べ",
+   "difficulty": 3,
+   "tags": [
+    "str.format",
+    "f文字列",
+    "%書式"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-md2-03",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nfor day in ['月', '火', '水']:\n    with open('log.txt', 'w', encoding='utf-8') as f:\n        f.write(day + '\\n')\nwith open('log.txt', 'a', encoding='utf-8') as f:\n    f.write('済\\n')\nwith open('log.txt', encoding='utf-8') as f:\n    print(f.readlines())\n```",
+   "choices": [
+    "['水\\n', '済\\n']",
+    "['月\\n', '火\\n', '水\\n', '済\\n']",
+    "['済\\n']",
+    "['月\\n', '済\\n']"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "ループの中では毎回 'w' で開き直すので、そのたびに中身が消え、最後に書いた '水\\n' だけが残ります。そのあと 'a' で開くと末尾に '済\\n' が加わります。readlines() は改行を含んだ行のリストを返します。",
+   "wrongChoiceExplanations": {
+    "1": "ループの中の 'w' も、前の内容の後ろに書き足すと考えた結果です。",
+    "2": "最後の 'a' も、開いた時点で中身を空にすると考えた結果です。",
+    "3": "'w' で書けるのは最初の1回だけで、2回目以降は無視されると考えた結果です。"
+   },
+   "domain": "modules",
+   "service": "w と a の違い",
+   "difficulty": 3,
+   "tags": [
+    "open",
+    "モード",
+    "for",
+    "readlines"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['水\\n', '済\\n']"
+   }
+  },
+  {
+   "id": "d-md2-04",
+   "question": "次のコードを実行したときの結果として正しいものはどれか。\n```python\nwith open('x.txt', 'w', encoding='utf-8') as f:\n    print(f.closed)\n    f.write('済')\nprint(f.closed)\nf.write('追加')\n```",
+   "choices": [
+    "False と True を表示したあと '追加' が書き込まれる",
+    "False と True を表示したあと ValueError が発生する",
+    "True と True を表示したあと ValueError が発生する",
+    "False と False を表示したあと '追加' が書き込まれる"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "with のブロックの中ではファイルは開いているので f.closed は False、ブロックを抜けると自動で閉じられて True になります。閉じたファイルに write() を呼ぶと ValueError が発生します。変数 f 自体はブロックの外でも参照できます。",
+   "wrongChoiceExplanations": {
+    "0": "閉じたあとのファイルオブジェクトにも書き込めると考えた結果です。",
+    "2": "with のブロックの中でも、ファイルはすでに閉じた状態だと考えた結果です。",
+    "3": "with のブロックを出ても、ファイルが開いたままだと考えた結果です。"
+   },
+   "domain": "modules",
+   "service": "閉じたファイル",
+   "difficulty": 3,
+   "tags": [
+    "with",
+    "closed",
+    "ValueError"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "False\nTrue\n例外: ValueError",
+    "choice": false
+   }
+  },
+  {
+   "id": "d-md2-05",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\nfor name in ['ペン', 'ボールペン']:\n    print(f'[{name:4}]')\n```",
+   "choices": [
+    "[ペン  ] [ボール]",
+    "[  ペン] [ボールペン]",
+    "[ペン  ] [ボールペン]",
+    "[  ペン] [ボール]"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": ":4 は最低の幅を決める指定で、短い文字列は左寄せで空白が補われます。'ボールペン' のように幅より長い文字列は切られず、そのまま全部が表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "幅を超える分は切り捨てられると考えた結果です。",
+    "1": "幅だけの指定で、文字列が右寄せになると考えた結果です。",
+    "3": "右寄せと切り捨ての両方が起きると考えた結果です。"
+   },
+   "domain": "modules",
+   "service": "幅の指定",
+   "difficulty": 3,
+   "tags": [
+    "f文字列",
+    "幅",
+    "for"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[ペン  ]\n[ボールペン]"
+   }
+  },
+  {
+   "id": "d-md2-06",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\na = 10\nb = '10'\nprint(a, b)\nprint(repr(a), repr(b))\nprint(str(a) == str(b), repr(a) == repr(b))\n```",
+   "choices": [
+    "10 '10' 10 '10' False False",
+    "10 10 '10' '10' True True",
+    "10 10 10 '10' True True",
+    "10 10 10 '10' True False"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "print は str() の表現で表示するので、整数 10 も文字列 '10' も 10 と出ます。repr() では文字列だけに引用符が付きます。そのため str() どうしは等しく、repr() どうしは等しくありません。",
+   "wrongChoiceExplanations": {
+    "0": "print でも文字列の b に引用符が付くと考え、str() どうしも違う値になるとした結果です。",
+    "1": "repr() が数値にも引用符を付けると考えた結果です。",
+    "2": "表示の違いに気づいても、repr() どうしの比較では違いが無いと考えた結果です。"
+   },
+   "domain": "modules",
+   "service": "str と repr",
+   "difficulty": 3,
+   "tags": [
+    "repr",
+    "str",
+    "比較"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "10 10\n10 '10'\nTrue False"
+   }
+  },
+  {
+   "id": "d-md2-07",
+   "question": "次のコードを実行したときの出力はどれか。\n```python\nimport json\nwith open('tasks.json', 'w', encoding='utf-8') as f:\n    json.dump(['請求'], f)\nwith open('tasks.json', encoding='utf-8') as f:\n    tasks = json.load(f)\ntasks.append('発注')\nprint(len(tasks), tasks)\n```",
+   "choices": [
+    "AttributeError が発生する",
+    "1 ['請求']",
+    "2 ['請求', '発注']",
+    "2 [\"請求\", \"発注\"]"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "json.dump() でリストを JSON としてファイルに書き、json.load() で読むと Python のリストに戻ります。リストなので append で要素を加えられ、長さは 2 です。表示は Python のリストの表現なので、引用符は ' になります。",
+   "wrongChoiceExplanations": {
+    "0": "json.load() が JSON の文字列のまま返すと考えた結果で、そうなら append は使えません。",
+    "1": "append で加えた要素が、ファイルから読んだリストには入らないと考えた結果です。",
+    "3": "読み込んだあとも JSON の書き方のまま、二重引用符で表示されると考えた結果です。"
+   },
+   "domain": "modules",
+   "service": "JSON とファイル",
+   "difficulty": 3,
+   "tags": [
+    "json",
+    "load",
+    "append"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2 ['請求', '発注']"
+   }
+  },
+  {
+   "id": "d-md2-08",
+   "question": "open() とファイルのモードの説明として誤っているものはどれか。",
+   "choices": [
+    "モードを省略すると、テキストの読み込み用として開かれる",
+    "'w' で開くと、ファイルが無いときは新しく作られる",
+    "'b' を付けると、読んだ内容は str ではなく bytes になる",
+    "'r' で開くと、ファイルが無いときは新しく作られる"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "'r' は読み込み用のモードで、ファイルが無いと新しく作らずに FileNotFoundError が発生します。新しく作られるのは 'w' や 'a' のような書き込み用のモードです。",
+   "wrongChoiceExplanations": {
+    "0": "モードの既定は 'r' で、テキストモードの読み込み用です。",
+    "1": "'w' はファイルが無ければ作り、あれば中身を空にしてから書きます。",
+    "2": "バイナリモードでは文字に読み解かれず、bytes 型で返されます。"
+   },
+   "domain": "modules",
+   "service": "open のモード",
+   "difficulty": 3,
+   "tags": [
+    "open",
+    "モード",
+    "FileNotFoundError"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-md2-09",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\nwith open('c.txt', 'w', encoding='utf-8') as f:\n    f.write('ABCDE\\nFG\\n')\nwith open('c.txt', encoding='utf-8') as f:\n    print(f.read(3))\n    print(f.readline(), end='')\n    print(f.readline(), end='')\n```",
+   "choices": [
+    "ABC DE FG",
+    "ABC ABCDE FG",
+    "ABC FG",
+    "ABC DE"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "read(3) は先頭から3文字 'ABC' を読みます。次の readline() は読み進めた位置から行末までの 'DE\\n' を返し、その次が 'FG\\n' です。ファイルは読んだ位置を覚えていて、続きから読みます。",
+   "wrongChoiceExplanations": {
+    "1": "readline() がいつも行の先頭から読み直すと考えた結果です。",
+    "2": "read(3) のあと、1行目の残りが飛ばされて次の行に進むと考えた結果です。",
+    "3": "1行目の残りを読んだ時点で、ファイルの最後まで来たと考えた結果です。"
+   },
+   "domain": "modules",
+   "service": "読む位置",
+   "difficulty": 3,
+   "tags": [
+    "read",
+    "readline",
+    "print"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "ABC\nDE\nFG"
+   }
+  },
+  {
+   "id": "d-md2-10",
+   "question": "次のコードを実行したときの出力はどれか（改行は空白で示す）。\n```python\ndef fmt(v):\n    return '{:>6.1f}'.format(v)\n\nprint('[' + fmt(3.14159) + ']')\nprint('[' + fmt(1234.56) + ']')\n```",
+   "choices": [
+    "[3.1   ] [1234.6]",
+    "[   3.1] [1234.6]",
+    "[   3.1] [1234.56]",
+    "[   3.1] [  1234]"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": ">6.1f は右寄せで最低6文字、小数点以下1桁の指定です。3.1 は3文字なので前に空白3つが入ります。1234.6 はちょうど6文字なので空白は入りません。幅は最低の文字数で、値が長くても削られません。",
+   "wrongChoiceExplanations": {
+    "0": "> を左寄せの印と取り違えた結果です。",
+    "2": "幅が足りない値では、桁数の指定も効かなくなると考えた結果です。",
+    "3": "幅の6文字に収めるため、小数部分が削られると考えた結果です。"
+   },
+   "domain": "modules",
+   "service": "書式指定の組み合わせ",
+   "difficulty": 3,
+   "tags": [
+    "str.format",
+    "書式指定",
+    "関数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[   3.1]\n[1234.6]"
+   }
+  }
+ ],
+ "cards": {
+  "id": "l-md2",
+  "units": [
+   {
+    "title": "f文字列",
+    "goal": "f文字列で値を埋め込み、幅や桁数を指定できる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "f文字列とは",
+      "body": "引用符の前に f を付けた文字列です。中の波かっこ {} に書いた式が評価され、値に置きかわります。計算式も書けます。f を付け忘れると {qty} がそのまま表示されます。",
+      "ex": "qty が 3 なら f'{qty}個' は 3個"
+     },
+     {
+      "t": "point",
+      "head": "f は前、かっこは波",
+      "body": "f は引用符の前に付けます。'…'f のように後ろに書くと文法エラーです。置きかえの印は波かっこだけで、丸かっこや $ は普通の文字として出ます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md2-01"
+     },
+     {
+      "t": "point",
+      "head": "コロンの後ろは書式",
+      "body": "{値:書式} のようにコロンの後ろに書式指定を書きます。\n・:6 最低6文字の幅\n・:<6 左寄せ、:>6 右寄せ、:^6 中央\n・:.2f 小数点以下2桁\n・:8.1f 幅8で小数点以下1桁"
+     },
+     {
+      "t": "point",
+      "head": ".2f は丸める",
+      "body": ":.2f は小数点以下を2桁で表し、次の桁で丸めます。切り捨てではありません。点の前の整数部分の桁は変わりません。点の後ろの数字は幅ではありません。",
+      "ex": "2/3 は :.3f で 0.667、82.46 は :.1f で 82.5"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md2-02"
+     },
+     {
+      "t": "point",
+      "head": "幅の既定の寄せ方",
+      "body": "幅だけを指定すると、文字列は左寄せ、数値は右寄せで空白が補われます。幅は最低の文字数で、幅より長い文字列は切られずに全部出ます。",
+      "ex": "'ボールペン' を :4 で表示してもボールペンのまま"
+     },
+     {
+      "t": "point",
+      "head": "!r は repr を通す",
+      "body": "{name!r} のように ! の後ろに r を付けると、値を repr() に通した表現で埋め込みます。文字列は引用符付きになり、後ろの空白も見つけられます。raw 文字列の r とは別物です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md2-03"
+     }
+    ]
+   },
+   {
+    "title": "format と % 書式",
+    "goal": "format の番号・名前と、% 書式の指定を読める",
+    "cards": [
+     {
+      "t": "point",
+      "head": "format の基本",
+      "body": "'{}と{}'.format(a, b) のように、{} には format の引数が前から順に入ります。書式指定は '{:>6.1f}' のようにコロンの後ろに書き、f文字列と同じ意味です。"
+     },
+     {
+      "t": "point",
+      "head": "番号は 0 から",
+      "body": "{0} {1} の数字は format の引数の位置で、0 から数えます。同じ番号は何度でも使えます。{0:6} では、コロンの前の 0 が位置、後ろの 6 が幅です。",
+      "ex": "'{1}-{0}-{1}'.format('A', 'B') は B-A-B"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md2-04"
+     },
+     {
+      "t": "point",
+      "head": "名前で指す",
+      "body": "'{name}さん'.format(name='田中') のように、キーワード引数を名前で指せます。引数を書く順番は関係ありません。名前の後ろにも :.1f などの書式を付けられます。"
+     },
+     {
+      "t": "point",
+      "head": "% 書式",
+      "body": "'%d件' % n のように文字列の右に % と値を書く古い書き方です。\n・%s str() を通して埋め込む\n・%d 整数として。小数は切り捨て\n・%5.2f 最低5文字・小数点以下2桁",
+      "ex": "'%d' % 6.75 は '6'、'%5.2f' % 6.75 は ' 6.75'"
+     },
+     {
+      "t": "point",
+      "head": "複数の値はタプル",
+      "body": "値が2つ以上なら '%s(%d)' % (name, age) とタプルで渡します。% はカンマより先に計算されるので、かっこが無いと値が足りず TypeError です。左が数値の % は余りの演算子です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md2-05"
+     }
+    ]
+   },
+   {
+    "title": "str と repr",
+    "goal": "str() と repr() の表現の違いと、使われる場面が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "str は人に見せる用",
+      "body": "str() は人が読みやすい表現を返し、文字列には引用符を付けません。print() はこの表現で表示します。整数 10 も文字列 '10' も、print では 10 です。"
+     },
+     {
+      "t": "point",
+      "head": "repr は確かめる用",
+      "body": "repr() はインタープリタが読み取れる形に近い、開発者向けの表現を返します。文字列は引用符付き、改行は \\n と書かれます。どんな値でも渡せ、表現を文字列として返すだけです。"
+     },
+     {
+      "t": "point",
+      "head": "数値は同じになる",
+      "body": "整数や小数は str() と repr() が同じ結果です。そのため str(10) == str('10') は True、repr(10) == repr('10') は False です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md2-06"
+     },
+     {
+      "t": "point",
+      "head": "リストは要素を repr",
+      "body": "リストを str() や print で表示すると、中の要素は repr() の表現で並びます。['A1', 'B2'] は引用符付きのまま出ます。"
+     },
+     {
+      "t": "point",
+      "head": "対話モードは repr",
+      "body": "対話モードで式だけを入力すると、値の repr() が表示されます。print() を使うと str() の表現です。\n```text\n>>> code = 'A-01'\n>>> code\n'A-01'\n>>> print(code)\nA-01\n```"
+     }
+    ]
+   },
+   {
+    "title": "開くモード",
+    "goal": "open のモードごとの動きと、bytes になる場合が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "open で開く",
+      "body": "open(ファイル名, モード, encoding='utf-8') でファイルオブジェクトを受け取ります。モードを省略すると 'r'（テキストの読み込み）です。日本語のファイルでは encoding を指定します。"
+     },
+     {
+      "t": "point",
+      "head": "'r' と 'w'",
+      "body": "・'r' 読み込み用。無いと FileNotFoundError で、作らない\n・'w' 書き込み用。無ければ作り、あれば中身を最初に空にする"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md2-07"
+     },
+     {
+      "t": "point",
+      "head": "'a' は追記",
+      "body": "'a' は追記用です。無ければ作り、あれば元の内容を残して末尾から書き足します。ログをためる用途向きです。'r+' は中身を残したまま読み書きします。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md2-08"
+     },
+     {
+      "t": "point",
+      "head": "'b' はバイナリ",
+      "body": "モードに b を付けた 'rb' や 'wb' はバイナリモードです。read() は str ではなく bytes をひとまとまりで返し、改行の変換もしません。画像や PDF に使います。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md2-09"
+     }
+    ]
+   },
+   {
+    "title": "with で閉じる",
+    "goal": "with 文でファイルが閉じる時と、閉じた後の扱いが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "閉じ忘れを防ぐ",
+      "body": "with open(...) as f: で開くと、ブロックを抜けるときに自動で閉じられます。途中で例外が起きて抜けた場合も同じです。close() の呼び忘れを防げます。"
+     },
+     {
+      "t": "point",
+      "head": "with がしないこと",
+      "body": "with は中身の読み込みも、例外の防止もしません。読むのは中で read() などを呼んだとき、ファイルを作るかどうかはモードで決まります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md2-10"
+     },
+     {
+      "t": "point",
+      "head": "closed で確かめる",
+      "body": "f.closed はブロックの中では False、抜けた後は True です。変数 f は外でも使えますが、閉じたファイルに write() などを呼ぶと ValueError になります。"
+     },
+     {
+      "t": "point",
+      "head": "w で開き直すと消える",
+      "body": "ループの中で毎回 'w' で開き直すと、そのたびに中身が消えて最後の1回分だけ残ります。ためたいなら 'a' で開くか、ループの外で1回だけ開きます。"
+     }
+    ]
+   },
+   {
+    "title": "読む・書く",
+    "goal": "read・readline・for・write の戻り値と読む位置が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "read で残り全部",
+      "body": "f.read() は残り全体を1つの文字列で返します。f.read(3) のように数を渡すと、その文字数だけ読みます。ファイルは読んだ位置を覚えていて、次は続きから読みます。",
+      "ex": "'ABCDE' で read(3) の次の readline() は 'DE…'"
+     },
+     {
+      "t": "point",
+      "head": "readline は1行",
+      "body": "f.readline() は1行を読み、行末の改行 \\n も含めて返します。空行は '\\n'、読み終わりは空文字列 '' なので区別できます。改行の無い最後の行は改行なしで返ります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md2-11"
+     },
+     {
+      "t": "point",
+      "head": "終わりでは空文字列",
+      "body": "最後まで読んだ後の read() や readline() は '' を返します。None や例外にはなりません。read() を続けて2回呼ぶと2回目は '' です。EOFError は input() で入力が尽きたときの例外です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md2-12"
+     },
+     {
+      "t": "point",
+      "head": "for と readlines",
+      "body": "for line in f: で1行ずつ読めます。line は改行付きなので、print(line, end='') で改行の二重を防ぎます。f.readlines() や list(f) は改行付きの全行のリストです。"
+     },
+     {
+      "t": "point",
+      "head": "write は文字列だけ",
+      "body": "f.write(s) は s をそのまま書き、書いた文字数を返します。改行は付きません。整数を渡したり整数と文字列を + でつないだりすると TypeError なので、str(n) で変換します。"
+     },
+     {
+      "t": "point",
+      "head": "print でも書ける",
+      "body": "print(total, file=f) のように file を指定すると、print でもファイルに書けます。file を指定しない print は画面に出すだけです。write を呼んでもファイルは閉じません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md2-13"
+     }
+    ]
+   },
+   {
+    "title": "json",
+    "goal": "json の4つの関数と、変換で変わる値が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "JSON とは",
+      "body": "JSON はデータを保存・受け渡しするための文字の書式です。json モジュールで、辞書やリストと JSON の文字列を変換できます。"
+     },
+     {
+      "t": "point",
+      "head": "4つの関数",
+      "body": "・dumps(データ) JSON の文字列を返す\n・dump(データ, f) ファイルに書く\n・loads(文字列) データに戻す\n・load(f) ファイルから読んで戻す",
+      "ex": "最後の s は文字列が相手の印"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md2-14"
+     },
+     {
+      "t": "point",
+      "head": "loads に f は不可",
+      "body": "json.loads() は文字列を受け取るので、ファイルオブジェクトを渡すと TypeError です。json.read() という関数は無く AttributeError です。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-md2-15"
+     },
+     {
+      "t": "point",
+      "head": "書き方が変わる値",
+      "body": "・文字列は二重引用符で囲む\n・True/False は true/false\n・None は null\n・数値は引用符なしのまま\n読み戻すと逆に変換されます。"
+     },
+     {
+      "t": "point",
+      "head": "元に戻らない型",
+      "body": "JSON のキーは文字列だけなので、整数のキー 1 は読み戻すと '1' です。タプルは配列として書かれ、読み戻すとリストです。"
+     },
+     {
+      "t": "point",
+      "head": "読み戻した値",
+      "body": "json.load() で読んだ配列は普通のリストなので append が使えます。print すると Python の表現で、引用符は ' です。dumps は既定で日本語を \\u58f2 の形にし、ensure_ascii=False でそのまま残します。"
+     }
+    ]
+   }
+  ]
+ },
+ "hints": {
+  "b-md2-01": "文字の前後どちらに付ける1文字か、置きかえる場所の印になるのはどの種類のかっこか、の2点を組み合わせて考えます。",
+  "b-md2-02": "コロンの後ろの点は数の中のどの記号に当たるか、末尾の f は値を何として表す印か、を順に読みます。",
+  "b-md2-03": "! の後ろの1文字は、埋め込む前に値をどの組み込み関数に通すかを表す略号です。",
+  "b-md2-04": "コロンより前にある数字か後ろにある数字かで役割が変わります。'{0}/{1}/{0}' と書けるのはなぜかを考えます。",
+  "b-md2-05": "% 書式では、% の後ろの1文字が埋め込む値の種類を表します。s・f・d がそれぞれ何に対応するかを並べて考えます。",
+  "b-md2-06": "'A01 ' の後ろの空白や改行を、目で見て分かる形にしたいときに使う方です。誰が読むための表現か、という軸で比べます。",
+  "b-md2-07": "同じファイル名で毎日の集計を書き出すとき、前日の内容が残るかどうかを考えると見分けられます。",
+  "b-md2-08": "開いた瞬間に元の中身が消えるモードと、消えずに末尾から続くモードがあります。ためていくならどちらかを考えます。",
+  "b-md2-09": "'b' はバイナリの印です。文字に読み解く前の、ファイルの中身そのままのデータを表す型を思い出します。",
+  "b-md2-10": "with のブロックを出た後で f.closed を調べると何が分かるか、途中で処理が止まった場合も含めて考えます。",
+  "b-md2-11": "1回の呼び出しで読む範囲と、行末にある改行の記号を戻り値に残すかどうかの2点に注目します。",
+  "b-md2-12": "読む内容が無くなったとき、値を返して知らせるのか例外で知らせるのか、値ならどんな型かの順に確かめます。",
+  "b-md2-13": "print で表示するときとの違いに注目します。2回続けて呼んだとき、書いた内容が行に分かれるかどうかを考えます。",
+  "b-md2-14": "変換の向き（Python から JSON か、その逆か）と、相手がファイルか文字列か、の2つの軸で4つを整理します。",
+  "b-md2-15": "変数 f の中身が文字列ではなくファイルオブジェクトである点が決め手です。変換の向きと相手の2点で絞ります。",
+  "q-md2-01": "幅だけを指定したとき、文字列と数値で寄せる向きの既定が同じかどうかを思い出します。",
+  "q-md2-02": "それぞれの行で、残す桁のすぐ次の数字を見て、丸めるか切り捨てるかを当てはめます。",
+  "q-md2-03": "2行の違いは ! の後ろの1文字だけです。それが通す関数が、文字列にどんな記号を足すかを考えます。",
+  "q-md2-04": "番号を数え始める数と、同じ番号を2回書いたときの扱いの2点を確かめます。",
+  "q-md2-05": "名前で指すときに引数の順番が関係するかどうかと、.1f で次の桁をどう扱うかの2点を順に確かめます。",
+  "q-md2-06": "1行目は全体の幅と小数の桁の2つ、2行目は小数を整数にするときの扱いに注目します。",
+  "q-md2-07": "% の右側に何が入るかを、print の引数を区切るカンマとの関係から決めます。指定の数と値の数を比べます。",
+  "q-md2-08": "2行目はリスト全体を文字列にしています。リストの表示の中で、要素の文字列がどちらの表現で並ぶかを考えます。",
+  "q-md2-09": "write を2回呼んだ1行目のつながり方と、'a' で開いたときに書く位置の2点に注目します。",
+  "q-md2-10": "4回目の呼び出しはファイルの終わりを越えています。空行を読んだ値と、何も無いときの値の長さを比べます。",
+  "q-md2-11": "1回目の read() のあと、ファイルのどこまで読み進んだ状態になっているかを考えます。",
+  "q-md2-12": "write が受け取れる型と、+ で整数と文字列をつなげるかどうか、書き込み先がどこになるかを確かめます。",
+  "q-md2-13": "JSON は Python とは別の決まりを持つ書式です。引用符の種類と、真偽値・値なしの書き方がどう変わるかを見ます。",
+  "q-md2-14": "dumps のときの変換を逆にたどります。JSON の小文字の値が、Python ではどの値に当たるかを考えます。",
+  "q-md2-15": "対話モードで式だけを入力したときに使われる表現と、print が使う表現が同じかどうかを考えます。",
+  "d-md2-01": "JSON にはキーに使える型と、並びを表す型がそれぞれ1種類しかありません。往復したあと何に戻るかを考えます。",
+  "d-md2-02": "4つそれぞれで、1つ目・2つ目・3つ目の埋め込み場所に入る値を書き出して比べます。",
+  "d-md2-03": "ループのたびに 'w' で開き直している点に注目し、1周ごとにファイルの中身がどうなるかを書き出します。",
+  "d-md2-04": "f.closed を調べている2か所が、with のブロックの内側か外側かを見ます。最後の行はその状態で書き込もうとしています。",
+  "d-md2-05": "幅の指定が“最低”の幅なのか“ちょうど”の幅なのかを、幅より長い文字列で確かめます。",
+  "d-md2-06": "整数と文字列で表現が同じになるのはどちらの関数か。3行目は、2行目で見た表現どうしを比べています。",
+  "d-md2-07": "json.load() が返す値の型が、append を持つ型かどうかが分かれ目です。表示の引用符の種類にも注目します。",
+  "d-md2-08": "4つの記述を、モードごとに“ファイルが無いときに作るか”“何の型で読むか”の軸で1つずつ照らします。",
+  "d-md2-09": "read(3) のあと、ファイルの読む位置がどこにあるかを考え、次の readline() がそこからどこまで読むかを追います。",
+  "d-md2-10": "> と 6 と .1f の3つを分けて読み、それぞれの値を小数1桁に丸めた後の文字数を数えます。"
+ },
+ "glossary": [
+  {
+   "term": "f文字列（f-string）",
+   "explanation": "引用符の前に f を付けた文字列。{} の中の式の値が埋め込まれる。"
+  },
+  {
+   "term": "書式指定",
+   "explanation": "{値:書式} のコロンの後ろの指定。:6 は最低の幅、:.2f は小数点以下2桁。"
+  },
+  {
+   "term": "repr()",
+   "explanation": "インタープリタが読み取れる形に近い表現を返す。文字列は引用符付き。"
+  },
+  {
+   "term": "ファイルオブジェクト",
+   "explanation": "open() が返す、ファイルを読み書きするための値。読んだ位置を覚えている。"
+  },
+  {
+   "term": "with 文",
+   "explanation": "ブロックを抜けるとき、例外で抜けた場合もファイルを自動で閉じる書き方。"
+  },
+  {
+   "term": "JSON",
+   "explanation": "データを受け渡す文字の書式。json の dumps・dump・loads・load で変換する。"
+  }
+ ]
+}

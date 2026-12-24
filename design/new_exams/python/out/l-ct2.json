@@ -1,0 +1,1477 @@
+{
+ "lesson": {
+  "id": "l-ct2",
+  "title": "break・continue・else・pass",
+  "domain": "control",
+  "estimatedMinutes": 15,
+  "summary": "ループを途中で終える break、その回だけを飛ばす continue、break しなかったときに動くループの else 節、何もしない pass を、出力を追いながら使い分けられるようにします。",
+  "sections": [
+   {
+    "heading": "break でループを途中で終える",
+    "body": "break は、実行中の for 文や while 文の繰り返しをその場で打ち切り、ループの次の文へ進むための文です。残りの要素が何個あっても、それ以上は取り出しません。条件に合うデータが見つかった、異常な値が来た、といった「これ以上続けても意味がない」場面で使います。\nbreak はふつう if 文の中に置きます。if の条件が真になった回だけ break が実行され、条件が偽の回はそのまま次の回へ進みます。次の例は、注文金額を順に処理し、マイナスの金額が来たら処理を止めるものです。\n```python\norders = [120, 80, -5, 200]\nfor amount in orders:\n    if amount < 0:\n        print('不正な金額', amount)\n        break\n    print('処理', amount)\nprint('終了')\n```\n```text\n処理 120\n処理 80\n不正な金額 -5\n終了\n```\n実行すると、処理 120、処理 80、不正な金額 -5、終了 の4行が順に表示されます。3つ目の -5 で if の条件が真になり、メッセージを表示してから break でループを抜けます。4つ目の 200 は取り出されないので、処理 200 は表示されません。ループの外にある最後の print は、break で抜けたあとにいつもどおり実行されます。break で止まるのは繰り返しだけで、プログラム全体が終わるわけではありません。\n同じ回の中でも、break より後ろに書いた文は実行されません。上の例で print('処理', amount) を if の外に書き、break を実行する回にはそこまで進まないようにしているのは、異常な値のときには処理の表示を出さないためです。表示してから止めたいのか、表示せずに止めたいのかによって、break を置く位置を決めます。\nwhile 文では、条件に True を書いて「ずっと繰り返す」形にし、中で break して終わらせる書き方がよく使われます。終わる条件が、ループの途中で計算してみないと分からないときに便利です。\n```python\nstock = 10\nday = 0\nwhile True:\n    day += 1\n    stock -= 3\n    if stock < 0:\n        break\nprint(day, stock)\n```\n```text\n4 -2\n```\n実行すると 4 -2 と表示されます。在庫10から毎日3ずつ減らし、マイナスになった4日目に break でループを抜けます。while True のループは、break に届かない書き方をすると終わらなくなる（無限ループ）ので、どこかで break が実行されることを確かめておきます。\nbreak はループの中でだけ使えます。ループの外に break を書くと、実行する前の段階で文法エラー（SyntaxError）になり、そのファイルのプログラムは1行も動きません。if 文の中に書いても、その if がループの中になければ同じです。"
+   },
+   {
+    "heading": "continue でその回の残りを飛ばす",
+    "body": "continue は、今の回の残りの文を飛ばして、次の回の先頭へ進むための文です。break と違ってループそのものは終わらず、次の要素があれば繰り返しを続けます。空の行やメモの行など、処理しなくてよいデータを読み飛ばす場面でよく使います。\n```python\nrows = ['田中,営業', '', '佐藤,総務', '#メモ', '鈴木,営業']\ncount = 0\nfor row in rows:\n    if row == '':\n        continue\n    if row[0] == '#':\n        continue\n    count += 1\n    print(count, row)\n```\n```text\n1 田中,営業\n2 佐藤,総務\n3 鈴木,営業\n```\n実行すると、1 田中,営業、2 佐藤,総務、3 鈴木,営業 の3行が表示されます。空の文字列と # で始まる行では continue が実行され、その回の count += 1 と print は飛ばされます。そのため番号は途中で抜けずに 1、2、3 と続きます。空の文字列を先に調べているのは、空の文字列に row[0] を使うと IndexError になるためで、調べる順番にも意味があります。\n処理しないデータを先に continue で除いておき、本来の処理を浅い字下げで書くと、if の入れ子が深くならず読みやすくなります。\nwhile 文で continue を使うと、次の回の先頭、つまり while の条件を調べるところへ戻ります。このとき、条件に使う変数を更新する文が continue より後ろにあると、その更新まで飛ばされてしまいます。\n```python\nn = 0\ntotal = 0\nwhile n < 6:\n    n += 1\n    if n % 3 == 0:\n        continue\n    total += n\nprint(total)\n```\n```text\n12\n```\n実行すると 12 と表示されます。n を先に1増やしてから、3の倍数のときだけ continue で足し算を飛ばすので、1、2、4、5 が足されます。もし n += 1 を continue より後ろに置くと、最初の n = 0 で 0 % 3 == 0 が真になって continue し、n が増えないまま同じ条件を調べ続けて、ループが終わらなくなります。while で continue を使うときは、変数の更新を continue より前に済ませておきます。\ncontinue も break と同じく、ループの外に書くと文法エラー（SyntaxError）になります。入れ子のループでは、continue を直接囲んでいる内側のループの次の回へ進みます。"
+   },
+   {
+    "heading": "ループの else 節",
+    "body": "for 文と while 文には else 節を付けられます。ループの else 節は、break で抜けずにループが終わったときに、最後に1回だけ実行されます。if の else（条件が偽のとき）とは意味が違うので、「break しなかったときの処理」と覚えます。代表的な使い方は、探し物が最後まで見つからなかったときの処理です。\n```python\nmembers = ['森', '原', '岡']\ntarget = '原'\nfor name in members:\n    if name == target:\n        print('見つかりました')\n        break\nelse:\n    print('名簿にいません')\n```\n```text\n見つかりました\n```\n実行すると 見つかりました と表示されます。2人目で名前が一致し、break でループを抜けたので、else 節は実行されません。target を名簿にいない '林' に変えると、3人すべてを調べても break が実行されず、ループが最後まで終わるので 名簿にいません と表示されます。見つかったかどうかを覚えておく変数を別に用意しなくても、見つからなかった場合の処理を書けます。\nelse は for と同じ字下げの深さに書きます。ループの中の if と同じ深さにそろえると、ループの else ではなく if の else になり、意味が大きく変わります。\n```python\nfor code in ['A1', 'B2']:\n    if code == 'B2':\n        print('あり')\n        break\n    else:\n        print('なし')\n```\n```text\nなし\nあり\n```\n実行すると なし、あり の2行が表示されます。この else は if の else なので、1回目の A1 で条件が偽になり、なし が表示されます。2回目で あり を表示して break します。ループの else のつもりでこう書くと、見つからない回ごとに表示が出てしまいます。\n繰り返しが一度も行われなかったとき、たとえば空のリストを for で回したときも、break は実行されていないので else 節は実行されます。while 文の else 節は、条件が偽になってループが終わったときに実行されます。条件が最初から偽で、本体が一度も実行されなかった場合も同じです。\n```python\nbalance = 50\nwhile balance >= 20:\n    balance -= 20\n    print('支払い', balance)\nelse:\n    print('残高不足', balance)\n```\n```text\n支払い 30\n支払い 10\n残高不足 10\n```\n実行すると 支払い 30、支払い 10、残高不足 10 の3行が表示されます。残高が20未満になって条件が偽になったので、else 節が実行されます。途中で break して抜けた場合は、while の else 節も実行されません。一方、continue は今の回を飛ばすだけでループは続くので、else 節が実行されるかどうかには影響しません。\nなお、try 文（例外を扱う文）にも else 節がありますが、こちらは try のブロックで例外が起きなかったときに実行されるもので、break しなかったときに実行されるループの else とは条件が違います。"
+   },
+   {
+    "heading": "入れ子のループでの break と continue",
+    "body": "ループの中に別のループを書いたもの（入れ子のループ）では、break と continue が効くのは、その文を直接囲んでいるいちばん内側のループだけです。内側で break しても、外側のループは次の回へ進みます。\n```python\nshelves = [['りんご', 'みかん'], ['ぶどう', '桃', 'なし']]\nfor shelf in shelves:\n    for item in shelf:\n        if item == '桃':\n            break\n        print(item)\n    print('棚おわり')\n```\n```text\nりんご\nみかん\n棚おわり\nぶどう\n棚おわり\n```\n実行すると りんご、みかん、棚おわり、ぶどう、棚おわり の5行が表示されます。1つ目の棚には 桃 がないので内側のループは最後まで回り、棚おわり が表示されます。2つ目の棚では ぶどう を表示したあと 桃 で break し、内側のループだけが終わります。なし は取り出されませんが、外側のループのブロックに戻るので 棚おわり は表示されます。\n外側のループもまとめて終わらせたいときは、見つかったことを変数に記録しておき、内側を抜けたあとに外側でも break します。\n```python\nfound = False\nfor i in range(1, 4):\n    for j in range(1, 4):\n        if i * j == 6:\n            found = True\n            break\n    if found:\n        break\nprint(i, j)\n```\n```text\n2 3\n```\n実行すると 2 3 と表示されます。i が 2、j が 3 のとき積が6になり、found を True にして内側を抜けます。外側の if found: で外側も break するので、i も j もそのときの値のまま残ります。外側の break がなければ i が 3 の回も続き、i が 3、j が 2 のときにも積が6になるので、表示は 3 2 になります。\nループの変数は、ループが終わったあとも最後に入った値を持ち続けます。break で抜けた場合は、抜けた回の値が残ります。enumerate で番号を受け取っていれば、その番号も抜けた回のもの（0から数えた値）のまま残ります。どの値が残るかを考えるときは、break が実行された時点の値を追います。\n入れ子のループに else 節を付けた場合も、else はそれと同じ深さにある for や while に属します。内側のループの else は内側で break しなかったとき、外側のループの else は外側で break しなかったときに実行されます。"
+   },
+   {
+    "heading": "pass で何もしない場所を作る",
+    "body": "pass は何もしない文です。Python では、if・for・while などの行末のコロンの後に、字下げした文が少なくとも1つ必要です。処理をまだ決めていない場所や、わざと何もしたくない場所に、文の代わりとして pass を置きます。\n```python\nfor score in [55, 70, 90]:\n    if score >= 60:\n        pass\n    else:\n        print('再試験', score)\nprint('確認完了')\n```\n```text\n再試験 55\n確認完了\n```\n実行すると 再試験 55、確認完了 の2行が表示されます。60点以上のときは何もしたくないので pass を置いています。この例は if score < 60: とだけ書けば pass は要りませんが、分岐の形を残しておき、あとで処理を書き足す予定の場所の目印として使うことがあります。\nブロックの中身が空のままだと、IndentationError（字下げの誤りを表す SyntaxError の一種）という文法エラーになります。コメントは文として数えられないので、# あとで書く のようなコメントだけを書いても同じエラーになります。\npass と continue は、どちらも何かを飛ばすように見えますが、動きは違います。pass は何もせずに次の文へ進むだけなので、同じブロックの後ろの文はそのまま実行されます。continue はその回の残りを飛ばして次の回へ進みます。\n```python\nfor ch in 'a-b':\n    if ch == '-':\n        pass\n    print(ch)\n```\n```text\na\n-\nb\n```\n実行すると a、-、b の3行が表示されます。- の回でも pass は何もしないので、その後ろの print(ch) が実行されます。pass を continue に変えると、- の回は print が飛ばされ、a と b の2行だけになります。pass を通ってもループは終わらず、ループの else 節が実行されるかどうかも変わりません。\npass はループの中でも外でも使えます。関数やクラスの中身をあとで書くときの仮置きにも使えます（関数とクラスは後のレッスンで扱います）。"
+   },
+   {
+    "heading": "間違えやすい点のまとめ",
+    "body": "・break はループを終えて次の文へ進む。continue は今の回の残りだけを飛ばし、ループは続く。\n・break も continue も、効くのは直接囲んでいるいちばん内側のループだけ。外側のループは次の回へ進む。\n・同じ回の中で break より後ろの文は実行されない。ループの外の文は break で抜けたあとも実行される。\n・break で抜けたあとも、ループの変数には抜けた回の値が残る。\n・ループの else 節は、break しなかったときに最後に1回だけ実行される。各回のたびではない。\n・空のリストを回したときや、while の条件が最初から偽のときも、break していないので else 節は実行される。\n・continue は else 節を止めない。else 節を止めるのは break。\n・else を for と同じ深さに書くとループの else、中の if と同じ深さに書くと if の else になる。\n・while で continue を使うときは、条件に使う変数の更新を continue より前に書く。後ろだと終わらなくなることがある。\n・while True のループは、中のどこかで break が実行されるように書く。\n・pass は何もしない文。後ろの文は実行され、ループも続く。\n・コメントだけのブロックは文法エラー（IndentationError）。中身がまだないときは pass を置く。\n・break や continue をループの外に書くと、実行前に文法エラー（SyntaxError）になる。"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "b-ct2-01",
+   "question": "break 文の働きとして正しいものはどれか。",
+   "choices": [
+    "今の回の残りを飛ばして、次の回の先頭へ進む",
+    "実行中のループを終えて、ループの次の文へ進む",
+    "ループを最初の回からもう一度やり直す",
+    "その場でプログラム全体の実行を終える"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "break は for 文や while 文の繰り返しをその場で打ち切ります。残りの要素は取り出さず、ループの直後に書いた文から実行が続きます。プログラム全体が止まるわけではない点と、同じ回で break より後ろの文が実行されない点に注意します。",
+   "wrongChoiceExplanations": {
+    "0": "繰り返しを続けたまま1回分だけ打ち切る動きで、ループそのものは終わらずに次の要素へ進みます。",
+    "2": "Python には繰り返しを先頭からやり直させる文はなく、一度取り出した要素へ戻ることはありません。",
+    "3": "止まるのは囲んでいる繰り返しの部分だけで、ループより後ろに書いた文は続けて動きます。"
+   },
+   "domain": "control",
+   "service": "break の働き",
+   "difficulty": 1,
+   "tags": [
+    "ループの制御",
+    "break"
+   ],
+   "beginnerNote": "break はループだけを終える文です。"
+  },
+  {
+   "id": "b-ct2-02",
+   "question": "continue 文の働きとして正しいものはどれか。",
+   "choices": [
+    "ループ全体を終えて、ループの次の文へ進む",
+    "何もせずに、続く文をそのまま実行する",
+    "今の回の処理を最初からもう一度行う",
+    "今の回の残りの文を飛ばし、次の回へ進む"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "continue を実行すると、同じ回のそれより後ろの文は飛ばされ、for なら次の要素、while なら条件を調べるところへ戻ります。ループ自体は終わらないので、残りの要素があれば繰り返しが続きます。",
+   "wrongChoiceExplanations": {
+    "0": "繰り返しをまるごと打ち切る動きで、この文を使ってもループは終わらずに続きます。",
+    "1": "文の場所を埋めるだけの何もしない文の動きで、この文では後ろの文が飛ばされます。",
+    "2": "同じ要素で処理をやり直すことはなく、取り出す要素は次のものに進みます。"
+   },
+   "domain": "control",
+   "service": "continue の働き",
+   "difficulty": 1,
+   "tags": [
+    "ループの制御",
+    "continue"
+   ],
+   "beginnerNote": "continue はその回だけを打ち切ります。"
+  },
+  {
+   "id": "b-ct2-03",
+   "question": "for 文に付けた else 節が実行されるのはどのようなときか。正しいものを選べ。",
+   "choices": [
+    "break せずに繰り返しが最後まで終わったとき",
+    "break でループを途中で抜けたとき",
+    "繰り返しの各回の処理が終わるたび",
+    "繰り返しが一度も行われなかったときだけ"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "ループの else 節は、if の else とは意味が違い、break で抜けずにループが終わったときに1回だけ実行されます。要素を最後まで回した場合も、空で一度も回らなかった場合も、break は実行されていないので else 節が実行されます。",
+   "wrongChoiceExplanations": {
+    "1": "途中で抜けた場合は、ループの後ろに付けた節は飛ばされて実行されません。",
+    "2": "毎回実行されるのではなく、ループ全体が終わった後に1回だけ実行される節です。",
+    "3": "空のときにも実行されますが、要素を最後まで回したときにも実行されるので、空の場合に限りません。"
+   },
+   "domain": "control",
+   "service": "ループの else 節",
+   "difficulty": 1,
+   "tags": [
+    "ループの制御",
+    "else 節"
+   ],
+   "beginnerNote": "ループの else は if の else と別物です。"
+  },
+  {
+   "id": "b-ct2-04",
+   "question": "pass 文の説明として正しいものはどれか。",
+   "choices": [
+    "ループの今の回を終えて、次の回へ進む",
+    "その行より後ろのブロックを実行せずに飛ばす",
+    "何も実行せず、文が必要な場所を埋める",
+    "条件が偽のときに実行する処理を示す"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "pass は何もしない文です。if や for などのコロンの後には字下げした文が1つ以上必要なので、処理をまだ決めていない場所や、何もしたくない場所に置きます。実行しても後ろの文は飛ばされず、ループも続きます。",
+   "wrongChoiceExplanations": {
+    "0": "その回の残りを飛ばす文の説明で、この文の後ろにある文は飛ばされずに実行されます。",
+    "1": "この文は後ろの文に何の影響も与えず、同じブロックの続きはそのまま実行されます。",
+    "3": "条件が偽のときの処理をまとめるのは if の else で、この文は条件とは関係なく使えます。"
+   },
+   "domain": "control",
+   "service": "pass の使い方",
+   "difficulty": 1,
+   "tags": [
+    "ループの制御",
+    "pass"
+   ],
+   "beginnerNote": "pass は文法上の穴埋めに使います。"
+  },
+  {
+   "id": "b-ct2-05",
+   "question": "for や while の中ではない場所に、break だけを書いたプログラムを実行するとどうなるか。正しいものを選べ。",
+   "choices": [
+    "何もせずに次の文へ進んで実行が続く",
+    "その行でプログラムが正常に終了する",
+    "文法エラーとして実行前に検出される",
+    "直前にある if 文のブロックから抜ける"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "break や continue はループの中でだけ使えます。ループの外に書くと SyntaxError という文法エラーになり、実行が始まる前に検出されるので、そのファイルのプログラムは1行も実行されません。if の中に書いても、その if がループの中になければ同じです。",
+   "wrongChoiceExplanations": {
+    "0": "何もしない文として扱われることはなく、抜ける先のループがない書き方そのものが誤りとされます。",
+    "1": "プログラムを途中で終えるための文ではなく、そもそもこの書き方では最初の行も動き始めません。",
+    "3": "if 文から抜けるための文ではなく、if の中に書いてもループの中になければ誤りになります。"
+   },
+   "domain": "control",
+   "service": "break の働き",
+   "difficulty": 2,
+   "tags": [
+    "ループの制御",
+    "break",
+    "文法エラー"
+   ],
+   "beginnerNote": "break はループの中でだけ使えます。"
+  },
+  {
+   "id": "b-ct2-06",
+   "question": "入れ子になったループの内側で break を実行したとき、終わるのはどれか。正しいものを選べ。",
+   "choices": [
+    "break を直接囲んでいる内側のループだけ",
+    "外側を含めて、入れ子のループすべて",
+    "内側ではなく、外側のループだけ",
+    "break の直前にある if 文のブロックだけ"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "break と continue は、その文を直接囲んでいるいちばん内側のループにだけ効きます。内側で break すると内側のループは終わりますが、外側のループは次の回へ進みます。外側も終えたいときは、変数に記録して外側でも break します。",
+   "wrongChoiceExplanations": {
+    "1": "一度にすべての繰り返しを抜けることはなく、外側は次の回へ進んで処理を続けます。",
+    "2": "外側だけが終わって内側が続くという動きはなく、影響を受けるのは break を含む側です。",
+    "3": "if 文だけを抜けて同じループを続けるのではなく、ループの繰り返し自体が終わります。"
+   },
+   "domain": "control",
+   "service": "入れ子のループ",
+   "difficulty": 2,
+   "tags": [
+    "ループの制御",
+    "break",
+    "入れ子"
+   ],
+   "beginnerNote": "break が抜けるのは1段だけです。"
+  },
+  {
+   "id": "b-ct2-07",
+   "question": "while 文に付けた else 節が実行されるのはどのようなときか。正しいものを選べ。",
+   "choices": [
+    "条件が真の間、各回の終わりに毎回",
+    "break でループを途中で抜けたとき",
+    "ループ本体で continue が実行されたとき",
+    "条件が偽になってループが終わったとき"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "while の else 節は、条件を調べて偽になり、ループが終わったときに1回だけ実行されます。条件が最初から偽で本体が一度も実行されなかった場合も同じです。break で抜けたときは実行されず、continue は else 節に影響しません。",
+   "wrongChoiceExplanations": {
+    "0": "回ごとに実行される節ではなく、ループが終わった後に1回だけ実行されます。",
+    "1": "途中で抜けた場合は else 節が飛ばされるので、この場合は実行されません。",
+    "2": "今の回を飛ばしてもループは続くだけで、それをきっかけに else 節が動くことはありません。"
+   },
+   "domain": "control",
+   "service": "ループの else 節",
+   "difficulty": 1,
+   "tags": [
+    "ループの制御",
+    "while",
+    "else 節"
+   ],
+   "beginnerNote": "while にも else 節を付けられます。"
+  },
+  {
+   "id": "b-ct2-08",
+   "question": "空のリストを対象にした for 文に else 節を付けた。このとき実行されるものとして正しいものはどれか。",
+   "choices": [
+    "ブロックも else 節も、どちらも実行されない",
+    "ブロックは一度も実行されず、else 節は実行される",
+    "ブロックが一度だけ実行され、else 節も実行される",
+    "空のリストは回せないので文法エラーになる"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "空のリストには取り出す要素がないので、for のブロックは一度も実行されません。しかし break も実行されていないので、else 節は実行されます。ループの else 節は「break しなかったとき」に実行される節であり、回った回数は関係ありません。",
+   "wrongChoiceExplanations": {
+    "0": "一度も回らなかったことを、途中で抜けたことと同じに扱った考え方で、この場合 else 節は飛ばされません。",
+    "2": "取り出す要素が1つもないので、ループの本体は1回も実行されません。",
+    "3": "空のリストを for で回すこと自体は正しい書き方で、エラーにはなりません。"
+   },
+   "domain": "control",
+   "service": "ループの else 節",
+   "difficulty": 2,
+   "tags": [
+    "ループの制御",
+    "else 節",
+    "空のリスト"
+   ],
+   "beginnerNote": "回数ゼロでも break はしていません。"
+  },
+  {
+   "id": "b-ct2-09",
+   "question": "ループの中ではない if 文で、条件を満たしたときの処理をまだ決めていない。文法エラーにせず、あとで書き足せるようにする書き方として正しいものはどれか。",
+   "choices": [
+    "字下げした行に pass と書いておく",
+    "字下げした行にコメントだけを書いておく",
+    "if の行の後に何も書かず、次の文に進む",
+    "字下げした行に continue と書いておく"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "if のコロンの後には、字下げした文が少なくとも1つ必要です。pass は何もしない文なので、置いておけば文法エラーにならず、条件を満たしても何も起きません。コメントは文に数えられないため、コメントだけでは空のブロックと同じ扱いになります。",
+   "wrongChoiceExplanations": {
+    "1": "コメントは文として数えられないので、中身が空のブロックと同じく IndentationError になります。",
+    "2": "コロンの後に字下げした文が1つもないので、ブロックが空だとして文法エラーになります。",
+    "3": "この文はループの中でしか使えないので、ループの外の if に置くと SyntaxError になります。"
+   },
+   "domain": "control",
+   "service": "pass の使い方",
+   "difficulty": 1,
+   "tags": [
+    "ループの制御",
+    "pass",
+    "文法エラー"
+   ],
+   "beginnerNote": "コメントは文の代わりになりません。"
+  },
+  {
+   "id": "b-ct2-10",
+   "question": "ループの中で使う continue と pass の違いとして正しいものはどれか。",
+   "choices": [
+    "どちらも、その回の残りの文を飛ばして次の回へ進む",
+    "pass はループを終えるが、continue は次の回へ進む",
+    "continue は回の残りを飛ばし、pass の後ろの文は実行される",
+    "continue はループの外でも使え、pass は中だけで使える"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "pass は何もせずに次の文へ進むだけなので、同じブロックの後ろの文はそのまま実行されます。continue は今の回の残りを飛ばし、次の回へ進みます。どちらもループを終わらせない点は同じです。pass はループの外でも書けますが、continue はループの中だけです。",
+   "wrongChoiceExplanations": {
+    "0": "何もしない文まで回の残りを飛ばすと考えた説明で、一方は後ろの文に影響しません。",
+    "1": "ループを終えるのは別の文で、何もしない文を通ってもループは続きます。",
+    "3": "使える場所が逆で、回の残りを飛ばす文はループの外では文法エラーになり、何もしない文はどこにでも書けます。"
+   },
+   "domain": "control",
+   "service": "pass の使い方",
+   "difficulty": 2,
+   "tags": [
+    "ループの制御",
+    "pass",
+    "continue"
+   ],
+   "beginnerNote": "似て見えても動きは違います。"
+  },
+  {
+   "id": "b-ct2-11",
+   "question": "for 文に else 節を付けるとき、else を書く位置として正しいものはどれか。",
+   "choices": [
+    "for のブロック内の文と同じ深さで書く",
+    "for の行の末尾に続けて同じ行に書く",
+    "for の行より上、ループの直前に書く",
+    "for の行と同じ字下げの深さで書く"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "ループの else 節は、for や while と同じ字下げの深さに書きます。ループの中の if と同じ深さにそろえると、if の else として扱われ、条件が偽になるたびに実行されるので意味が大きく変わります。字下げの深さがどの文に属するかを決めます。",
+   "wrongChoiceExplanations": {
+    "0": "ブロックの中に置くと、中にある if と組になる else として読まれ、条件が偽の回ごとに動きます。",
+    "1": "else は独立した行にコロンを付けて書く節で、for の行に続けて書くことはできません。",
+    "2": "else 節はループの後ろに付けるもので、ループより前に置くと対応する文がなく文法エラーになります。"
+   },
+   "domain": "control",
+   "service": "ループの else 節",
+   "difficulty": 1,
+   "tags": [
+    "ループの制御",
+    "else 節",
+    "字下げ"
+   ],
+   "beginnerNote": "字下げの深さで所属が決まります。"
+  },
+  {
+   "id": "b-ct2-12",
+   "question": "try 文の else 節とループの else 節の違いとして正しいものはどれか。",
+   "choices": [
+    "どちらも、try のブロックで例外が起きなかったときに実行される",
+    "ループは break しなかったとき、try は例外が起きなかったときに実行される",
+    "どちらも、ループを break で抜けなかったときに実行される",
+    "ループは各回の終わり、try は例外が起きたときに実行される"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "どちらも else という同じ語を使いますが、実行される条件が違います。ループの else 節は break で抜けずにループが終わったとき、try 文の else 節は try のブロックで例外が起きなかったときに実行されます。同じ名前だからといって、条件まで同じではありません。",
+   "wrongChoiceExplanations": {
+    "0": "片方の条件をもう一方にも当てはめた説明で、ループのほうは例外の有無で決まる節ではありません。",
+    "2": "片方の条件をもう一方にも当てはめた説明で、try のほうは break とは関係なく決まります。",
+    "3": "ループの節は1回だけ実行されるもので、try のほうも例外を処理する部分と取り違えています。"
+   },
+   "domain": "control",
+   "service": "ループの else 節",
+   "difficulty": 2,
+   "tags": [
+    "ループの制御",
+    "else 節",
+    "try"
+   ],
+   "beginnerNote": "同じ else でも条件は別です。"
+  },
+  {
+   "id": "b-ct2-13",
+   "question": "条件に True を書いた while 文（while True:）について、正しいものはどれか。",
+   "choices": [
+    "ブロックの中で条件を調べて break で抜けるように書く",
+    "else 節を付けておけば、ループは自動で終わる",
+    "ブロックの中で continue を書けばループを抜けられる",
+    "条件が最初から真なので、一度だけ実行されて終わる"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "while True: は条件がずっと真なので、そのままでは終わりません。ブロックの中で終わる条件を調べ、満たしたら break で抜けるように書きます。break に届かない書き方をすると無限ループになるので、どこかで break が実行されることを確かめます。",
+   "wrongChoiceExplanations": {
+    "1": "else 節はループが終わった後の処理で、ループを終わらせる働きはありません。",
+    "2": "その回の残りを飛ばすだけなので、条件の判定に戻ってまた繰り返しが続きます。",
+    "3": "条件が真である限り繰り返すのが while なので、ずっと真のままなら何度でも繰り返されます。"
+   },
+   "domain": "control",
+   "service": "break の働き",
+   "difficulty": 2,
+   "tags": [
+    "ループの制御",
+    "while",
+    "break"
+   ],
+   "beginnerNote": "while True は抜け道とセットです。"
+  },
+  {
+   "id": "b-ct2-14",
+   "question": "ループの else 節を使うと書きやすくなる処理として、最も適切なものはどれか。",
+   "choices": [
+    "探しているものが見つかった直後に行う処理",
+    "各回の処理の後に毎回行う共通の後片付け",
+    "ループに入る前に一度だけ行う準備の処理",
+    "探しているものが最後まで見つからなかったときの処理"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "見つかったら break で抜ける探索のループに else 節を付けると、else 節は break しなかったとき、つまり最後まで見つからなかったときだけ実行されます。見つかったかどうかを記録する変数を別に用意しなくても、見つからなかった場合の処理を書けます。",
+   "wrongChoiceExplanations": {
+    "0": "見つかったときの処理はループの中の if に書き、その後で抜けるので、ループの後ろの節は動きません。",
+    "1": "毎回行う処理はループの本体に書くもので、ループの後ろの節は終わった後に1回だけ動きます。",
+    "2": "準備の処理はループより前の行に書くもので、ループの後ろに付ける節では間に合いません。"
+   },
+   "domain": "control",
+   "service": "ループの else 節",
+   "difficulty": 2,
+   "tags": [
+    "ループの制御",
+    "else 節",
+    "探索"
+   ],
+   "beginnerNote": "見つかったら break、が前提の書き方です。"
+  },
+  {
+   "id": "b-ct2-15",
+   "question": "while 文の中で continue を使うときの注意として正しいものはどれか。",
+   "choices": [
+    "変数の更新を continue の後に書けば、毎回確実に実行される",
+    "条件に使う変数の更新を continue より前に済ませておく",
+    "continue を実行すると、while の条件は調べ直されない",
+    "while の中に continue を書くと文法エラーになる"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "while で continue を実行すると、条件を調べるところへ戻ります。条件に使う変数の更新が continue より後ろにあると、continue した回には更新が飛ばされ、同じ条件を調べ続けてループが終わらなくなることがあります。更新は continue より前に書きます。",
+   "wrongChoiceExplanations": {
+    "0": "後ろに書いた文は continue した回には飛ばされるので、更新が行われない回が出ます。",
+    "2": "continue の後は条件を調べるところへ戻り、そこで真か偽かが判定されます。",
+    "3": "for と同じく while の中でも使える文で、書いただけでエラーになることはありません。"
+   },
+   "domain": "control",
+   "service": "continue の働き",
+   "difficulty": 2,
+   "tags": [
+    "ループの制御",
+    "continue",
+    "while"
+   ],
+   "beginnerNote": "飛ばす文の中に更新がないか確かめます。"
+  },
+  {
+   "id": "q-ct2-01",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\nfor n in [3, 8, 5, 12, 7]:\n    if n > 10:\n        break\n    print(n)\n```",
+   "choices": [
+    "3 8 5 12",
+    "3 8 5 7",
+    "3 8 5",
+    "12"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "要素を順に取り出し、10 を超えるかを調べてから表示します。3、8、5 は条件が偽なので表示されます。12 で条件が真になり break でループを抜けるので、12 も、その後の 7 も表示されません。break より後ろの print は、抜けた回には実行されません。",
+   "wrongChoiceExplanations": {
+    "0": "10 を超えた値も表示してから止まると読んだ並びですが、この値の回では print より前で抜けています。",
+    "1": "10 を超えた値だけを飛ばして続けると読んだ並びで、その回を飛ばす文の動きと混同しています。",
+    "3": "条件に合った値を表示すると読んだもので、if の中には表示の処理がありません。"
+   },
+   "domain": "control",
+   "service": "コードの実行結果",
+   "difficulty": 2,
+   "tags": [
+    "ループの制御",
+    "break"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "3\n8\n5"
+   }
+  },
+  {
+   "id": "q-ct2-02",
+   "question": "次のコードの出力はどれか。\n```python\nfor ch in 'A-01-B':\n    if ch == '-':\n        continue\n    print(ch, end='')\nprint()\n```",
+   "choices": [
+    "A01B",
+    "A",
+    "A-01-B",
+    "--"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "文字列を for で回すと1文字ずつ取り出されます。- のときは continue でその回の print を飛ばし、それ以外の文字は end='' によって改行せずに続けて表示されます。最後の print() で改行するだけなので、表示は A01B になります。",
+   "wrongChoiceExplanations": {
+    "1": "最初の - でループ全体が終わると読んだ結果で、この文では次の文字へ進みます。",
+    "2": "- の回も表示まで進むと読んだ結果で、何もしない文と同じ動きだと考えています。",
+    "3": "条件に合った文字だけを表示すると読んだ結果で、表示しているのは条件に合わなかった文字です。"
+   },
+   "domain": "control",
+   "service": "コードの実行結果",
+   "difficulty": 2,
+   "tags": [
+    "ループの制御",
+    "continue",
+    "文字列"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "A01B"
+   }
+  },
+  {
+   "id": "q-ct2-03",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\ncodes = ['K10', 'K20', 'K30']\nfor c in codes:\n    if c == 'K25':\n        print('あり')\n        break\nelse:\n    print('なし')\nprint('完了')\n```",
+   "choices": [
+    "完了",
+    "あり 完了",
+    "なし なし なし 完了",
+    "なし 完了"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "else は for と同じ深さにあるので、ループの else 節です。3つのコードはどれも K25 と一致せず、break は一度も実行されないまま最後まで回ります。そのためループの後に else 節が1回だけ実行されて なし を表示し、続けて 完了 を表示します。",
+   "wrongChoiceExplanations": {
+    "0": "条件に合う要素が見つからなかった場合も else 節は飛ばされると読んだ結果です。",
+    "1": "K25 がリストに入っていると読み違えた結果で、3つの要素のどれとも一致しません。",
+    "2": "else を if と組にして各回で実行されると読んだ結果ですが、else は for と同じ深さにあります。"
+   },
+   "domain": "control",
+   "service": "コードの実行結果",
+   "difficulty": 2,
+   "tags": [
+    "ループの制御",
+    "else 節"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "なし\n完了"
+   }
+  },
+  {
+   "id": "q-ct2-04",
+   "question": "次のコードの出力はどれか。\n```python\ntotal = 0\nfor price in [400, 300, 500, 200]:\n    total += price\n    if total > 1000:\n        break\nelse:\n    total = 0\nprint(total)\n```",
+   "choices": [
+    "1400",
+    "1200",
+    "0",
+    "700"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "合計は 400、700、1200 と増え、3つ目を足した時点で 1000 を超えるので break します。break で抜けたので else 節の total = 0 は実行されず、1200 のまま表示されます。足し算が if より前にあるので、超えた値も合計に入っています。",
+   "wrongChoiceExplanations": {
+    "0": "最後まで足し続けたときの合計で、途中で 1000 を超えたところで抜ける点を見落としています。",
+    "2": "else 節が実行されると読んだ結果ですが、途中で break しているのでこの節は飛ばされます。",
+    "3": "1000 を超える要素を足す前に止まると読んだ結果で、足してから判定する順番になっています。"
+   },
+   "domain": "control",
+   "service": "コードの実行結果",
+   "difficulty": 2,
+   "tags": [
+    "ループの制御",
+    "break",
+    "else 節"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "1200"
+   }
+  },
+  {
+   "id": "q-ct2-05",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\nretry = 3\nwhile retry > 0:\n    print('再送', retry)\n    retry -= 1\nelse:\n    print('打ち切り')\n```",
+   "choices": [
+    "再送 3 再送 2 再送 1 打ち切り",
+    "再送 3 再送 2 再送 1",
+    "再送 3 再送 2 再送 1 再送 0 打ち切り",
+    "再送 3 打ち切り 再送 2 打ち切り 再送 1 打ち切り"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "retry が 3、2、1 の間は条件が真なので、再送の表示と 1 減らす処理を繰り返します。retry が 0 になると条件が偽になってループが終わり、break していないので else 節が1回だけ実行されて 打ち切り が表示されます。",
+   "wrongChoiceExplanations": {
+    "1": "while の else 節は実行されないと読んだ結果ですが、条件が偽になって終わったので実行されます。",
+    "2": "retry が 0 の回も本体が動くと読んだ結果で、0 は 0 より大きいという条件を満たしません。",
+    "3": "else 節が各回の終わりに実行されると読んだ結果で、実行されるのはループの後の1回だけです。"
+   },
+   "domain": "control",
+   "service": "コードの実行結果",
+   "difficulty": 2,
+   "tags": [
+    "ループの制御",
+    "while",
+    "else 節"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "再送 3\n再送 2\n再送 1\n打ち切り"
+   }
+  },
+  {
+   "id": "q-ct2-06",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\nstock = 0\nwhile stock > 0:\n    stock -= 1\n    print('出荷')\nelse:\n    print('在庫なし')\n```",
+   "choices": [
+    "出荷 在庫なし",
+    "出荷",
+    "在庫なし",
+    "何も表示されない"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "stock が 0 なので、最初の判定で条件 stock > 0 が偽になり、本体は一度も実行されません。それでも break は実行されていないので、while の else 節は実行され、在庫なし が表示されます。条件が最初から偽の場合も else 節は動きます。",
+   "wrongChoiceExplanations": {
+    "0": "本体が一度は実行されると読んだ結果で、while は最初に条件を調べてから本体に入ります。",
+    "1": "本体が1回動いて else 節は動かないと読んだ結果で、最初の判定と else 節の条件の両方を取り違えています。",
+    "3": "本体が実行されなければ else 節も動かないと読んだ結果で、break していない点を見落としています。"
+   },
+   "domain": "control",
+   "service": "コードの実行結果",
+   "difficulty": 2,
+   "tags": [
+    "ループの制御",
+    "while",
+    "else 節"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "在庫なし"
+   }
+  },
+  {
+   "id": "q-ct2-07",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\nfor i in range(1, 4):\n    for j in range(1, 4):\n        if j == 2:\n            break\n        print(i, j)\n```",
+   "choices": [
+    "1 1",
+    "1 1 1 3 2 1 2 3 3 1 3 3",
+    "1 1 2 1 3 1 4 1",
+    "1 1 2 1 3 1"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "外側の i は 1、2、3 と進みます。内側では j が 1 のとき表示し、j が 2 で break して内側のループだけを抜けます。外側は次の i に進むので、各 i について j が 1 の組だけが表示され、1 1、2 1、3 1 の3行になります。",
+   "wrongChoiceExplanations": {
+    "0": "内側の break で外側のループまで終わると読んだ結果で、外側は次の回へ進みます。",
+    "1": "j が 2 の回だけを飛ばして続けると読んだ結果で、内側のループはその時点で終わります。",
+    "2": "range(1, 4) に終わりの 4 が含まれると読んだ結果で、終わりの値は並びに入りません。"
+   },
+   "domain": "control",
+   "service": "入れ子のループ",
+   "difficulty": 3,
+   "tags": [
+    "ループの制御",
+    "入れ子",
+    "range"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "1 1\n2 1\n3 1"
+   }
+  },
+  {
+   "id": "q-ct2-08",
+   "question": "次のコードの出力はどれか。\n```python\ntotal = 0\nfor n in range(1, 6):\n    if n == 3:\n        pass\n    total += n\nprint(total)\n```",
+   "choices": [
+    "12",
+    "15",
+    "3",
+    "10"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "range(1, 6) は 1 から 5 までの5つの値です。n が 3 の回も pass は何もしないので、その後ろの total += n が実行されます。結局すべての値が足され、1+2+3+4+5 で 15 になります。pass は回の残りを飛ばす文ではありません。",
+   "wrongChoiceExplanations": {
+    "0": "n が 3 の回の足し算が飛ばされると読んだ結果で、何もしない文の後ろの文も実行されます。",
+    "2": "n が 3 の回でループが終わると読んだ結果で、1 と 2 だけを足した値です。",
+    "3": "range(1, 6) を 1 から 4 までと読んだ結果で、並びは 5 までの5つの値です。"
+   },
+   "domain": "control",
+   "service": "コードの実行結果",
+   "difficulty": 2,
+   "tags": [
+    "ループの制御",
+    "pass",
+    "range"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "15"
+   }
+  },
+  {
+   "id": "q-ct2-09",
+   "question": "次のコードの出力はどれか。\n```python\nn = 0\nhits = 0\nwhile n < 10:\n    n += 2\n    if n == 6:\n        continue\n    hits += 1\nprint(n, hits)\n```",
+   "choices": [
+    "10 5",
+    "6 2",
+    "10 4",
+    "8 3"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "n は 2、4、6、8、10 と増えます。n が 6 の回は continue で hits の加算を飛ばしますが、ループは続きます。n が 8 の回で条件 8 < 10 が真なので本体に入り、10 に増えて加算されます。その後 10 < 10 が偽で終わり、10 4 と表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "n が 6 の回も hits を増やすと読んだ結果で、その回は continue で加算が飛ばされます。",
+    "1": "n が 6 になった時点でループ全体が終わると読んだ結果で、この文では次の回へ進みます。",
+    "3": "n が 10 になる回は条件を満たさず実行されないと読んだ結果で、条件を調べるのは n を増やす前です。"
+   },
+   "domain": "control",
+   "service": "コードの実行結果",
+   "difficulty": 3,
+   "tags": [
+    "ループの制御",
+    "continue",
+    "while"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "10 4"
+   }
+  },
+  {
+   "id": "q-ct2-10",
+   "question": "次のコードの出力はどれか。\n```python\nnames = ['伊藤', '加藤', '佐藤', '後藤']\nfor i, name in enumerate(names):\n    if name == '佐藤':\n        break\nprint(i)\n```",
+   "choices": [
+    "2",
+    "3",
+    "4",
+    "佐藤"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "enumerate は 0 から数えた番号と要素の組を順に渡します。伊藤が 0、加藤が 1、佐藤が 2 で、佐藤のときに break します。ループの変数は抜けた回の値を持ったまま残るので、print(i) は 2 を表示します。",
+   "wrongChoiceExplanations": {
+    "1": "番号を 1 から数えた結果で、enumerate の番号は 0 から始まります。",
+    "2": "ループが最後まで回ってから要素の数を表示すると読んだ結果で、途中で抜けています。",
+    "3": "i に名前が入ると読んだ結果で、名前を受け取るのは2つ目の変数のほうです。"
+   },
+   "domain": "control",
+   "service": "コードの実行結果",
+   "difficulty": 2,
+   "tags": [
+    "ループの制御",
+    "break",
+    "enumerate"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "2"
+   }
+  },
+  {
+   "id": "q-ct2-11",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\nfor code in ['A1', 'B2', 'C3']:\n    if code == 'B2':\n        print('発見')\n        break\n    else:\n        print('次へ')\n```",
+   "choices": [
+    "発見",
+    "次へ 発見 次へ",
+    "次へ 次へ 次へ",
+    "次へ 発見"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "この else は if と同じ深さにあるので、if の else です。1回目の A1 では条件が偽になり 次へ を表示します。2回目の B2 で条件が真になり 発見 を表示して break するので、C3 は取り出されません。表示は 次へ、発見 の2行です。",
+   "wrongChoiceExplanations": {
+    "0": "else をループの else 節と読んだ結果ですが、この else は if と同じ深さにあります。",
+    "1": "B2 の回の後も繰り返しが続くと読んだ結果で、表示の後で抜けているので C3 は取り出されません。",
+    "2": "どの回でも条件が偽になると読んだ結果で、2つ目の要素で条件が真になります。"
+   },
+   "domain": "control",
+   "service": "ループの else 節",
+   "difficulty": 3,
+   "tags": [
+    "ループの制御",
+    "else 節",
+    "字下げ"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "次へ\n発見"
+   }
+  },
+  {
+   "id": "q-ct2-12",
+   "question": "次のコードの出力はどれか。\n```python\ns = 0\nfor n in range(10, 0, -2):\n    if n % 4 == 0:\n        continue\n    s += n\nprint(s)\n```",
+   "choices": [
+    "30",
+    "18",
+    "12",
+    "16"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "range(10, 0, -2) は 10、8、6、4、2 を作り、終わりの 0 は含みません。このうち 8 と 4 は 4 で割り切れるので continue で加算を飛ばします。足されるのは 10、6、2 で、合計は 18 です。",
+   "wrongChoiceExplanations": {
+    "0": "4 で割り切れる値も足すと読んだ結果で、その回は continue で加算が飛ばされます。",
+    "2": "4 で割り切れる値だけを足した結果で、飛ばす側と足す側を逆に読んでいます。",
+    "3": "最後の 2 を並びに含めなかった結果で、終わりの 0 は含まれませんが 2 は含まれます。"
+   },
+   "domain": "control",
+   "service": "コードの実行結果",
+   "difficulty": 3,
+   "tags": [
+    "ループの制御",
+    "continue",
+    "range"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "18"
+   }
+  },
+  {
+   "id": "q-ct2-13",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\nfor x in [1, 2, 3]:\n    if x == 3:\n        continue\n    print(x)\nelse:\n    print('end')\n```",
+   "choices": [
+    "1 2 end",
+    "1 2",
+    "1 2 3 end",
+    "end"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "x が 1 と 2 の回は表示し、3 の回は continue で print を飛ばします。continue はその回を飛ばすだけでループは最後まで回るので、break は一度も実行されていません。そのため else 節が実行され、end が表示されます。",
+   "wrongChoiceExplanations": {
+    "1": "continue が実行されると else 節も飛ばされると読んだ結果で、else 節を止めるのは別の文です。",
+    "2": "x が 3 の回も表示まで進むと読んだ結果で、その回の print は飛ばされます。",
+    "3": "最初の回から表示が飛ばされると読んだ結果で、条件が真になるのは 3 のときだけです。"
+   },
+   "domain": "control",
+   "service": "ループの else 節",
+   "difficulty": 2,
+   "tags": [
+    "ループの制御",
+    "continue",
+    "else 節"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "1\n2\nend"
+   }
+  },
+  {
+   "id": "q-ct2-14",
+   "question": "次のコードの pass の行を1つの文に置き換えて、空でない行だけを数え、count を 3 にしたい。置き換える文として正しいものはどれか。\n```python\nlines = ['a', '', 'b', '', 'c']\ncount = 0\nfor line in lines:\n    if line == '':\n        pass\n    count += 1\nprint(count)\n```",
+   "choices": [
+    "break",
+    "count += 1",
+    "continue",
+    "line = 'x'"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "空の行のときだけ count += 1 を飛ばし、ループは続けたいので、その回の残りを飛ばす continue を置きます。空の2行で加算が飛ばされ、a、b、c の3行だけが数えられて count は 3 になります。break では最初の空行で止まってしまいます。",
+   "wrongChoiceExplanations": {
+    "0": "最初の空の行でループ全体が終わるので、数えられるのは先頭の a の1行だけになります。",
+    "1": "空の行でも加算が2回行われるので、数えたくない行がかえって多く数えられます。",
+    "3": "ループの変数に別の文字列を入れ直すだけで加算は飛ばされないので、5行すべてが数えられます。"
+   },
+   "domain": "control",
+   "service": "continue の働き",
+   "difficulty": 2,
+   "tags": [
+    "ループの制御",
+    "continue",
+    "pass"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-ct2-15",
+   "question": "次のコードで、else 節の print が実行されるようにしたい。1行目の words を次のどれに変えればよいか。\n```python\nwords = ['ok', 'ng', 'ok']\nfor w in words:\n    if w == 'ng':\n        break\nelse:\n    print('全件OK')\n```",
+   "choices": [
+    "['ng']",
+    "['ok', 'ng']",
+    "['ng', 'ok']",
+    "['ok', 'ok']"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "ループの else 節は break で抜けなかったときに実行されます。この for は ng が出た時点で break するので、else 節を実行させるには ng を1つも含まないリストにします。最後の要素で break した場合も、途中で抜けたことになり else 節は実行されません。",
+   "wrongChoiceExplanations": {
+    "0": "最初の要素で break が実行されるので、ループの後ろの節は飛ばされます。",
+    "1": "最後の要素で break が実行されるので、最後まで回っても途中で抜けた扱いになります。",
+    "2": "先頭で抜けてしまい、後ろに ok が残っていても取り出されることはありません。"
+   },
+   "domain": "control",
+   "service": "ループの else 節",
+   "difficulty": 2,
+   "tags": [
+    "ループの制御",
+    "else 節",
+    "探索"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-ct2-01",
+   "question": "break・continue とループの else 節についての説明のうち、誤っているものはどれか。",
+   "choices": [
+    "break でループを抜けると、else 節は実行されない",
+    "continue を実行すると、ループの else 節は実行されなくなる",
+    "繰り返しが一度も行われなくても、else 節は実行される",
+    "内側のループの break は、外側のループを終わらせない"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "continue はその回の残りを飛ばすだけで、ループは続きます。最後まで回り終われば break はしていないので、else 節は実行されます。else 節を止めるのは break だけです。ほかの3つは、else 節と break の関係や入れ子のループの動きを正しく述べています。",
+   "wrongChoiceExplanations": {
+    "0": "正しい説明です。途中で抜けた場合は、ループの後ろに付けた節は飛ばされます。",
+    "2": "正しい説明です。一度も回らなくても途中で抜けたわけではないので、節は実行されます。",
+    "3": "正しい説明です。抜けるのは直接囲んでいるループだけで、外側は次の回へ進みます。"
+   },
+   "domain": "control",
+   "service": "ループの else 節",
+   "difficulty": 3,
+   "tags": [
+    "ループの制御",
+    "else 節",
+    "continue"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-ct2-02",
+   "question": "pass についての説明のうち、誤っているものはどれか。",
+   "choices": [
+    "pass は if・for・while のどのブロックにも書ける",
+    "コメントだけのブロックは、文法エラーになる",
+    "処理をあとで書く予定の場所に、仮に置いておける",
+    "pass を実行すると、その回の残りの文は実行されない"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "pass は何もしない文なので、実行しても同じブロックの後ろの文はそのまま実行されます。その回の残りを飛ばすのは continue です。ほかの3つは、pass を置ける場所、コメントだけのブロックの扱い、仮置きとしての使い方を正しく述べています。",
+   "wrongChoiceExplanations": {
+    "0": "正しい説明です。何もしない文なので、文が必要な場所であればどのブロックにも置けます。",
+    "1": "正しい説明です。コメントは文に数えられないので、中身が空のブロックと同じ扱いになります。",
+    "2": "正しい説明です。中身が決まっていない場所に置けば、文法エラーにならずに先へ進めます。"
+   },
+   "domain": "control",
+   "service": "pass の使い方",
+   "difficulty": 3,
+   "tags": [
+    "ループの制御",
+    "pass"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-ct2-03",
+   "question": "次のコードの出力はどれか。\n```python\ntable = [[3, 5, 4], [7, 2, 8], [9, 5, 1]]\nhit = ''\nfor r, row in enumerate(table):\n    for c in range(len(row)):\n        if row[c] > 6:\n            hit = str(r) + '-' + str(c)\n            break\n    if hit:\n        break\nprint(hit)\n```",
+   "choices": [
+    "1-0",
+    "1-2",
+    "2-0",
+    "2-1"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "1行目 [3, 5, 4] には 6 を超える値がなく、hit は空のままです。2行目の最初の 7 で条件が真になり、hit に 1-0 を入れて内側を抜けます。hit が空でない文字列になったので外側の if も真になり、外側も break します。3行目は調べられません。",
+   "wrongChoiceExplanations": {
+    "1": "同じ行の中で条件に合う最後の値を選んだ結果で、内側のループは最初に合った値で抜けています。",
+    "2": "外側のループが最後まで回って値が上書きされると読んだ結果で、hit が入った時点で外側も抜けます。",
+    "3": "行と列の番号を 1 から数えた結果で、enumerate も range も 0 から数えます。"
+   },
+   "domain": "control",
+   "service": "入れ子のループ",
+   "difficulty": 3,
+   "tags": [
+    "ループの制御",
+    "入れ子",
+    "enumerate"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "1-0"
+   }
+  },
+  {
+   "id": "d-ct2-04",
+   "question": "nums は数値のリストとする。nums に負の数が1つでもあれば NG を、1つもなければ OK を、どちらか一方だけ1回画面に出したい。正しく動くものはどれか。\nア\n```python\nfor n in nums:\n    if n < 0:\n        print('NG')\n        break\n    else:\n        print('OK')\n```\nイ\n```python\nfor n in nums:\n    if n < 0:\n        print('NG')\n        break\nprint('OK')\n```\nウ\n```python\nfor n in nums:\n    if n < 0:\n        print('NG')\n        break\nelse:\n    print('OK')\n```\nエ\n```python\nfor n in nums:\n    if n < 0:\n        print('NG')\n        continue\nelse:\n    print('OK')\n```",
+   "choices": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "負の数を見つけたら NG を出して break し、ループの else 節で OK を出す書き方なら、break したときは else 節が飛ばされ、最後まで負の数がなかったときだけ OK が出ます。else が for と同じ深さにあり、break で抜けている書き方を選びます。",
+   "wrongChoiceExplanations": {
+    "0": "else が if と組になっているので、負でない数を取り出すたびに OK が出て、何回も表示されることがあります。",
+    "1": "最後の print はループの外にあり、抜けた後にも必ず実行されるので、負の数があると NG と OK の両方が出ます。",
+    "3": "負の数を見つけてもループが続くので NG が複数回出ることがあり、途中で抜けないため最後に OK も出ます。"
+   },
+   "domain": "control",
+   "service": "ループの else 節",
+   "difficulty": 3,
+   "tags": [
+    "ループの制御",
+    "else 節",
+    "探索"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-ct2-05",
+   "question": "次のコードの出力はどれか。\n```python\nqueue = ['受付', '', '確認', '中止', '発送']\ni = 0\ndone = 0\nwhile i < len(queue):\n    task = queue[i]\n    i += 1\n    if task == '':\n        continue\n    if task == '中止':\n        break\n    done += 1\nprint(i, done)\n```",
+   "choices": [
+    "5 3",
+    "4 2",
+    "3 2",
+    "4 3"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "受付で i は 1、done は 1 になります。空の文字列では i が 2 に増えてから continue し、done は増えません。確認で i は 3、done は 2 です。中止では i を 4 に増やしたあと break するので、done はそのままです。表示は 4 2 になります。",
+   "wrongChoiceExplanations": {
+    "0": "中止 の回も読み飛ばして続けると読んだ結果で、この回では continue ではなく break が実行されます。",
+    "2": "中止 を取り出したときの位置の番号を答えた結果で、i は break の前に 1 増やされています。",
+    "3": "空の文字列の回も done を増やすと読んだ結果で、その回は加算の前に飛ばされています。"
+   },
+   "domain": "control",
+   "service": "コードの実行結果",
+   "difficulty": 3,
+   "tags": [
+    "ループの制御",
+    "break",
+    "continue"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "4 2"
+   }
+  },
+  {
+   "id": "d-ct2-06",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\nfor limit in [3, 5]:\n    n = 1\n    while n < limit:\n        n *= 2\n        if n == 8:\n            break\n    else:\n        print('上限', limit, n)\n```",
+   "choices": [
+    "上限 5 8",
+    "上限 3 4 上限 5 8",
+    "上限 3 4",
+    "上限 3 2"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "limit が 3 のとき、n は 2、4 と倍になり、4 < 3 が偽になって while が終わります。break していないので else 節で 上限 3 4 を表示します。limit が 5 のときは 2、4、8 と進み、8 で break するので else 節は実行されません。",
+   "wrongChoiceExplanations": {
+    "0": "break で抜けた場合に else 節が実行されると読んだ結果で、実際は逆の回だけで実行されます。",
+    "1": "どちらの回でも else 節が実行されると読んだ結果で、片方の回は途中で抜けています。",
+    "3": "n が 2 の時点で条件が偽になると読んだ結果で、2 < 3 は真なのでもう一度倍になります。"
+   },
+   "domain": "control",
+   "service": "ループの else 節",
+   "difficulty": 3,
+   "tags": [
+    "ループの制御",
+    "while",
+    "else 節"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "上限 3 4"
+   }
+  },
+  {
+   "id": "d-ct2-07",
+   "question": "次のア〜エのうち、Python 3.9 で文法エラーになるものはどれか。\nア\n```python\nif True:\n    # あとで書く\nprint('done')\n```\nイ\n```python\nif True:\n    pass\nprint('done')\n```\nウ\n```python\nfor i in range(3):\n    continue\nprint('done')\n```\nエ\n```python\nwhile False:\n    break\nprint('done')\n```",
+   "choices": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "if のコロンの後には字下げした文が1つ以上必要です。コメントは文に数えられないので、コメントだけのブロックは中身が空とみなされ、IndentationError という文法エラーになります。pass を置けば文法エラーにならず、ループの中の continue や break も正しい書き方です。",
+   "wrongChoiceExplanations": {
+    "1": "何もしない文が1つあるので、コロンの後に文が必要という決まりを満たしており、正しく動きます。",
+    "2": "ループの中で回の残りを飛ばす文を使っているだけなので、文法上の問題はなく done が表示されます。",
+    "3": "本体が一度も実行されない条件でも、ループの中に抜ける文を書くこと自体は正しい書き方です。"
+   },
+   "domain": "control",
+   "service": "pass の使い方",
+   "difficulty": 3,
+   "tags": [
+    "ループの制御",
+    "pass",
+    "文法エラー"
+   ],
+   "beginnerNote": null,
+   "syntaxErrorOK": true
+  },
+  {
+   "id": "d-ct2-08",
+   "question": "次のコードの出力はどれか。\n```python\ntext = 'ab#cd#ef'\nout = ''\nfor ch in text[1:]:\n    if ch == '#':\n        continue\n    if ch == 'e':\n        break\n    out = out + ch\nprint(out)\n```",
+   "choices": [
+    "abcd",
+    "bcde",
+    "bcdf",
+    "bcd"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "text[1:] はインデックス 1 からの 'b#cd#ef' です。b を連結し、# は continue で飛ばし、c と d を連結し、次の # も飛ばします。e で break してループを抜けるので、e も f も連結されず、表示は bcd です。",
+   "wrongChoiceExplanations": {
+    "0": "text[1:] に先頭の文字も含まれると読んだ結果で、インデックス 0 の a は除かれます。",
+    "1": "e を付け足してから止まると読んだ結果で、break は連結の行より前にあります。",
+    "2": "e の回だけを飛ばして続けると読んだ結果で、その回ではループ全体が終わります。"
+   },
+   "domain": "control",
+   "service": "コードの実行結果",
+   "difficulty": 3,
+   "tags": [
+    "ループの制御",
+    "continue",
+    "スライス"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "bcd"
+   }
+  },
+  {
+   "id": "d-ct2-09",
+   "question": "次のコードの出力はどれか。\n```python\nhits = 0\nfor i in range(5, 5):\n    hits += 1\n    break\nelse:\n    hits += 10\nprint(hits)\n```",
+   "choices": [
+    "1",
+    "11",
+    "10",
+    "0"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "range(5, 5) は開始と終わりが同じなので、値を1つも作りません。for の本体は一度も実行されず、break も実行されません。break で抜けていないので else 節が実行され、hits は 10 になります。",
+   "wrongChoiceExplanations": {
+    "0": "本体が1回実行されて break すると読んだ結果で、range(5, 5) は値を1つも作りません。",
+    "1": "本体と else 節の両方が実行されると読んだ結果で、本体は一度も動いていません。",
+    "3": "一度も回らなければ else 節も実行されないと読んだ結果で、break していない点を見落としています。"
+   },
+   "domain": "control",
+   "service": "ループの else 節",
+   "difficulty": 3,
+   "tags": [
+    "ループの制御",
+    "else 節",
+    "range"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "10"
+   }
+  },
+  {
+   "id": "d-ct2-10",
+   "question": "ループの else 節についての説明のうち、誤っているものはどれか。",
+   "choices": [
+    "for の else 節は、break せずに最後の要素まで処理したとき実行される",
+    "while の条件が最初から偽なら、else 節も実行されない",
+    "else 節の中の処理は、ループが終わった後に1回だけ実行される",
+    "try 文の else 節とは、実行される条件が異なる"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "while の条件が最初から偽の場合、本体は一度も実行されませんが、break も実行されていないので else 節は実行されます。ほかの3つは、for の else 節が実行される条件、実行の回数、try の else 節との違いを正しく述べています。",
+   "wrongChoiceExplanations": {
+    "0": "正しい説明です。最後まで回り終えて途中で抜けていなければ、節は実行されます。",
+    "2": "正しい説明です。回ごとではなく、繰り返しが終わった後に一度だけ動く節です。",
+    "3": "正しい説明です。try のほうは例外が起きなかったかどうかで決まる節です。"
+   },
+   "domain": "control",
+   "service": "ループの else 節",
+   "difficulty": 3,
+   "tags": [
+    "ループの制御",
+    "while",
+    "else 節"
+   ],
+   "beginnerNote": null
+  }
+ ],
+ "cards": {
+  "id": "l-ct2",
+  "units": [
+   {
+    "title": "break で抜ける",
+    "goal": "break がどこで止まり、どこから実行が続くかが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "break とは",
+      "body": "break は、実行中の for や while をその場で終え、ループの次の文へ進みます。残りの要素は取り出しません。止まるのは繰り返しだけで、ループの後ろの文は実行されます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct2-01"
+     },
+     {
+      "t": "point",
+      "head": "break の後ろの文",
+      "body": "同じ回の中で、break より後ろに書いた文は実行されません。表示してから止めたいなら、print を break より前に置きます。",
+      "ex": "[3, 8, 12, 7] を回し 10 を超えたら break、その後に print → 3 と 8 だけ表示"
+     },
+     {
+      "t": "point",
+      "head": "ループの外では書けない",
+      "body": "break や continue をループの外に書くと SyntaxError（文法エラー）です。実行前に見つかるので、プログラムは1行も動きません。ループの中にない if に書いても同じです。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct2-05"
+     },
+     {
+      "t": "point",
+      "head": "while True で回す",
+      "body": "while True: は条件がずっと真なので、そのままでは終わりません。中で終わる条件を調べ、break で抜けるように書きます。break に届かないと無限ループです。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct2-13"
+     },
+     {
+      "t": "point",
+      "head": "抜けた後の変数",
+      "body": "ループの変数は、break で抜けた回の値を持ったまま残ります。enumerate の番号も、0 から数えた抜けた回の番号が残ります。",
+      "ex": "['伊藤', '加藤', '佐藤'] で 佐藤 の回に break → 番号は 2"
+     }
+    ]
+   },
+   {
+    "title": "continue で飛ばす",
+    "goal": "continue で飛ばされる文と、続く繰り返しが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "continue とは",
+      "body": "continue は、今の回の残りの文を飛ばし、次の回の先頭へ進みます。ループそのものは終わらず、残りの要素があれば続きます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct2-02"
+     },
+     {
+      "t": "point",
+      "head": "読み飛ばしに使う",
+      "body": "空の行やメモの行など、処理しないデータを continue で先に除くと、本来の処理を浅い字下げで書けます。\n```python\nfor n in range(1, 6):\n    if n == 3:\n        continue\n    print(n, end=' ')\n```\n1 2 4 5 と表示され、3 だけが飛ばされます。"
+     },
+     {
+      "t": "point",
+      "head": "while での戻り先",
+      "body": "while で continue すると、条件を調べるところへ戻ります。条件の判定は、本体で値を増やした後のその時点の値で行います。"
+     },
+     {
+      "t": "point",
+      "head": "更新は continue より前",
+      "body": "条件に使う変数の更新が continue より後ろにあると、continue した回に更新が飛ばされます。同じ条件を調べ続けて、終わらなくなることがあります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct2-15"
+     }
+    ]
+   },
+   {
+    "title": "ループの else 節",
+    "goal": "ループの else 節が実行される条件が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "else 節とは",
+      "body": "for と while には else 節を付けられます。break で抜けずにループが終わったとき、最後に1回だけ実行されます。if の else とは意味が違います。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct2-03"
+     },
+     {
+      "t": "point",
+      "head": "探し物に使う",
+      "body": "見つかったら break、最後まで見つからなければ else 節の処理、という形で使います。最後の要素で break した場合も、途中で抜けた扱いで else 節は動きません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct2-14"
+     },
+     {
+      "t": "point",
+      "head": "一度も回らないとき",
+      "body": "空のリストを回したときや range(5, 5) のように値がないときは、本体は一度も動きません。でも break していないので、else 節は実行されます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct2-08"
+     },
+     {
+      "t": "point",
+      "head": "while の else 節",
+      "body": "while の else 節は、条件が偽になって終わったときに実行されます。条件が最初から偽でも同じです。break で抜けたときは実行されません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct2-07"
+     },
+     {
+      "t": "point",
+      "head": "else を止めるのは",
+      "body": "continue は今の回を飛ばすだけなので、else 節を止めません。else 節を止めるのは break です。"
+     }
+    ]
+   },
+   {
+    "title": "else の位置と入れ子",
+    "goal": "else の字下げと、入れ子での break の範囲が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "else の字下げ",
+      "body": "ループの else は、for や while と同じ深さに書きます。中の if と同じ深さに書くと if の else になり、条件が偽の回ごとに実行されます。",
+      "ex": "A1、B2 を回し B2 で表示して break。else が if の組なら A1 の回にも実行される"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct2-11"
+     },
+     {
+      "t": "point",
+      "head": "try の else との違い",
+      "body": "try 文の else は、例外が起きなかったときに実行されます。ループの else は break しなかったときで、同じ else でも条件が違います。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct2-12"
+     },
+     {
+      "t": "point",
+      "head": "入れ子のループ",
+      "body": "入れ子のループでは、break も continue も、直接囲んでいる内側のループだけに効きます。内側で break しても、外側は次の回へ進みます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct2-06"
+     },
+     {
+      "t": "point",
+      "head": "外側も終えるには",
+      "body": "外側も終えたいときは、見つかったことを変数に記録し、内側を抜けた直後に外側でも break します。記録がないと外側は回り続け、値が上書きされることがあります。"
+     }
+    ]
+   },
+   {
+    "title": "pass で何もしない",
+    "goal": "pass の役目と、continue との違いが分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "pass とは",
+      "body": "pass は何もしない文です。if・for・while などのコロンの後には文が1つ以上必要なので、文の代わりに置いて場所を埋めます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct2-04"
+     },
+     {
+      "t": "point",
+      "head": "空のブロックはエラー",
+      "body": "コロンの後に字下げした文が1つもないと、IndentationError（SyntaxError の一種）になります。コメントは文に数えないので、コメントだけでも同じです。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct2-09"
+     },
+     {
+      "t": "point",
+      "head": "pass と continue",
+      "body": "pass は何もせず次の文へ進むので、同じブロックの後ろの文は実行されます。continue はその回の残りを飛ばします。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-ct2-10"
+     },
+     {
+      "t": "point",
+      "head": "pass はループを止めない",
+      "body": "pass を通ってもループは続き、else 節が実行されるかどうかも変わりません。pass はループの中でも外でも書けます。"
+     }
+    ]
+   }
+  ]
+ },
+ "hints": {
+  "b-ct2-01": "止まるのが“その回だけ”か“繰り返し全体”か、そしてその後どこから実行が続くかを考えます。",
+  "b-ct2-02": "この文の後ろの文が実行されるか、ループが続くかの2点で考えます。",
+  "b-ct2-03": "ループが“どうやって終わったか”で決まる節です。途中で抜けた場合と、そうでない場合を比べます。",
+  "b-ct2-04": "コロンの後に文が1つ必要という文法の決まりと、この文の役目を結び付けて考えます。",
+  "b-ct2-05": "Python がファイルを読み込んでから動かし始めるまでの流れの中で、文の並びの誤りがどの段階で調べられるかを考えます。",
+  "b-ct2-06": "break の行から上へたどり、最初にぶつかる for や while がどれかを考えます。",
+  "b-ct2-07": "while のループが終わる道筋は2つあります。条件の判定で終わる場合と、途中で抜ける場合を分けて考えます。",
+  "b-ct2-08": "else 節を止めるきっかけは何だったかを思い出し、空のリストのときにそれが起きるかを確かめます。",
+  "b-ct2-09": "if のコロンの後に何が必要かという文法の決まりから考えます。この if がループの中にない点も条件の1つです。",
+  "b-ct2-10": "それぞれの文の直後に print がある場面を思い浮かべ、その print が動くかどうかで比べます。",
+  "b-ct2-11": "Python では、同じ深さに並んだ行どうしが組になります。else をどの行と組にしたいのかを考えます。",
+  "b-ct2-12": "それぞれの文が“何を見張る”文なのか（繰り返しの終わり方か、エラーの発生か）に注目します。",
+  "b-ct2-13": "条件がいつまでも真のままなら、ループはどうやって終われるかを考えます。終わった後の処理と、終わらせる処理は別物です。",
+  "b-ct2-14": "探索のループで break が実行されるのはどんなときかを考え、その逆の場合を思い浮かべます。",
+  "b-ct2-15": "continue した回に“飛ばされる文”の中に、ループを終わりへ近づける文が入っていないかを考えます。",
+  "q-ct2-01": "条件が真になる最初の要素で何が起きるか、そしてその回の print が break の前か後かに注目します。",
+  "q-ct2-02": "1文字ずつ取り出されることと、end='' が改行を消すことを押さえ、- の回で print に届くかを追います。",
+  "q-ct2-03": "else の字下げがどの行とそろっているかを見て、break が一度でも実行されるかを確かめます。",
+  "q-ct2-04": "足し算と判定の順番を確かめ、合計が初めて 1000 を超えるのが何番目の要素かを数えます。",
+  "q-ct2-05": "retry の値が変わるたびに条件を調べ直し、偽になった時点でループがどう終わったのかを考えます。",
+  "q-ct2-06": "最初に条件を調べた時点で真か偽かを確かめ、ループがどの道筋で終わったかを考えます。",
+  "q-ct2-07": "break が抜けるのは内側と外側のどちらか、そして range(1, 4) が何個の値を作るかを確かめます。",
+  "q-ct2-08": "n が 3 の回に、if の下の文を通ったあとで total += n まで進むかどうかを追います。",
+  "q-ct2-09": "条件を調べる時点の n と、本体の中で増えた後の n を分けて、回ごとに表を作って追います。",
+  "q-ct2-10": "enumerate の番号が何から始まるかと、抜けたあとに変数 i に残る値に注目します。",
+  "q-ct2-11": "else の行がどの行と同じ深さにあるかを見て、if の組かループの組かを決めてから1回ずつ追います。",
+  "q-ct2-12": "range(10, 0, -2) が作る値を先に書き出し、その中から 4 で割り切れるものに印を付けます。",
+  "q-ct2-13": "continue を通った回があっても、ループが“途中で抜けた”ことになるかどうかを考えます。",
+  "q-ct2-14": "空の行の回で“止めたいのは加算だけか、繰り返し全体か”を考え、count が 3 になるか数えて確かめます。",
+  "q-ct2-15": "それぞれのリストで break に届く要素があるかを確かめます。最後の要素で抜けた場合の扱いにも注意します。",
+  "d-ct2-01": "4つの説明を、ループの終わり方（途中で抜けたか、最後まで回ったか）という1つの軸で順に照らし合わせます。",
+  "d-ct2-02": "それぞれの説明を、pass が“何かをする文か、何もしない文か”という性質に照らして確かめます。",
+  "d-ct2-03": "内側を抜けた直後に外側の if hit: が真になるかを確かめ、番号がどちらも 0 から数えられる点に注意します。",
+  "d-ct2-04": "それぞれ、負の数が途中に1つあるリストと、負の数がないリストの2通りで、表示が何回出るかを数えます。",
+  "d-ct2-05": "i を増やす行が continue や break より前にあることに注目し、回ごとに i と done の値を書き出します。",
+  "d-ct2-06": "limit ごとに n の値の変化を書き出し、while が条件で終わったのか break で終わったのかを分けます。",
+  "d-ct2-07": "各ブロックで、コロンの後に“文として数えられる行”が1つ以上あるかを確かめます。",
+  "d-ct2-08": "text[1:] が何文字目から始まるかを先に確かめ、# と e のそれぞれで連結の行まで進むかを追います。",
+  "d-ct2-09": "range(5, 5) がいくつの値を作るかを先に数え、本体の break に届くかどうかを確かめます。",
+  "d-ct2-10": "本体が一度も動かない場合を、ループの終わり方のどちらに当たるかで考え、4つの説明を順に確かめます。"
+ },
+ "glossary": [
+  {
+   "term": "break 文",
+   "explanation": "実行中のいちばん内側のループを終え、ループの次の文へ進む文。"
+  },
+  {
+   "term": "continue 文",
+   "explanation": "今の回の残りを飛ばし、ループの次の回へ進む文。"
+  },
+  {
+   "term": "ループの else 節",
+   "explanation": "for や while が break せずに終わったとき、最後に1回だけ実行される節。"
+  },
+  {
+   "term": "pass 文",
+   "explanation": "何もしない文。文法上、文が必要な場所を埋めるために置く。"
+  },
+  {
+   "term": "無限ループ",
+   "explanation": "終わる条件に届かず、いつまでも繰り返し続けるループ。"
+  }
+ ]
+}

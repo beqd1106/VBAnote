@@ -1,0 +1,1574 @@
+{
+ "lesson": {
+  "id": "l-er1",
+  "title": "構文エラーと例外の処理",
+  "domain": "errors",
+  "estimatedMinutes": 15,
+  "summary": "実行前に見つかる構文エラーと実行中に起きる例外の違い、よく出会う例外の型、try と except による受け止め方（複数の except・タプル・順序・as）と else 節を、コードの動きを追いながら身につけます。",
+  "sections": [
+   {
+    "heading": "構文エラーと例外の違い",
+    "body": "プログラムが途中で止まる原因には、大きく分けて2種類あります。1つは、書き方そのものが Python の文法に合っていない構文エラー（syntax error）です。もう1つは、文法は正しいのに、実行している途中で問題が起きる例外（exception）です。どちらも画面にエラーの表示が出ますが、見つかるタイミングと、エラーより前の行が実行されるかどうかが違います。\n構文エラーは、Python がプログラムを動かし始める前に、ファイル全体の書き方を確かめる段階で見つかります。代表的なものは次のとおりです。\n・if 文や for 文の行末のコロン : の書き忘れ\n・閉じていない括弧や、閉じ忘れた引用符\n・字下げの崩れ（IndentationError と表示されます。これも構文エラーの一種です）\nスクリプトのファイルに構文エラーが1か所でもあると、そのファイルは1行目から実行されません。誤りのある行より前に print があっても、何も表示されずに止まります。「途中まで動いてから止まる」のではない点が、例外との大きな違いです。\n対話モードでコロンを書き忘れると、次のように表示されます。\n```text\n>>> for code in ['A01', 'B02']\n  File \"<stdin>\", line 1\n    for code in ['A01', 'B02']\n                              ^\nSyntaxError: invalid syntax\n```\n最後の行に、エラーの種類を表す SyntaxError と短い説明が出ます。その上の行の ^ は、Python が誤りに気づいた位置の目印です。ここではコロンが来るはずの行末を指しています。目印のすぐ手前か、その前の行を見直すと、原因が見つかることが多くあります。\n例外は、文法のチェックを通って実行が始まったあとに起きます。たとえば 0 で割る、辞書にないキーを指定する、といった操作です。書き方は正しいので、実際にその行を実行してみるまで問題が分かりません。\n```text\n>>> stock = 30\n>>> stock / 0\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nZeroDivisionError: division by zero\n```\n例外が起きたときのこの表示を、トレースバック（traceback）と呼びます。最後の行の先頭に例外の型名（ここでは ZeroDivisionError）が出て、コロンのあとに詳しい説明が続きます。説明の文面は Python の版によって変わることがありますが、何が起きたかは型名で判断できます。\nスクリプトで例外が起きた場合、その行より前の文はすでに実行されています。\n```python\nprint('集計を始めます')\ncounts = {'東京': 12, '大阪': 8}\nprint('東京', counts['東京'])\nprint('名古屋', counts['名古屋'])\nprint('集計を終えます')\n```\nこのスクリプトを実行すると、集計を始めます と 東京 12 が表示されたあと、4行目で KeyError が発生して止まります。最後の print は実行されません。構文エラーなら1行も表示されないのに対して、例外では起きた行の手前まで処理が進んでいる、と覚えておきます。\n実務では、構文エラーは書いた人が直せば二度と出ません。一方の例外は、読み込んだファイルの中身や入力された値しだいで起きることがあり、コードが正しくても避けきれない場合があります。そこで、例外が起きそうな場所を try 文で囲み、起きたときの動きを決めておきます（この後の節で扱います）。\nなお、同じファイルの中の構文エラーは、try 文で囲んでも受け止められません。try 文そのものが実行される前の、文法を確かめる段階で見つかるからです。"
+   },
+   {
+    "heading": "よく出会う例外の種類",
+    "body": "Python には、起きた問題の種類ごとに例外の型が用意されています。トレースバックの最後の行に出る型名を見れば、何が原因かの見当がつきます。よく出会うものを、起きる操作と組にして覚えましょう。\n・ZeroDivisionError：0 で割った。/ だけでなく、// や % でも右側が 0 なら起きる（10 // 0、24 % 0 など）\n・NameError：定義されていない名前を使った。変数名の打ち間違いや、代入より前に使った場合に起きる\n・TypeError：その型には使えない操作をした。'在庫' + 5 のように文字列と数値を + でつなぐ、len(100) のように長さのない値に len を使う、関数に渡す引数の数が足りない、など\n・ValueError：型としては受け付けるが、値の中身が不適切。int('12個') や int('3.5') や int('') のように数字として読めない文字列、リストにない値を remove で消そうとした、など\n・IndexError：リストや文字列で、範囲の外のインデックスを指定した\n・KeyError：辞書にないキーで値を取り出そうとした\n紛らわしいのは TypeError と ValueError の区別です。int 関数は文字列を受け付けるので、int('abc') は型の問題ではなく中身の問題として ValueError になります。これに対して int(None) や int([1]) は、そもそも受け付けない型を渡しているので TypeError です。「型が違う」なら TypeError、「型は合っているが値がおかしい」なら ValueError と考えます。なお、float('3.5') は 3.5 になり、int(3.9) は小数点以下を切り捨てて 3 になるので、どちらもエラーではありません。int に渡すのが小数点を含む文字列のときだけ ValueError になります。\nほかにも、a, b = ('紙',) のように、左辺の変数の数と右辺の要素の数が合わない展開は ValueError になります。値を2つ取り出すつもりが1つしかなかった、という中身の問題だからです。\nIndexError と KeyError は、どちらも「指定した場所に値がない」ときの例外ですが、使っている入れ物で分かれます。リストや文字列のように番号で位置を指定するものは IndexError、辞書のようにキーで指定するものは KeyError です。辞書のキーが数値でも、辞書にないキーなら KeyError になります。たとえば {1: '田中'} に [0] を付けて取り出すと、番号の0ではなくキーの0を探すので、IndexError ではなく KeyError です。\n負のインデックスは後ろから数えます。'AB'[-1] は 'B' でエラーになりませんが、'AB'[2] は範囲の外なので IndexError です。一方、スライスは範囲の外を指定してもエラーにならず、ある分だけを返します（'AB'[1:5] は 'B'）。範囲外でも止まらないのはスライスだけ、と区別しておきます。\n辞書の値を取り出すとき、get メソッドを使うと、キーがなくても KeyError にならず None が返ります。[ ] で取り出すと KeyError、get で取り出すと None、という違いも押さえておきます。\n実務では、トレースバックの最後の行の型名から原因を推測し、どの値が想定と違ったかを確かめます。たとえば CSV から読んだ数量で ValueError が出たら、数字以外の文字が混じった行がないかを疑います。"
+   },
+   {
+    "heading": "try と except で例外を受け止める",
+    "body": "例外が起きそうな処理は、try 文で囲むと、起きたときにプログラムを止めずに別の処理へ切り替えられます。基本の形は、try: の下に試したい処理を書き、except 型名: の下に、その型の例外が起きたときの処理を書くものです。\ntry 文はおおむね次の順に動きます。\n1. try 節（try: の下のブロック）を上から実行する\n2. 例外が起きなければ、except 節は飛ばして、try 文の次の文へ進む\n3. 例外が起きたら、try 節の残りの文は飛ばし、型の合う except 節を実行する\n4. except 節が終わったら、try 文の次の文へ進む\n次の例は、売上の数量が文字列で並んだリストを合計し、数字でない行を読み飛ばすものです。\n```python\nrows = ['120', '80', '12個', '45']\ntotal = 0\nfor row in rows:\n    try:\n        total += int(row)\n        print('加算', row)\n    except ValueError:\n        print('数字でない行', row)\nprint('合計', total)\n```\n```text\n加算 120\n加算 80\n数字でない行 12個\n加算 45\n合計 245\n```\n実行すると、加算 120、加算 80、数字でない行 12個、加算 45、合計 245 の5行が表示されます。'12個' の回では int(row) で ValueError が起きるので、同じ try 節の print('加算', row) は実行されず、except 節の print に移ります。例外を受け止めたあとは try 文の次へ進むので、ループは止まらずに次の '45' を処理します。try 文をループの中に置いたので、1行ずつ受け止められています。もし try 文でループ全体を囲むと、最初に例外が起きた時点でループの外へ出てしまい、残りの行は処理されません。\ntry 節の中で呼び出した関数の中で例外が起きた場合も、呼び出した側の try 文で受け止められます。\n```python\ndef unit_price(total, qty):\n    return total / qty\n\nfor qty in [4, 0, 5]:\n    try:\n        print(unit_price(1000, qty))\n    except ZeroDivisionError:\n        print('数量が0です')\n```\n```text\n250.0\n数量が0です\n200.0\n```\n実行すると、250.0、数量が0です、200.0 の3行が表示されます。関数 unit_price の中には try 文がありませんが、例外は呼び出し元へ伝わり、呼び出した側の except 節が実行されます。なお、/ で割った結果は、割り切れても 250.0 のように小数の形になります。\ntry 節で起きた例外が、どの except 節の型とも合わない場合、その try 文では受け止められません。例外はさらに外側へ伝わり、外側の try 文や呼び出し元にも受け止める所がなければ、プログラムはトレースバックを表示して止まります。たとえば except ValueError: だけを書いた try 文の中で KeyError が起きても、この except 節は実行されません。\n型名を書かずに except: とだけ書くと、どんな例外でも受け止めます。手軽ですが、変数名の打ち間違いによる NameError まで黙って受け止めてしまい、本当の誤りに気づけなくなることがあります。受け止めたい型を具体的に書くのが基本です。"
+   },
+   {
+    "heading": "複数の except とその順序",
+    "body": "1つの try 文には、型の違う except 節をいくつも並べられます。例外が起きると、except 節を上から順に調べ、型が合った最初の1つだけを実行します。合った節を実行したら、残りの except 節は調べません。\n同じ処理で受け止めたい型が複数あるときは、型名を丸括弧で囲んだタプルにして、1つの except 節にまとめられます。\n```python\ndef read_qty(stock, code):\n    try:\n        return int(stock[code])\n    except KeyError:\n        return '未登録'\n    except (ValueError, TypeError):\n        return '数量が不正'\n\nstock = {'A01': '30', 'A02': '三十', 'A03': None}\nfor code in ['A01', 'A02', 'A03', 'A04']:\n    print(code, read_qty(stock, code))\n```\n```text\nA01 30\nA02 数量が不正\nA03 数量が不正\nA04 未登録\n```\n実行すると、A01 30、A02 数量が不正、A03 数量が不正、A04 未登録 の4行が表示されます。'三十' は数字として読めないので ValueError、None は int が受け付けない型なので TypeError ですが、どちらもタプルでまとめた except 節で受け止めています。'A04' は辞書にないので、stock[code] の時点で KeyError になります。\nまとめるときは丸括弧が必要です。except ValueError, TypeError: のように括弧なしでカンマを書くと、Python 3 では構文エラーになります。古い Python 2 の書き方に似ていますが、Python 3 では使えません。また、except ValueError or TypeError: のように or や and でつなぐ書き方は、文法エラーにはならないものの、式の結果の1つの型だけを指定したことになり、意図どおりにはまとまりません。\nexcept 節の順序にも意味があります。例外の型には親子の関係があり、except 節に親の型を書くと、子の型の例外も受け止めます。Exception は、ここで挙げた ZeroDivisionError・NameError・TypeError・ValueError・IndexError・KeyError を含む、ほとんどの組み込み例外の親にあたります。そのため、except Exception: を先に書くと、後ろに書いた具体的な except 節には順番が回ってきません。\n```python\ndata = [10, 20]\ntry:\n    print(data[5])\nexcept Exception:\n    print('何かのエラー')\nexcept IndexError:\n    print('範囲外')\n```\n```text\n何かのエラー\n```\n実行すると 何かのエラー と表示されます。IndexError は Exception の仲間なので、上にある except Exception: に合ってしまい、except IndexError: は実行されません。このように順番が回ってこない except 節があっても、Python はエラーを出さないので気づきにくい点に注意します。具体的な型を先に、広い型を後に書くのが決まりごとです。\n実務では、想定している例外（キーがない、数字でない、など）を具体的な型で順に受け止め、最後に必要なら except Exception: で想定外のものをまとめて記録する、という並べ方をよく使います。"
+   },
+   {
+    "heading": "as で例外を受け取る・else 節",
+    "body": "except 節に as と名前を付けると、発生した例外のオブジェクトをその名前で受け取れます。except ValueError as err: と書けば、err に例外のオブジェクトが入ります。print(err) とすると、トレースバックの最後の行に出る説明の文面が表示されます。type(err).__name__ とすると、ValueError のような型名を文字列で取り出せます。どの型の例外を受け止めたかを記録に残したいときに便利です。\ntry 文には、すべての except 節の後ろに else 節を付けられます。else 節は、try 節で例外が起きなかったときにだけ実行されます。例外が起きて except 節が実行された場合は、else 節は実行されません。\n```python\nvalues = ['5', 'x', '7']\nfor v in values:\n    try:\n        n = int(v)\n    except ValueError as err:\n        print('変換できない:', type(err).__name__)\n    else:\n        print('変換できた:', n * 2)\n```\n```text\n変換できた: 10\n変換できない: ValueError\n変換できた: 14\n```\n実行すると、変換できた: 10、変換できない: ValueError、変換できた: 14 の3行が表示されます。'x' の回だけ except 節が実行され、else 節は飛ばされます。\nelse 節を使う理由は、try 節を「例外が起きうる処理だけ」に絞るためです。続きの処理まで try 節に入れると、その続きの処理で起きた例外まで同じ except 節で受け止めてしまい、どこで起きたのかが分からなくなります。else 節の中で起きた例外は、同じ try 文の except 節では受け止められず、外側へ伝わります。\n```python\ndef per_person(text):\n    try:\n        n = int(text)\n    except ValueError:\n        return '人数が数字ではない'\n    else:\n        return 1200 // n\n\nfor t in ['4', 'abc', '0']:\n    try:\n        print(per_person(t))\n    except ZeroDivisionError:\n        print('外側で0除算を受け止めた')\n```\n```text\n300\n人数が数字ではない\n外側で0除算を受け止めた\n```\n実行すると、300、人数が数字ではない、外側で0除算を受け止めた の3行が表示されます。'0' は int に変換できるので例外は起きず、else 節に進みます。そこで 1200 // 0 が ZeroDivisionError になりますが、関数の中の except ValueError: では受け止められず、呼び出し元の try 文で受け止められています。// は整数どうしの切り捨ての割り算なので、1200 // 4 の結果は整数の 300 です。\n書く順番は、try 節、except 節（いくつでも）、else 節です。else 節は except 節より前には書けず、except 節を1つも書かずに try 節と else 節だけを書くと構文エラーになります。for 文や while 文にも else 節がありますが、ループの else は「break しなかったとき」、try の else は「例外が起きなかったとき」に実行される点が違います。\nもう1つ、as で付けた名前は、その except 節の中だけで使うものです。except 節が終わると、その名前は消されます。except 節の外で同じ名前を使うと NameError になるので、例外の情報を後で使いたいときは、except 節の中で別の変数に必要な値を入れておきます。"
+   },
+   {
+    "heading": "間違えやすい点のまとめ",
+    "body": "・構文エラーは実行前に見つかり、スクリプトは1行目も実行されない。例外は実行の途中で起き、その行の手前までは実行済み\n・IndentationError（字下げの誤り）も構文エラーの一種。同じファイルの構文エラーは try 文では受け止められない\n・0 で割ると ZeroDivisionError。/ だけでなく // と % でも起きる\n・型が違えば TypeError（'在庫' + 5、len(100)、引数の数の不足）、型は合うが中身が不適切なら ValueError（int('abc')、int('3.5')、int('')）\n・リストや文字列の範囲外は IndexError、辞書にないキーは KeyError。数値のキーの辞書でも KeyError\n・例外が起きると try 節の残りは飛ばされ、合った except 節を実行したあと try 文の次へ進む\n・どの except 節にも合わない例外は外へ伝わり、受け止める所がなければプログラムが止まる\n・except 節は上から調べ、最初に合った1つだけを実行する。Exception を先に書くと後ろの具体的な節は実行されない\n・複数の型をまとめるときは except (ValueError, TypeError): と丸括弧で囲む。括弧なしのカンマは構文エラー\n・as の名前には例外のオブジェクトが入る。except 節が終わるとその名前は消える\n・else 節は例外が起きなかったときだけ実行され、except 節の後ろに書く。else 節の中の例外は同じ try 文では受け止められない"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "b-er1-01",
+   "question": "構文エラーと例外の違いの説明として、正しいものはどれか。",
+   "choices": [
+    "構文エラーは実行前に見つかり、例外は実行の途中で起きる",
+    "構文エラーは実行の途中で起き、例外は実行前に見つかる",
+    "構文エラーも例外も、実行前の文法チェックで見つかる",
+    "構文エラーも例外も、起きた行より前の文は実行される"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "構文エラーは、動かし始める前にファイル全体の書き方を確かめる段階で見つかります。例外は、文法が正しくても実行中の操作（0 で割るなど）で起きます。そのため構文エラーのスクリプトは1行も動かず、例外では起きた行の手前までは実行されています。",
+   "wrongChoiceExplanations": {
+    "1": "見つかるタイミングを入れ替えた説明で、書き方の誤りは動かす前の段階で分かります。",
+    "2": "0 で割るような問題は、その行を実際に実行してみるまで分からないので、事前のチェックでは見つかりません。",
+    "3": "書き方の誤りがあるスクリプトは、誤りより前の行も含めて1行も実行されません。"
+   },
+   "domain": "errors",
+   "service": "エラーの種類",
+   "difficulty": 1,
+   "tags": [
+    "構文エラー",
+    "例外"
+   ],
+   "beginnerNote": "書き方の誤りか、動かしてみての問題かで分かれます。"
+  },
+  {
+   "id": "b-er1-02",
+   "question": "Python のスクリプトで、ファイルの1行目も実行されずに止まる原因になるものはどれか。",
+   "choices": [
+    "辞書にないキーで値を取り出す行がある",
+    "if の行の末尾のコロンが抜けている",
+    "0 で割り算をしている行がある",
+    "まだ代入していない変数を使う行がある"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "コロンの書き忘れは文法の誤りなので、実行前のチェックで SyntaxError として見つかり、スクリプトは1行目から実行されません。ほかの3つは書き方としては正しく、その行を実行したときに例外が起きるので、手前の行までは実行されます。",
+   "wrongChoiceExplanations": {
+    "0": "辞書にないキーは実行して初めて分かる問題で、KeyError はその行に来たときに起きます。",
+    "2": "0 での割り算は ZeroDivisionError で、その行を実行するまでの文は動きます。",
+    "3": "代入前の変数を使うと NameError ですが、起きるのはその行を実行したときです。"
+   },
+   "domain": "errors",
+   "service": "エラーの種類",
+   "difficulty": 1,
+   "tags": [
+    "構文エラー",
+    "スクリプト"
+   ],
+   "beginnerNote": "文法の誤りは動かす前に見つかります。"
+  },
+  {
+   "id": "b-er1-03",
+   "question": "次のコードを実行すると、どうなるか。\n```python\nprices = [100, 250, 80]\nprint(prices[3])\n```",
+   "choices": [
+    "KeyError が発生する",
+    "80 と表示される",
+    "IndexError が発生する",
+    "ValueError が発生する"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "リストのインデックスは 0 から数えるので、3つの要素は prices[0]〜prices[2] です。prices[3] は範囲の外なので IndexError が発生します。番号で位置を指定するリストや文字列の範囲外は IndexError、辞書にないキーは KeyError と区別します。",
+   "wrongChoiceExplanations": {
+    "0": "辞書にないキーを指定したときの例外で、番号で位置を指定するリストでは起きません。",
+    "1": "インデックスを 1 から数えたときの値で、最後の要素の番号は 2 です。",
+    "3": "int('abc') のように値の中身が不適切なときの例外で、位置の指定とは関係しません。"
+   },
+   "domain": "errors",
+   "service": "主な例外の型",
+   "difficulty": 1,
+   "tags": [
+    "IndexError",
+    "リスト"
+   ],
+   "beginnerNote": "リストの番号は 0 から数えます。",
+   "run": {
+    "stdout": "例外: IndexError",
+    "choice": false
+   }
+  },
+  {
+   "id": "b-er1-04",
+   "question": "次のコードを実行すると、どうなるか。\n```python\nstock = {'りんご': 12, 'みかん': 30}\nprint(stock['ぶどう'])\n```",
+   "choices": [
+    "None と表示される",
+    "IndexError が発生する",
+    "NameError が発生する",
+    "KeyError が発生する"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "辞書に 'ぶどう' というキーはないので、[ ] で取り出すと KeyError が発生します。キーがないときに None を返すのは get メソッドを使った場合で、[ ] で取り出すときは例外になります。",
+   "wrongChoiceExplanations": {
+    "0": "get メソッドで取り出したときの結果で、[ ] で取り出すと止まります。",
+    "1": "リストの範囲外を指定したときの例外で、辞書ではキーで探すので起きません。",
+    "2": "未定義の名前を使ったときの例外で、ここでは変数 stock は定義済みです。"
+   },
+   "domain": "errors",
+   "service": "主な例外の型",
+   "difficulty": 1,
+   "tags": [
+    "KeyError",
+    "辞書"
+   ],
+   "beginnerNote": "辞書はキーで値を探します。",
+   "run": {
+    "stdout": "例外: KeyError",
+    "choice": false
+   }
+  },
+  {
+   "id": "b-er1-05",
+   "question": "次のコードを実行すると、どうなるか。\n```python\nqty = int('12個')\nprint(qty)\n```",
+   "choices": [
+    "ValueError が発生する",
+    "TypeError が発生する",
+    "12 と表示される",
+    "SyntaxError が発生する"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "int は文字列を受け付けますが、'12個' は数字として読めない文字が混じっているので、値の中身が不適切として ValueError が発生します。型は合っているが中身がおかしい、という場合の例外です。",
+   "wrongChoiceExplanations": {
+    "1": "受け付けない型を渡したときの例外で、int は文字列という型そのものは受け付けます。",
+    "2": "数字の部分だけを読み取ると考えた結果で、int は文字列全体が数字でないと変換しません。",
+    "3": "書き方の誤りではなく、実行してみて初めて分かる値の問題です。"
+   },
+   "domain": "errors",
+   "service": "主な例外の型",
+   "difficulty": 1,
+   "tags": [
+    "ValueError",
+    "int"
+   ],
+   "beginnerNote": "型は合っているか、中身は正しいかで考えます。",
+   "run": {
+    "stdout": "例外: ValueError",
+    "choice": false
+   }
+  },
+  {
+   "id": "b-er1-06",
+   "question": "次のコードを実行すると、どうなるか。\n```python\ncount = 5\nprint('在庫' + count)\n```",
+   "choices": [
+    "在庫5 と表示される",
+    "TypeError が発生する",
+    "ValueError が発生する",
+    "NameError が発生する"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "+ で文字列と整数をつなぐことはできないので、型が合わない操作として TypeError が発生します。つなげたいときは str(count) で文字列に直します。値の中身ではなく、型の組み合わせが問題です。",
+   "wrongChoiceExplanations": {
+    "0": "数値が自動で文字列に直されると考えた結果で、Python は型の違う値を + で自動的にはつなぎません。",
+    "2": "型は合っていて中身が不適切なときの例外で、ここでは文字列と整数という型の組み合わせが原因です。",
+    "3": "未定義の名前のときの例外で、count は1行目で定義されています。"
+   },
+   "domain": "errors",
+   "service": "主な例外の型",
+   "difficulty": 1,
+   "tags": [
+    "TypeError",
+    "文字列"
+   ],
+   "beginnerNote": "文字列と数値を + でつなげるかを考えます。",
+   "run": {
+    "stdout": "例外: TypeError",
+    "choice": false
+   }
+  },
+  {
+   "id": "b-er1-07",
+   "question": "次のコードを実行すると、どうなるか。\n```python\ntotal_price = 1500\nprint(totl_price)\n```",
+   "choices": [
+    "1500 と表示される",
+    "SyntaxError が発生する",
+    "NameError が発生する",
+    "KeyError が発生する"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "2行目の totl_price は、1行目で代入した total_price とつづりが違い、どこでも定義されていない名前です。定義されていない名前を使うと NameError が発生します。書き方としては正しいので、実行前の文法チェックでは見つかりません。",
+   "wrongChoiceExplanations": {
+    "0": "似た名前を同じ変数とみなした結果で、Python は1文字でも違えば別の名前として扱います。",
+    "1": "つづりの違う名前も文法上は正しい変数名なので、書き方の誤りにはなりません。",
+    "3": "辞書にキーがないときの例外で、ここでは辞書を使っていません。"
+   },
+   "domain": "errors",
+   "service": "主な例外の型",
+   "difficulty": 1,
+   "tags": [
+    "NameError",
+    "変数"
+   ],
+   "beginnerNote": "変数名のつづりを1文字ずつ比べます。",
+   "run": {
+    "stdout": "例外: NameError",
+    "choice": false
+   }
+  },
+  {
+   "id": "b-er1-08",
+   "question": "次のコードを実行すると、どうなるか。\n```python\nboxes = 0\nprint(24 % boxes)\n```",
+   "choices": [
+    "0 と表示される",
+    "24 と表示される",
+    "ValueError が発生する",
+    "ZeroDivisionError が発生する"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "% は割り算の余りを求める演算子なので、右側が 0 だと割り算ができず ZeroDivisionError が発生します。/ だけでなく、// や % でも 0 で割ると同じ例外になります。",
+   "wrongChoiceExplanations": {
+    "0": "0 で割った余りを 0 とみなした結果で、余りを求める計算でも 0 では割れません。",
+    "1": "割れないときは元の数が余ると考えた結果で、Python はこの計算を例外として止めます。",
+    "2": "値の中身が不適切なときの例外ですが、0 での割り算には専用の例外の型があります。"
+   },
+   "domain": "errors",
+   "service": "主な例外の型",
+   "difficulty": 1,
+   "tags": [
+    "ZeroDivisionError",
+    "演算子"
+   ],
+   "beginnerNote": "% も割り算の一種です。",
+   "run": {
+    "stdout": "例外: ZeroDivisionError",
+    "choice": false
+   }
+  },
+  {
+   "id": "b-er1-09",
+   "question": "try 文の except 節が実行されるのはどんなときか。正しいものはどれか。",
+   "choices": [
+    "try 節の中で、except に書いた型の例外が発生したとき",
+    "try 節の中の文が、すべてエラーなしで終わったとき",
+    "try 節の中に、構文エラーがある行が含まれているとき",
+    "try 文の後ろに書いた文が、すべて終わったとき"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "except 節は、try 節の実行中に例外が起き、その型が except に書いた型と合ったときに実行されます。例外が起きなければ except 節は飛ばされます。構文エラーは実行前に見つかるので、try 文では受け止められません。",
+   "wrongChoiceExplanations": {
+    "1": "エラーなしで終わったときは、受け止める節は飛ばされて次の文へ進みます。",
+    "2": "書き方の誤りは実行前に見つかるので、try 文が動く前にスクリプト全体が止まります。",
+    "3": "受け止める節は try 文の一部で、try 文の後ろの文が終わるのを待って動くものではありません。"
+   },
+   "domain": "errors",
+   "service": "try と except",
+   "difficulty": 1,
+   "tags": [
+    "try",
+    "except"
+   ],
+   "beginnerNote": "except は「起きたとき」の処理を書く場所です。"
+  },
+  {
+   "id": "b-er1-10",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\ntry:\n    print('A')\n    x = 10 / 0\n    print('B')\nexcept ZeroDivisionError:\n    print('C')\nprint('D')\n```",
+   "choices": [
+    "A B C D",
+    "A C D",
+    "A C",
+    "C D"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "try 節の print('A') は実行されます。次の 10 / 0 で ZeroDivisionError が起きると、try 節の残りの print('B') は飛ばされ、except 節の print('C') が実行されます。例外を受け止めたあとは try 文の次へ進むので、最後に D も表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "例外が起きたあとも try 節の残りが実行されると考えた結果で、残りは飛ばされます。",
+    "2": "例外を受け止めたらプログラムが終わると考えた結果で、受け止めたあとは try 文の次の文へ進みます。",
+    "3": "例外が起きると try 節の最初から取り消されると考えた結果で、起きる前の文はすでに実行済みです。"
+   },
+   "domain": "errors",
+   "service": "try と except",
+   "difficulty": 2,
+   "tags": [
+    "try",
+    "実行の流れ"
+   ],
+   "beginnerNote": "例外の後の try 節の残りがどうなるかが要点です。",
+   "run": {
+    "stdout": "A\nC\nD"
+   }
+  },
+  {
+   "id": "b-er1-11",
+   "question": "ValueError と TypeError を1つの except 節でまとめて受け止めたい。正しい書き方はどれか。",
+   "choices": [
+    "except ValueError and TypeError:",
+    "except ValueError, TypeError:",
+    "except (ValueError, TypeError):",
+    "except [ValueError, TypeError]:"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "複数の型を1つの except 節で受け止めるときは、型名を丸括弧で囲んだタプルにします。括弧のないカンマ区切りは Python 3 では構文エラーです。and でつなぐと式の結果の1つの型だけを指定したことになり、まとめて受け止めることにはなりません。",
+   "wrongChoiceExplanations": {
+    "0": "and でつないだ式は1つの型に評価されるので、2つの型をまとめた指定にはなりません。",
+    "1": "括弧のないカンマ区切りは古い Python 2 に似た書き方で、Python 3 では構文エラーになります。",
+    "3": "角括弧のリストは型のまとまりとして使えず、例外が起きた時点で、受け止める型の指定が不正だという別の例外が起きます。"
+   },
+   "domain": "errors",
+   "service": "複数の except",
+   "difficulty": 1,
+   "tags": [
+    "except",
+    "タプル"
+   ],
+   "beginnerNote": "まとめる入れ物の種類が大事です。"
+  },
+  {
+   "id": "b-er1-12",
+   "question": "except ValueError as err: と書いたとき、err に入るものとして正しいものはどれか。",
+   "choices": [
+    "例外が起きた行の行番号",
+    "try 節で最後に代入された値",
+    "例外の型名を表す文字列",
+    "発生した例外のオブジェクト"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "as の後ろの名前には、発生した例外のオブジェクトが入ります。print(err) とすると説明の文面が表示され、型名の文字列がほしいときは type(err).__name__ のように取り出します。",
+   "wrongChoiceExplanations": {
+    "0": "行番号はトレースバックに表示される情報で、as の名前に直接入るものではありません。",
+    "1": "try 節の中の変数とは関係なく、as の名前には起きた例外そのものが入ります。",
+    "2": "型名の文字列は、受け取ったものから type(err).__name__ で取り出す必要があります。"
+   },
+   "domain": "errors",
+   "service": "except の as",
+   "difficulty": 1,
+   "tags": [
+    "as",
+    "例外オブジェクト"
+   ],
+   "beginnerNote": "as は例外そのものに名前を付けます。"
+  },
+  {
+   "id": "b-er1-13",
+   "question": "try 文の else 節が実行されるのはどんなときか。正しいものはどれか。",
+   "choices": [
+    "try 節で例外が発生しなかったとき",
+    "try 節で例外が発生し、except 節が終わったあと",
+    "どの except 節にも合わない例外が起きたとき",
+    "例外が起きたかどうかに関係なく、最後に毎回"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "try 文の else 節は、try 節が例外を起こさずに最後まで実行されたときにだけ実行されます。例外が起きて except 節が実行された場合は飛ばされます。例外が起きうる処理だけを try 節に置き、その続きを else 節に書く使い方をします。",
+   "wrongChoiceExplanations": {
+    "1": "例外を受け止めた場合は、except 節のあとにこの節へは進まず、try 文の次へ進みます。",
+    "2": "合わない例外は try 文の外へ伝わるので、この節は実行されません。",
+    "3": "例外の有無で実行するかどうかが分かれる節で、毎回動くわけではありません。"
+   },
+   "domain": "errors",
+   "service": "else 節",
+   "difficulty": 1,
+   "tags": [
+    "else",
+    "try"
+   ],
+   "beginnerNote": "ループの else と同じく条件つきで動きます。"
+  },
+  {
+   "id": "b-er1-14",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\ncodes = ['A1', 'B2']\ntry:\n    print(codes[2])\nexcept Exception:\n    print('エラー')\nexcept IndexError:\n    print('範囲外')\n```",
+   "choices": [
+    "範囲外",
+    "エラー",
+    "エラー 範囲外",
+    "B2"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "codes[2] は範囲外なので IndexError が起きます。except 節は上から調べられ、IndexError は Exception の仲間なので、先に書かれた except Exception: に合います。合った1つだけを実行するので、エラー とだけ表示され、except IndexError: には順番が回ってきません。",
+   "wrongChoiceExplanations": {
+    "0": "具体的な型の節が優先されると考えた結果で、実際は上から順に調べて最初に合った節を実行します。",
+    "2": "合う節をすべて実行すると考えた結果で、実行されるのは最初に合った1つだけです。",
+    "3": "インデックスを 1 から数えたときの値で、2つの要素の番号は 0 と 1 です。"
+   },
+   "domain": "errors",
+   "service": "except の順序",
+   "difficulty": 2,
+   "tags": [
+    "except",
+    "順序"
+   ],
+   "beginnerNote": "except 節を調べる向きと、いくつ実行されるかに注目します。",
+   "run": {
+    "stdout": "エラー"
+   }
+  },
+  {
+   "id": "b-er1-15",
+   "question": "try 節で、どの except 節の型にも合わない例外が発生したときの動きとして、正しいものはどれか。",
+   "choices": [
+    "例外は無視され、try 文の次の文から実行が続く",
+    "いちばん最後に書いた except 節が代わりに実行される",
+    "例外は try 文の外へ伝わり、受け止める所がなければ止まる",
+    "try 節の先頭に戻って、もう一度実行し直される"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "型の合う except 節がないと、その try 文では例外を受け止められず、外側の try 文や関数の呼び出し元へ伝わります。どこにも受け止める所がなければ、トレースバックを表示してプログラムが止まります。",
+   "wrongChoiceExplanations": {
+    "0": "合わない例外を黙って捨てる動きは Python にはなく、受け止めない限り例外は残ります。",
+    "1": "型が合わない節は実行されないので、最後の節が代わりを務めることはありません。",
+    "3": "Python は自動でやり直さないので、繰り返したいときはループなどで自分で書きます。"
+   },
+   "domain": "errors",
+   "service": "例外の伝わり方",
+   "difficulty": 2,
+   "tags": [
+    "例外",
+    "伝わり方"
+   ],
+   "beginnerNote": "受け止められなかった例外の行き先を考えます。"
+  },
+  {
+   "id": "q-er1-01",
+   "question": "次のコードの出力はどれか。\n```python\nrows = ['30', '', '15', 'x']\ntotal = 0\nfor r in rows:\n    try:\n        total += int(r)\n    except ValueError:\n        total += 1\nprint(total)\n```",
+   "choices": [
+    "45",
+    "30",
+    "46",
+    "47"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "'30' と '15' は整数に変換されて足されます。空の文字列 '' と 'x' は数字として読めないので int で ValueError が起き、except 節でそれぞれ 1 が足されます。30 + 1 + 15 + 1 で 47 です。try 文がループの中にあるので、例外のあともループは続きます。",
+   "wrongChoiceExplanations": {
+    "0": "変換できなかった行では何も足さないと読んだ値で、except 節でも加算しています。",
+    "1": "最初に変換できなかった行でループ全体が止まると読んだ値ですが、try 文はループの内側にあります。",
+    "2": "空の文字列を int で 0 に変換できると考えた値で、空の文字列も数字としては読めません。"
+   },
+   "domain": "errors",
+   "service": "コードの実行結果",
+   "difficulty": 2,
+   "tags": [
+    "try",
+    "for",
+    "ValueError"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "47"
+   }
+  },
+  {
+   "id": "q-er1-02",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\ndef average(values):\n    return sum(values) / len(values)\n\nfor group in [[80, 90], [], [70]]:\n    try:\n        print(average(group))\n    except ZeroDivisionError:\n        print('データなし')\n```",
+   "choices": [
+    "85.0 データなし 70.0",
+    "85 データなし 70",
+    "85.0 0 70.0",
+    "85.0 データなし"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "[80, 90] は 170 / 2 で 85.0、[70] は 70 / 1 で 70.0 です。空のリストは sum が 0、len が 0 なので 0 / 0 で ZeroDivisionError が起きます。関数の中で起きた例外も呼び出し元の try 文で受け止められ、データなし と表示されてループは続きます。",
+   "wrongChoiceExplanations": {
+    "1": "/ の結果を整数のまま表示すると考えた並びで、/ で割った結果は割り切れても小数の形になります。",
+    "2": "空のリストの平均を 0 として計算すると考えた並びで、要素数で割る段階で割り算ができません。",
+    "3": "例外を受け止めたあとでループが終わると考えた並びで、受け止めたあとは次の要素へ進みます。"
+   },
+   "domain": "errors",
+   "service": "コードの実行結果",
+   "difficulty": 2,
+   "tags": [
+    "try",
+    "関数",
+    "ZeroDivisionError"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "85.0\nデータなし\n70.0"
+   }
+  },
+  {
+   "id": "q-er1-03",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\nitems = {'pen': 120}\nfor key in ['pen', 'note']:\n    try:\n        price = items[key]\n        print(key, price // 0)\n    except KeyError:\n        print(key, '未登録')\n    except ZeroDivisionError:\n        print(key, '0で割った')\n```",
+   "choices": [
+    "pen 120 note 未登録",
+    "pen 0で割った note 未登録",
+    "pen 0で割った note 0で割った",
+    "pen 0で割った"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "'pen' は辞書にあるので price は 120 になり、次の price // 0 で ZeroDivisionError が起きて pen 0で割った と表示されます。'note' は辞書にないので items[key] の時点で KeyError が起き、割り算までは進まずに note 未登録 と表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "辞書から取り出せた値がそのまま表示されると読んだ並びで、表示の前に 0 での割り算があります。",
+    "2": "どちらの回も割り算まで進むと読んだ並びで、2回目はその前の取り出しで止まっています。",
+    "3": "1回目の例外でループ全体が終わると読んだ並びで、受け止めたあとは次の回へ進みます。"
+   },
+   "domain": "errors",
+   "service": "コードの実行結果",
+   "difficulty": 2,
+   "tags": [
+    "except",
+    "KeyError",
+    "辞書"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "pen 0で割った\nnote 未登録"
+   }
+  },
+  {
+   "id": "q-er1-04",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\ndata = ['5', None, '7x']\nfor v in data:\n    try:\n        print(int(v) * 2)\n    except (TypeError, ValueError) as e:\n        print(type(e).__name__)\n```",
+   "choices": [
+    "10 ValueError ValueError",
+    "10 TypeError TypeError",
+    "10 TypeError ValueError",
+    "10 ValueError TypeError"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "'5' は 5 に変換されて 10 が表示されます。None は int が受け付けない型なので TypeError、'7x' は文字列ですが数字として読めないので ValueError です。どちらもタプルでまとめた except 節で受け止められ、type(e).__name__ で型名が表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "None も値の中身の問題と考えた並びで、None はそもそも int が受け付けない型です。",
+    "1": "'7x' も型の問題と考えた並びで、文字列は受け付けたうえで中身が読めないという例外になります。",
+    "3": "2つの例外の型を入れ替えた並びで、型の問題と中身の問題の区別が逆になっています。"
+   },
+   "domain": "errors",
+   "service": "コードの実行結果",
+   "difficulty": 3,
+   "tags": [
+    "except",
+    "as",
+    "タプル"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "10\nTypeError\nValueError"
+   }
+  },
+  {
+   "id": "q-er1-05",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\nfor text in ['8', 'eight']:\n    try:\n        n = int(text)\n    except ValueError:\n        print('NG')\n    else:\n        print('OK', n + 1)\nprint('end')\n```",
+   "choices": [
+    "OK 9 NG OK 9 end",
+    "NG end",
+    "OK 9 end",
+    "OK 9 NG end"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "'8' は変換できるので例外が起きず、else 節で OK 9 が表示されます。'eight' は ValueError になり、except 節で NG が表示され、else 節は飛ばされます。ループが終わったあとに end が表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "else 節が例外のあとにも毎回実行されると読んだ並びで、例外が起きた回には実行されません。",
+    "1": "最初の回で else 節に進まないと読んだ並びですが、'8' は問題なく変換できます。",
+    "2": "2回目の例外で表示が何も出ないと読んだ並びで、受け止めた節にも表示の処理があります。"
+   },
+   "domain": "errors",
+   "service": "コードの実行結果",
+   "difficulty": 2,
+   "tags": [
+    "else",
+    "try",
+    "for"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "OK 9\nNG\nend"
+   }
+  },
+  {
+   "id": "q-er1-06",
+   "question": "次のコードを実行したときの動きとして、正しいものはどれか。\n```python\ntry:\n    n = int('0')\nexcept ZeroDivisionError:\n    print('0で割った')\nelse:\n    print(10 / n)\n```",
+   "choices": [
+    "ZeroDivisionError が発生して止まる",
+    "0で割った と表示される",
+    "0.0 と表示される",
+    "ValueError が発生して止まる"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "int('0') は問題なく 0 になるので、try 節では例外が起きず else 節に進みます。else 節の 10 / n で ZeroDivisionError が起きますが、else 節の中の例外は同じ try 文の except 節では受け止められないので、そのまま止まります。",
+   "wrongChoiceExplanations": {
+    "1": "else 節の例外も同じ try 文で受け止められると考えた動きで、受け止められるのは try 節の中の例外だけです。",
+    "2": "0 で割った結果を 0.0 と考えた動きで、割り算そのものができません。",
+    "3": "'0' という文字列は数字として読めるので、変換の段階では例外は起きません。"
+   },
+   "domain": "errors",
+   "service": "else 節",
+   "difficulty": 3,
+   "tags": [
+    "else",
+    "ZeroDivisionError"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "例外: ZeroDivisionError",
+    "choice": false
+   }
+  },
+  {
+   "id": "q-er1-07",
+   "question": "次のコードの出力はどれか。\n```python\ndef get_rate(rates, name):\n    try:\n        return rates[name]\n    except IndexError:\n        return '関数内'\n\nrates = {'A': 5}\ntry:\n    print(get_rate(rates, 'B'))\nexcept KeyError:\n    print('呼び出し元')\n```",
+   "choices": [
+    "関数内",
+    "呼び出し元",
+    "None",
+    "5"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "辞書にない 'B' を指定したので、関数の中で KeyError が起きます。関数の中の except は IndexError なので型が合わず、例外は呼び出し元へ伝わります。呼び出し元の except KeyError: が合うので、呼び出し元 と表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "関数の中の except 節で受け止めたと考えた結果で、そこに書かれた型は辞書のキーの例外とは別です。",
+    "2": "例外のときに関数が何も返さないと考えた結果で、例外が伝わると print まで進みません。",
+    "3": "辞書の中の別のキーの値で、存在しないキーを指定して 'A' の値が返ることはありません。"
+   },
+   "domain": "errors",
+   "service": "例外の伝わり方",
+   "difficulty": 3,
+   "tags": [
+    "例外の伝わり方",
+    "関数",
+    "KeyError"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "呼び出し元"
+   }
+  },
+  {
+   "id": "q-er1-08",
+   "question": "次のコードの出力はどれか。\n```python\ncount = 0\ntry:\n    count += 1\n    value = [10, 20][2]\n    count += 10\nexcept IndexError:\n    count += 100\nprint(count)\n```",
+   "choices": [
+    "111",
+    "100",
+    "101",
+    "11"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "try 節の最初の count += 1 は実行されて 1 になります。[10, 20][2] は範囲外なので IndexError が起き、try 節の残りの count += 10 は飛ばされます。except 節で 100 が足されるので、1 + 100 で 101 です。",
+   "wrongChoiceExplanations": {
+    "0": "例外のあとも try 節の残りが実行されると考えた値で、起きた行より後ろは飛ばされます。",
+    "1": "例外が起きると try 節の最初からなかったことになると考えた値で、起きる前の加算は残ります。",
+    "3": "インデックス 2 で要素が取り出せて例外が起きないと考えた値で、2つの要素の番号は 0 と 1 です。"
+   },
+   "domain": "errors",
+   "service": "コードの実行結果",
+   "difficulty": 2,
+   "tags": [
+    "try",
+    "実行の流れ",
+    "IndexError"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "101"
+   }
+  },
+  {
+   "id": "q-er1-09",
+   "question": "次のコードの ________ の部分に書いて、'不正' を画面に出せるものはどれか。\n```python\ntry:\n    n = int('3.5')\nexcept ________:\n    print('不正')\n```",
+   "choices": [
+    "TypeError",
+    "IndexError",
+    "NameError",
+    "ValueError"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "int は文字列を受け付けますが、'3.5' のように小数点を含む文字列は整数として読めないので ValueError が起きます。float('3.5') なら 3.5 に、int(3.5) なら 3 になりますが、int に小数点を含む文字列を渡すと変換できません。",
+   "wrongChoiceExplanations": {
+    "0": "受け付けない型を渡したときの例外で、文字列は int が受け付ける型です。",
+    "1": "リストや文字列の範囲外を指定したときの例外で、ここでは位置を指定していません。",
+    "2": "未定義の名前を使ったときの例外で、このコードに定義されていない名前はありません。"
+   },
+   "domain": "errors",
+   "service": "主な例外の型",
+   "difficulty": 2,
+   "tags": [
+    "ValueError",
+    "int"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-er1-10",
+   "question": "sales は ['10', 'x', '5'] のような文字列のリストとする。整数に変換できない要素だけを飛ばし、残りの合計を total に求めたい。正しく動くものはどれか。\nア\n```python\ntotal = 0\nfor s in sales:\n    try:\n        total += int(s)\n    except ValueError:\n        continue\n```\nイ\n```python\ntotal = 0\ntry:\n    for s in sales:\n        total += int(s)\nexcept ValueError:\n    pass\n```\nウ\n```python\ntotal = 0\nfor s in sales:\n    try:\n        total += int(s)\n    except TypeError:\n        pass\n```\nエ\n```python\ntotal = 0\nfor s in sales:\n    try:\n        n = int(s)\n    except ValueError:\n        pass\n    total += n\n```",
+   "choices": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "try 文をループの中に置き、変換できない要素で起きる ValueError を受け止めて continue で次の要素へ進む書き方なら、'x' だけが飛ばされ 10 と 5 が足されます。try 文の位置と、受け止める型の両方が合っている必要があります。",
+   "wrongChoiceExplanations": {
+    "1": "ループ全体を try 文で囲んでいるので、'x' で例外が起きた時点でループの外へ出て、後ろの '5' が足されません。",
+    "2": "文字列を int に渡したときの読めない中身の例外とは型が違うので受け止められず、'x' で止まります。",
+    "3": "例外を受け止めたあとも加算の行に進むので、'x' の回に前の回の n がもう一度足されます。"
+   },
+   "domain": "errors",
+   "service": "正しく動くコード",
+   "difficulty": 3,
+   "tags": [
+    "try",
+    "for",
+    "continue"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-er1-11",
+   "question": "次のコードの出力はどれか。\n```python\nseats = {1: '田中', 2: '佐藤'}\ntry:\n    print(seats[0])\nexcept IndexError:\n    print('範囲外')\nexcept KeyError:\n    print('未登録')\n```",
+   "choices": [
+    "範囲外",
+    "未登録",
+    "田中",
+    "None"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "seats は辞書なので、seats[0] は番号の0番目ではなく、キーが 0 の値を探します。キー 0 は辞書にないので KeyError が起き、except KeyError: の節で 未登録 と表示されます。キーが数値でも、辞書にないキーなら KeyError です。",
+   "wrongChoiceExplanations": {
+    "0": "辞書をリストのように番号で扱ったと考えた結果で、辞書ではキーで探すので範囲外の例外は起きません。",
+    "2": "先頭の要素が取り出されると考えた結果で、辞書の [0] はキーが 0 の値を探します。",
+    "3": "get メソッドで取り出したときのような結果で、[ ] で取り出すと例外になります。"
+   },
+   "domain": "errors",
+   "service": "主な例外の型",
+   "difficulty": 3,
+   "tags": [
+    "KeyError",
+    "辞書",
+    "IndexError"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "未登録"
+   }
+  },
+  {
+   "id": "q-er1-12",
+   "question": "次のコードの出力はどれか。\n```python\ndef tax(price, rate):\n    return price * rate\n\ntry:\n    print(tax(1000))\nexcept TypeError:\n    print('引数不足')\nexcept ValueError:\n    print('値が不正')\n```",
+   "choices": [
+    "値が不正",
+    "None",
+    "引数不足",
+    "1000"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "tax は引数を2つ受け取る関数なのに、1つだけ渡して呼び出しています。関数の呼び出しで引数の数が合わないと TypeError が起きるので、except TypeError: の節が実行されます。引数の数の問題は、値の中身ではなく呼び出し方の問題です。",
+   "wrongChoiceExplanations": {
+    "0": "値の中身が不適切なときの例外の節で、引数の数が合わない呼び出しはこの型にはなりません。",
+    "1": "足りない引数に None が入ると考えた結果で、デフォルト値のない引数は省略できません。",
+    "3": "足りない引数が無視されて price だけが返ると考えた結果で、関数の本体まで進みません。"
+   },
+   "domain": "errors",
+   "service": "主な例外の型",
+   "difficulty": 2,
+   "tags": [
+    "TypeError",
+    "関数",
+    "引数"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "引数不足"
+   }
+  },
+  {
+   "id": "q-er1-13",
+   "question": "try 文の書き方の説明として、正しいものはどれか。",
+   "choices": [
+    "except 節は、1つの try 文に1つまでしか書けない",
+    "else 節は、except 節より前に書く",
+    "except 節を書かずに、try 節と else 節だけを書ける",
+    "1つの try 文に、型の違う except 節をいくつも並べられる"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "1つの try 文には、型の違う except 節をいくつでも並べられ、上から順に調べて最初に合った1つが実行されます。else 節を付けるときは、すべての except 節の後ろに書きます。except 節が1つもない try 文に else 節だけを付けると構文エラーです。",
+   "wrongChoiceExplanations": {
+    "0": "受け止める節の数には制限がなく、型ごとに別の処理を書き分けられます。",
+    "1": "書く順番を逆にした説明で、この節は受け止める節を書き終えたあとに置きます。",
+    "2": "受け止める節のない形にこの節を付けると、構文エラーになります。"
+   },
+   "domain": "errors",
+   "service": "try 文の書き方",
+   "difficulty": 2,
+   "tags": [
+    "try",
+    "except",
+    "else"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "q-er1-14",
+   "question": "次のコードの出力はどれか。\n```python\nmembers = ['森', '林']\nfor name in ['林', '木']:\n    try:\n        members.remove(name)\n    except ValueError:\n        members.append(name)\nprint(members)\n```",
+   "choices": [
+    "['森', '木']",
+    "['森']",
+    "['森', '林', '木']",
+    "['木']"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "1回目は '林' がリストにあるので remove で消え、['森'] になります。2回目の '木' はリストにないので remove で ValueError が起き、except 節で append され ['森', '木'] になります。remove は、リストにない値を指定すると ValueError を起こします。",
+   "wrongChoiceExplanations": {
+    "1": "リストにない値を remove しても何も起きないと考えた結果で、実際は例外になり受け止めた節が動きます。",
+    "2": "1回目の remove で要素が消えないと考えた結果で、リストにある値は取り除かれます。",
+    "3": "1回目に先頭の要素が消えると考えた結果で、remove は指定した値を探して取り除きます。"
+   },
+   "domain": "errors",
+   "service": "コードの実行結果",
+   "difficulty": 3,
+   "tags": [
+    "ValueError",
+    "リスト",
+    "remove"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "['森', '木']"
+   }
+  },
+  {
+   "id": "q-er1-15",
+   "question": "次のコードの出力はどれか。\n```python\ncode = 'AB'\nfor i in [-1, 1, 2]:\n    try:\n        print(code[i], end=' ')\n    except IndexError:\n        print('*', end=' ')\nprint()\n```",
+   "choices": [
+    "A B *",
+    "B B *",
+    "B B",
+    "* B *"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "code[-1] は後ろから1つ目の 'B'、code[1] は 0 から数えて2つ目の 'B' です。code[2] は範囲外なので IndexError が起き、except 節で * が表示されます。end=' ' によって改行せずに空白区切りで1行に並びます。",
+   "wrongChoiceExplanations": {
+    "0": "負のインデックスを先頭から数えると考えた並びで、-1 は後ろから数えます。",
+    "2": "範囲外を指定しても何も表示されないと考えた並びで、受け止めた節で記号を表示しています。",
+    "3": "負のインデックスも範囲外として扱われると考えた並びで、-1 は有効な位置です。"
+   },
+   "domain": "errors",
+   "service": "コードの実行結果",
+   "difficulty": 3,
+   "tags": [
+    "IndexError",
+    "文字列",
+    "インデックス"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "B B * "
+   }
+  },
+  {
+   "id": "d-er1-01",
+   "question": "操作と、それによって発生する例外の型の組み合わせとして、誤っているものはどれか。",
+   "choices": [
+    "int('3.5') を実行すると ValueError",
+    "len(2026) を実行すると TypeError",
+    "空のリスト [] から [0] で取り出すと KeyError",
+    "10 // 0 を実行すると ZeroDivisionError"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "空のリストに [0] を付けると、番号で指定した位置に要素がないので IndexError です。キーで探す辞書にないキーを指定したときの例外と取り違えないようにします。ほかの3つは、中身が整数として読めない文字列、長さのない整数への len、// での 0 除算という正しい組み合わせです。",
+   "wrongChoiceExplanations": {
+    "0": "正しい組み合わせです。int は文字列を受け付けますが、小数点を含む文字列は整数として読めません。",
+    "1": "正しい組み合わせです。整数には長さがないので、len に渡すと型の問題になります。",
+    "3": "正しい組み合わせです。切り捨ての割り算でも、右側が 0 なら割り算はできません。"
+   },
+   "domain": "errors",
+   "service": "主な例外の型",
+   "difficulty": 3,
+   "tags": [
+    "例外の型",
+    "IndexError",
+    "KeyError"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-er1-02",
+   "question": "辞書 prices から文字列 code をキーにして値を表示し、キーが辞書にないときだけ '未登録' を画面に出したい。prices は辞書、code は文字列として定義済みとする。正しく動くものはどれか。\nア\n```python\ntry:\n    print(prices[code])\nexcept IndexError:\n    print('未登録')\n```\nイ\n```python\ntry:\n    value = prices[code]\nexcept KeyError:\n    print('未登録')\nprint(value)\n```\nウ\n```python\ntry:\n    print(prices[code])\nexcept KeyError, IndexError:\n    print('未登録')\n```\nエ\n```python\ntry:\n    print(prices[code])\nexcept KeyError:\n    print('未登録')\n```",
+   "choices": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "辞書にないキーで取り出すと KeyError が起きるので、その型を except に書き、try 節で値を表示する書き方が条件に合います。キーがあれば値が表示されて except 節は飛ばされ、なければ 未登録 だけが表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "受け止める型が、番号で位置を指定する入れ物の範囲外の例外なので、辞書のキーがないときには合わずに止まります。",
+    "1": "キーがないときも最後の print(value) に進むので、value が定義されていない NameError で止まります。",
+    "2": "括弧なしのカンマで2つの型を並べているので、Python 3 では構文エラーになり1行も動きません。"
+   },
+   "domain": "errors",
+   "service": "正しく動くコード",
+   "difficulty": 3,
+   "tags": [
+    "except",
+    "KeyError",
+    "辞書"
+   ],
+   "beginnerNote": null,
+   "syntaxErrorOK": true
+  },
+  {
+   "id": "d-er1-03",
+   "question": "次のコードを実行したときの動きとして、正しいものはどれか。\n```python\ntry:\n    int('abc')\nexcept ValueError as err:\n    print('変換失敗')\nprint(type(err).__name__)\n```",
+   "choices": [
+    "変換失敗 と表示したあと NameError で止まる",
+    "変換失敗 と ValueError が順に表示される",
+    "ValueError だけが表示されて終わる",
+    "何も表示されずに SyntaxError で止まる"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "int('abc') の ValueError は except 節で受け止められ、変換失敗 と表示されます。ただし as で付けた名前 err は、その except 節が終わると消されます。最後の行で err を使うと、定義されていない名前として NameError が起きて止まります。",
+   "wrongChoiceExplanations": {
+    "1": "as で付けた名前が except 節の後も残ると考えた動きで、節を抜けた時点でその名前は消えています。",
+    "2": "受け止めた節の print が実行されないと考えた動きで、例外を受け止めたら節の中の文は実行されます。",
+    "3": "このコードは文法として正しく、問題が起きるのは実行中の最後の行です。"
+   },
+   "domain": "errors",
+   "service": "except の as",
+   "difficulty": 3,
+   "tags": [
+    "as",
+    "NameError"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "変換失敗\n例外: NameError",
+    "choice": false
+   }
+  },
+  {
+   "id": "d-er1-04",
+   "question": "次のコードの出力はどれか。\n```python\nrows = [('紙', '10'), ('鉛筆',), ('ペン', 'x'), ('のり', '3')]\ntotal = 0\nbad = 0\nfor row in rows:\n    try:\n        name, qty = row\n        total += int(qty)\n    except ValueError:\n        bad += 1\nprint(total, bad)\n```",
+   "choices": [
+    "13 1",
+    "13 2",
+    "10 1",
+    "23 1"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "('鉛筆',) は要素が1つなので、name, qty = row の展開で数が合わず ValueError です。('ペン', 'x') は展開できますが、int('x') で ValueError です。どちらも bad が増え、合計は 10 + 3 で 13 なので、13 2 と表示されます。",
+   "wrongChoiceExplanations": {
+    "0": "要素が1つの行は数えずに飛ばされると考えた値で、変数の数と要素の数が合わない展開も例外になります。",
+    "2": "最初の例外でループ全体が終わると考えた値で、try 文はループの内側にあるので次の行へ進みます。",
+    "3": "要素が1つの行で qty に前の行の値が残って足されると考えた値で、展開に失敗した行では加算まで進みません。"
+   },
+   "domain": "errors",
+   "service": "コードの実行結果",
+   "difficulty": 3,
+   "tags": [
+    "ValueError",
+    "タプル",
+    "アンパック"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "13 2"
+   }
+  },
+  {
+   "id": "d-er1-05",
+   "question": "try 文の else 節についての説明のうち、誤っているものはどれか。",
+   "choices": [
+    "else 節は、すべての except 節より後ろに書く",
+    "try 節で例外が起きた場合、else 節は実行されない",
+    "else 節の中で起きた例外も、同じ try 文の except 節で受け止められる",
+    "例外が起きうる処理だけを try 節に置き、続きを else 節に書ける"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "else 節の中で起きた例外は、同じ try 文の except 節の対象ではなく、外側の try 文や呼び出し元へ伝わります。だからこそ、続きの処理を else 節に分けておくと、受け止める範囲を try 節だけに絞れます。ほかの3つは書く位置・実行される条件・使い方を正しく述べています。",
+   "wrongChoiceExplanations": {
+    "0": "正しい説明です。受け止める節をすべて書いたあとに置く決まりで、前には書けません。",
+    "1": "正しい説明です。例外が起きた回は受け止めた節が動き、この節は飛ばされます。",
+    "3": "正しい説明です。受け止める範囲を狭くできるので、想定外の場所の例外を取り違えずに済みます。"
+   },
+   "domain": "errors",
+   "service": "else 節",
+   "difficulty": 3,
+   "tags": [
+    "else",
+    "try"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-er1-06",
+   "question": "次のア～エのうち、Python 3.9 で文法エラーになるものはどれか。\nア\n```python\ntry:\n    n = int('7')\nexcept ValueError as e:\n    print(e)\n```\nイ\n```python\ntry:\n    n = int('7')\nexcept (ValueError, TypeError):\n    pass\n```\nウ\n```python\ntry:\n    n = int('7')\nexcept ValueError:\n    pass\nelse:\n    print(n)\n```\nエ\n```python\ntry:\n    n = int('7')\nelse:\n    print(n)\n```",
+   "choices": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "else 節は except 節の後ろに付けるもので、except 節が1つもない try 文に else 節だけを付けると構文エラーになります。as で名前を付ける形、タプルで型をまとめる形、except 節のあとに else 節を置く形は、どれも正しい書き方です。",
+   "wrongChoiceExplanations": {
+    "0": "受け止めた例外に as で名前を付けて表示する、正しい書き方です。",
+    "1": "丸括弧で囲んだタプルで2つの型をまとめる、正しい書き方です。",
+    "2": "受け止める節を書いたあとに条件つきの節を置いているので、正しい順番です。"
+   },
+   "domain": "errors",
+   "service": "try 文の書き方",
+   "difficulty": 3,
+   "tags": [
+    "try",
+    "else",
+    "構文エラー"
+   ],
+   "beginnerNote": null,
+   "syntaxErrorOK": true
+  },
+  {
+   "id": "d-er1-07",
+   "question": "次のコードの出力はどれか。改行は空白で示す。\n```python\nstock = {'A': 3, 'B': 0}\nfor code in ['A', 'B', 'C']:\n    try:\n        print(code, 12 // stock[code])\n    except ZeroDivisionError:\n        print(code, '在庫0')\n    except Exception:\n        print(code, 'その他')\n```",
+   "choices": [
+    "A 4 B 在庫0 C その他",
+    "A 4 B その他 C その他",
+    "A 4 B 在庫0 C 在庫0",
+    "A 4 B 在庫0"
+   ],
+   "correctAnswers": [
+    0
+   ],
+   "explanation": "'A' は 12 // 3 で 4 です。'B' は 12 // 0 で ZeroDivisionError が起き、先に書かれた具体的な節で 在庫0 と表示されます。'C' は辞書にないので KeyError が起き、ZeroDivisionError の節には合わず、後ろの except Exception: で受け止められて その他 と表示されます。",
+   "wrongChoiceExplanations": {
+    "1": "広い型の節が優先されると考えた並びで、実際は上から調べて最初に合った節を実行します。",
+    "2": "辞書にないキーの例外も 0 除算の節で受け止められると考えた並びで、型が違うので合いません。",
+    "3": "辞書にないキーの例外がどの節にも合わずに止まると考えた並びで、後ろの広い型の節が受け止めます。"
+   },
+   "domain": "errors",
+   "service": "except の順序",
+   "difficulty": 3,
+   "tags": [
+    "except",
+    "Exception",
+    "辞書"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "A 4\nB 在庫0\nC その他"
+   }
+  },
+  {
+   "id": "d-er1-08",
+   "question": "ValueError と TypeError の区別の説明として、正しいものはどれか。",
+   "choices": [
+    "int('abc') は、引数の型が違うので TypeError になる",
+    "int('abc') は、型は受け付けるが中身が数字でないので ValueError になる",
+    "'在庫' + 5 は、値の中身が不適切なので ValueError になる",
+    "len(100) は、数値の中身が不適切なので ValueError になる"
+   ],
+   "correctAnswers": [
+    1
+   ],
+   "explanation": "int は文字列という型を受け付けるので、int('abc') は中身が数字として読めないという値の問題で ValueError です。'在庫' + 5 は文字列と整数を + でつなごうとした型の問題、len(100) は長さのない整数に len を使った型の問題で、どちらも TypeError です。",
+   "wrongChoiceExplanations": {
+    "0": "int は文字列という型そのものは受け付けるので、この場合は型の問題ではありません。",
+    "2": "文字列と整数を + でつなげないのは型の組み合わせの問題で、中身の問題ではありません。",
+    "3": "整数にはもともと長さという性質がないので、中身の良し悪しではなく、len に渡せない型の問題です。"
+   },
+   "domain": "errors",
+   "service": "主な例外の型",
+   "difficulty": 3,
+   "tags": [
+    "ValueError",
+    "TypeError"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-er1-09",
+   "question": "構文エラーについての説明のうち、誤っているものはどれか。",
+   "choices": [
+    "IndentationError は、構文エラーの一種である",
+    "スクリプトに構文エラーがあると、1行目の print も実行されない",
+    "同じファイル内の構文エラーは、try 文で囲めば受け止められる",
+    "対話モードでは、誤りに気づいた位置が ^ の記号で示される"
+   ],
+   "correctAnswers": [
+    2
+   ],
+   "explanation": "構文エラーは、try 文を含むプログラムが動き始める前の、文法を確かめる段階で見つかります。そのため同じファイルの構文エラーは、try 文で囲んでも受け止められません。ほかの3つは、字下げの誤りの扱い、スクリプトが1行も動かないこと、対話モードの表示を正しく述べています。",
+   "wrongChoiceExplanations": {
+    "0": "正しい説明です。字下げの誤りも書き方の誤りなので、文法の段階で見つかります。",
+    "1": "正しい説明です。実行前にファイル全体が確かめられるので、誤りより前の行も動きません。",
+    "3": "正しい説明です。表示された行の下の記号が、Python が誤りに気づいた位置の目印です。"
+   },
+   "domain": "errors",
+   "service": "エラーの種類",
+   "difficulty": 3,
+   "tags": [
+    "構文エラー",
+    "IndentationError"
+   ],
+   "beginnerNote": null
+  },
+  {
+   "id": "d-er1-10",
+   "question": "次のコードの出力はどれか。\n```python\nresults = []\nfor s in ['10', 'a', '0', '5']:\n    try:\n        n = 100 // int(s)\n    except ValueError:\n        results.append('文字')\n    except ZeroDivisionError:\n        results.append('ゼロ')\n    else:\n        results.append(n)\nprint(results)\n```",
+   "choices": [
+    "[10.0, '文字', 'ゼロ', 20.0]",
+    "[10, '文字', '文字', 20]",
+    "[10, '文字', 10, 'ゼロ', 10, 20]",
+    "[10, '文字', 'ゼロ', 20]"
+   ],
+   "correctAnswers": [
+    3
+   ],
+   "explanation": "先頭から順に処理します。'10' は 100 // 10 で 10、'a' は int で ValueError、'0' は int は通りますが 100 // 0 で ZeroDivisionError、'5' は 20 です。else 節は例外が起きなかった回だけ実行されるので、結果は [10, '文字', 'ゼロ', 20] です。",
+   "wrongChoiceExplanations": {
+    "0": "// の結果を小数の形と考えた並びで、整数どうしの切り捨ての割り算の結果は整数です。",
+    "1": "'0' の回も変換の段階で失敗すると考えた並びで、'0' は整数に変換でき、その後の割り算で別の例外が起きます。",
+    "2": "else 節が例外のあとにも実行されると考えた並びで、例外が起きた回には前の n は追加されません。"
+   },
+   "domain": "errors",
+   "service": "コードの実行結果",
+   "difficulty": 3,
+   "tags": [
+    "else",
+    "for",
+    "except"
+   ],
+   "beginnerNote": null,
+   "run": {
+    "stdout": "[10, '文字', 'ゼロ', 20]"
+   }
+  }
+ ],
+ "cards": {
+  "id": "l-er1",
+  "units": [
+   {
+    "title": "構文エラーと例外",
+    "goal": "2種類のエラーの見つかる時期と止まり方が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "エラーは2種類",
+      "body": "プログラムが止まる原因は2種類です。\n・構文エラー：書き方が文法に合わない\n・例外：文法は正しいが、実行中に問題が起きる\n見つかる時期と、手前の行が動くかが違います。"
+     },
+     {
+      "t": "point",
+      "head": "構文エラーとは",
+      "body": "Python は動かし始める前に、ファイル全体の書き方を確かめます。ここで見つかるのが構文エラー（SyntaxError）です。字下げの誤りの IndentationError も構文エラーの一種です。",
+      "ex": "if の行末のコロン忘れ、閉じていない括弧や引用符"
+     },
+     {
+      "t": "point",
+      "head": "1行目も動かない",
+      "body": "スクリプトに構文エラーが1か所でもあると、1行目から実行されません。誤りの行より前に print があっても、何も表示されずに止まります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er1-02"
+     },
+     {
+      "t": "point",
+      "head": "^ は気づいた位置",
+      "body": "対話モードで構文エラーを起こすと、問題の行が表示され、その下の ^ が、Python が誤りに気づいた位置を示します。最後の行に SyntaxError と出ます。"
+     },
+     {
+      "t": "point",
+      "head": "例外とは",
+      "body": "例外は、文法チェックを通って実行が始まったあと、その行を動かしたときに起きます。0 で割る、辞書にないキーを使う、などです。最後の行に例外の型名が出ます（トレースバック）。"
+     },
+     {
+      "t": "point",
+      "head": "手前までは実行済み",
+      "body": "スクリプトで例外が起きると、その行より前の文はすでに実行されています。止まるのは起きた行からで、後ろの文は実行されません。",
+      "ex": "1行目の print、3行目で KeyError → 1行目の表示は出る"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er1-01"
+     },
+     {
+      "t": "point",
+      "head": "try でも受け止めない",
+      "body": "同じファイルの中の構文エラーは、try 文で囲んでも受け止められません。try 文が動く前の、文法を確かめる段階で見つかるからです。"
+     }
+    ]
+   },
+   {
+    "title": "位置と名前の例外",
+    "goal": "IndexError・KeyError・NameError を見分けられる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "IndexError",
+      "body": "リストや文字列で、範囲の外のインデックスを指定すると IndexError です。番号は 0 から数えるので、要素3つなら使えるのは 0〜2 です。",
+      "ex": "[100, 250, 80] の [3] は範囲外"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er1-03"
+     },
+     {
+      "t": "point",
+      "head": "負の番号とスライス",
+      "body": "負のインデックスは後ろから数え、'AB'[-1] は 'B' でエラーになりません。'AB'[2] は IndexError です。スライスは範囲外でもエラーにならず、ある分だけ返します。",
+      "ex": "'AB'[1:5] は 'B'"
+     },
+     {
+      "t": "point",
+      "head": "KeyError",
+      "body": "辞書にないキーを [ ] で取り出すと KeyError です。get メソッドなら、キーがなくても例外にならず None が返ります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er1-04"
+     },
+     {
+      "t": "point",
+      "head": "数値キーの辞書",
+      "body": "辞書は番号ではなくキーで探します。キーが数値の辞書でも、ないキーを指定すれば IndexError ではなく KeyError です。",
+      "ex": "{1: '田中'} の [0] は、キー 0 を探して KeyError"
+     },
+     {
+      "t": "point",
+      "head": "NameError",
+      "body": "定義されていない名前を使うと NameError です。変数名の打ち間違いや、代入より前に使った場合に起きます。1文字違えば別の名前です。文法は正しいので、実行するまで分かりません。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er1-07"
+     }
+    ]
+   },
+   {
+    "title": "型と値と0除算",
+    "goal": "TypeError・ValueError・ZeroDivisionError を見分けられる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "0 で割ったとき",
+      "body": "0 で割ると ZeroDivisionError です。/ だけでなく、// と % でも右側が 0 なら起きます。",
+      "ex": "10 // 0 も 24 % 0 も同じ例外"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er1-08"
+     },
+     {
+      "t": "point",
+      "head": "TypeError",
+      "body": "その型には使えない操作をすると TypeError です。\n・'在庫' + 5（文字列と整数を + でつなぐ）\n・len(100)（長さのない値に len）\n・int(None)（受け付けない型）\n・関数の引数の数が足りない"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er1-06"
+     },
+     {
+      "t": "point",
+      "head": "ValueError",
+      "body": "型は受け付けるが、値の中身が不適切だと ValueError です。\n・int('12個')、int('abc')、int('')\n・int('3.5')（小数点を含む文字列）\n・リストにない値を remove で消す"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er1-05"
+     },
+     {
+      "t": "point",
+      "head": "型か中身か",
+      "body": "「型が違う」なら TypeError、「型は合うが値がおかしい」なら ValueError です。int は文字列を受け付けるので、読めない文字列は ValueError です。",
+      "ex": "float('3.5') は 3.5、int(3.9) は 3 でエラーではない"
+     },
+     {
+      "t": "point",
+      "head": "展開の数の不一致",
+      "body": "a, b = ('紙',) のように、左の変数の数と右の要素の数が合わない展開は ValueError です。中身の数の問題だからです。"
+     },
+     {
+      "t": "point",
+      "head": "割り算の結果の形",
+      "body": "/ の結果は割り切れても 85.0 のような小数の形です。// は整数どうしなら整数を返します。",
+      "ex": "100 // 5 は 20、170 / 2 は 85.0"
+     }
+    ]
+   },
+   {
+    "title": "try と except",
+    "goal": "例外が起きたときの try 文の流れを追える",
+    "cards": [
+     {
+      "t": "point",
+      "head": "try 文の形",
+      "body": "例外が起きそうな処理を try: の下に書き、except 型名: の下に、その型の例外が起きたときの処理を書きます。プログラムを止めずに別の処理へ切り替えられます。"
+     },
+     {
+      "t": "point",
+      "head": "例外が起きないとき",
+      "body": "try 節が最後まで例外なく終わると、except 節は飛ばされ、try 文の次の文へ進みます。"
+     },
+     {
+      "t": "point",
+      "head": "例外が起きたとき",
+      "body": "try 節で例外が起きると、try 節の残りは飛ばされます。型の合う except 節を実行し、そのあと try 文の次へ進みます。起きる前の文の結果は残ります。",
+      "ex": "count += 1 → 例外 → 残りの count += 10 は飛ばす"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er1-10"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er1-09"
+     },
+     {
+      "t": "point",
+      "head": "ループの中に置く",
+      "body": "try 文をループの中に置けば、例外を受け止めたあとも次の要素へ進みます。ループ全体を try で囲むと、最初の例外でループの外へ出ます。"
+     },
+     {
+      "t": "point",
+      "head": "関数の中の例外",
+      "body": "try 節で呼んだ関数の中で例外が起き、関数の中で受け止めなければ、呼び出した側の try 文で受け止められます。"
+     },
+     {
+      "t": "point",
+      "head": "合わない例外",
+      "body": "どの except 節の型にも合わない例外は、その try 文では受け止められず、外側の try 文や呼び出し元へ伝わります。どこにもなければトレースバックを出して止まります。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er1-15"
+     },
+     {
+      "t": "point",
+      "head": "型名なしの except",
+      "body": "except: とだけ書くと、どんな例外でも受け止めます。打ち間違いの NameError まで黙って受け止めてしまうので、受け止めたい型を具体的に書くのが基本です。"
+     }
+    ]
+   },
+   {
+    "title": "複数の except",
+    "goal": "except を並べたときに実行される節が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "いくつも並べられる",
+      "body": "1つの try 文に、型の違う except 節をいくつも並べられます。上から順に調べ、型が合った最初の1つだけを実行します。"
+     },
+     {
+      "t": "point",
+      "head": "タプルでまとめる",
+      "body": "同じ処理で受け止めたい型は、丸括弧のタプルで1つの except 節にまとめます。",
+      "ex": "except (ValueError, TypeError):"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er1-11"
+     },
+     {
+      "t": "point",
+      "head": "まとめ方の誤り",
+      "body": "・括弧なしのカンマ（except A, B:）は Python 3 では構文エラー\n・and や or でつなぐと1つの型だけの指定になる\n・角括弧のリストは型の指定に使えない"
+     },
+     {
+      "t": "point",
+      "head": "親の型も受け止める",
+      "body": "except に親の型を書くと、子の型の例外も受け止めます。Exception は、ZeroDivisionError・TypeError・ValueError・IndexError・KeyError・NameError などの親です。"
+     },
+     {
+      "t": "point",
+      "head": "順序に注意",
+      "body": "except Exception: を先に書くと、後ろの具体的な except 節には順番が回りません。Python はこれをエラーにしません。具体的な型を先、広い型を後に書きます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er1-14"
+     }
+    ]
+   },
+   {
+    "title": "as と else 節",
+    "goal": "as の名前と else 節が動く条件が分かる",
+    "cards": [
+     {
+      "t": "point",
+      "head": "as で受け取る",
+      "body": "except ValueError as err: と書くと、err に発生した例外のオブジェクトが入ります。print(err) で説明の文面、type(err).__name__ で型名の文字列が得られます。"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er1-12"
+     },
+     {
+      "t": "point",
+      "head": "as の名前は消える",
+      "body": "as で付けた名前は、その except 節が終わると消されます。節の外で使うと NameError です。後で使う情報は、節の中で別の変数に入れておきます。"
+     },
+     {
+      "t": "point",
+      "head": "else 節",
+      "body": "else 節は、try 節で例外が起きなかったときだけ実行されます。例外が起きて except 節が動いた回は飛ばされます。",
+      "ex": "'8' は else 節へ、'eight' は except 節へ"
+     },
+     {
+      "t": "quiz",
+      "q": "b-er1-13"
+     },
+     {
+      "t": "point",
+      "head": "else の中の例外",
+      "body": "else 節の中で起きた例外は、同じ try 文の except 節では受け止められず、外側へ伝わります。だから try 節を、例外が起きうる処理だけに絞れます。"
+     },
+     {
+      "t": "point",
+      "head": "書く順番",
+      "body": "順番は try 節、except 節（いくつでも）、else 節です。else 節を except 節の前には書けず、except 節なしで try と else だけを書くと構文エラーです。"
+     },
+     {
+      "t": "point",
+      "head": "ループの else との違い",
+      "body": "ループの else は break しなかったとき、try の else は例外が起きなかったときに実行されます。"
+     }
+    ]
+   }
+  ]
+ },
+ "hints": {
+  "b-er1-01": "それぞれが「文法を確かめる段階」と「実際に動かしている段階」のどちらで見つかるかを、選択肢ごとに当てはめます。",
+  "b-er1-02": "1行目すら動かないのは、動かし始める前に問題が分かる場合です。各選択肢が、実行してみないと分からない問題かどうかを考えます。",
+  "b-er1-03": "リストの番号を 0 から数えたとき、3つの要素に使える番号はいくつまでかを確かめます。",
+  "b-er1-04": "取り出し方が [ ] か get かで結果が変わります。このコードがどちらを使っているかに注目します。",
+  "b-er1-05": "int が文字列という型を受け付けるかどうかと、'12個' の中身が数字だけかどうかを分けて考えます。",
+  "b-er1-06": "+ の左が文字列、右が整数です。Python が型の違う値を自動でつなぐかどうかを考えます。",
+  "b-er1-07": "1行目と2行目の変数名を1文字ずつ比べます。つづりの違う名前は文法の誤りになるかも考えます。",
+  "b-er1-08": "% は余りを求める演算子です。余りを出すには何で割る計算をするのかを思い出します。",
+  "b-er1-09": "except 節は、try 節の中で何が起きたときのための場所かを考えます。構文エラーが見つかる時期も思い出します。",
+  "b-er1-10": "10 / 0 の行で何が起き、その後ろの print('B') と try 文の外の print('D') がどう扱われるかを順に追います。",
+  "b-er1-11": "複数の型を並べるとき、何でまとめるか・括弧を付けるかで文法上の扱いが変わります。Python 3 で except が受け付ける形を思い出します。",
+  "b-er1-12": "as は except 節で受け止めた「もの」に名前を付けます。そこから型名や説明をどう取り出すかを思い出します。",
+  "b-er1-13": "ループの else が break しなかったときに動いたように、try の else も条件つきです。その条件が try 節の何に関わるかを考えます。",
+  "b-er1-14": "except 節は上と下のどちらから調べられ、合った節がいくつ実行されるかに注目します。IndexError と Exception の関係も考えます。",
+  "b-er1-15": "受け止められなかった例外は消えるのか、どこかへ行くのかを考えます。行き先が見つからない場合の結果も思い出します。",
+  "q-er1-01": "空の文字列 '' と 'x' を int に渡したときに例外が起きるかを、1つずつ確かめてから足し算を追います。",
+  "q-er1-02": "空のリストのとき sum と len がそれぞれいくつになるかを計算します。/ の結果の形にも注意します。",
+  "q-er1-03": "'pen' の回は2行目の割り算まで進むか、'note' の回は1行目の取り出しで止まるかを、回ごとに分けて追います。",
+  "q-er1-04": "None と '7x' について、int が受け付けない型なのか、型は受け付けるが中身が読めないのかを分けて考えます。",
+  "q-er1-05": "'8' と 'eight' のそれぞれで、try 節の変換が成功するかを確かめ、成功した回だけに通る節を見つけます。",
+  "q-er1-06": "int('0') で例外が起きるかを先に確かめます。次に、else 節の中で起きた問題を同じ try 文が受け止めるかを考えます。",
+  "q-er1-07": "rates は辞書です。'B' で取り出したときの例外の型と、関数の中の except に書かれた型が合うかを比べます。",
+  "q-er1-08": "[10, 20][2] が範囲内かを確かめ、例外の前に実行された加算と、飛ばされる加算を分けて数えます。",
+  "q-er1-09": "'3.5' は小数点を含む文字列です。int がこの文字列を受け付ける型として扱うか、中身を読めるかを分けて考えます。",
+  "q-er1-10": "各コードで、try 文がループの内側にあるか外側にあるか、受け止める型が int の失敗と合うか、受け止めた後にどの行へ進むかを確かめます。",
+  "q-er1-11": "seats は辞書です。[0] を付けたとき、番号で位置を探すのか、キーとして探すのかを考えます。",
+  "q-er1-12": "tax は引数を2つ受け取る関数なのに、呼び出しでいくつ渡しているかを数えます。その食い違いが型・中身のどちらの問題かを考えます。",
+  "q-er1-13": "except 節の数の制限、else 節を置く位置、except 節を省いたときの扱いを、1つずつ思い出して照らします。",
+  "q-er1-14": "1回目の '林' と2回目の '木' のそれぞれで、remove が成功するかを確かめ、失敗した回にどの処理が動くかを追います。",
+  "q-er1-15": "-1、1、2 の3つの番号が 'AB' のどの文字を指すか、範囲の外になるのはどれかを順に確かめます。",
+  "d-er1-01": "それぞれの操作が、番号で位置を指定する入れ物か、キーで探す入れ物か、型か中身か、の観点で例外の型と照らします。",
+  "d-er1-02": "キーがないときの例外の型、まとめる書き方の文法、キーがないときに後ろの行まで進むかどうか、の3点で各コードを確かめます。",
+  "d-er1-03": "except 節の中の print が実行されたあと、as で付けた名前 err が最後の行でまだ使えるかに注目します。",
+  "d-er1-04": "('鉛筆',) は要素が1つです。name, qty の2つに分けて入れられるかを確かめ、例外になる行を数えます。",
+  "d-er1-05": "else 節の書く位置、実行される条件、中で起きた例外の行き先の3点を、それぞれの説明と照らします。",
+  "d-er1-06": "4つのコードで、try のあとにどの節がどの順で並んでいるかを見比べ、try 文の書き方の決まりと1つずつ照らします。",
+  "d-er1-07": "'C' は辞書にありません。その回に起きる例外の型が、上の節と下の節のどちらに合うかを順に調べます。",
+  "d-er1-08": "int が文字列という型を受け付けるか、+ や len が使える型かを考え、型の問題か中身の問題かを1つずつ当てはめます。",
+  "d-er1-09": "構文エラーがいつ見つかるか（実行前か実行中か）を軸にして、各説明がその時期と食い違っていないかを確かめます。",
+  "d-er1-10": "'0' の回は、int の変換と 100 // の割り算のどちらで問題が起きるかを分けて考えます。// の結果の形にも注意します。"
+ },
+ "glossary": [
+  {
+   "term": "構文エラー（SyntaxError）",
+   "explanation": "書き方が文法に合わない誤り。実行前に見つかり、スクリプトは1行も動かない。"
+  },
+  {
+   "term": "例外（exception）",
+   "explanation": "文法は正しいが、実行中に起きる問題。0 での割り算や辞書にないキーなど。"
+  },
+  {
+   "term": "トレースバック",
+   "explanation": "例外で止まったときの表示。最後の行に例外の型名と説明が出る。"
+  },
+  {
+   "term": "try 文",
+   "explanation": "try 節の例外を except 節で受け止め、止めずに別の処理へ切り替える文。"
+  },
+  {
+   "term": "else 節（try 文）",
+   "explanation": "try 節で例外が起きなかったときだけ実行される節。except 節の後ろに書く。"
+  }
+ ]
+}
